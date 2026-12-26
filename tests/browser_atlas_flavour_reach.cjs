@@ -133,6 +133,21 @@ const ROUTE = '/atlas/view/flavour-reach';
     assert.equal(await bad.locator('#fl-status').getAttribute('data-published'), 'yes');
   });
 
+  await record('the thin lines and the squares are explained, and drawing them is not a changed input', async (open) => {
+    const page = await open('?fl4=aims');
+    const status = page.locator('#fl-status');
+    assert.equal(await status.getAttribute('data-published'), 'yes');
+    assert.match(await status.innerText(), /open squares are the review.*dashed at 90% C\.L\., dotted for the rate that would give one event/);
+    await page.locator('#fl-show').selectOption('limits');
+    assert.match(await status.innerText(), /today’s limits, at 90% C\.L\./);
+    await page.locator('#fl-eg').fill('12');
+    await page.locator('#fl-eee').fill('12');
+    await page.locator('#fl-conv').fill('12');
+    assert.equal(await page.locator('[data-paper]').count(), 0);
+    assert.doesNotMatch(await status.innerText(), /open squares/);
+    assert.match(await page.locator('#fl-not-same').innerText(), /impossible to unambiguously compare/);
+  });
+
   await record('download the numbers: the rows, the sources and BibTeX', async (open) => {
     const page = await open('?fl1=3&fl4=aims', { ...DESKTOP, acceptDownloads: true });
     const take = async (id) => {

@@ -30,6 +30,11 @@ const TAGS = {
   'mu3e-phase-1': 'Mu3e I', 'mu3e-final': 'Mu3e', 'comet-phase-1': 'COMET I', 'comet-phase-2': 'COMET II', mu2e: 'Mu2e',
 };
 const KINDS = { limit90: 'limit, 90% C.L.', design90: 'design aim, 90% C.L.', ses: 'design aim, single-event sensitivity' };
+// What the thin lines are: a 90% C.L. rate and a single-event sensitivity are not the same thing.
+const LINES = {
+  limits: 'Thin solid lines: today’s limits, at 90% C.L.',
+  aims: 'Thin lines are design aims: dashed at 90% C.L., dotted for the rate that would give one event.',
+};
 const PAPER_NAMES = { 'eg-small-kappa': 'small κ', 'conv-large-kappa': 'large κ, aluminium', 'eee-large-kappa': 'large κ' };
 
 function element(ns, tag, attrs, children) {
@@ -215,7 +220,7 @@ export async function mount(ctx) {
       // The square sits at the end of kappa the review speaks of.
       parts.push(s('rect', { class: 'fl-paper', x: px - 4, y: py - 4, width: 8, height: 8, 'data-paper': row.id }),
         // (above or below the square, whichever side the curve drawn there leaves free)
-        s('text', { x: small ? px + 7 : px - 7, y: c === 'eee' ? py - 7 : py + 19, 'text-anchor': small ? 'start' : 'end' }, `review: ${row.scale.value.toLocaleString('en-US')}`));
+        s('text', { class: 'fl-review', x: small ? px + 7 : px - 7, y: c === 'eee' ? py - 7 : py + 19, 'text-anchor': small ? 'start' : 'end' }, `review: ${row.scale.value.toLocaleString('en-US')}`));
     }
 
     labels.sort((a, b) => a.y - b.y);
@@ -285,10 +290,13 @@ export async function mount(ctx) {
       ...extras.map((r) => tableRow(r.id, `${r.experiment}: ${KINDS[r.kind]}`, r.channel, r.br,
         r.nucleus ? nucleusName(r.nucleus) : '—', r.scale, data[now.show].find((x) => x.id === r.id).br.sources[0])),
     );
-    const published = toAddress(now) === null;
-    status.textContent = published
-      ? 'Shown: the review’s rates (10⁻¹³, 10⁻¹⁵, 10⁻¹⁶) on aluminium, at κ = 0.01. The open squares are the review’s own numbers.'
-      : 'You have changed the inputs. The “Published case” button brings back the review’s rates.';
+    // (drawing the limits or aims as well changes no input)
+    const published = toAddress({ ...now, show: 'none' }) === null;
+    status.textContent = [published
+      ? 'Shown: the review’s rates (10⁻¹³, 10⁻¹⁵, 10⁻¹⁶) on aluminium, at κ = 0.01.'
+      : 'You have changed the inputs. The “Published case” button brings back the review’s rates.',
+    root.querySelector('[data-paper]') && 'The open squares are the review’s own numbers.',
+    LINES[now.show]].filter(Boolean).join(' ');
     status.dataset.published = published ? 'yes' : 'no';
 
     kappaRange.value = String(Math.round((Math.log10(now.kappa) - X_LO) * KAPPA_STEPS));
@@ -360,7 +368,7 @@ export async function mount(ctx) {
   const formula = data.facts;
   const method = h('section', { class: 'fl-method', 'aria-labelledby': 'fl-method-head' }, [
     h('h3', { id: 'fl-method-head' }, 'The method'),
-    h('p', {}, ['Every rate here is B = K(κ) / Λ⁴, so a search that can see the rate B reaches the scale Λ = (K / B)¹ᐟ⁴: a rate 10,000 times rarer reaches 10 times higher. The two interactions are those of ',
+    h('p', {}, ['Every rate here is B = K(κ) / Λ⁴, so a search that can see the rate B reaches the scale Λ = (K / B)', h('sup', {}, '1/4'), ': a rate 10,000 times rarer reaches 10 times higher. The two interactions are those of ',
       link(data.statements.lagrangians.sources[0], 'de Gouvêa and Vogel, Eqs. 2 and 3'), '.']),
     h('p', {}, ['K for µ → eγ and µ → eee is from ', link(formula.eg_coefficient.sources[0], 'Kuno and Okada, Eqs. 105 and 117'),
       '; for conversion, the nuclear overlaps and capture rates of ', link(formula.conv_coefficient.sources[0], 'Kitano, Koike and Okada'), '.']),
@@ -370,7 +378,8 @@ export async function mount(ctx) {
     h('ul', {}, [
       'Λ stands for a mass divided by a coupling. A weakly coupled new particle would be far lighter than the scale shown.',
       'Only two interactions at a time, with their sizes set by κ. Other operators and chiralities, and the running of operators between energy scales, are left out.',
-      'The two drawings are different models. Their κ and Λ are not the same quantity, so µ → eee is never set against conversion. The review says: it is “impossible to unambiguously compare” them.',
+      ['The two drawings are different models, so µ → eee is never set against conversion. The review says: ',
+        h('q', { id: 'fl-not-same' }, data.statements.kappa_not_same.quote), ' (', link(data.statements.kappa_not_same.sources[0], 'source'), ').'],
       'Loops: the contact interaction also gives µ → eγ through loops, which is left out, so that curve’s right-hand end falls too fast.',
       'The two interactions are added with the same sign, as printed. With the opposite sign, equally allowed, conversion could vanish at one value of κ.',
       'The electron model’s own conversion, and the quark model’s own µ → eee.',
@@ -380,7 +389,7 @@ export async function mount(ctx) {
   ]);
 
   const root = h('div', { class: 'fl-page' }, [
-    h('p', { class: 'fl-intro' }, 'A muon has never been seen to turn into an electron on its own. Three kinds of search look for it, and each rules out new physics up to some mass scale. Change what the new physics is like, and how rare a decay each search can see.'),
+    h('p', { class: 'fl-intro' }, 'A muon normally decays to an electron and two neutrinos. It has never been seen to turn into an electron without neutrinos. Three kinds of search look for it, and each rules out new physics up to some mass scale. Change what the new physics is like, and how rare a decay each search can see.'),
     controls, status,
     h('div', { class: 'fl-panels' }, panels.map((p) => p.figure)),
     verdict, actions, table, method, omitted,
