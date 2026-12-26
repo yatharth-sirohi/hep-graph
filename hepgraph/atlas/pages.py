@@ -154,6 +154,9 @@ VIEW_PAGES = {
     'view/neutron-edm': ('The four knobs of a neutron electric-dipole search',
                          'Change the electric field, the precession time, the neutron count and the fringe visibility, '
                          'and compare the sensitivity with the published neutron electric dipole limits.'),
+    'view/time-of-flight': ('Tell a kaon from a pion by timing it',
+                            'Time a particle over a few metres and see up to what momentum a pion, a kaon and a '
+                            'proton can be told apart, with the figures of ALICE and STAR.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js

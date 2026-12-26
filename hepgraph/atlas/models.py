@@ -4328,6 +4328,56 @@ def _nedm(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# Kaon or pion by timing (A66, views/time-of-flight-model.js): masses, lifetimes, timing layers
+# ---------------------------------------------------------------------------
+
+TOF_SLUG = 'time-of-flight'
+_TOF_MOMENTUM = ('momentum', ('GeV/c',))
+_TOF_PS = ('time', ('ps',))
+TOF_FACTS = {
+    'speed_of_light': ('speed', ('m/s',)), 'identified_sigma': ('count', ('',)),
+    **{f'mass_{x}': ('mass_energy', ('MeV/c^2',)) for x in ('pion', 'kaon', 'proton')},
+    'lifetime_pion': ('time', ('s',)), 'lifetime_kaon': ('time', ('s',)),
+    'alice_path': ('length', ('m',)), 'alice_field': ('magnetic_field', ('T',)),
+    'alice_resolution_run1': _TOF_PS, 'alice_resolution_run2': _TOF_PS,
+    **{f'alice_reach_{pair}_{run}': _TOF_MOMENTUM for pair in ('pik', 'kp') for run in ('run1', 'run2')},
+    'alice_three_sigma_pt_pik': _TOF_MOMENTUM, 'alice_three_sigma_pt_kp': _TOF_MOMENTUM,
+    'alice_curl_pt': _TOF_MOMENTUM,
+    'star_path': ('length', ('cm',)), 'star_resolution': _TOF_PS,
+    'star_reach_pik': _TOF_MOMENTUM, 'star_reach_kp': _TOF_MOMENTUM,
+}
+
+
+def _is_tof(record: dict) -> bool:
+    return record.get('type') == 'time_of_flight_facts'
+
+
+def _tof(record: dict) -> _Reader:
+    """The findings about `time-of-flight.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts, refs = record.get('facts'), record.get('references')
+    if record.get('schema') != SCHEMA or record.get('slug') != TOF_SLUG or not isinstance(refs, dict) \
+            or not isinstance(facts, dict) or set(facts) != set(TOF_FACTS):
+        missing = sorted(set(TOF_FACTS) ^ set(facts if isinstance(facts, dict) else ()))
+        reader.error('model-type', (), 'the timing file needs `schema`, `slug` "time-of-flight", `references` '
+                     f'and exactly its `facts`; missing or unknown: {", ".join(missing[:5]) or "none"}')
+        return reader
+    values = {}
+    for key, (dimension, units) in TOF_FACTS.items():
+        values[key] = reader.value(facts[key], ('facts', key), dimension, units)
+        for source in (facts[key].get('sources') or () if isinstance(facts[key], dict) else ()):
+            if not _text(refs.get(source)):
+                reader.error('model-type', ('references',), f'`references` needs the paper behind {source}')
+    if any(v is None for v in values.values()):
+        return reader
+    # The pairs are (lighter, heavier): the model takes the time gap in that order.
+    if not values['mass_pion'] < values['mass_kaon'] < values['mass_proton']:
+        reader.error('model-dimension', ('facts', 'mass_kaon'), 'the masses go pion < kaon < proton')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -4480,6 +4530,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _sterile(record, atlas)
     if _is_nedm(record):                                             # A65
         return _nedm(record)
+    if _is_tof(record):                                              # A66
+        return _tof(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -4552,6 +4604,7 @@ _AS_WRITTEN = (
     _is_cp_counts,
     _is_sterile,
     _is_nedm,
+    _is_tof,
 )
 
 

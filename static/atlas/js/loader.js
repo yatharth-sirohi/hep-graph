@@ -433,6 +433,7 @@ export async function getModel(slug) {
     'cp-counts',
     'sterile-consistency',
     'neutron-edm',
+    'time-of-flight',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -602,6 +603,12 @@ export async function getSterile() {
 export async function getNeutronEdm() {
   if (!(await isBundleListed('models/neutron-edm.json'))) throw new Error('this Atlas data has no neutron electric-dipole figures');
   return fetchJSON('models/neutron-edm.json');
+}
+
+// ---- kaon or pion by timing (views/time-of-flight.js, A66): masses, lifetimes, timing layers
+export async function getTimeOfFlight() {
+  if (!(await isBundleListed('models/time-of-flight.json'))) throw new Error('this Atlas data has no timing figures');
+  return fetchJSON('models/time-of-flight.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

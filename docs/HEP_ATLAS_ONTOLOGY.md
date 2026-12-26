@@ -1286,6 +1286,16 @@ exactly its keys and checks them with the layer models' rules for sourced values
 the printed 90% limit must follow from the printed errors, and the fringe width
 from the times. It is not a detector model.
 
+**A66. Kaon or pion by timing: masses, lifetimes and timing layers (2026-12-26).**
+`data/atlas/models/time-of-flight.json` has `type: "time_of_flight_facts"`: the
+sourced `facts` of `views/time-of-flight-model.js` (speed of light, pion, kaon
+and proton masses, pion and kaon mean lives, and the flight path, resolution and
+published momentum reach of the ALICE and STAR timing layers,
+with the momentum below which tracks curl up in ALICE's field) and `references`,
+the citation of each source id used. `models.py` requires exactly its keys and
+checks them with the layer models' rules for sourced values. It is not a
+detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human
