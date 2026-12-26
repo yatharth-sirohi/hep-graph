@@ -1,4 +1,5 @@
-// discovery.js — /atlas/view/discovery/{higgs,z,w}: watch a discovery grow. MADE-UP events fill a
+// discovery.js — /atlas/view/discovery/{higgs,z,w}: watch a discovery grow. (The top and oscillation
+// pages are discovery-published.js: published checkpoints, nothing made up.) MADE-UP events fill a
 // histogram as "data collected" rises, and the page says how many standard deviations the window's
 // count is above the expected background. The arithmetic is discovery-model.js's and the words of
 // each page are discovery-cases.js's; the numbers they start from, and what the experiments really
@@ -9,7 +10,8 @@ import {
   CASES, DEFAULT_SEED, FIVE, SEED_MAX, eventsForFive, expectedBackground, firstReaches, lumiHolding, lumiText,
   makeRun, parameters, poissonTail, seedOf, significance, snapshot, typicalLumi, zText,
 } from './discovery-model.js';
-import { words } from './discovery-cases.js';
+import { LINKS, words } from './discovery-cases.js';
+import { PUBLISHED } from './discovery-published-model.js';
 
 const CSS_HREF = '/atlas/discovery.css';
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -48,9 +50,23 @@ const oneIn = (p) => (p >= 0.5 ? 'about an even chance or more' : p < 1e-12 ? 'l
   : `about 1 in ${Number((1 / p).toPrecision(2)).toLocaleString('en-US')}`);
 const events = (n) => `${n} event${n === 1 ? '' : 's'}`;
 
+function chooser(key) {
+  const nav = h('nav', { class: 'dc-cases', 'aria-label': 'Which discovery' }, Object.entries(LINKS).map(([name, label]) => h('a', {
+    class: 'text-btn dc-btn', href: `/atlas/view/discovery/${name}`, 'aria-current': name === key ? 'page' : null,
+  }, label)));
+  // On a phone the row slides: bring the page's own name into sight once the row is on the page.
+  window.requestAnimationFrame(() => {
+    const own = nav.querySelector('[aria-current]');
+    if (own) nav.scrollLeft = own.offsetLeft - (nav.clientWidth - own.offsetWidth) / 2;
+  });
+  return nav;
+}
+
 export async function mount(ctx) {
   const { host, loader } = ctx;
   const key = ctx.arg;
+  // The top quark and neutrino oscillation show published checkpoints, not a toy: their own module.
+  if (PUBLISHED.includes(key)) return (await import('./discovery-published.js')).mount(ctx, { h, s, styles, chooser });
   if (!CASES.includes(key)) {
     host.fail(`There is no discovery called \u201c${ctx.arg}\u201d to watch.`);
     return null;
@@ -448,12 +464,8 @@ export async function mount(ctx) {
     h('ul', {}, c.left.map((line) => h('li', {}, line))),
   ]);
 
-  const chooser = h('nav', { class: 'dc-cases', 'aria-label': 'Which discovery' }, CASES.map((name, i) => h('a', {
-    class: 'text-btn dc-btn', href: `/atlas/view/discovery/${name}`, 'aria-current': name === key ? 'page' : null,
-  }, words(name, files[i], parameters(files[i].facts, name)).link)));
-
   const root = h('div', { class: 'dc-page' }, [
-    chooser,
+    chooser(key),
     intro,
     h('div', { class: 'dc-controls dc-run' }, [
       play,

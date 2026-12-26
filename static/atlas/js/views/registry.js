@@ -264,12 +264,13 @@ export const VIEWS = {
       subtitle: 'Turns, crossings, collisions and what is kept',
     }],
   },
-  // ---- watch a discovery grow: /atlas/view/discovery/{higgs,z,w} (views/discovery.js)
+  // ---- watch a discovery grow: /atlas/view/discovery/{higgs,z,w,top,oscillation} (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',
     load: () => import('./discovery.js'),
     pageTitle: (arg) => ({ higgs: 'Watch a discovery grow: the Higgs boson', z: 'Watch a discovery grow: the Z boson',
-      w: 'Watch a discovery grow: the W boson' })[arg] ?? null,
+      w: 'Watch a discovery grow: the W boson', top: 'Watch a discovery grow: the top quark',
+      oscillation: 'Watch a discovery grow: neutrino oscillation' })[arg] ?? null,
     readsYear: false,
     searchEntries: () => [{
       type: 'view', id: 'view:discovery/higgs', name: 'Watch a discovery grow',
@@ -283,6 +284,14 @@ export const VIEWS = {
       type: 'view', id: 'view:discovery/w', name: 'Watch the W boson discovery grow',
       aliases: ['W boson discovery 1983', 'UA1 UA2 W events'],
       subtitle: 'Single electrons with missing energy',
+    }, {
+      type: 'view', id: 'view:discovery/top', name: 'Watch the top quark discovery grow',
+      aliases: ['top quark discovery 1995', 'CDF D0 top', 'discovery of the top quark'],
+      subtitle: 'Published checkpoints from CDF and D0',
+    }, {
+      type: 'view', id: 'view:discovery/oscillation', name: 'Watch the discovery of neutrino oscillation grow',
+      aliases: ['neutrino oscillation discovery', 'atmospheric neutrino anomaly', 'up-down asymmetry'],
+      subtitle: 'Published checkpoints: atmospheric, solar and laboratory',
     }],
   },
   // ---- the decay checker: /atlas/view/decay-check (views/decay-check.js)

@@ -1006,6 +1006,10 @@ and `locator`, where the paper prints them. Every number is held by its quote.
 `more_than: true` marks a significance printed as a lower bound ("more than 6");
 its quote must say so.
 
+The pages /atlas/view/discovery/top and /oscillation (views/discovery-published.js)
+show these two files as printed: nothing is made up and nothing is drawn between
+checkpoints. The address keeps the checkpoint shown as `dc`.
+
 **A37. A bound on the other copy of a mirrored neighbour (2026-12-24).** A
 mirrored layer of a model (A32) is drawn on both sides of z = 0, and `z0`/`z1`
 name the faces of the copy on the side its sizes give. `{"bound":

@@ -2,6 +2,12 @@
 // (views/discovery.js): the words, the axis, the steps of the slider and what is left out. The
 // numbers come from models/discovery-<key>.json through discovery-model.js. No DOM.
 
+/** The pages of the chooser, in its order. */
+export const LINKS = {
+  higgs: 'Higgs boson (2012)', z: 'Z boson (1983)', w: 'W boson (1983)', top: 'Top quark (1995)',
+  oscillation: 'Neutrino oscillation (1998)',
+};
+
 const EACH_1983 = [
   'Counting in one window. The experiments argued from what each event looked like, and from finding no background that could make such events.',
   'Systematic uncertainties: the expected background is treated as exactly known. It is not.',
@@ -13,7 +19,7 @@ const EACH_1983 = [
 export function words(key, data, p) {
   if (key === 'z') {
     return {
-      link: 'Z boson (1983)', name: 'Z', title: 'the Z boson', unit: 'nb\u207b\u00b9', unitWords: 'inverse nanobarns',
+      link: LINKS.z, name: 'Z', title: 'the Z boson', unit: 'nb\u207b\u00b9', unitWords: 'inverse nanobarns',
       made: 'electron-pair', axis: 'Electron-pair mass (GeV); shaded: the window', xStep: 10,
       steps: [0, 10, 25, 40, 55, 80, 100, 131, 175, 250, 325, 400], tableAt: [10, 25, 55, 131, 250, 400],
       paperName: 'the 1983 UA2 paper', paperRow: 'UA2', sourceWords: '1983 paper',
@@ -31,7 +37,7 @@ export function words(key, data, p) {
   }
   if (key === 'w') {
     return {
-      link: 'W boson (1983)', name: 'W', title: 'the W boson', unit: 'nb\u207b\u00b9', unitWords: 'inverse nanobarns',
+      link: LINKS.w, name: 'W', title: 'the W boson', unit: 'nb\u207b\u00b9', unitWords: 'inverse nanobarns',
       made: 'electron', axis: 'Electron ET (GeV); shaded: the window', xStep: 10,
       steps: [0, 2, 5, 10, 15, 20, 30, 45, 60, 80, 100], tableAt: [2, 5, 10, 20, 50, 100],
       paperName: 'the 1983 UA2 paper', paperRow: 'UA2', sourceWords: '1983 paper',
@@ -50,7 +56,7 @@ export function words(key, data, p) {
   }
   const observation = data.stages.find((row) => row.id === 'atlas-all');
   return {
-    link: 'Higgs boson (2012)', name: 'Higgs', title: 'the Higgs boson', unit: 'fb\u207b\u00b9', unitWords: 'inverse femtobarns',
+    link: LINKS.higgs, name: 'Higgs', title: 'the Higgs boson', unit: 'fb\u207b\u00b9', unitWords: 'inverse femtobarns',
     made: 'four-lepton', axis: 'Four-lepton mass (GeV); shaded: the window', xStep: 10,
     steps: [0, 1, 2.5, 5, 10.6, 15, 20, 30, 40, 50, 60, 70, 80, 90, 100], tableAt: [1, 5, 10.6, 25, 50, 100],
     paperName: 'the 2012 paper', paperRow: 'ATLAS',
