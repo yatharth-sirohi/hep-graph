@@ -1223,6 +1223,14 @@ source claim; `controls` are the page's inputs, whose defaults must equal the pu
 `models/recoils.json`. `hepgraph/atlas/recoil_facts.py` checks it (`model-type`,
 `model-dimension`, `model-reference`, `model-quote`). It is not a detector model.
 
+**A59. Event counts to a branching ratio (2026-12-25).**
+`data/atlas/models/count-to-rate.json` has `type: "count_facts"`: `cases` (the
+published `facts` an experiment's count rests on, its `published` result, the
+`predictions`, the paper's method in `how`, and the panel of a plot), `controls`
+(the range of each input), `methods` (sourced quotes), `papers` (one reference per
+source) and `fc_table` (published entries the interval code is tested against).
+`models.py` checks the file. It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

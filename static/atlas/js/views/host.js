@@ -147,6 +147,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       tritium: state.tritium,
       dbReach: state.dbReach,
       recoils: state.recoils,
+      countRate: state.countRate,
       atlas,
       index,
       loader,

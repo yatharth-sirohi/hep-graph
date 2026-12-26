@@ -12,6 +12,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'find-particle', title: 'Find a particle in real collision data', lead: 'Real CMS muon pairs: cut them and watch the J/psi, the upsilon and the Z stand out.', href: '/atlas/view/find-particle' },
   { slug: 'frontier', title: 'Today’s best, and what comes next', lead: 'How much further must the next experiments reach? Give today’s more running and see.', href: '/atlas/view/frontier' },
   { slug: 'muon-wiggle', title: 'The muon g-2 ring', lead: 'Change the field, momentum and decays; see how well the anomaly is measured.', href: '/atlas/view/muon-wiggle' },
+  { slug: 'count-to-rate', title: 'From events to a branching ratio', lead: 'Count a handful of rare kaon decays and see when a limit becomes a measurement.', href: '/atlas/view/count-to-rate' },
   { slug: 'ride', title: 'Ride the beam', lead: 'Follow a proton to a collision, or a neutrino through the Earth.', href: '/atlas/view/ride/lhc' },
   { slug: 'bend', title: 'Bend a track', lead: 'See how a magnet measures momentum in CMS, ATLAS and ALICE.', href: '/atlas/view/bend' },
   { slug: 'decay', title: 'Can this decay happen?', lead: 'Pick a particle and its products. Check the conservation laws, then see how far it flies.', href: '/atlas/view/decay-check' },
@@ -56,4 +57,5 @@ export const ACTIVITY_WORDS = {
   tritium: ['neutrino mass', 'tritium beta decay endpoint', 'KATRIN limit'],
   'double-beta-reach': ['neutrinoless double-beta decay', 'half-life sensitivity', 'exposure and background'],
   recoils: ['dark matter limit', 'WIMP recoil spectrum', 'exclusion curve'],
+  'count-to-rate': ['branching ratio from events', 'Poisson upper limit', 'Feldman Cousins'],
 };

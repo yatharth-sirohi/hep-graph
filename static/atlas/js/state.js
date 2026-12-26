@@ -406,6 +406,23 @@ function writeWiggle(params, view) {
   for (const [param, key] of WIGGLE_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
 }
 
+// ---- from events to a branching ratio (views/count-to-rate.js): `cr1` the published case, `cr2`
+// events seen, `cr3` "background,uncertainty", `cr4` single event sensitivity, `cr5` "method,cl".
+// Kept as text; count-to-rate-model.js reads it and holds it in range.
+const onCountRate = (entity) => entity?.type === 'view' && /^count-to-rate\/?$/.test(entity.slug);
+const COUNT_PARAMS = ['cr1', 'cr2', 'cr3', 'cr4', 'cr5'];
+function parseCountRate(params) {
+  const out = {};
+  for (const key of COUNT_PARAMS) {
+    const text = params.get(key);
+    if (text !== null && /^[a-z0-9.,+-]{1,30}$/i.test(text)) out[key] = text;
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeCountRate(params, view) {
+  for (const key of COUNT_PARAMS) if (view?.[key] != null) params.set(key, view[key]);
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -467,6 +484,7 @@ function parseSearch(search) {
     tritium: parseTritium(params),
     dbReach: parseReach(params),
     recoils: parseRecoils(params),
+    countRate: parseCountRate(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -647,6 +665,7 @@ function buildURL(state) {
   if (onTritium(state.entity)) writeTritium(params, state.tritium);
   if (onReach(state.entity)) writeReach(params, state.dbReach);
   if (onRecoils(state.entity)) writeRecoils(params, state.recoils);
+  if (onCountRate(state.entity)) writeCountRate(params, state.countRate);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -721,6 +740,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onTritium(current.entity)) current.tritium = null;
   if (!onReach(current.entity)) current.dbReach = null;
   if (!onRecoils(current.entity)) current.recoils = null;
+  if (!onCountRate(current.entity)) current.countRate = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -815,6 +835,7 @@ export function patchFromLink(href) {
     ['te1', 'tritium'], ['te2', 'tritium'], ['te3', 'tritium'], ['te4', 'tritium'], ['te5', 'tritium'], ['te6', 'tritium'], ['te7', 'tritium'],
     ...REACH_PARAMS.map(([param]) => [param, 'dbReach']),
     ['wr1', 'recoils'], ['wr2', 'recoils'], ['wr3', 'recoils'], ['wr4', 'recoils'], ['wr5', 'recoils'], ['wr6', 'recoils'],
+    ['cr1', 'countRate'], ['cr2', 'countRate'], ['cr3', 'countRate'], ['cr4', 'countRate'], ['cr5', 'countRate'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

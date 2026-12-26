@@ -427,6 +427,7 @@ export async function getModel(slug) {
     'tritium-endpoint',
     'double-beta-reach',
     'recoils',
+    'count-to-rate',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -560,6 +561,12 @@ export async function getDoubleBetaReach() {
 export async function getRecoils() {
   if (!(await isBundleListed('models/recoils.json'))) throw new Error('this Atlas data has no dark-matter detector figures');
   return fetchJSON('models/recoils.json');
+}
+
+// ---- from events to a branching ratio (views/count-to-rate.js, A59): counts, sensitivities, papers
+export async function getCountToRate() {
+  if (!(await isBundleListed('models/count-to-rate.json'))) throw new Error('this Atlas data has no event counts to work from');
+  return fetchJSON('models/count-to-rate.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

@@ -717,6 +717,11 @@ for the observed limits. It is not in `models/index.json`.
 `curve` (the points of the published limit it names, with sources and locator), the lazy
 bundle of `/atlas/view/recoils` (`views/recoils.js`). It is not in `models/index.json`.
 
+`models/count-to-rate.json` (A59) is `data/atlas/models/count-to-rate.json` as
+authored: the `cases`, `controls`, `methods`, `papers` and `fc_table` of
+`/atlas/view/count-to-rate` (`views/count-to-rate.js`). It is not in
+`models/index.json`.
+
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as

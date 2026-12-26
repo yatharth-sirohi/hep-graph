@@ -28,6 +28,7 @@ STYLESHEETS = [
     ROOT / "static" / "atlas" / "muon-wiggle.css",
     ROOT / "static" / "atlas" / "double-beta-reach.css",
     ROOT / "static" / "atlas" / "recoils.css",
+    ROOT / "static" / "atlas" / "count-to-rate.css",
 ]
 
 
