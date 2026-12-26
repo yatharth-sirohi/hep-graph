@@ -58,8 +58,11 @@ export function dataText(stage) {
   const parts = [];
   if (stage.exposure) parts.push(`${stage.exposure.value} ${unitText(stage.exposure.unit)}`);
   if (stage.livedays) parts.push(`${stage.livedays.value.toLocaleString('en-US')} days`);
-  return parts.join(', ') || 'not stated here';
+  return parts.join(', ') || 'not listed on this page';
 }
+
+/** The top quark mass a rate was worked out for, as `result` words it: "for a mass of 173.3 GeV". */
+export const assumedMass = (stage) => /\((for a mass of [\d.]+ GeV)\)/.exec(stage.result ?? '')?.[1] ?? '';
 
 /** A note without the sentences that are only about how a quote was typed. */
 export const readerNote = (note) => String(note ?? '').split(/(?<=\.)\s+/).filter((s) => !/written on one line/.test(s)).join(' ');

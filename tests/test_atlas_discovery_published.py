@@ -36,7 +36,7 @@ const out = { steps: [undefined, 0, 3, 99, 'x', 2.5].map((v) => m.stepOf(v, 8)),
 for (const [key, file] of Object.entries(files)) {
   for (const stage of file.stages) {
     out.rows[stage.id] = {
-      sigma: m.sigmaText(stage), data: m.dataText(stage), note: m.readerNote(stage.note), quotes: m.quotesOf(stage),
+      sigma: m.sigmaText(stage), data: m.dataText(stage), note: m.readerNote(stage.note), assumed: m.assumedMass(stage), quotes: m.quotesOf(stage),
       mass: stage.mass_gev ? m.valueText(stage.mass_gev) : null,
       rate: stage.cross_section_pb ? m.valueText(stage.cross_section_pb) : null,
       measured: (stage.measured ?? []).map(m.valueText), total: stage.mass_gev ? m.totalError(stage.mass_gev) : null,
@@ -96,6 +96,12 @@ def test_data_notes_and_quotes(words: dict) -> None:
             want = {v for k, v in stage.items() if k.endswith("quote")}
             want |= {row["quote"] for row in stage.get("measured", [])}
             assert want <= got and all(q["locator"] for q in quotes), stage["id"]
+
+
+def test_a_rate_names_the_mass_it_was_worked_out_for(words: dict) -> None:
+    assumed = {key: row["assumed"] for key, row in words["rows"].items() if row["assumed"]}
+    assert assumed == {"d0-1997-rate": "for a mass of 173.3 GeV", "cdf-2001": "for a mass of 175 GeV",
+                       "tevatron-2013-rate": "for a mass of 172.5 GeV"}
 
 
 def test_the_pages_are_registered_built_and_found() -> None:

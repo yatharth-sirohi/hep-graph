@@ -4,7 +4,7 @@
 // chooser; the words for the numbers are discovery-published-model.js's. SVG and HTML only.
 
 import * as state from '../state.js';
-import { chanceText, dataText, padded, quotesOf, readerNote, sigmaText, stepOf, totalError, unitText, valueText } from './discovery-published-model.js';
+import { assumedMass, chanceText, dataText, padded, quotesOf, readerNote, sigmaText, stepOf, totalError, unitText, valueText } from './discovery-published-model.js';
 
 const PLAY_MS = 3500;                                 // on each checkpoint, when playing
 const STRANDS = {
@@ -64,7 +64,7 @@ export async function mount(ctx, { h, s, styles, chooser }) {
     const rows = [fact('Data used', dataText(stage), 'dc-data')];
     if (stage.events != null) rows.push(fact('Candidate events', String(stage.events), 'dc-candidates'));
     if (stage.probability != null) rows.push(fact('Chance from background alone, as stated', chanceText(stage.probability), 'dc-probability'));
-    if (stage.cross_section_pb) rows.push(fact(`Production rate (pb, at ${stage.energy_tev} TeV)`, valueText(stage.cross_section_pb), 'dc-rate'));
+    if (stage.cross_section_pb) rows.push(fact(`Production rate (pb, at ${stage.energy_tev} TeV${assumedMass(stage) && `, ${assumedMass(stage)}`})`, valueText(stage.cross_section_pb), 'dc-rate'));
     if (stage.mass_gev) rows.push(fact('Mass (GeV)', valueText(stage.mass_gev), 'dc-mass'));
     for (const value of stage.measured ?? []) {
       rows.push(fact(`${value.label}${value.unit ? ` (${unitText(value.unit)})` : ''}`, valueText(value), `dc-${value.name}`));
@@ -109,7 +109,7 @@ export async function mount(ctx, { h, s, styles, chooser }) {
   const countsFigure = () => figure('dc-counts', 'Counted and expected background at this checkpoint', (W) => {
     const stage = stages[step - 1];
     const x = (n) => 8 + ((W - 60) * n) / most;
-    const parts = [text(8, 16, `${stage.experiment}, ${stage.when}${narrow.matches ? '' : ': seen and expected without top'}`, { class: 'dc-stamp dc-real-stamp' })];
+    const parts = [text(8, 16, `${stage.experiment}, ${stage.when}${narrow.matches || !stage.counts ? '' : ': seen and expected without top'}`, { class: 'dc-stamp dc-real-stamp' })];
     const rows = stage.counts ?? [];
     rows.forEach((c, i) => {
       const y = 28 + i * 62;
@@ -123,9 +123,9 @@ export async function mount(ctx, { h, s, styles, chooser }) {
         s('rect', { class: 'dc-expect', 'data-background': c.background, x: 8, y: y + 34, width: x(c.background) - 8, height: 14 }),
         ...whisker(x(Math.max(0, c.background - less)), x(c.background + plus), y + 41));
     });
-    if (!rows.length) parts.push(text(8, 46, 'This paper prints no count beside a background.'));
+    if (!rows.length) parts.push(text(8, 46, 'No count beside a background is listed here for this paper.'));
     return { height: rows.length ? 30 + rows.length * 62 : 64, parts,
-      words: rows.map((c) => `${c.label}: ${c.observed} seen, ${c.background} expected from background`).join('; ') || 'No count is printed.' };
+      words: rows.map((c) => `${c.label}: ${c.observed} seen, ${c.background} expected from background`).join('; ') || 'No count is listed here.' };
   });
 
   // A value at every checkpoint up to the one shown, with its error bars. Nothing joins them.
@@ -183,9 +183,9 @@ export async function mount(ctx, { h, s, styles, chooser }) {
   // Every significance up to the checkpoint shown. They are of different measurements: not joined.
   function significanceFigure() {
     return figure('dc-timeline', 'Significance stated at each checkpoint', (W) => {
-      const H = 270;
+      const H = 274;
       const x = (i) => 38 + ((W - 48) * (i + 0.5)) / count;
-      const y = (v) => H - 58 - ((H - 92) * v) / 13;
+      const y = (v) => H - 62 - ((H - 96) * v) / 13;
       const mark = (strand, cx, cy, current) => {
         const r = current ? 8 : 6;
         const cls = `dc-mark${current ? ' dc-current' : ''}`;
@@ -193,24 +193,24 @@ export async function mount(ctx, { h, s, styles, chooser }) {
         if (strand === 'laboratory') return s('path', { class: cls, 'data-strand': strand, d: `M${cx} ${cy - r - 1}L${cx + r + 1} ${cy + r}L${cx - r - 1} ${cy + r}Z` });
         return s('circle', { class: cls, 'data-strand': strand, cx, cy, r });
       };
-      const parts = [text(8, 16, 'Significance as published (\u03c3)', { class: 'dc-stamp dc-real-stamp' })];
+      const parts = [text(8, 16, 'Significance as published (\u03c3); dashed: 5 \u03c3', { class: 'dc-stamp dc-real-stamp' })];
       for (let v = 0; v <= 12; v += 2) {
         parts.push(s('line', { class: 'dc-grid', x1: 38, x2: W - 10, y1: y(v), y2: y(v) }), text(32, y(v) + 4, String(v), { 'text-anchor': 'end' }));
       }
-      parts.push(s('line', { class: 'dc-expected', x1: 38, x2: W - 10, y1: y(5), y2: y(5) }), text(W - 10, y(5) - 4, '5', { 'text-anchor': 'end' }),
-        text(8, H - 24, 'none'));
+      parts.push(s('line', { class: 'dc-expected', x1: 38, x2: W - 10, y1: y(5), y2: y(5) }),
+        text(8, H - 28, 'none'));
       const words = [];
       stages.forEach((stage, i) => {
-        parts.push(text(x(i), H - 42, `\u2019${stage.date.slice(2, 4)}`, { 'text-anchor': 'middle' }));
+        parts.push(text(x(i), H - 46, `\u2019${stage.date.slice(2, 4)}`, { 'text-anchor': 'middle' }));
         if (i >= step) return;
-        const cy = stage.sigma == null ? H - 28 : y(stage.sigma);
+        const cy = stage.sigma == null ? H - 32 : y(stage.sigma);
         parts.push(mark(stage.strand, x(i), cy, i === step - 1));
-        if (stage.sigma != null) parts.push(text(x(i), cy - 12, `${stage.more_than ? '>' : ''}${stage.sigma}`, { 'text-anchor': 'middle' }));
+        if (stage.sigma != null) parts.push(text(x(i), stage.sigma < 5 ? cy + 22 : cy - 12, `${stage.more_than ? '>' : ''}${stage.sigma}`, { 'text-anchor': 'middle' }));
         words.push(`${said(stage)}: ${sigmaText(stage)}`);
       });
       Object.keys(STRANDS).forEach((strand, i) => {
         const at = 14 + i * (narrow.matches ? 116 : 130);
-        parts.push(mark(strand, at, H - 6, false), text(at + 12, H - 2, strand));
+        parts.push(mark(strand, at, H - 9, false), text(at + 12, H - 5, strand));
       });
       return { height: H, parts, words: words.join('; ') };
     });
@@ -269,8 +269,8 @@ export async function mount(ctx, { h, s, styles, chooser }) {
   const list = (id, head, lines) => h('section', { class: 'dc-left', 'aria-labelledby': id }, [
     h('h3', { id }, head), h('ul', {}, lines.map((line) => h('li', {}, line)))]);
   const intro = h('p', { class: 'dc-intro', id: 'dc-intro' }, top
-    ? `Press Play, or step from checkpoint to checkpoint. CDF and D0, the two experiments at Fermilab\u2019s Tevatron, published ${count} results here: first a hint, then the discovery, then a mass known better and better.`
-    : `Press Play, or step from checkpoint to checkpoint. There is no bump to watch here: neutrinos that change flavour on the way show up as a shortfall, first from below the detector and then in ${count} checkpoints along three strands.`);
+    ? `Press Play, or step from checkpoint to checkpoint. CDF and D0, the two experiments at Fermilab\u2019s Tevatron, published the ${count} results shown here: first evidence, then the discovery, then a mass known better and better.`
+    : `Press Play, or step from checkpoint to checkpoint. There is no bump to watch here: neutrinos that change flavour on the way show up as a shortfall of one flavour, or as another flavour appearing. The ${count} checkpoints follow three strands: neutrinos from cosmic rays, from the Sun, and from reactors and beams.`);
   const charts = top
     ? [h('div', { class: 'dc-stage' }, [countsFigure(), now]),
       h('div', { class: 'dc-pair' }, [series('dc-mass-chart', 'Top quark mass (GeV)', 'mass_gev', 140, 240, 20),
@@ -278,8 +278,8 @@ export async function mount(ctx, { h, s, styles, chooser }) {
       h('p', { class: 'dc-note' }, 'Thick bar: the first uncertainty the paper prints. Thin bar: that and the systematic one, added in quadrature by this page. A hollow mark was measured at 1.96 TeV. Checkpoints are evenly spaced, not to scale in time, and nothing is drawn between them.')]
     : [h('div', { class: 'dc-stage' }, [significanceFigure(), now]),
       h('h3', { class: 'dc-head' }, 'The 1998 evidence: fewer muon neutrinos from below'),
-      h('p', {}, `Neutrinos from above were made about ${facts.path_down.value} km overhead; those from below crossed the Earth, about ${facts.path_up.value.toLocaleString('en-US')} km. `
-        + `The paper counts an event as up-going when cos \u0398 is below ${String(facts.cos_up_max.value).replace('-', '\u2212')}, down-going when it is above ${facts.cos_down_min.value} (\u0398 is the angle from straight overhead).`),
+      h('p', {}, `Neutrinos from straight above travel about ${facts.path_down.value} km to the detector; those from straight below cross the Earth, about ${facts.path_up.value.toLocaleString('en-US')} km. `
+        + `The May 1998 paper counts an event as up-going when cos \u0398 is below ${String(facts.cos_up_max.value).replace('-', '\u2212')}, down-going when it is above ${facts.cos_down_min.value} (\u0398 is the angle from straight overhead).`),
       h('div', { class: 'dc-pair' }, [upDownFigure(), asymmetryFigure()]),
       h('p', { class: 'dc-note' }, `The asymmetry is (up \u2212 down) / (up + down). For the muon-like events at ${facts.exposure.display.replace('kiloton-years', 'kt\u00b7yr')} the paper prints ${String(facts.asymmetry_mu.value).replace('-', '\u2212')} \u00b1 ${facts.asymmetry_mu_stat.value} (statistical). `
         + 'Thick bar: statistical; thin bar: statistical and systematic added in quadrature by this page. The 2005 paper gives up / down instead, so it is in the list, not on this chart.')];
@@ -306,7 +306,7 @@ export async function mount(ctx, { h, s, styles, chooser }) {
   // ------------------------------------------------------------------ the quotes behind the numbers
   const quoted = (label, row) => h('li', {}, [`${label} `, ...quotesOf(row).flatMap(({ quote, locator }) => [h('q', {}, quote), ` (${locator}) `]), link(row.sources[0], 'paper')]);
   host.method.append(
-    h('p', {}, data.quantity),
+    ...(data.quantity ? [h('p', {}, data.quantity)] : []),
     h('p', {}, 'Each checkpoint, with the sentences its numbers are taken from:'),
     h('ul', {}, stages.map((stage) => quoted(`${said(stage)}.`, stage))),
     ...(top ? [] : [h('p', {}, 'The counts, cuts and flight paths:'),
