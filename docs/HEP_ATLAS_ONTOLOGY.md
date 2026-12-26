@@ -983,6 +983,15 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A65. Neutron electric-dipole search: the numbers of its four knobs (2026-12-26).**
+`data/atlas/models/neutron-edm.json` has `type: "neutron_edm_facts"`: the sourced
+`facts` of `views/neutron-edm-model.js` (the PSI 2020 inputs and errors, the n2EDM
+design and nEDM 2016 columns, the storage fit, earlier limits and two constants)
+and `references`, the citation of each source id used. `models.py` requires
+exactly its keys and checks them with the layer models' rules for sourced values;
+the printed 90% limit must follow from the printed errors, and the fringe width
+from the times. It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

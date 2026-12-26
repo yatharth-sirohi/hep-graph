@@ -2212,6 +2212,69 @@ def _discovery(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# The four knobs of a neutron EDM search (A65, views/neutron-edm-model.js)
+# ---------------------------------------------------------------------------
+
+NEDM_SLUG = 'neutron-edm'
+_EDM = ('edm', ('10^-26 e cm',))
+_FIELD = ('electric_field', ('kV/cm',))
+_SECONDS = ('time', ('s',))
+_NUMBER = ('count', ('',))
+_SHARE = ('fraction', ('',))
+NEDM_FACTS = {
+    'hbar': ('action', ('eV s',)), 'delta_chi2_90': ('number', ('',)),
+    **{f'{x}_{name}': kind for x in ('psi', 'n2', 'nedm16') for name, kind in
+       (('field', _FIELD), ('time', _SECONDS), ('visibility', _SHARE), ('neutrons', _NUMBER))},
+    'psi_cycles': _NUMBER, 'psi_stat': _EDM, 'psi_sys': _EDM, 'psi_limit': _EDM,
+    'psi_pulse_time': _SECONDS, 'psi_linewidth': ('frequency', ('mHz',)),
+    'psi_zero_field_cycles': _NUMBER, 'psi_field_cycles': _NUMBER, 'working_point_loss': ('percent', ('%',)),
+    'n2_days': _NUMBER, 'n2_sigma_day': _EDM, 'n2_sigma_final': _EDM, 'n2_sigma_frequency': ('frequency', ('uHz',)),
+    'nedm16_sigma_day': _EDM, 'nedm16_sigma_frequency': ('frequency', ('uHz',)),
+    'dead_time': _SECONDS, 'storage_fill_time': _SECONDS, 'storage_tau_fast': _SECONDS, 'storage_tau_slow': _SECONDS,
+    'field_tested': _FIELD, 'visibility_initial': _SHARE,
+    'ill2006_limit': _EDM, 'ill2015_limit': _EDM,
+}
+
+
+def _is_nedm(record: dict) -> bool:
+    return record.get('type') == 'neutron_edm_facts'
+
+
+def _nedm(record: dict) -> _Reader:
+    """The findings about `neutron-edm.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts, refs = record.get('facts'), record.get('references')
+    if record.get('schema') != SCHEMA or record.get('slug') != NEDM_SLUG or not isinstance(refs, dict) \
+            or not isinstance(facts, dict) or set(facts) != set(NEDM_FACTS):
+        missing = sorted(set(NEDM_FACTS) ^ set(facts if isinstance(facts, dict) else ()))
+        reader.error('model-type', (), 'the neutron EDM file needs `schema`, `slug` "neutron-edm", `references` '
+                     f'and exactly its `facts`; missing or unknown: {", ".join(missing[:5]) or "none"}')
+        return reader
+    v = {}
+    for key, (dimension, units) in NEDM_FACTS.items():
+        v[key] = reader.value(facts[key], ('facts', key), dimension, units)
+        for source in (facts[key].get('sources') or () if isinstance(facts[key], dict) else ()):
+            if not _text(refs.get(source)):
+                reader.error('model-type', ('references',), f'`references` needs the paper behind {source}')
+    if any(value is None for value in v.values()):
+        return reader
+    for key in ('psi_visibility', 'n2_visibility', 'nedm16_visibility', 'visibility_initial'):
+        if v[key] > 1:
+            reader.error('model-dimension', ('facts', key), 'a visibility is at most 1')
+    # Two numbers the paper prints follow from others it prints.
+    limit = math.sqrt(v['delta_chi2_90']) * math.hypot(v['psi_stat'], v['psi_sys'])
+    if abs(limit - v['psi_limit']) > 0.05:
+        reader.error('model-dimension', ('facts', 'psi_limit'), f'the errors give a 90% limit of {limit:.2f}')
+    width = 1000 / (2 * v['psi_time'] + 8 * v['psi_pulse_time'] / math.pi)
+    if abs(width - v['psi_linewidth']) > 0.05:
+        reader.error('model-dimension', ('facts', 'psi_linewidth'), f'the times give a width of {width:.2f} mHz')
+    if v['storage_tau_fast'] >= v['storage_tau_slow']:
+        reader.error('model-dimension', ('facts', 'storage_tau_fast'), 'the fast loss time is the shorter one')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2236,6 +2299,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _ride_facts(record)
     if _is_discovery(record):
         return _discovery(record)
+    if _is_nedm(record):                                             # A65
+        return _nedm(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2289,7 +2354,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_nedm(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]
