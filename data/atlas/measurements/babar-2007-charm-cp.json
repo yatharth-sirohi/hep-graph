@@ -1,0 +1,82 @@
+{
+  "date": "2007-09-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0709.2715, submission history",
+  "date_quote": "Submitted on 17 Sep 2007",
+  "experiment_id": "experiment:babar",
+  "experiment_name": null,
+  "label": "BaBar (2007)",
+  "paper": {
+    "arxiv": "0709.2715",
+    "doi": "10.1103/PhysRevLett.100.061803",
+    "journal": null,
+    "title": "Search for CP Violation in the Decays D0 --> K- K+ and D0 --> pi- pi+"
+  },
+  "plot": "charm-cp-violation",
+  "points": [
+    {
+      "as_written": "0.00",
+      "confidence": "verified",
+      "key": "kk",
+      "kind": "value",
+      "locator": "arXiv:0709.2715, abstract",
+      "panel": "kk",
+      "quote": "yields values of aCP(KK) = (0.00 +/- 0.34 (stat.) +/- 0.13 (syst.))% and aCP(pipi) = (-0.24 +/- 0.52 (stat.) +/- 0.22 (syst.))%",
+      "series": "babar",
+      "uncertainties": [
+        {
+          "as_written": "0.34",
+          "minus": 0.34,
+          "plus": 0.34,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.13",
+          "minus": 0.13,
+          "plus": 0.13,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": 0.0,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "-0.24",
+      "confidence": "verified",
+      "key": "pipi",
+      "kind": "value",
+      "locator": "arXiv:0709.2715, abstract",
+      "panel": "pipi",
+      "quote": "yields values of aCP(KK) = (0.00 +/- 0.34 (stat.) +/- 0.13 (syst.))% and aCP(pipi) = (-0.24 +/- 0.52 (stat.) +/- 0.22 (syst.))%",
+      "series": "babar",
+      "uncertainties": [
+        {
+          "as_written": "0.52",
+          "minus": 0.52,
+          "plus": 0.52,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.22",
+          "minus": 0.22,
+          "plus": 0.22,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": -0.24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BaBar 2007",
+  "slug": "babar-2007-charm-cp",
+  "sources": [
+    "src:plots-babar-2007-charm"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

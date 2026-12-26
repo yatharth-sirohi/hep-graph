@@ -220,6 +220,19 @@ export const PLOTS = {
     topics: [], // topic:neutron-physics shows the neutron's lifetime, and a topic has one figure
     aliases: ['electric dipole moment', 'EDM', 'neutron EDM', 'electron EDM'],
   },
+  'charm-cp-violation': {
+    slug: 'charm-cp-violation',
+    title: 'CP violation in charm: the long road to a discovery',
+    panels: [
+      { id: 'difference', title: 'The difference that gave the discovery' },
+      { id: 'kk', title: 'Decay into two kaons' },
+      { id: 'pipi', title: 'Decay into two pions' },
+    ],
+    topics: [
+      { topic_id: 'topic:charm-physics', panel: 'difference' },
+    ],
+    aliases: ['charm cp violation', 'delta a cp', 'D0 decays'],
+  },
   'wimp-si': {
     slug: 'wimp-si',
     title: 'How far have dark matter searches ruled out WIMPs?',

@@ -94,7 +94,8 @@ def test_shipped_plots_validate(atlas):
         "proton-radius",
         "lepton-universality",
         "weak-mixing-angle",
-        "electric-dipole-moment"])
+        "electric-dipole-moment",
+        "charm-cp-violation"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -155,6 +156,7 @@ MINIMUM = {
     "lepton-universality": {"rk": 10, "rkstar": 6},
     "weak-mixing-angle": {"main": 18},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
+    "charm-cp-violation": {"difference": 8, "kk": 11, "pipi": 10},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
     "neutron-lifetime": {"main": 18},
     "bs-to-mumu": {"main": 29},

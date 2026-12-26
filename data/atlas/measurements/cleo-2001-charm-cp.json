@@ -1,0 +1,82 @@
+{
+  "date": "2001-11-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0111024, submission history",
+  "date_quote": "Submitted on 7 Nov 2001",
+  "experiment_id": "experiment:cleo",
+  "experiment_name": null,
+  "label": "CLEO (2001)",
+  "paper": {
+    "arxiv": "hep-ex/0111024",
+    "doi": "10.1103/PhysRevD.65.092001",
+    "journal": null,
+    "title": "Lifetime Differences, direct CP Violation and Partial Widths in D0 Meson Decays to K+K- and pi+pi-"
+  },
+  "plot": "charm-cp-violation",
+  "points": [
+    {
+      "as_written": "0.0",
+      "confidence": "verified",
+      "key": "kk",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0111024, abstract",
+      "panel": "kk",
+      "quote": "obtaining A_CP(KK) = (0.0+/-2.2+/-0.8)% and A_CP(pipi = (1.9+/-3.2+/-0.8)%",
+      "series": "cleo",
+      "uncertainties": [
+        {
+          "as_written": "2.2",
+          "minus": 2.2,
+          "plus": 2.2,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.8",
+          "minus": 0.8,
+          "plus": 0.8,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": 0.0,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "1.9",
+      "confidence": "verified",
+      "key": "pipi",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0111024, abstract",
+      "panel": "pipi",
+      "quote": "obtaining A_CP(KK) = (0.0+/-2.2+/-0.8)% and A_CP(pipi = (1.9+/-3.2+/-0.8)%",
+      "series": "cleo",
+      "uncertainties": [
+        {
+          "as_written": "3.2",
+          "minus": 3.2,
+          "plus": 3.2,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.8",
+          "minus": 0.8,
+          "plus": 0.8,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": 1.9,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CLEO 2001",
+  "slug": "cleo-2001-charm-cp",
+  "sources": [
+    "src:plots-cleo-2001"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

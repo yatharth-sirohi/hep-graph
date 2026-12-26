@@ -38,6 +38,7 @@ export const UNIT_TEXT = {
   s: ['s', 's'],
   '10^6 cm^-2 s^-1': ['× 10⁶ cm⁻² s⁻¹', '10⁶ cm⁻² s⁻¹'],
   SNU: ['SNU', 'SNU'],
+  '%': ['%', '%'],
 };
 
 const join = (...parts) => parts.filter(Boolean).join(' ');

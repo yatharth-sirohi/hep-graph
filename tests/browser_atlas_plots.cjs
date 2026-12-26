@@ -632,6 +632,7 @@ const results = [];
     "neutron-physics": ["neutron-lifetime", "main"], "top-physics": ["top-mass", "main"],
     "b-physics": ["bs-to-mumu", "main"], "cp-violation": ["cp-angle-beta", "main"],
     "rare-kaon-physics": ["rare-kaon-decays", "charged"], "flavor-physics": ["rare-kaon-decays", "neutral"],
+    "charm-physics": ["charm-cp-violation", "difference"],
     "sterile-neutrinos": ["sterile-neutrinos", "electron"], qcd: ["strong-coupling", "main"], "axions-alps": ["axion-coupling", "main"],
     "lepton-flavor-violation": ["muon-to-e-gamma", "main"],
     "hadron-structure": ["proton-radius", "main"],
@@ -675,7 +676,7 @@ const results = [];
   await check("topic figure: every plotted topic opens with its plot under the card, the others are unchanged", async () => {
     const topics = Object.keys(published("atlas.json").topics).map((id) => id.split(":")[1]);
     assert.equal(topics.length, 49);
-    assert.equal(Object.keys(TOPICS).length, 27);
+    assert.equal(Object.keys(TOPICS).length, 29);
     assert.deepEqual(Object.keys(TOPICS).filter((slug) => !topics.includes(slug)), []);
     const { context, page, errors, fetched } = await openAtlas("/atlas/topic/charm-physics");
     await page.locator("#detail-panel .record-card").waitFor();

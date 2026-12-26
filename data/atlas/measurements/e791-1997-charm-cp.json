@@ -1,0 +1,96 @@
+{
+  "date": "1997-11-10",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9711003, submission history",
+  "date_quote": "Submitted on 10 Nov 1997 (v1)",
+  "experiment_id": null,
+  "experiment_name": "E791",
+  "label": "E791 (1997)",
+  "paper": {
+    "arxiv": "hep-ex/9711003",
+    "doi": "10.1016/S0370-2693(97)01570-0",
+    "journal": null,
+    "title": "Branching Fractions for D0 -> K+K- and D0 -> pi+pi-, and a Search for CP Violation in D0 Decays"
+  },
+  "plot": "charm-cp-violation",
+  "points": [
+    {
+      "as_written": "-0.010",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 100
+        },
+        "note": "Printed in other units; scaled to per cent.",
+        "rule": "scale"
+      },
+      "key": "kk",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9711003, abstract",
+      "panel": "kk",
+      "quote": "have measured the CP asymmetry parameters A_CP(K+K-) = -0.010 +- 0.049 +- 0.012 and A_CP(pi+pi-) = -0.049 +- 0.078 +- 0.030",
+      "series": "fixed-target",
+      "uncertainties": [
+        {
+          "as_written": "0.049",
+          "minus": 4.9,
+          "plus": 4.9,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.012",
+          "minus": 1.2,
+          "plus": 1.2,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": -1.0,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "-0.049",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 100
+        },
+        "note": "Printed in other units; scaled to per cent.",
+        "rule": "scale"
+      },
+      "key": "pipi",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9711003, abstract",
+      "panel": "pipi",
+      "quote": "have measured the CP asymmetry parameters A_CP(K+K-) = -0.010 +- 0.049 +- 0.012 and A_CP(pi+pi-) = -0.049 +- 0.078 +- 0.030",
+      "series": "fixed-target",
+      "uncertainties": [
+        {
+          "as_written": "0.078",
+          "minus": 7.8,
+          "plus": 7.8,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.030",
+          "minus": 3.0,
+          "plus": 3.0,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": -4.9,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "E791 1997",
+  "slug": "e791-1997-charm-cp",
+  "sources": [
+    "src:plots-e791-1997"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
