@@ -422,6 +422,7 @@ export async function getModel(slug) {
     'seminar-kits', 'baseline-map',
     'near-far',
     'z-peak',
+    'half-life-to-mass',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -525,6 +526,12 @@ export async function getNearFar() {
 export async function getZPeak() {
   if (!(await isBundleListed('models/z-peak.json'))) throw new Error('this Atlas data has no Z peak to count from');
   return fetchJSON('models/z-peak.json');
+}
+
+// ---- half-life to neutrino mass (views/half-life-to-mass.js, A52): matrix elements and published cases
+export async function getHalfLife() {
+  if (!(await isBundleListed('models/half-life-to-mass.json'))) throw new Error('this Atlas data has no half-life figures');
+  return fetchJSON('models/half-life-to-mass.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

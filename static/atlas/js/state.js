@@ -211,6 +211,17 @@ function writeBaseline(params, view) {
   for (const [k, name] of BASELINE_PARAMS) if (view[name] != null) params.set(k, String(view[name]));
   if (view.exp) params.set('le5', view.exp);
 }
+// ---- half-life to neutrino mass (views/half-life-to-mass.js): `hm1` isotope and half-life, `hm2`
+// matrix element, `hm3` gA, `hm4` lightest mass in meV. Only what was changed; the model reads them.
+const onHalfLife = (entity) => entity?.type === 'view' && /^half-life-to-mass\/?$/.test(entity.slug);
+const HALF_LIFE_KEYS = ['hm1', 'hm2', 'hm3', 'hm4'];
+function parseHalfLife(params) {
+  const out = Object.fromEntries(HALF_LIFE_KEYS.filter((k) => /^[a-z0-9.+_ -]{1,40}$/.test(params.get(k) || '')).map((k) => [k, params.get(k)]));
+  return Object.keys(out).length ? out : null;
+}
+function writeHalfLife(params, view) {
+  for (const k of HALF_LIFE_KEYS) if (view?.[k] != null) params.set(k, view[k]);
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -376,6 +387,7 @@ function parseSearch(search) {
     baseline: parseBaseline(params),
     nearFar: parseNearFar(params),
     zPeak: parseZPeak(params),
+    halfLifeMass: parseHalfLife(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -551,6 +563,7 @@ function buildURL(state) {
   if (onBaseline(state.entity)) writeBaseline(params, state.baseline);
   if (onNearFar(state.entity)) writeNearFar(params, state.nearFar);
   if (onZPeak(state.entity)) writeZPeak(params, state.zPeak);
+  if (onHalfLife(state.entity)) writeHalfLife(params, state.halfLifeMass);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -620,6 +633,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onBaseline(current.entity)) current.baseline = null;
   if (!onNearFar(current.entity)) current.nearFar = null;
   if (!onZPeak(current.entity)) current.zPeak = null;
+  if (!onHalfLife(current.entity)) current.halfLifeMass = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -709,6 +723,7 @@ export function patchFromLink(href) {
     ['le1', 'baseline'], ['le2', 'baseline'], ['le3', 'baseline'], ['le4', 'baseline'], ['le5', 'baseline'],
     ['nf1', 'nearFar'], ['nf2', 'nearFar'], ['nf3', 'nearFar'], ['nf4', 'nearFar'], ['nf5', 'nearFar'], ['nf6', 'nearFar'],
     ['zp1', 'zPeak'], ['zp2', 'zPeak'], ['zp3', 'zPeak'], ['zp4', 'zPeak'],
+    ['hm1', 'halfLifeMass'], ['hm2', 'halfLifeMass'], ['hm3', 'halfLifeMass'], ['hm4', 'halfLifeMass'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

@@ -1181,6 +1181,18 @@ printed `comparisons` and one experiment's measured cross-sections (`points`).
 `models.py` checks it with the layer models' rules for sourced values, and that
 every number and its error stand in the quote. It is not a detector model.
 
+**A52. Stretch data: from a half-life limit to a neutrino mass (2026-12-25).**
+`data/atlas/models/half-life-to-mass.json` has `type: "half_life_facts"`: the
+`electron_mass` and `axial_coupling`; per isotope (`isotopes`) its
+`phase_space` (unit `1e-15 yr^-1`, gA not included), its `matrix_elements`
+(`id`, `method` of shell, qrpa, edf, ibm, `values` as printed) and where the
+Atlas plots one, its `limit`; `oscillation` (`NO`, `IO`: `s12`, `s13`, `dm21`,
+`dm3l` with `low`, `value`, `high`); the papers' own numbers (`comparisons`) and
+`other_probes`. `limit` and `other_probes` entries name a `measurement` and
+`key` and must equal that point; the numbers of a `comparisons` entry must stand
+in its `quote` (or `result_quote`). `models.py` checks it with the layer models'
+rules for sourced values. It is not a detector model either.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

@@ -1,0 +1,77 @@
+/* "From a half-life limit to a neutrino mass" (js/views/half-life-to-mass.js). Tokens from atlas.css. */
+.hm-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.hm-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1200px; }
+.hm-page p { margin: 0; max-width: 80ch; }
+.hm-page h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.hm-controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: stretch; }
+.hm-controls fieldset { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-2); margin: 0; min-width: 0; flex: 1 1 320px; }
+.hm-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.hm-control { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; flex: 1 1 180px; min-width: 0; }
+.hm-label { font-size: var(--text-sm); color: var(--muted); }
+.hm-control input { min-height: 44px; min-width: 0; width: 100%; }
+.hm-inline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
+.hm-grow { flex: 1 1 220px; }
+.hm-page select, .hm-page input[type="number"] { min-height: 44px; max-width: 100%; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+#hm-life-box { width: 8em; }
+#hm-nme-box { width: 6em; }
+.hm-page input[hidden] { display: none; }
+.hm-btn { min-height: 44px; min-width: 44px; }
+.hm-num { font-variant-numeric: tabular-nums; font-weight: 600; }
+.hm-verdict { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
+.hm-answer { font-size: var(--text-lg); }
+.hm-answer strong { color: var(--amber); }
+.hm-warn { font-size: var(--text-sm); color: var(--amber); }
+.hm-small-print, .hm-figure figcaption { font-size: var(--text-sm); color: var(--muted); }
+.hm-figures { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-start; }
+.hm-figure { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2); }
+.hm-figure-plane { flex: 11 1 380px; }
+.hm-figure-limits { flex: 10 1 340px; }
+.hm-svg { display: block; width: 100%; height: auto; }
+.hm-svg text { fill: currentColor; font-family: var(--font-ui); }
+.hm-tick { font-size: 14px; }
+.hm-small { font-size: 12px; }
+.hm-axis, .hm-name { font-size: 15px; font-weight: 600; }
+.hm-grid { stroke: currentColor; stroke-width: 1; opacity: 0.15; }
+.hm-region { stroke-width: 1.5; }
+.hm-region.hm-IO { fill: var(--teal); stroke: var(--teal); }
+.hm-region.hm-NO { fill: var(--institution); stroke: var(--institution); stroke-dasharray: 5 3; }
+.hm-wide { fill-opacity: 0.18; }
+.hm-best { fill-opacity: 0.35; stroke-width: 0.5; }
+.hm-dot { stroke: currentColor; stroke-width: 1.5; }
+.hm-dot.hm-IO { fill: var(--teal); }
+.hm-dot.hm-NO { fill: var(--institution); }
+.hm-svg text.hm-IO-text { fill: var(--teal); }
+.hm-svg text.hm-NO-text { fill: var(--institution); }
+.hm-svg text.hm-limit-text { fill: var(--amber); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+.hm-strip { fill: var(--amber); fill-opacity: 0.14; }
+.hm-limit { stroke: var(--amber); stroke-width: 2.5; }
+.hm-mark { stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 4; }
+.hm-floor { stroke: var(--teal); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.hm-bar { fill: currentColor; fill-opacity: 0.35; stroke: currentColor; }
+.hm-bar.hm-yours { fill: var(--amber); fill-opacity: 0.3; stroke: var(--amber); }
+.hm-bardot { fill: var(--amber); stroke: currentColor; stroke-width: 1; }
+.hm-scroll { overflow-x: auto; }
+.hm-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); }
+.hm-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.hm-table th, .hm-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.hm-table td strong { color: var(--teal); }
+.hm-chosen th, .hm-chosen td { background: var(--panel-2); }
+.hm-left ul { margin: 0 0 var(--space-2); padding-left: 1.2em; max-width: 80ch; }
+@media (max-width: 600px) {
+  .hm-controls fieldset { flex-basis: 100%; }
+  .hm-figure { flex-basis: 100%; }
+  .hm-actions .hm-btn { flex: 1 1 100%; }
+  .hm-table, .hm-table caption, .hm-table tbody, .hm-table tr, .hm-table th, .hm-table td { display: block; }
+  .hm-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hm-table tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  .hm-table th, .hm-table td { border: 0; padding: 1px 0; }
+  .hm-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+}
+/* The atlas's periwinkle is made for dark surfaces; on a projector's light one it needs a deeper tone. */
+:root[data-theme='projector'] .hm-page { --institution: #3b46a6; }
+@media (max-width: 600px) {
+  .hm-figure { padding: var(--space-1); }
+  .hm-tick { font-size: 16px; }
+  .hm-small { font-size: 14px; }
+  .hm-axis, .hm-name { font-size: 17px; }
+}

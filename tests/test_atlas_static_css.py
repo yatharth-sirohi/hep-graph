@@ -24,6 +24,7 @@ STYLESHEETS = [
     ROOT / "static" / "atlas" / "classroom.css",
     ROOT / "static" / "atlas" / "bend.css",
     ROOT / "static" / "atlas" / "z-peak.css",
+    ROOT / "static" / "atlas" / "half-life-to-mass.css",
 ]
 
 

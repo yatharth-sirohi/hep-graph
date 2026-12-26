@@ -16,6 +16,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'decay', title: 'Can this decay happen?', lead: 'Pick a particle and its products. Check the conservation laws, then see how far it flies.', href: '/atlas/view/decay-check' },
   { slug: 'near-far', title: 'Near and far detectors', lead: 'Measure theta-13 on Daya Bay\u2019s numbers, then switch the near detectors off.', href: '/atlas/view/near-far' },
   { slug: 'z-peak', title: 'Count the neutrino families', lead: 'Change the Z peak measured at LEP and see how many kinds of neutrino it allows.', href: '/atlas/view/z-peak' },
+  { slug: 'half-life-to-mass', title: 'From a half-life to a neutrino mass', lead: 'Turn a double-beta decay limit into a mass, and see what the nuclear calculation does to it.', href: '/atlas/view/half-life-to-mass' },
   { slug: 'design', title: 'Design a detector', lead: 'Choose layers to catch a particle and see what gets through.', href: '/atlas/view/design' },
   { slug: 'supernova', title: 'The 1987 supernova', lead: 'Play back the neutrinos from an exploding star, then give them a mass.', href: '/atlas/view/supernova-1987a' },
   { slug: 'error-budget', title: 'What the plus-or-minus is made of', lead: 'Split published error bars into statistical and systematic parts, and add data.', href: '/atlas/view/error-budget/higgs-mass' },
@@ -47,4 +48,5 @@ export const ACTIVITY_WORDS = {
   sees: ['see a neutrino'],
   'near-far': ['theta13', 'reactor antineutrino oscillation', 'Daya Bay near and far detectors'],
   'z-peak': ['number of neutrino generations', 'Z boson invisible width', 'LEP line shape'],
+  'half-life-to-mass': ['neutrinoless double beta decay', 'effective Majorana mass', 'nuclear matrix element'],
 };

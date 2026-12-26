@@ -3313,6 +3313,127 @@ def _z_peak(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# From a half-life limit to a neutrino mass (views/half-life-to-mass-model.js)
+# ---------------------------------------------------------------------------
+
+HALF_LIFE_SLUG = 'half-life-to-mass'
+HALF_LIFE_PHASE_UNIT = '1e-15 yr^-1'
+HALF_LIFE_METHODS = ('shell', 'qrpa', 'edf', 'ibm')
+_OSCILLATION = {'s12': '', 's13': '', 'dm21': '1e-5 eV^2', 'dm3l': '1e-3 eV^2'}
+_COMPARISONS = ('kamland_zen', 'kamland_zen_rows', 'kamland_zen_lightest', 'legend_200_plan', 'gerda',
+                'inverted_floor')
+_PROBES = ('beta_decay', 'cosmology_planck', 'cosmology_desi')
+
+
+def _is_half_life(record: dict) -> bool:
+    return record.get('type') == 'half_life_facts'
+
+
+def _copied(reader: _Reader, node: dict, tokens: tuple, measurements: dict) -> None:
+    """A number copied from a plot's measurement must still be that measurement's number."""
+    record = measurements.get(node.get('measurement')) or {}
+    point = next((p for p in record.get('points', ()) if p.get('key') == node.get('key')), None)
+    if point is None or any(node.get(k) != point.get(k) for k in ('value', 'unit', 'quote', 'locator')) \
+            or node.get('sources') != record.get('sources'):
+        reader.error('model-copy', tokens, f'does not match the point {node.get("key")!r} of the measurement '
+                     f'{node.get("measurement")!r}')
+
+
+def _printed(reader: _Reader, node: dict, tokens: tuple, limits: dict) -> None:
+    """A paper's own result: its numbers stand in its quotes, and its half-life is the plotted limit."""
+    printed = {float(t) for t in re.findall(r'\d+(?:\.\d+)?', f'{_text(node.get("quote"))} '
+                                            f'{_text(node.get("result_quote"))}')}
+    numbers = [node[k] for k in ('low', 'high', 'value', 'uncertainty') if k in node]
+    numbers += [mass for row in node.get('rows', ()) for mass in row['masses']]
+    planned = 'result_quote' in node                 # a sensitivity aimed for: no limit to compare with
+    if planned:
+        numbers += [node.get('matrix_low'), node.get('matrix_high')]
+    if not numbers or any(n not in printed for n in numbers):
+        reader.error('model-quote', tokens, 'a number is not printed in the `quote`')
+    if 'half_life' in node and not planned and node['half_life'] != limits.get(node.get('isotope')):
+        reader.error('model-copy', tokens, f'`half_life` is not the limit of {node.get("isotope")!r}')
+
+
+def _half_life(record: dict, measurements: dict) -> _Reader:
+    """The findings about `half-life-to-mass.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    isotopes, oscillation = record.get('isotopes'), record.get('oscillation')
+    comparisons, probes = record.get('comparisons'), record.get('other_probes')
+    if record.get('schema') != SCHEMA or record.get('slug') != HALF_LIFE_SLUG \
+            or not isinstance(isotopes, list) or not isotopes or not all(isinstance(i, dict) for i in isotopes) \
+            or not isinstance(oscillation, dict) or set(oscillation) != {'NO', 'IO'} \
+            or not isinstance(comparisons, dict) or set(comparisons) != set(_COMPARISONS) \
+            or not isinstance(probes, dict) or set(probes) != set(_PROBES):
+        reader.error('model-type', (), 'the half-life file needs `schema`, `slug` "half-life-to-mass", `isotopes`, '
+                     '`oscillation` (NO and IO), `comparisons` and `other_probes`')
+        return reader
+    reader.value(record.get('electron_mass'), ('electron_mass',), 'energy', ('MeV',))
+
+    def number(node, tokens, value, spelled):
+        if not (_number(value) and value > 0) or spelled not in _text(node.get('quote')):
+            reader.error('model-quote', tokens, f'{value!r} is not a positive number printed in the `quote`')
+
+    gA = record.get('axial_coupling')
+    if reader.cited(gA, ('axial_coupling',)):
+        number(gA, ('axial_coupling',), gA.get('value'), f'{gA.get("value")}')
+    reader.cited(record.get('convention'), ('convention',))
+    for n, isotope in enumerate(isotopes):
+        tokens = ('isotopes', n)
+        nmes, phase = isotope.get('matrix_elements'), isotope.get('phase_space')
+        if not _text(isotope.get('id')) or not _text(isotope.get('label')) or not isinstance(nmes, list) or not nmes:
+            reader.error('model-type', tokens, 'an isotope needs `id`, `label` and `matrix_elements`')
+            continue
+        if reader.cited(phase, (*tokens, 'phase_space')):
+            if phase.get('unit') != HALF_LIFE_PHASE_UNIT:
+                reader.error('model-dimension', (*tokens, 'phase_space'), f'unit must be {HALF_LIFE_PHASE_UNIT!r}')
+            number(phase, (*tokens, 'phase_space'), phase.get('value'), f'{phase.get("value"):g}'
+                   if _number(phase.get('value')) else '?')
+        for m, row in enumerate(nmes):
+            at = (*tokens, 'matrix_elements', m)
+            if not reader.cited(row, at):
+                continue
+            values = row.get('values')
+            if row.get('method') not in HALF_LIFE_METHODS or not _text(row.get('id')) or not _text(row.get('label')) \
+                    or not isinstance(values, list) or not values or not all(_number(v) for v in values):
+                reader.error('model-type', at, 'a matrix element needs `id`, `label`, a known `method` and `values`')
+                continue
+            for v in values:
+                number(row, at, v, f'{v:.2f}')
+        if 'limit' in isotope:
+            at = (*tokens, 'limit')
+            if reader.value(isotope['limit'], at, 'time', ('yr',)) is not None:
+                _copied(reader, isotope['limit'], at, measurements)
+    for ordering, sign in (('NO', 1), ('IO', -1)):
+        parts = oscillation[ordering]
+        if not isinstance(parts, dict) or set(parts) != set(_OSCILLATION):
+            reader.error('model-type', ('oscillation', ordering), 'needs ' + ', '.join(_OSCILLATION))
+            continue
+        for key, unit in _OSCILLATION.items():
+            node, at = parts[key], ('oscillation', ordering, key)
+            if not reader.cited(node, at):
+                continue
+            low, best, high = (node.get(k) for k in ('low', 'value', 'high'))
+            if node.get('unit') != unit or not all(_number(v) for v in (low, best, high)) or not low <= best <= high \
+                    or (best > 0) != (key != 'dm3l' or sign > 0):
+                reader.error('model-dimension', at, f'needs `unit` {unit!r} and `low` <= `value` <= `high`, with '
+                             'the sign of the ordering')
+            elif not all(f'{abs(v):g}' in _text(node.get('quote')) or f'{abs(v):.3f}' in _text(node.get('quote'))
+                         or f'{abs(v):.5f}' in _text(node.get('quote')) for v in (low, best, high)):
+                reader.error('model-quote', at, 'the `quote` does not hold the value and its range')
+    limits = {i.get('id'): (i.get('limit') or {}).get('value') for i in isotopes}
+    for key in _COMPARISONS:
+        node, at = comparisons[key], ('comparisons', key)
+        if reader.cited(node, at):
+            _printed(reader, node, at, limits)
+    for key in _PROBES:
+        at = ('other_probes', key)
+        if reader.value(probes[key], at, 'energy', ('eV',)) is not None:
+            _copied(reader, probes[key], at, measurements)
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -3435,6 +3556,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _near_far(record)
     if _is_z_peak(record):                                           # A53
         return _z_peak(record)
+    if _is_half_life(record):
+        return _half_life(record, atlas.measurements)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -3497,6 +3620,7 @@ _AS_WRITTEN = (
     baseline_map.is_map,
     _is_near_far,
     _is_z_peak,
+    _is_half_life,
 )
 
 
