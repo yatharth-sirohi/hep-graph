@@ -957,7 +957,8 @@ Decisions an agent asked for that nobody answered, or that only you can give.
    brief", and about 1,300 strings name records by id ("detector:x"). No page was found showing them, but
    they ship in the data files. Options: clean them in a data pass; translate ids to names when a note is
    shown; leave them as maintainers' notes.
-2. **Curves that exist only on HEPData.** hepdata.net refuses automated reading, so three sets of curves
+2. **Curves that exist only on HEPData.** hepdata.net refuses automated reading (early attempts to get past that
+   were stopped: worklog, section 7), so three sets of curves
    (STEREO, MiniBooNE) are not entered and one panel is short. Options: you download those tables by hand
    and we cite them as fetched by a person; you ask HEPData whether our reader may fetch them; the curves
    stay missing and the page says why (today).
