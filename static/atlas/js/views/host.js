@@ -152,6 +152,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       g2: state.g2,
       cpCounts: state.cpCounts,
       sterile: state.sterile,
+      edm: state.edm,
       atlas,
       index,
       loader,

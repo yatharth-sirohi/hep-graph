@@ -432,6 +432,7 @@ export async function getModel(slug) {
     'g-2-inputs',
     'cp-counts',
     'sterile-consistency',
+    'neutron-edm',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -595,6 +596,12 @@ export async function getCpCounts() {
 export async function getSterile() {
   if (!(await isBundleListed('models/sterile-consistency.json'))) throw new Error('this Atlas data has no sterile-neutrino figures');
   return fetchJSON('models/sterile-consistency.json');
+}
+
+// ---- the neutron electric-dipole knobs (views/neutron-edm.js, A65): constants and published numbers
+export async function getNeutronEdm() {
+  if (!(await isBundleListed('models/neutron-edm.json'))) throw new Error('this Atlas data has no neutron electric-dipole figures');
+  return fetchJSON('models/neutron-edm.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

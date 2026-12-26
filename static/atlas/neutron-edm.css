@@ -1,0 +1,56 @@
+/* The four knobs of a neutron electric-dipole search (js/views/neutron-edm.js). Tokens from atlas.css. */
+.ed-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.ed-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1200px; }
+.ed-page p { margin: 0; max-width: 80ch; }
+.ed-page h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.ed-verdict { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
+.ed-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.ed-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); }
+.ed-controls fieldset { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-2); margin: 0; min-width: 0; }
+.ed-control { display: grid; grid-template-columns: minmax(0, 1fr) 7.5em 3.5em; align-items: center; gap: 0 var(--space-2); }
+.ed-label { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--muted); }
+.ed-control input { min-height: 44px; min-width: 0; width: 100%; }
+.ed-unit { font-size: var(--text-sm); }
+.ed-page input[type="number"] { padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+.ed-btn { min-height: 44px; min-width: 44px; }
+.ed-btn[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.ed-page .ed-gain, .ed-small { font-size: var(--text-sm); color: var(--muted); }
+.ed-warnings { margin: 0; padding-left: 1.2em; color: var(--amber); max-width: 80ch; }
+.ed-warnings:empty { display: none; }
+.ed-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+.ed-cards div { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2); display: flex; flex-direction: column; justify-content: space-between; }
+.ed-cards dt { font-size: var(--text-sm); color: var(--muted); }
+.ed-cards dd { margin: var(--space-1) 0 0; font-weight: 700; font-size: var(--text-lg); }
+.ed-num { font-variant-numeric: tabular-nums; }
+.ed-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); align-items: start; }
+.ed-figure { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2); min-width: 0; }
+.ed-figure figcaption { font-size: var(--text-sm); margin-top: var(--space-1); }
+.ed-svg { display: block; width: 100%; height: auto; max-width: 470px; margin: 0 auto; }
+.ed-svg text { fill: currentColor; font-family: var(--font-ui); font-size: 12px; }
+.ed-svg .ed-marklabel { stroke: var(--paper); stroke-width: 4px; paint-order: stroke; }
+.ed-grid { stroke: currentColor; stroke-width: 1; opacity: 0.22; }
+.ed-lane { stroke: currentColor; stroke-width: 1; opacity: 0.35; stroke-dasharray: 2 3; }
+.ed-curve { fill: none; stroke: var(--teal); stroke-width: 2.5; }
+.ed-point { fill: var(--amber); }
+.ed-mark { stroke-width: 2; }
+.ed-yours { fill: var(--teal); stroke: var(--teal); }
+.ed-limit { fill: currentColor; stroke: currentColor; }
+.ed-goal { fill: none; stroke: var(--amber); }
+.ed-scroll { overflow-x: auto; }
+.ed-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); }
+.ed-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.ed-table th, .ed-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.ed-assumed ul, .ed-left ul { margin: 0; padding-left: 1.2em; max-width: 80ch; }
+@media (max-width: 900px) {
+  .ed-controls, .ed-figures { grid-template-columns: minmax(0, 1fr); }
+  .ed-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ed-cards { grid-template-columns: minmax(0, 1fr); }
+  .ed-actions .ed-btn { flex: 1 1 100%; }
+  .ed-table, .ed-table caption, .ed-table tbody, .ed-table tr, .ed-table th, .ed-table td { display: block; }
+  .ed-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ed-table tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  .ed-table th, .ed-table td { border: 0; padding: 1px 0; }
+  .ed-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+}

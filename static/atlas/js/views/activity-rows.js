@@ -26,6 +26,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'g-2-inputs', title: 'Muon g\u22122: choose the theory input', lead: 'Pick the hadronic term and see how far theory is from experiment.', href: '/atlas/view/g-2-inputs' },
   { slug: 'cp-counts', title: 'CP violation or mass ordering?', lead: 'Change the CP phase and compare what T2K and NOvA should count with what they did.', href: '/atlas/view/cp-counts' },
   { slug: 'sterile', title: 'Test a sterile neutrino', lead: 'Choose a fourth neutrino and see which experiments rule it out.', href: '/atlas/view/sterile-consistency' },
+  { slug: 'neutron-edm', title: 'Search for a neutron electric dipole', lead: 'Turn the four knobs of the experiment and see how small a dipole it can exclude.', href: '/atlas/view/neutron-edm' },
   { slug: 'design', title: 'Design a detector', lead: 'Choose layers to catch a particle and see what gets through.', href: '/atlas/view/design' },
   { slug: 'supernova', title: 'The 1987 supernova', lead: 'Play back the neutrinos from an exploding star, then give them a mass.', href: '/atlas/view/supernova-1987a' },
   { slug: 'error-budget', title: 'What the plus-or-minus is made of', lead: 'Split published error bars into statistical and systematic parts, and add data.', href: '/atlas/view/error-budget/higgs-mass' },
@@ -66,4 +67,5 @@ export const ACTIVITY_WORDS = {
   'flavour-reach': ['lepton flavour violation', 'mu to e gamma', 'muon to electron conversion', 'Mu2e COMET Mu3e MEG reach'],
   'cp-counts': ['T2K and NOvA', 'matter and antimatter in neutrinos', 'delta CP'],
   sterile: ['sterile neutrino', 'LSND and MiniBooNE anomaly', 'fourth neutrino'],
+  'neutron-edm': ['neutron EDM', 'electric dipole moment', 'ultracold neutrons'],
 };

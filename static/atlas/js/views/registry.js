@@ -245,6 +245,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- the neutron electric-dipole knobs: /atlas/view/neutron-edm (views/neutron-edm.js)
+  'neutron-edm': {
+    title: 'The four knobs of a neutron electric-dipole search',
+    load: () => import('./neutron-edm.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'The four knobs of a neutron electric-dipole search'),
+  },
   // ---- one sterile neutrino: /atlas/view/sterile-consistency (does not read the year)
   'sterile-consistency': {
     title: 'One sterile neutrino, three kinds of experiment',

@@ -490,6 +490,20 @@ function writeFlavour(params, view) {
   for (const [param, key] of FLAVOUR_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
 }
 
+// ---- neutron electric dipole (views/neutron-edm.js): `ed1` field in kV/cm, `ed2` precession time in s,
+// `ed3` neutrons per cycle "x" cycles, `ed4` fringe visibility. Only what was changed; the model clamps.
+const onEdm = (entity) => entity?.type === 'view' && /^neutron-edm\/?$/.test(entity.slug);
+const EDM_PARAMS = ['ed1', 'ed2', 'ed3', 'ed4'];
+function parseEdm(params) {
+  const out = {};
+  for (const key of EDM_PARAMS) {
+    const text = params.get(key);
+    const form = key === 'ed3' ? /^\d{1,7}x\d{1,7}$/ : /^\d{1,4}(\.\d{1,3})?$/;
+    if (text !== null && form.test(text)) out[key] = text;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -556,6 +570,7 @@ function parseSearch(search) {
     g2: parseG2(params),
     cpCounts: parseCpCounts(params),
     sterile: parseSterile(params),
+    edm: parseEdm(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -741,6 +756,7 @@ function buildURL(state) {
   if (onG2(state.entity)) writeG2(params, state.g2);
   if (onCpCounts(state.entity)) writeCpCounts(params, state.cpCounts);
   if (onSterile(state.entity)) writeSterile(params, state.sterile);
+  if (onEdm(state.entity)) for (const k of EDM_PARAMS) if (state.edm?.[k] != null) params.set(k, state.edm[k]);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -820,6 +836,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onG2(current.entity)) current.g2 = null;
   if (!onCpCounts(current.entity)) current.cpCounts = null;
   if (!onSterile(current.entity)) current.sterile = null;
+  if (!onEdm(current.entity)) current.edm = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -919,6 +936,7 @@ export function patchFromLink(href) {
     ['gt1', 'g2'], ['gt2', 'g2'], ['gt3', 'g2'],
     ['cp1', 'cpCounts'], ['cp2', 'cpCounts'], ['cp3', 'cpCounts'], ['cp4', 'cpCounts'], ['cp5', 'cpCounts'],
     ['st1', 'sterile'], ['st2', 'sterile'], ['st3', 'sterile'], ['st4', 'sterile'],
+    ['ed1', 'edm'], ['ed2', 'edm'], ['ed3', 'edm'], ['ed4', 'edm'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
