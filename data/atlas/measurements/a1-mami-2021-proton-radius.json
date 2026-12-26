@@ -1,0 +1,57 @@
+{
+  "date": "2021-03",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1140/epja/s10050-021-00414-x, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2021,3]]",
+  "experiment_id": "experiment:a1-mami",
+  "experiment_name": null,
+  "label": "Mainz initial-state radiation (2021)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1140/epja/s10050-021-00414-x",
+    "journal": "The European Physical Journal A 57 107 (2021)",
+    "title": "The proton charge radius extracted from the initial-state radiation experiment at MAMI"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.878",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "PDG 2025 proton listing, charge radius, footnote on MIHOVILOVIC 21; M. Mihovilovic et al., doi:10.1140/epja/s10050-021-00414-x, abstract",
+      "note": "The paper also gives a model uncertainty of 0.002 fm, not drawn in the bar. The 2019 preprint had 0.870 fm; this is the published value.",
+      "panel": "main",
+      "quote": "MIHOVILOVIC 21 reports a value of 0.878 ± 0.011 ± 0.031 ± 0.002 fm",
+      "run": "initial-state radiation",
+      "series": "scattering",
+      "uncertainties": [
+        {
+          "as_written": "0.011",
+          "minus": 0.011,
+          "plus": 0.011,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.031",
+          "minus": 0.031,
+          "plus": 0.031,
+          "type": "syst"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.878,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Mainz ISR 2021",
+  "slug": "a1-mami-2021-proton-radius",
+  "sources": [
+    "src:plots-pdg-proton-radius"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
