@@ -18,7 +18,8 @@
     "The proton’s and the iron nucleus’s patches of tanks are drawn the same: the energy rule is fitted to real showers of every kind together.",
     "The energy rule is for charged cosmic rays. No signal is computed for a photon or a neutrino: their patches only grow with the energy.",
     "The neutrino is made to interact just above the array; almost all of them pass by without doing so.",
-    "The fluorescence telescopes watch only on dark, clear nights; the tanks work all the time."
+    "The map shows only part of the array: at 50 EeV a patch can run off its edge.",
+    "The fluorescence telescopes watch only on dark, clear nights, about 15% of the time; the tanks work day and night."
   ],
   "numbers": {
     "a": {
@@ -57,6 +58,30 @@
       "unit": "power",
       "value": 1.025
     },
+    "exposure": {
+      "display": "about 5,500 km² sr yr",
+      "label": "Area and sky the tanks cover in a year (exposure)",
+      "locator": "Table 4, the row under \"SD\"",
+      "printed": "5500",
+      "quote": "SD Annual Exposure ∼5500 km2 sr yr",
+      "sources": [
+        "src:geo-arrays-auger-nim-2015"
+      ],
+      "unit": "km^2 sr yr",
+      "value": 5500
+    },
+    "full-efficiency": {
+      "display": "3 EeV (3 × 10¹⁸ eV)",
+      "label": "Energy above which the array catches every shower that lands on it",
+      "locator": "section 2, hybrid design",
+      "printed": "3 × 1018",
+      "quote": "especially for energies above 3 × 1018 eV, where a shower falling on any part of the array is detected with 100% efficiency independently of the mass of the primary particle that initiated the shower",
+      "sources": [
+        "src:geo-arrays-auger-nim-2015"
+      ],
+      "unit": "EeV",
+      "value": 3
+    },
     "ground": {
       "display": "about 875 g/cm²",
       "label": "Air above the ground at the array",
@@ -81,6 +106,30 @@
       "unit": "g/cm^2",
       "value": 200
     },
+    "rate-above-10": {
+      "display": "about 1,500",
+      "label": "Showers the tanks record in a year above 10 EeV",
+      "locator": "Table 4, the row under \"SD\"",
+      "printed": "1500",
+      "quote": "T5 events/yr, E > 10 EeV ∼1500",
+      "sources": [
+        "src:geo-arrays-auger-nim-2015"
+      ],
+      "unit": "per year",
+      "value": 1500
+    },
+    "rate-above-3": {
+      "display": "about 14,500",
+      "label": "Showers the tanks record in a year above 3 EeV",
+      "locator": "Table 4, the row under \"SD\"",
+      "printed": "14, 500",
+      "quote": "T5 events/yr, E > 3 EeV ∼14, 500",
+      "sources": [
+        "src:geo-arrays-auger-nim-2015"
+      ],
+      "unit": "per year",
+      "value": 14500
+    },
     "spacing": {
       "display": "1500 m",
       "label": "Spacing of the water tanks",
@@ -92,6 +141,18 @@
       ],
       "unit": "m",
       "value": 1500
+    },
+    "telescope-time": {
+      "display": "about 15%",
+      "label": "Share of the time the fluorescence telescopes can watch",
+      "locator": "section 2, hybrid design",
+      "printed": "15%",
+      "quote": "Observation periods are limited to dark nights of good weather, representing a duty cycle which has increased from 12% during early years [37] up to ∼15% at the present time",
+      "sources": [
+        "src:geo-arrays-auger-nim-2015"
+      ],
+      "unit": "percent",
+      "value": 15
     }
   },
   "particles": [
@@ -109,6 +170,14 @@
           "label": "How a tank sees it",
           "locator": "section 3.1",
           "quote": "They record Cherenkov light produced by the passage of relativistic charged particles through the water.",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ]
+        },
+        {
+          "label": "The unit of the signal, VEM",
+          "locator": "section 3.4, calibration of the surface detector",
+          "quote": "in units of the signal produced by a muon traversing the tank on a vertical trajectory",
           "sources": [
             "src:geo-arrays-auger-nim-2015"
           ]
@@ -213,6 +282,14 @@
           "label": "It develops more slowly",
           "locator": "section 3, observables for the photon search",
           "quote": "The induced electromagnetic cascades develop slower than hadronic ones so that Xmax is reached closer to the ground.",
+          "sources": [
+            "src:pierre-auger-observatory-photon-search-2017"
+          ]
+        },
+        {
+          "label": "The signal falls faster with distance",
+          "locator": "section 3, observables for the photon search",
+          "quote": "Photon-induced showers generally have a steeper LDF compared to hadron primaries because of the sub-dominant role played by the flatter muonic component.",
           "sources": [
             "src:pierre-auger-observatory-photon-search-2017"
           ]

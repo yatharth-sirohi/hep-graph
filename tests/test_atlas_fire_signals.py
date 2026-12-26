@@ -185,6 +185,18 @@ def test_the_air_shower_signal_is_the_published_energy_rule(fired):
         assert "signal" not in fired[AUGER, particle, 10] and "VEM" not in fired[AUGER, particle, 10]["rule"]
 
 
+def test_how_often_and_how_long_the_observatory_watches_is_as_printed(atlas):
+    numbers = atlas.models[f"fire-{AUGER}"]["numbers"]
+    assert {k: numbers[k]["value"] for k in ("full-efficiency", "rate-above-3", "rate-above-10", "exposure",
+                                             "telescope-time")} == {
+        "full-efficiency": 3, "rate-above-3": 14500, "rate-above-10": 1500, "exposure": 5500, "telescope-time": 15}
+    # Rate = flux x exposure. Between 4 and 40 EeV the flux falls as E^-2.69 (arXiv:0806.4302), and faster below,
+    # so the rate falls at least as fast as E^-1.69 from 3 to 10 EeV.
+    assert numbers["rate-above-3"]["value"] / numbers["rate-above-10"]["value"] > (10 / 3) ** 1.69
+    for key in ("rate-above-3", "rate-above-10", "exposure"):
+        assert f"{numbers[key]['value']:,}" in numbers[key]["display"]
+
+
 @needs_node
 def test_the_footprint_on_the_tanks_follows_energy_particle_and_slant(fired):
     def lit(particle, energy):
