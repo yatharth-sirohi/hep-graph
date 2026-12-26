@@ -3,6 +3,9 @@
 Seeded on 24 December 2026, about 14:00 UTC, from what the walk-in work already knows. The improvement
 rounds that follow start from this list and add to it.
 
+**State on 26 December 2026.** The owner has stopped the rounds. This is the list as it stands at the end; nobody is
+working on it. What the last days left, and every idea not built, is in "Close-out, 26 December", the last section.
+
 **What this file is.** Every known fault, gap, slow spot and idea, each with its evidence, a size, who it
 helps and its state. Nothing here is fixed by this file.
 
@@ -35,6 +38,11 @@ exists, the item gives it, because the scratch area may be cleared.
 `wp/W1b`, `wp/T0`, `wp/EC`, `wp/X3` to `wp/X7`, `wp/F7a` to `wp/F7c`) and `wp/I3` is in the tree; those items close
 when their check is run in the final run. The last wave (39 branches) is merged by `wp/I5`; what each closed is
 said in the item and under "Round 1 audits".
+
+**The final run (26 December).** Every suite has now run on the result (`e8846d57`): all pass, except one check in
+each of two suites (see "Close-out"). So an item whose state reads "on branch X", "done on `wp/I3`" or "waits for the
+final run" is merged, and is closed if the check it names is one of those suites or tests. An item whose check is a
+look at a page or a `grep` still needs that look.
 
 **Where upkeep goes.** Work that no reader sees (slow or shaky tests, stale maintainers' documents) sits
 at the end of rank 3 when it slows the build or its checks, and at the end of rank 4 otherwise.
@@ -648,11 +656,11 @@ Check: `tests/browser_atlas_idle.cjs` and `tests/test_atlas_idle.py`.
 ### On side branches
 
 **4.1 Five more things to do (stretch items 6 to 10).**
-Evidence: build time-lapse on `wp/X3` (being built); what the detector sees on `wp/X4` (checked; its
-browser suite waits for the final run; the optional "name the particle" quiz is not built); watch a
-discovery grow on `wp/X5` (built, check running); design a detector on `wp/X6` (checked); 3D tours,
-poster and phone tilt on `wp/X7` (being built).
-Size L together. Helps: newcomer, teacher. State: on those branches.
+Evidence: `wp/X3` to `wp/X7`, all merged: build time-lapse, what the detector sees, watch a discovery grow, design a
+detector, and the 3D tour, poster and phone tilt. Still not built: the "name the particle" quiz (idea N6 below) and
+headset mode.
+Size L together. Helps: newcomer. State: closed, but for those two. Check: the timelapse, sees, discovery, design and
+tours3d suites.
 
 **4.2 Tours that visit plots and activities.**
 Evidence: `wp/T0`: a tour step may open a plot or an activity; two new tours (the Higgs mass,
@@ -727,7 +735,7 @@ Size M. Helps: physicist. State: open.
 Evidence: worklog section 5; the rest have no sourced outer size in their detector record and are listed
 with the reason.
 Size L. Helps: newcomer, teacher. State: closed as far as the sources go by `wp/CG2`: 109 are drawn. Check:
-`tests/test_atlas_detector_specs.py`. The rest have no sourced outer size.
+`tests/test_atlas_detector_specs.py`. The rest have no sourced outer size. After round 2 it draws 124 of 455.
 
 **4.14 Eight colliders have no energy history, and PANDA has no accelerator.**
 Evidence: the records of SPEAR, ISR, PETRA, TRISTAN, DORIS, CESR, BEPC and PEP in
@@ -818,9 +826,8 @@ rows as "assigned" that were fixed long ago (plain summaries not showing, blank 
 Size S to M. Helps: maintainer. State: open.
 
 **4.19 The worklog draft is not final.**
-Evidence: `grep -c 'FINAL?' docs/atlas-worklog/2026-12-walk-in.md` gives 45; the working notes copied to
-`docs/atlas-worklog/walk-in/` are older than the live ones (the decisions copy lacks items 46 and 47).
-Size M. Helps: maintainer. State: open; the last step of the walk-in work.
+State: closed on 26 December by `wp/WL3`: the worklog is final and the copied notes are up to date. Check:
+`grep -c 'FINAL?' docs/atlas-worklog/2026-12-walk-in.md` gives 0.
 
 **4.20 Small rule gaps in the data checks.**
 Evidence: ten result claims carry a quote longer than the 300-character rule and the validator says
@@ -881,9 +888,9 @@ limits, dates, sentences and hedges (`wp/RD1`, `wp/RD2`); link and quote checker
 ### Rank 2: gaps newcomers hit
 
 - **A.7 HEP Graph's first screen offers nothing to try** and does not say what INSPIRE or a hop is
-  (`static/index.html`). Evidence: hepgraph-map 5. S. Newcomer. On `wp/HG2`, not checked, not merged.
+  (`static/index.html`). Evidence: hepgraph-map 5. S. Newcomer. Closed by `wp/HG2`, checked and merged.
 - **A.8 HEP Graph's tabs have no address,** so Lineage and the Family map cannot be linked (`static/app.js`,
-  `showTab`). Evidence: hepgraph-map 6. S. Physicist. On `wp/HG2`, not checked, not merged.
+  `showTab`). Evidence: hepgraph-map 6. S. Physicist. Closed by `wp/HG2`, checked and merged.
 - **A.9 84 plot points still name an experiment with no page** (147 before `wp/CGb`): ITEP, Tokyo INS, Zurich, Los Alamos,
   BEST, MADMAX, OSQAR. Evidence: `check-CGb`. L. Physicist.
 - **A.10 Most underground places have no published muon flux** (42 of 57 before `wp/SH` added six), so they cannot be ridden
@@ -976,6 +983,19 @@ Decisions an agent asked for that nobody answered, or that only you can give.
 9. **DUNE's 217 membership quotes** (item A.21). The official page answers a reader but refuses our tools.
    Options: you approve reading the Internet Archive's copy; someone finds another openly served official
    list; the quotes stay, labelled as not re-checked (today).
+
+10. **May the live HEP Graph database be read?** Twelve ideas (see "Close-out") need it, and the work was told not to
+    contact it. Options: read-only access for an agent; you run the queries; leave the ideas out (today).
+11. **The unfinished branches.** 24 packages and two pages were saved as they stood when you stopped the work, unchecked.
+    Options: finish them; keep the branches as they are (today); drop them.
+12. **A fifth address key for the vertex-detector tool** (`vx5`, the momentum the cursor stands at). Its checker asks for
+    it; the tools' brief allows four. It matters only if the page is built.
+13. **The wording at the top of a ground-array walk.** "You are among the stations" is untrue 14.7 km above them.
+    Suggested: "You are above the stations".
+14. **README against About.** README line 34 says the deployed HEP Graph has no adviser records, while About and Family
+    map describe them. Which is true?
+15. **The slowly turning globe** (item 3.15). It keeps one processor core busy on the first screen. Keep it, or let it
+    stop?
 
 Decided by the orchestrator in your place; say so if you would decide otherwise: the three.js warning is
 accepted (item 3.5); on a phone the card keeps the order status, numbers, bar, sentence, which puts the
@@ -1105,3 +1125,97 @@ What the checkers of the merged branches left open (`wp/BND` to `wp/HG2`, and `w
 - README line 34 says the deployed graph has no certified doctoral overlay, while About and Family map describe adviser records: the owner should confirm which is true. Evidence: check of `wp/HG1`. S.
 - `tests/browser_database.cjs` is not run by CI. Evidence: checks of `wp/HG1`, `wp/HG2`. S.
 - ~~`views/host.js` show() (every view): when a slow view finishes opening, focus moves to its title even if the reader has meanwhile opened the header's Menu, which shuts it; move focus only when the reader has not moved it since the view was asked for. Evidence: the tours3d check "poster: any view with Save image" failed twice on a loaded machine, with and without this round's changes. Size: small.~~ Done on `wp/I5`: the title takes focus only when the reader has not moved it, and never from a tour's card (main suite, "a view that opens slowly").
+
+## Close-out, 26 December
+
+What was left when the owner stopped the rounds. The [worklog](2026-12-walk-in.md), section 6, says how each branch
+ended.
+
+### Faults and upkeep
+
+- `view/model/pierre-auger-observatory` and the other ground arrays, end of the walk: the line still says "You are among the stations" though the eye is about 14.7 km above the array (`model3d/describe.js`, `model3d/scene.js`). Evidence: check of `wp/FX3`. S. Physicist.
+- Browser suites, "reduced motion: nothing moves": the check counts the site's own 0.01 ms transitions, so it can fail by chance. It failed in the cosmic-ray and neutron-dipole suites in the last full run (`wp/FX4` settles those two). About 18 other suites have the same bare line; `browser_atlas_solar_neutrinos_three.cjs` shows the cure: ignore animations of 1 ms or less. S. Maintainer.
+- Search: "has dark matter been seen" opens the recoils tool on Enter, not the limits plot. Evidence: check of `wp/I8`. S. Newcomer.
+- `view/flavour-reach`: the model reaches 1289 TeV for a muon into three electrons, the review prints 1800 TeV, and the reason is not known (decision 65; the page says so). Evidence: check of `wp/FLV`. M. Physicist.
+- Four papers have two source records each, one for the abstract and one for the PDF (arXiv 2002.02967, 2512.20294, 1207.7214, 1102.0208). Evidence: check of `wp/I7`. S. Maintainer.
+- The twelve layered models and the activity pages added after 25 December have had no review round on screenshots, only their own builder and checker. M. Physicist.
+- The check of every quote was last run on 25 December, before round 2 (`scripts/atlas_quote_check.py`). S to run. Physicist.
+
+### Twelve tools that need only a page
+
+Data file, validator rule, calculation, tests and design note are done and checked; no page. Each needs the page, its
+browser suite and a merge. M each. Helps: physicist, student.
+
+| Branch | Tool | Address and keys kept for it |
+|---|---|---|
+| `wp/OBX` | choose your cut blind, then open the box | `open-the-box/bs-mumu`, ob1 to ob4 |
+| `wp/MDB` | when more data stops helping (a page is begun on `wip/MDB-page`) | `more-data-or-better-background`, md1 to md4 |
+| `wp/LEE` | how surprising is a bump when you looked everywhere | `look-elsewhere`, lk1 to lk4 |
+| `wp/ABC` | predict a background from control regions | `abcd`, ab1 to ab4 |
+| `wp/PHS` | how much light do you need | `light-yield`, ly1 to ly4 |
+| `wp/VTX` | a vertex detector's first layers | `vertex-layers`, vx1 to vx4 (question 12) |
+| `wp/LAR` | keep the argon clean | `argon-purity`, ap1 to ap4 |
+| `wp/CAL` | what limits an electromagnetic calorimeter | `calorimeter`, ca1 to ca4 |
+| `wp/DIP` | one dipole operator, four experiments (a page is begun on `wip/DIP-page`) | `dipole`, do1 to do4 |
+| `wp/STU` | move S and T in the electroweak fit | `s-t`, sx1 to sx3 |
+| `wp/AXM` | is this axion model excluded | `axion-model`, am1 to am4 |
+| `wp/HPO` | the Higgs portal and dark matter | `higgs-portal`, hp1 to hp3 |
+
+Ontology amendments A68 to A79 are kept for them, in this order. A new page reads plot files through `filledBundle`,
+and a new check in `hepgraph/atlas/models.py` needs a unique name and a row in `_AS_WRITTEN`.
+
+### Packages stopped before they were finished
+
+Unchecked, all cut from the round 2 tree `707688cd`, so each needs the round 3 tree merged in first. M each.
+
+- Fire a particle: `wp/FP3a` (ALEPH, Belle II, CDF, D0, STAR), `wp/FP3b` (SNO, KamLAND, Borexino, Daya Bay, Hyper-Kamiokande), `wp/FP3c` (XENONnT, MicroBooNE).
+- `wp/SE3`: what the detector sees, six more. Leave its generated files out (commit `332784e1`).
+- `wp/TL3`: time-lapse for Belle II and Borexino.
+- Layered models: `wp/LD7` (AMS-02, Fermi-LAT), `wp/LD8` (UA1, Gargamelle), `wp/LD9` (BaBar, H1), `wp/LD10` (muon g-2 ring, Mu2e), `wp/LD11` (CUORE, LEGEND-200), `wp/LD12` (ICARUS T600; ND280 not begun).
+- Discovery data without a page: `wp/DS5` (tau neutrinos at OPERA), `wp/DS6` (θ13), `wp/DS7` (Higgs to bottom quarks).
+- Plots: `wp/PL13` (Hubble constant), `wp/PL14` (dark energy), `wp/PL15` (matter against antimatter), `wp/PL16` (end of the cosmic-ray spectrum), `wp/PL17` (astrophysical neutrinos), `wp/PL18` (coherent scattering), `wp/PL19` (jet quenching), `wp/PL20` (Z′ mass limit), `wp/PL21` (supernova background neutrinos), `wp/PL22` (Higgs to invisible). Highest-energy photons (`wp/PL23`) was not begun.
+
+### Ideas not built
+
+The full texts were in the build's scratch area. The owner's test applies to each: the visitor changes a real quantity
+and sees the physics respond.
+
+**From the first ideas pass (letters S and N there):**
+
+- S3: one question, several kinds of detector: how the methods differ. L.
+- S7: a detector family through time, for example XENON10 to XENONnT. M.
+- N2: what is passing through you right now. M.
+- N4: every link shows its own picture. M.
+- N5: stand a detector next to something you know. M.
+- N6: which particle was it? Ten flashes to name. S.
+- N8: the particles, and the machines that found them. M.
+- N9: what is near me? M.
+- N10: ten questions everyone asks, each answered by a picture. M.
+- "Start here" (N1) and the classroom ideas (T1 to T10) are out of scope since decision 64.
+
+**From the second pass:**
+
+- P8: how much of the rare-kaon prediction is really |Vcb|? S.
+
+**From the third pass, none of them started:**
+
+- A4: can a background explain the MiniBooNE excess? M.
+- A5: fit a peak on real CMS upsilons. M.
+- A6: how much xenon to keep: XENON1T's fiducial volume. M.
+- A8: calibrate the muon momentum on real Z bosons. M.
+- I5: trigger dead time. M.
+- I6: radiation damage in a silicon sensor. M.
+- I7: two hundred collisions at once, separated by place and time. M.
+- I8: choose a detector's radius and field for jets. S.
+- T3: which Wilson coefficient? R(K), R(K*) and Bs to two muons together. M.
+- T4: neutrino interactions beyond the Standard Model. M.
+- T6: from three couplings to a proton lifetime. M.
+- T8: new physics in the K to πνν plane. S.
+
+**Held, because they need the live HEP Graph database (question 10):**
+
+- Second pass. P9: who can review this proposal without a conflict of interest. P10: is particle physics really four handshakes wide. G9: how independent are two competing results. G10: does a connection survive stricter rules. U9: which institutions work on the fields I am weighing. U10: how much of particle physics is large teams.
+- Third pass. A9: did the same people measure it twice. A10: what "four steps apart" means. I9: who carried the technique on. I10: what a 3000-author paper does to the graph. T9: are these determinations independent. T10: how connected is theory.
+
+**From the owner's own list:** plots for instrumentation, detector research, dark photons, long-lived particles and heavy
+neutral leptons; the shaft ride beyond 19 laboratories (item A.10: most places have no published muon flux); headset mode.

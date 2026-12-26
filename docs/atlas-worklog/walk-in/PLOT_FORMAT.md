@@ -46,6 +46,8 @@ if a series or panel is missing, report it.
 - `schema` "hep-atlas/0.2", `type` "measurement", `slug` (= file name), `plot`
 - `label`; `short_label` (24 characters at most)
 - exactly one of `experiment_id` (an Atlas experiment) and `experiment_name` (the other is `null`)
+- `experiment_page_ids` (optional, only with `experiment_name`): experiment records that tell the story of that
+  name (a predecessor such as E787 on the E949 page, one part such as CAST-CAPP, or a combination's members)
 - `result_id`: the Atlas result from the same paper (same arXiv number/DOI, same experiment), or `null`
 - `role`: `data`, `average`, `prediction`. A history panel takes at most one `average` band and two
   `prediction` bands; an earlier combination is `role: "data"` in a combination series with

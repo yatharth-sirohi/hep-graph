@@ -1,4 +1,5 @@
 > Copied on 24 December 2026 from the build's working notes (design/SHELL_COUNT.md), kept here so it is not lost. Paths in it point at that temporary working folder.
+> This is the count of 24 December (169 outlines, 128 counted). On 26 December there are 305 outlines, 175 of which count: see section 3 of [the worklog](../2026-12-walk-in.md).
 
 # Shell count (package S6)
 

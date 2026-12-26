@@ -1,4 +1,4 @@
-> Copied on 24 December 2026 from the build's working notes (design/DECISIONS.md), kept here so it is not lost. Paths in it point at that temporary working folder. Two AI model names in items 1 and 12 are replaced by the role words "integrator" and "physics-review" (the project names no model).
+> Copied on 24 December 2026 from the build's working notes (design/DECISIONS.md) and completed on 26 December with items 45 to 68. Paths in it point at that temporary working folder. The project names no AI model: in items 1 and 12 the names are replaced by the role words "integrator" and "physics-review", and from item 45 on, also inside the owner's quoted words, by "model A" to "model D".
 
 # Orchestrator's decisions (these override the specifications and BUILD_PLAN.md where they differ)
 
@@ -163,3 +163,99 @@
     "Run II"); like `channel`, results of different runs do not replace each other unless a later paper says it
     includes the earlier run's data. Used for the CDF 2000 and D0 2002 W-mass results (Run I), which the 2012
     Tevatron combination still uses beside Run II. (P7.)
+45. **Radiochemical tanks may be shells.** Homestake, SAGE and GALLEX may be drawn as plain tanks from their
+    sourced sizes, with words saying the counting is chemical and there are no light sensors. (The shell tool's
+    refusal, BUILD_PLAN correction 46, is lifted for them.)
+46. **The owner's instruction of 24 December (three messages):** use more subagents; run as many agents as there
+    is independent work for; ignore the weekly usage limit; add research agents (more detector shells, more
+    plot points, more tours, a better website) whenever build agents are waiting on the machine.
+47. **Model roles from 24 December (the owner's words):** "model A for hard optimisation problems (first-load size,
+    memory, rendering speed), for cleaning up the codebase, for the last review rounds, for merge-and-reconcile
+    packages, and for auditing and ranking the improvement backlog. model B for other reviews and physics checks.
+    model C for research, data entry and ordinary builds. Start codebase clean-up only after all open branches
+    are merged; every clean-up change keeps behaviour identical, is proven by the tests, and is checked by a
+    different agent." (In the launch scripts: `model: "A"`, `checkModel`, `integratorModel` (default now
+    model A), `reviewModel`, `fixModel`, `verifyModel`.)
+48. **A single telescope whose only printed size is its dish diameter is a `whole` shell** (MACE, Whipple 10 m), as
+    the reviewed MAGIC and CANGAROO-III arrays already are: the dish is the instrument. The mount's height, if not
+    printed, is labelled as a drawing. (S9b's checker asked.)
+49. **KATRIN keeps the merged beam wording** (slider: "Looking at a point X from the centre of the main
+    spectrometer"; the line above still names the part faced). MJ's builder asked; its model B checker agreed.
+50. **KM3NeT/ARCA stays one solid block that the room treats as a standing detector** (as built by the models
+    integration). Redrawing it as strings needs the format to accept sensor spacing with a sea-floor depth and
+    a first-sensor height; that is a backlog item, with ORCA.
+51. **The detector line-up is excused from the 1920x1080 slide check**, as the results story is: it is a tall
+    drawing of about seventy detectors and would be unreadable squeezed onto one slide. Its poster export exists.
+52. **ATLAS's length on its card follows the detector paper (44 m), as the model and the line-up do**; the 46 m of
+    CERN's page is kept as a noted second published value. (EC's builder found the card and the model disagree.)
+53. **A spectrometer shell may be `whole` from its overall length along the beam with the width and height of its
+    largest element or magnet** (the rule the spectrometer batches were given; COMPASS, NA62, NA61/SHINE, KTeV
+    stay as they are), **but only when the pieces belong to one layout**: CBM, whose published wall stands beyond
+    its published length, is drawn as one part. (H1's checker asked.)
+54. **CMD-3's shell stays but does not count towards the hundred**: its yoke size is from the 2001 design paper
+    for CMD-2M, and no source read links that design to the detector as built. The page says so. (S1f's checker asked.)
+55. **ATLAS's middle and outer barrel muon layers take their half-length from the reach the detector paper
+    prints for the trigger chambers mounted on them (table 6.9)**, quoted, with a note saying whose length it is,
+    as the wheels already do. The inner layer stays a ghost that ends at the inner wheel (amendment A37).
+56. **A limit whose source states no confidence level is not drawn** (the 1977 tellurium-ore proton-decay limit
+    was removed); allowing "confidence level not stated" in the plot format is a backlog item.
+57. **A figure label printed without a unit may be used when other printed numbers fix the unit** (SLD's drawing,
+    Heidelberg-Moscow's shield "1100"), with a note on the model saying the unit is inferred and from what.
+58. **Model roles from 25 December, about 03:15 UTC (the owner's words, replacing decision 47):** "use model B
+    wherever model A was assigned. That means merge-and-reconcile packages, optimisation builds (first-load size,
+    memory, rendering speed), auditing and ranking the backlog, codebase clean-up, and the review rounds including
+    the last ones. model C stays on research, data entry and ordinary builds; model D on mechanical sweeps. Launch a
+    subagent on model A only when an model B agent has tried the same task and failed, or two model B reviewers disagree
+    and a tie-break is needed; say so in the log each time. Keep your own turns few: wait on agents with long
+    waits instead of short polls. A different agent still checks each piece of work."
+    In the launch scripts: never pass model A unless one of the two conditions holds, and then write a
+    PLAN.md line beginning "MODEL A USED:" with the reason.
+59. **The double-beta plot keeps 55 points for now (the branch tip that fits the 120,000-byte plot-bundle cap).**
+    The other 20 sourced points are kept in the branch's history (commit bfce5d6e7); making the plot bundle leaner
+    (or splitting papers from points) so that all 75 fit is a backlog item. The cap is not raised to make room.
+60. **The 120,000-byte cap on a plot's bundle stays** (decision 59 again): Q4's builder raised it to 200,000 in
+    hepgraph/atlas/schema.py for the axion plot; that change is NOT merged. Q4 (64 drawn axion points) and Q2's
+    full set (75 double-beta points) wait for a package that makes plot bundles leaner (papers stored once,
+    fields the page never reads dropped) so that they fit under the unchanged cap.
+61. **Priority from 25 December 06:50 UTC (verbatim in GOAL3.md): forward progress first, polish later.** Land what
+    exists in ONE pass (fourth merge -> atlas-walk-in -> every test once on a quiet machine incl. 3D -> fix only
+    failures -> bundle; ONE review round of flagships and 3D screens: fix only wrong facts, broken pages, unreadable
+    things; the rest to BACKLOG.md). Then rounds: at least 3/4 of agents BUILD new visible things, at most 1/4 fix;
+    fix now only a wrong number, date or claim, a page that does not load, a failing test; wording, layout and
+    cosmetics go to the backlog; each round starts with an IDEAS pass (three agents, ten ideas each: newcomer,
+    teacher, physics student) and ends with a list for the owner of what a visitor can now do, with addresses.
+    The "two clean rounds in a row" finish line and the audit-first ranking are withdrawn.
+62. **The integrated branch carries the axion points with the plot-bundle cap at 200,000 for now** (the fourth merge
+    took wp/Q4, cap change included, when its check appeared; the axion bundle is 129,614 bytes). It is not reverted
+    (forward progress first; every newer branch is cut from that commit). Package PB (leaner plot bundles) brings every
+    panel back under 120,000 and restores the cap; until it is merged the landing note says so plainly.
+63. **Space particle detectors and gravitational-wave observatories are in scope** (the owner's ideas list of
+    25 December names them: "Missing places: space detectors, gravitational-wave observatories, landmark older
+    experiments"). Ontology amendment A26, which kept them out, is amended. Something in orbit is recorded with an
+    explicit "in orbit" marker instead of a facility or site (amendment A38), never with ground coordinates, and
+    its panel says it is not on the globe.
+64. **Audience (the owner, 25 December 09:50 UTC; verbatim in GOAL3.md): physics undergraduates and graduate
+    students, not school classes.** No more classroom material (worksheets, lesson plans, class activities,
+    "start here" paths). The test of an idea: the visitor changes a real quantity and sees the physics respond,
+    using published numbers with sources; explaining is secondary to doing; every tool lets the visitor download
+    its numbers with sources. Consequences: package W6 (three classroom activities; built and checked) is NOT
+    merged; ideas N1 (start here), T1-T3, T5, T7, T9, T10 are dropped; the next ideas pass asks an undergraduate
+    choosing a field, a graduate student preparing a talk, and a working physicist from another subfield.
+65. **FLV (three muon searches): the model's mu -> eee reach differs from the review's figure (1289 TeV against 1800 TeV).**
+    The builder applied the textbook rate (Kuno and Okada, Eq. 117) to the review's Lagrangian and found the gap; a
+    factor 4 on the squared contact term would reproduce the figure but has no stated justification. Decision: the
+    checker first tries to DERIVE the paper's number from the paper's own Lagrangian and conventions (a different
+    operator normalisation or a sum over chiralities would explain a factor 4). If derived: the model follows the
+    derivation, with the source quoted. If not: option (a): keep the textbook formula; the page shows the paper's
+    1800 TeV beside the model's 1289 TeV and says plainly that they differ and that the reason is not known; the
+    published-case test pins mu -> e gamma (2500 TeV) and conversion on aluminium (7000 TeV) within 5 per cent and
+    records the third as unexplained. Never tune a factor to match a figure.
+66. **DBR (double-beta reach): the published-case tolerance is 25 per cent, stated on the page.** GERDA's own median
+    sensitivity is 1.8e26 yr; a single counting window gives 1.61e26 (10.7 per cent low), and the checker showed the
+    gap is mainly the collaboration's fit, not an input. A counting estimate cannot do better without tuning, so the
+    page says "counting estimate, not the collaboration's fit" beside the published number and shows both.
+67. **NFR (near and far detectors) keeps a sixth address key, nf6** (near detectors off). The brief reserved nf1 to
+    nf5; the page has five sliders plus the switch, and the checker found no clash with the keys in state.js.
+68. **The round-2 tree's first load is 1,819,019 bytes, about 9,300 above its larger parent** (both parents' additions
+    summed: the tools' address state, routes and activity rows). Accepted for the round-2 bundle: it is under the test's
+    ceiling (2,213,982), and the checked optimisation wp/OPT1 (merged in round 3) takes the first load to about 1.6 MB.
