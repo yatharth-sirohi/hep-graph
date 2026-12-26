@@ -8,8 +8,8 @@ import * as state from '../state.js';
 import { buildCsv, accessDate, downloadFile } from '../research/files.js';
 import { citationFor } from '../research/bibtex.js';
 import {
-  CONTROLS, caseInputs, clampInputs, downloadRows, histogram, precision, publishedChecks,
-  publishedValues, ring, runsTable,
+  CONTROLS, caseInputs, clampInputs, decayAsymmetry, downloadRows, histogram, polarisation, precision,
+  publishedChecks, publishedValues, ring, runsTable,
 } from './muon-wiggle-model.js';
 
 const CSS_HREF = '/atlas/muon-wiggle.css';
@@ -151,13 +151,16 @@ export async function mount(ctx) {
 
   const magicValue = h('span', { class: 'mw-num', id: 'mw-magic-value' });
 
+  const asymmetryUsed = h('span', { class: 'mw-num', id: 'mw-asymmetry' });
+
   const controls = h('div', { class: 'mw-controls' }, [
     h('fieldset', {}, [h('legend', {}, 'The ring'),
       quantity('field', 'Magnetic field B', 'T', 0.01),
       quantity('momentum', 'Muon momentum p', 'GeV/c'),
       h('p', { class: 'mw-magic' }, ['Magic momentum for this a, where the electric field drops out to first order: ', magicValue, ' GeV/c. ',
         button('mw-magic', 'Set it', () => change({ momentum: r.magicGeVc }, true))]),
-      h('label', { class: 'mw-inline' }, [h('span', {}, 'Focusing'), ringSelect])]),
+      h('label', { class: 'mw-inline' }, [h('span', {}, 'Focusing'), ringSelect]),
+      h('p', { class: 'mw-small' }, ['This also switches to that experiment’s own asymmetry A and polarisation P: ', asymmetryUsed, '.'])]),
     h('fieldset', {}, [h('legend', {}, 'The data and the muon'),
       quantity('positrons', 'Decay positrons in the fit N', '', 1),
       quantity('anomaly', 'The anomaly a, in units of 10⁻³', '', 0.01)]),
@@ -347,10 +350,11 @@ export async function mount(ctx) {
       const words = c.id === 'positrons' ? many(now[c.id]) : `${rounded(c.id, now[c.id])}${c.id === 'anomaly' ? '' : ` ${c.unit}`}`;
       slider.value = String(c.log ? toStep(c.id, now[c.id]) : now[c.id]);
       slider.setAttribute('aria-valuetext', words);
-      if (document.activeElement !== box) box.value = String(rounded(c.id, now[c.id]));
+      box.value = String(rounded(c.id, now[c.id]));
       out.textContent = words;
     }
     ringSelect.value = now.ring;
+    asymmetryUsed.textContent = `A = ${decayAsymmetry(data, now)}, P = ${polarisation(data, now)}`;
     magicValue.textContent = num(r.magicGeVc, 4);
     fillVerdict();
     drawRing();
@@ -431,7 +435,7 @@ export async function mount(ctx) {
       'Pileup, beam oscillations (coherent betatron motion), lost muons, the pitch correction and detector gain drifts.',
       'The positron energy threshold and acceptance: the asymmetry is one number for each ring, whatever the momentum.',
       'Muons that cannot be injected into a ring or stored in it.',
-      'The histogram is made up, with the starting phase set to zero.',
+      `The histogram is made up, with the starting phase set to zero. For every ring it starts ${num(f.fit_start.value * 1e6)} µs into the fill and has one bin per ${f.cyclotron_fermilab.value} ns, as at Fermilab.`,
     ].map((w) => h('li', {}, w))),
   ]);
 
