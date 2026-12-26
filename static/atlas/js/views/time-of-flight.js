@@ -322,7 +322,7 @@ export async function mount(ctx) {
     verdict, published, warn, controls,
     h('div', { class: 'tf-main' }, [h('figure', { class: 'tf-figure' }, [svg]), stats]),
     particleTable, actions, layerTable, method, omitted,
-    h('p', { class: 'tf-links' }, ['See this layer in the detector: ', h('a', { href: '/atlas/view/model/alice?ml=tof' }, 'ALICE\u2019s time-of-flight layer in 3D'), '. Or ', h('a', { href: '/atlas/view/bend' }, 'measure the momentum by bending the track'), '.']),
+    h('p', { class: 'tf-links' }, ['See this layer in the detector: ', h('a', { href: '/atlas/view/model/alice?ml=tof', 'data-layer': 'tof' }, 'ALICE\u2019s time-of-flight layer in 3D'), '.']),
   ]);
   host.body.append(root);
 
@@ -336,7 +336,10 @@ export async function mount(ctx) {
     const a = event.target.closest?.('a[href^="/atlas/view/"]');
     if (!a || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    ctx.navigate(state.patchFromLink(a.getAttribute('href')));
+    const patch = state.patchFromLink(a.getAttribute('href'));
+    // The layer to pick out (`ml`): a link's model view is not carried by patchFromLink.
+    if (a.dataset.layer) patch.modelView = { layer: a.dataset.layer, hidden: [], cut: null, walk: null, month: null };
+    ctx.navigate(patch);
   });
 
   host.setExporter(() => ({
