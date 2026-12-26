@@ -336,7 +336,7 @@
         }
       ],
       "locator": "arXiv:2308.06230 TeX source, Table I",
-      "note": "The 2023 result in the list above also includes Run 1; this table is for Runs 2 and 3 only.",
+      "note": "The 2023 result in the list above also includes Run 1; this table is for Runs 2 and 3 only. The 2025 paper (arXiv:2506.03069) later corrected the Run-2/3 result by 98 ppb and gives it a total systematic uncertainty of 78 ppb.",
       "quote": "Total for \\amu & 622 & 215",
       "record": "muon-g-2-2023-g-2",
       "set": "muon-g-2",
@@ -498,7 +498,7 @@
         }
       ],
       "locator": "arXiv:2104.03281 TeX source, Table II",
-      "note": "As printed in 2021. The collaboration later shifted this value slightly after finding small errors.",
+      "note": "As printed in 2021. The 2025 paper (arXiv:2506.03069) later corrected the Run-1 result by 50 ppb.",
       "point": "muon-g-2-2021-g-2#amu",
       "quote": "Totals &544 & 462",
       "record": "muon-g-2-2021-g-2",
@@ -569,7 +569,7 @@
         }
       ],
       "locator": "arXiv:2505.21476, equation (9.4)",
-      "note": "The paper builds the total from these four terms and rounds at the end.",
+      "note": "The four terms as printed add up to 116 592 033.7; the paper prints the total as 116 592 033.",
       "quote": "116 592 033(62) × 10",
       "record": "theory-2025-g-2",
       "set": "muon-g-2",
@@ -871,7 +871,7 @@
     },
     "muon-g-2": {
       "default": "muon-g-2-2025-g-2#amu",
-      "note": "Here a ± is in units of 10⁻¹¹ of aμ, the muon’s extra magnetism. The papers’ own tables, further down, use parts per billion (ppb) of aμ: 1 ppb is about 0.117 × 10⁻¹¹.",
+      "note": "aμ, the muon’s extra magnetism, is a pure number, about 0.00117. Here it and its ± are written in units of 10⁻¹¹. The experiment’s own tables, further down, give each ± in parts per billion (ppb) of aμ: 1 ppb of aμ is about 0.117 × 10⁻¹¹.",
       "order": 4,
       "panels": [
         "value"
@@ -1285,7 +1285,7 @@
     {
       "confidence": "verified",
       "locator": "arXiv:2506.03069 TeX source, Tables I and II",
-      "note": "The paper’s Table II prints the statistical and systematic parts of the measured frequency ratio for Runs 1 to 6, (36)(29) in units of 10⁻¹¹ of the ratio; Table I prints the two constants’ parts, 4 and 22 ppb. They are turned into units of 10⁻¹¹ of aμ here.",
+      "note": "The paper’s Table II prints the statistical and systematic parts of the measured frequency ratio for Runs 1 to 6, (36)(29) in units of 10⁻¹¹ of the ratio; Table I prints the two constants’ parts, 4 and 22 ppb. Here they are turned into parts of the ± on aμ, in units of 10⁻¹¹.",
       "parts": [
         {
           "factor": 0.314493143,
