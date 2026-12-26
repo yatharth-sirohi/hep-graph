@@ -261,6 +261,24 @@ function writeReach(params, view) {
     if (value != null) params.set(param, typeof value === 'number' && value < 1e-3 ? value.toExponential() : String(value));
   }
 }
+// ---- would a detector have seen it (views/recoils.js): `wr1` WIMP mass in GeV/c2, `wr2` cross-section
+// in cm2, `wr3` exposure in tonne days, `wr4` threshold in keV, `wr5` target, `wr6` escape speed in
+// km/s. Only what differs from the published case; the page keeps the values inside its controls.
+const onRecoils = (entity) => entity?.type === 'view' && /^recoils\/?$/.test(entity.slug);
+const RECOIL_PARAMS = [['wr1', 'mass'], ['wr2', 'sigma'], ['wr3', 'exposure'], ['wr4', 'threshold'], ['wr5', 'target'], ['wr6', 'vesc']];
+function parseRecoils(params) {
+  const out = {};
+  for (const [param, key] of RECOIL_PARAMS) {
+    const text = params.get(param);
+    if (text === null) continue;
+    if (key === 'target') { if (/^[a-z]{2}$/.test(text)) out.target = text; }
+    else if (/^\d{1,6}(\.\d{1,4})?(e-\d{1,2})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeRecoils(params, view) {
+  for (const [param, key] of RECOIL_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -448,6 +466,7 @@ function parseSearch(search) {
     wiggle: parseWiggle(params),
     tritium: parseTritium(params),
     dbReach: parseReach(params),
+    recoils: parseRecoils(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -627,6 +646,7 @@ function buildURL(state) {
   if (onWiggle(state.entity)) writeWiggle(params, state.wiggle);
   if (onTritium(state.entity)) writeTritium(params, state.tritium);
   if (onReach(state.entity)) writeReach(params, state.dbReach);
+  if (onRecoils(state.entity)) writeRecoils(params, state.recoils);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -700,6 +720,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onWiggle(current.entity)) current.wiggle = null;
   if (!onTritium(current.entity)) current.tritium = null;
   if (!onReach(current.entity)) current.dbReach = null;
+  if (!onRecoils(current.entity)) current.recoils = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -793,6 +814,7 @@ export function patchFromLink(href) {
     ['mw1', 'wiggle'], ['mw2', 'wiggle'], ['mw3', 'wiggle'], ['mw4', 'wiggle'], ['mw5', 'wiggle'],
     ['te1', 'tritium'], ['te2', 'tritium'], ['te3', 'tritium'], ['te4', 'tritium'], ['te5', 'tritium'], ['te6', 'tritium'], ['te7', 'tritium'],
     ...REACH_PARAMS.map(([param]) => [param, 'dbReach']),
+    ['wr1', 'recoils'], ['wr2', 'recoils'], ['wr3', 'recoils'], ['wr4', 'recoils'], ['wr5', 'recoils'], ['wr6', 'recoils'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

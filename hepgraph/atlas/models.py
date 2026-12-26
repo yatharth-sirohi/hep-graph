@@ -15,7 +15,7 @@ import math
 import re
 from typing import Any
 
-from . import plots, frontier, baseline_map, schema, scale_stops
+from . import plots, frontier, baseline_map, recoil_facts, schema, scale_stops
 
 SCHEMA = 'hep-atlas/0.2'
 WAYPOINTS_SLUG = 'shaft-ride'
@@ -3767,6 +3767,14 @@ def _baselines(record: dict, lookup) -> _Reader:
     return reader
 
 
+def _recoils(record: dict, curves: dict) -> _Reader:
+    """A56: `recoils.json`, read by recoil_facts.py with a reader of no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    recoil_facts.read(reader, record, curves, SCHEMA)
+    return reader
+
+
 def _read(atlas, slug: str) -> _Reader:
     record = atlas.models[slug]
     if frontier.is_frontier(record):                                 # A46
@@ -3777,6 +3785,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _baselines(record, atlas.get)
     if scale_stops.is_stops(record):                                 # A34
         return _stops(record, atlas.get)[0]
+    if recoil_facts.is_recoils(record):                              # A56
+        return _recoils(record, atlas.limits)
     if _is_waypoints(record):
         return _waypoints(record)
     if _is_ride_facts(record):
@@ -3922,6 +3932,13 @@ def build_bundles(atlas) -> dict[str, dict]:
                 rule, tokens, message, _ = reader.problems[0]
                 raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
             files[f'models/{slug}.json'] = _limit_bundle(record, atlas.measurements)
+            continue
+        if recoil_facts.is_recoils(record):                          # A56
+            reader = _recoils(record, atlas.limits)
+            if reader.failed:
+                rule, tokens, message, _ = reader.problems[0]
+                raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
+            files[recoil_facts.BUNDLE] = recoil_facts.build(record, atlas.limits)
             continue
         if scale_stops.is_stops(record):                             # A34
             reader, values = _stops(record, atlas.get)

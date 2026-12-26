@@ -245,6 +245,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- would a dark-matter detector have seen it: /atlas/view/recoils (views/recoils.js)
+  recoils: {
+    title: 'Would a detector have seen it?',
+    load: () => import('./recoils.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'Would a dark-matter detector have seen it?'),
+  },
   // ---- the tritium endpoint: /atlas/view/tritium-endpoint (does not read the year)
   'tritium-endpoint': {
     title: 'Weigh the neutrino at the tritium endpoint',

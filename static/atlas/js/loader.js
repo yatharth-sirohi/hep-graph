@@ -426,6 +426,7 @@ export async function getModel(slug) {
     'muon-wiggle',
     'tritium-endpoint',
     'double-beta-reach',
+    'recoils',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -553,6 +554,12 @@ export async function getWiggle() {
 export async function getDoubleBetaReach() {
   if (!(await isBundleListed('models/double-beta-reach.json'))) throw new Error('this Atlas data has no double-beta figures');
   return fetchJSON('models/double-beta-reach.json');
+}
+
+// ---- would a detector have seen it (views/recoils.js, A56): constants, controls and LZ's curve
+export async function getRecoils() {
+  if (!(await isBundleListed('models/recoils.json'))) throw new Error('this Atlas data has no dark-matter detector figures');
+  return fetchJSON('models/recoils.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

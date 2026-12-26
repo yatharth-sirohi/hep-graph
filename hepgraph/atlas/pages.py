@@ -133,6 +133,9 @@ VIEW_PAGES = {
     'view/double-beta-reach': ('How big and how clean must a double-beta experiment be',
                                'Change the isotope, exposure, background and resolution of a search for neutrinoless '
                                'double-beta decay and see the half-life and neutrino mass it reaches, beside published figures.'),
+    'view/recoils': ('Would a dark-matter detector have seen it?',
+                     'Set a WIMP mass, cross-section, exposure, threshold and target, see the recoils and the events '
+                     'expected, and compare with the limit LZ published.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js
