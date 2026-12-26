@@ -329,12 +329,12 @@ export const FACT_LABELS = {
 };
 
 /* "3 eV below the endpoint", "3 eV above the endpoint" */
-const place = (x) => (x < 0 ? `${-x} eV above the endpoint` : `${x} eV below the endpoint`);
+const place = (x) => (x < 0 ? `${-x} eV above the unshifted endpoint` : `${x} eV below the unshifted endpoint`);
 
 const OUTPUTS = [
   ['mass', 'Neutrino mass for this mass squared', 'eV', (r) => r.mass],
   ['countsTotal', 'Counts expected over all set points', 'counts', (r) => r.countsTotal],
-  ['countsNearEnd', 'Counts at the set points from 5 eV below to the endpoint', 'counts', (r) => r.countsNearEnd],
+  ['countsNearEnd', 'Counts at the set points from 5 eV below to the unshifted endpoint', 'counts', (r) => r.countsNearEnd],
   ['masslessNearEnd', 'The same for zero mass', 'counts', (r) => r.masslessNearEnd],
   ['statError', 'Counting error on the mass squared, this simple model', 'eV²', (r) => r.statError],
   ['fromZero', 'Mass squared over that error', 'standard deviations', (r) => r.fromZero],

@@ -45,7 +45,7 @@ const fixed = (x, n) => minus(Number(x).toFixed(n).replace(/^-(0(\.0+)?)$/, '$1'
 const whole = (x) => Math.round(x).toLocaleString('en-US');
 const sig = (x, n = 3) => minus(Number(x.toPrecision(n)));
 /* a rate in the table: no powers of ten for what is next to nothing */
-const rateText = (r) => (r > 0 && r < 0.0001 ? 'below 0.0001' : sig(r));
+const rateText = (r) => (r > 0 && r < 0.0001 ? 'below 0.0001' : r === 0 ? '0' : r.toPrecision(3));
 const DIGITS = { massSquared: 2, shift: 2, resolution: 1, background: 0, days: 0, bestFit: 2, error: 2 };
 
 /* Round numbers for an axis from lo to hi. */
@@ -64,7 +64,7 @@ function frame({ width, height, xDomain, yDomain, xLabel, yLabel, xTicks }) {
   const L = 52; const R = 12; const T = 26; const B = 40;
   const x = (v) => L + ((v - xDomain[0]) / (xDomain[1] - xDomain[0])) * (width - L - R);
   const y = (v) => height - B - ((v - yDomain[0]) / (yDomain[1] - yDomain[0])) * (height - T - B);
-  const parts = [s('text', { class: 'te-axis', x: 4, y: 14 }, yLabel)];
+  const parts = [s('text', { class: 'te-axis', x: 4, y: 17 }, yLabel)];
   for (const v of ticks(...yDomain, 4)) {
     parts.push(s('line', { class: 'te-grid', x1: L, x2: width - R, y1: y(v), y2: y(v) }),
       s('text', { class: 'te-tick', x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, minus(v)));
@@ -162,29 +162,34 @@ export async function mount(ctx) {
   const drawn = () => spectrum(data, now, SET_POINTS.filter((x) => x <= FROM && x >= TO).reverse()).points;
   const pullOf = (q) => (q.countError > 0 ? (q.counts - q.masslessCounts) / q.countError : 0);
 
+  /* The endpoint where the shift puts it: the axes count from the unshifted one. */
+  const endpointLine = (f, bottom) => [
+    s('line', { class: 'te-end', x1: f.x(now.shift), x2: f.x(now.shift), y1: 26, y2: bottom }),
+    s('text', { class: 'te-tick', x: f.x(now.shift) - 4, y: 38, 'text-anchor': 'end' }, 'endpoint'),
+  ];
+
   function drawSpectrum(points) {
     const xs = range(-FROM, -TO, 150);
     const curve = spectrum(data, now, xs.map((e) => -e)).points;
     const top = Math.max(...curve.map((q) => q.rate), ...curve.map((q) => q.massless), 0.1) * 1.08;
     const width = widthOf(figRate);
-    const a = frame({ width, height: 260, xDomain: [-FROM, -TO], yDomain: [0, top], xLabel: 'Filter threshold minus endpoint, eV', yLabel: 'Electrons above threshold, per second' });
+    const a = frame({ width, height: 260, xDomain: [-FROM, -TO], yDomain: [0, top], xLabel: 'Threshold minus unshifted endpoint, eV', yLabel: 'Electrons above threshold, per second' });
     a.parts.push(
-      s('line', { class: 'te-end', x1: a.x(0), x2: a.x(0), y1: 26, y2: 220 }),
-      s('text', { class: 'te-tick', x: a.x(0) + 4, y: 38 }, 'endpoint'),
+      ...endpointLine(a, 220),
       s('path', { class: 'te-massless', d: a.path(xs.map((e, i) => [e, curve[i].massless])) }),
       s('path', { class: 'te-curve', d: a.path(xs.map((e, i) => [e, curve[i].rate])) }),
       ...points.map((q) => s('circle', { class: 'te-point', cx: a.x(-q.x), cy: a.y(q.rate), r: 3 })),
     );
     const at = points.find((q) => q.x === 2);
     show(figRate, width, 260, 'Rate of electrons above the filter threshold near the endpoint',
-      `With mass squared ${fixed(now.massSquared, 2)} eV\u00b2, 2 eV below the endpoint the model gives ${sig(at.rate)} electrons per second, and ${sig(at.massless)} for zero mass.`, a.parts);
+      `With mass squared ${fixed(now.massSquared, 2)} eV\u00b2, 2 eV below the unshifted endpoint the model gives ${sig(at.rate)} electrons per second, and ${sig(at.massless)} for zero mass.`, a.parts);
     figRate.caption.replaceChildren(h('span', { class: 'te-key te-key-curve' }, 'your mass'), ' ', h('span', { class: 'te-key te-key-massless' }, 'zero mass'),
       `. Dots are the set points${now.background > 0 ? '; the flat floor is the background' : ''}.`);
 
     const pulls = points.map(pullOf);
     const reach = Math.max(2, ...pulls.map(Math.abs)) * 1.15;
     const w2 = widthOf(figPull);
-    const b = frame({ width: w2, height: 210, xDomain: [-FROM - 0.5, -TO + 0.5], yDomain: [-reach, reach], xLabel: 'Filter threshold minus endpoint, eV', yLabel: 'Minus zero mass, in counting errors' });
+    const b = frame({ width: w2, height: 210, xDomain: [-FROM - 0.5, -TO + 0.5], yDomain: [-reach, reach], xLabel: 'Threshold minus unshifted endpoint, eV', yLabel: 'Minus zero mass, in counting errors' });
     b.parts.push(s('rect', { class: 'te-band', x: b.x(-FROM - 0.5), width: b.x(-TO + 0.5) - b.x(-FROM - 0.5), y: b.y(1), height: b.y(-1) - b.y(1) }),
       ...points.flatMap((q, i) => [
         s('line', { class: 'te-bar', x1: b.x(-q.x), x2: b.x(-q.x), y1: b.y(0), y2: b.y(pulls[i]) }),
@@ -199,8 +204,8 @@ export async function mount(ctx) {
     const w3 = widthOf(figSource);
     const here = es.map((e) => [e, differentialRate(data, now, -e)]);
     const zero = es.map((e) => [e, differentialRate(data, now, -e, 0)]);
-    const c = frame({ width: w3, height: 190, xDomain: [-4, 1], yDomain: [0, Math.max(...here.map((p) => p[1]), ...zero.map((p) => p[1]), 0.01) * 1.08], xLabel: 'Electron energy minus endpoint, eV', yLabel: 'Electrons per second per eV' });
-    c.parts.push(s('path', { class: 'te-massless', d: c.path(zero) }), s('path', { class: 'te-curve', d: c.path(here) }));
+    const c = frame({ width: w3, height: 190, xDomain: [-4, 1], yDomain: [0, Math.max(...here.map((p) => p[1]), ...zero.map((p) => p[1]), 0.01) * 1.08], xLabel: 'Energy minus unshifted endpoint, eV', yLabel: 'Electrons per second per eV' });
+    c.parts.push(...endpointLine(c, 150), s('path', { class: 'te-massless', d: c.path(zero) }), s('path', { class: 'te-curve', d: c.path(here) }));
     show(figSource, w3, 190, 'The ideal spectrum the source emits, last 4 eV',
       now.massSquared > 0 ? `The spectrum stops ${sig(Math.sqrt(now.massSquared), 2)} eV short of the endpoint, the neutrino mass.` : 'At zero mass or below the spectrum runs up to the endpoint.', c.parts);
     figSource.caption.textContent = 'What the source emits, before the filter and the molecules blur it: a mass cuts the spectrum off that far short of the endpoint.';
@@ -222,7 +227,7 @@ export async function mount(ctx) {
     ]);
     // across the bars only, so that it strikes through no words
     const at = x(fact('syst_error').value);
-    parts.push(...marks.map((m, i) => s('line', { class: 'te-limit-line', x1: at, x2: at, y1: 18 + i * 40, y2: 34 + i * 40 })));
+    parts.push(...marks.map((m, i) => s('line', { class: 'te-limit-line', x1: at, x2: at, y1: 20 + i * 40, y2: 34 + i * 40 })));
     show(figError, width, 120, 'Uncertainty on the mass squared',
       marks.map((m) => `${m.name}: ${sig(m.value)} eV squared`).join('. '), parts);
     figError.caption.textContent = 'Uncertainty on the mass squared. The dashed line is KATRIN\u2019s systematic error: counting longer does not take a real experiment below it.';
@@ -267,7 +272,7 @@ export async function mount(ctx) {
     mass: value('te-mass', 'Neutrino mass for this mass squared'),
     stat: value('te-stat', 'Counting error on the mass squared (this model)'),
     zero: value('te-zero', 'Mass squared divided by that error'),
-    near: value('te-near', 'Counts at the set points from 5 eV below to the endpoint'),
+    near: value('te-near', 'Counts at the set points from 5 eV below to the unshifted endpoint'),
     zeroNear: value('te-near-zero', 'The same for zero mass'),
     lt: value('te-lt', 'Lokhov\u2013Tkachov limit, mass below'),
     fc: value('te-fc', 'Feldman\u2013Cousins limit, mass below'),
@@ -277,7 +282,7 @@ export async function mount(ctx) {
   const warnLimit = warning('te-warn-limit');
   const say = (el, words) => { el.textContent = words.join(' '); el.hidden = !words.length; };
 
-  const HEADS = ['Threshold minus endpoint', 'Rate per second', 'Rate for zero mass', 'Electrons counted', 'For zero mass', 'Difference in counting errors'];
+  const HEADS = ['Threshold minus unshifted endpoint', 'Rate per second', 'Rate for zero mass', 'Electrons counted', 'For zero mass', 'Difference in counting errors'];
   const tbody = h('tbody', {});
   const table = h('div', { class: 'te-scroll', tabindex: '0', role: 'region', 'aria-labelledby': 'te-table-caption' }, h('table', { class: 'te-table', id: 'te-table' }, [
     h('caption', { id: 'te-table-caption' }, 'The set points drawn, as numbers'),
@@ -290,7 +295,7 @@ export async function mount(ctx) {
     const same = (names) => names.every((n) => now[n] === published[n]);
     const printed = (key) => fixed(fact(key).value, 2);
     if (same(PANEL_TWO)) {
-      verdict.replaceChildren('Published case. KATRIN\u2019s fit, ', h('strong', {}, `m\u03bd\u00b2 = \u22120.14 +${fact('error_up').value} \u2212${fact('error_down').value} eV\u00b2`),
+      verdict.replaceChildren('Published case. KATRIN\u2019s fit, ', h('strong', {}, `m\u03bd\u00b2 = ${fixed(fact('mass_squared_best').value, 2)} +${fact('error_up').value} \u2212${fact('error_down').value} eV\u00b2`),
         ', gives here ', h('strong', {}, `m\u03bd < ${fixed(l.lt, 2)} eV`), ` by Lokhov\u2013Tkachov (the paper prints ${printed('limit_lt')} eV) and `,
         h('strong', {}, `${fixed(l.fc, 2)} eV`), ` by Feldman\u2013Cousins (the paper prints ${printed('limit_fc')} eV), both at 90 % confidence (`,
         paper('limit_lt', 'KATRIN, 259 days'), `). The small gaps: the paper builds its bands from simulated fits with its full likelihood; this page puts one Gaussian with the upper error, ${fact('error_up').value} eV\u00b2, in their place (with the lower error the two would be ${[limits(data, { error: fact('error_down').value }).lt, limits(data, { error: fact('error_down').value }).fc].map((v) => fixed(v, 2)).join(' and ')} eV).`);

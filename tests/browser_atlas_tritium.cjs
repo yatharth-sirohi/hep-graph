@@ -80,12 +80,16 @@ const ROUTE = '/atlas/view/tritium-endpoint';
 
   await record('keyboard only: each slider moves the picture and the address, and the buttons bring it back', async (open) => {
     const page = await open();
+    const endLine = () => page.locator('.te-end').evaluateAll((els) => els.slice(0, 2).map((el) => Number(el.getAttribute('x1'))));
+    const unshifted = await endLine();
     const drawn = () => page.locator('#te-fig-rate .te-curve').getAttribute('d');
     for (const [id, key] of [['massSquared', 'End'], ['shift', 'Home'], ['resolution', 'End'], ['background', 'Home']]) {
       const before = await drawn();
       await press(page, `#te-${id}`, key);
       await page.waitForFunction((d) => document.querySelector('#te-fig-rate .te-curve').getAttribute('d') !== d, before);
     }
+    // the shift was sent to -1 eV: the endpoint drawn moves down with it
+    assert.ok((await endLine()).every((x, i) => x < unshifted[i] - 10));
     await waitText(page, '#te-mass', '2 eV');
     const counting = await text(page, '#te-stat');
     await press(page, '#te-days', 'End');
