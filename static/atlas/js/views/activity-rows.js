@@ -12,6 +12,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'design', title: 'Design a detector', lead: 'Choose layers to catch a particle and see what gets through.', href: '/atlas/view/design' },
   { slug: 'sees', title: 'What the detector sees', lead: 'Watch a made-up particle light up the sensors of a real detector.', href: '/atlas/view/sees/super-kamiokande' },
   { slug: 'agree', title: 'Do these measurements agree?', lead: 'Tick published results, average them and see how far each one sits from the rest.', href: '/atlas/view/agree/w-mass' },
+  { slug: 'combine', title: 'Combine the W mass with shared uncertainties', lead: 'Put five W mass results together and see what their shared errors change.', href: '/atlas/view/combine/w-mass' },
 ];
 
 /** Other words a newcomer might type for an activity, by slug. Optional: a row without any is
@@ -23,4 +24,5 @@ export const ACTIVITY_WORDS = {
   powers: ['how big is CMS', 'zoom from a person to the Earth', 'scale of the LHC'],
   ride: ['ride a beam', 'proton journey'],
   agree: ['combine measurements', 'weighted average', 'chi-square', 'tension between measurements'],
+  combine: ['W boson mass combination', 'correlated uncertainties', 'PDF uncertainty', 'CDF anomaly'],
 };

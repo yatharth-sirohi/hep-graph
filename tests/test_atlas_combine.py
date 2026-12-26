@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import math
 import shutil
 import subprocess
@@ -15,11 +16,12 @@ from pathlib import Path
 
 import pytest
 
-from hepgraph.atlas import load, models
+from hepgraph.atlas import load, models, pages
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "atlas"
 NODE = shutil.which("node")
+JS = ROOT / "static" / "atlas" / "js"
 
 
 @pytest.fixture(scope="module")
@@ -108,3 +110,35 @@ def test_printed_probabilities_follow_from_the_printed_chi_squares(atlas):
                 broken[case["id"], pdf_set] = row.get("note", "")
     assert set(broken) == {("all", "NNPDF3.1"), ("no-lep", "MMHT2014")}
     assert all("cannot both hold" in note for note in broken.values())
+
+
+STATE_SCRIPT = r"""
+const at = (path) => { window.location = new URL('http://atlas.test' + path); };
+globalThis.window = { location: new URL('http://atlas.test/atlas/view/combine/w-mass?cw1=d0,lep&cw2=CT14&cw3=-0.2&cw4=1'),
+  addEventListener: () => {}, history: { pushState: (s, t, url) => at(url), replaceState: (s, t, url) => at(url) } };
+const state = await import(process.argv[1]);
+state.init();
+const opened = state.get().combineView;
+state.patchQuietly({ combineView: { cw3: '0.3' } });
+const written = window.location.search;
+const linked = state.patchFromLink('/atlas/view/combine/w-mass?cw2=MSHT20').combineView;
+state.navigate({ entity: { type: 'view', slug: 'design' } });
+console.log(JSON.stringify({ opened, written, linked, left: [window.location.search, state.get().combineView] }));
+"""
+
+
+def test_the_page_is_registered_and_keeps_its_own_address_keys():
+    built = pages.build_pages({}, {}, {})["pages"]
+    assert built["view/combine/w-mass"][0] == "Combine the W mass with shared uncertainties"
+    rows = (JS / "views" / "activity-rows.js").read_text(encoding="utf-8")
+    assert rows.count("href: '/atlas/view/combine/w-mass'") == 1
+    if NODE is None:
+        pytest.skip("node is not installed")
+    run = subprocess.run([NODE, "--no-warnings", "--input-type=module", "-e", STATE_SCRIPT, (JS / "state.js").as_uri()],
+                         capture_output=True, text=True, timeout=120)
+    assert run.returncode == 0, run.stderr
+    got = json.loads(run.stdout)
+    assert got["opened"] == {"cw1": "d0,lep", "cw2": "CT14", "cw3": "-0.2", "cw4": "1"}
+    assert got["written"] == "?cw3=0.3"
+    assert got["linked"] == {"cw2": "MSHT20"}
+    assert got["left"] == ["", None]

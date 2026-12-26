@@ -385,7 +385,7 @@ export async function getModelIndex() {
  * a reader can act on, never an empty model. */
 export async function getModel(slug) {
   const bundlePath = `models/${slug}.json`;
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'agree'].includes(slug)
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'agree', 'combine'].includes(slug)
       || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }
@@ -408,6 +408,12 @@ export async function getDiscovery() {
 export async function getAgree() {
   if (!(await isBundleListed('models/agree.json'))) throw new Error('this Atlas data has no combining rules');
   return fetchJSON('models/agree.json');
+}
+
+// ---- combine the W mass (A63, views/combine.js): the study's values, errors and correlations
+export async function getCombine() {
+  if (!(await isBundleListed('models/combine.json'))) throw new Error('this Atlas data has no W mass inputs to combine');
+  return fetchJSON('models/combine.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

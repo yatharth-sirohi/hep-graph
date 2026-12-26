@@ -131,6 +131,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       seesCase: state.seesCase,
       discovery: state.discovery,
       agreeView: state.agreeView,
+      combineView: state.combineView,
       atlas,
       index,
       loader,

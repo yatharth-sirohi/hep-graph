@@ -164,7 +164,13 @@ test('the download rows: inputs, outputs, the covariance, every published value 
   assert.equal(of('covariance used').length, 15);
   near(of('output')[0].value, A.evaluate(facts).mean, 0, 'mean');
   // 5 values, 4 PDF errors, 6 + CDF-D0 + LEP correlations, the paper's value, chi2, p and 5 weights
-  assert.equal(of('published value').length, 5 + 4 + 8 + 8);
+  // ... and the paper's value, chi2 and p under each of the six other sets
+  assert.equal(of('published value').length, 5 + 4 + 8 + 8 + 6 * 3);
+  assert.equal(of('output under each PDF set').length, 7);
+  assert.equal(of('output leaving one out').length, 5);
+  near(of('output leaving one out')[0].value, A.leaveOneOut(facts)[0].result.mean, 0, 'without CDF');
+  const noCdf = A.downloadRows(facts, { experiments: ['d0', 'atlas', 'lhcb', 'lep'] }, sources);
+  assert.equal(noCdf.find((row) => row.name.startsWith("The abstract's")).value, 91);
   for (const row of of('published value')) {
     assert.ok(row.source_id && row.quote && row.locator && row.reference === 'arXiv:2308.09417', row.name);
     if (!row.name.startsWith('PDF correlation, ') || row.name.endsWith('D0')) assert.notEqual(row.value, '', row.name);

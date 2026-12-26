@@ -133,6 +133,13 @@ const AGREE_PARAMS = ['ag1', 'ag2', 'ag3', 'ag4'];
 const parseAgree = (params) => (AGREE_PARAMS.some((k) => params.has(k))
   ? Object.fromEntries(AGREE_PARAMS.filter((k) => params.has(k)).map((k) => [k, params.get(k)])) : null);
 
+// ---- combine the W mass (views/combine.js): `cw1` the experiments, `cw2` the PDF set, `cw3` an
+// assumed correlation, `cw4=1` the error scaled.
+const onCombine = (entity) => entity?.type === 'view' && /^combine(\/|$)/.test(String(entity.slug));
+const COMBINE_PARAMS = ['cw1', 'cw2', 'cw3', 'cw4'];
+const parseCombine = (params) => (COMBINE_PARAMS.some((k) => params.has(k))
+  ? Object.fromEntries(COMBINE_PARAMS.filter((k) => params.has(k)).map((k) => [k, params.get(k)])) : null);
+
 // ---- what the detector sees (views/sees.js): `cs`, the made-up event "kind.way.number" ----
 const onSees = (entity) => entity?.type === 'view' && /^sees(\/|$)/.test(String(entity.slug));
 const seesCase = (value) => (/^[a-z]{1,10}\.[a-z]{1,10}\.\d{1,4}$/.test(String(value ?? '')) ? String(value) : null);
@@ -181,6 +188,7 @@ function parseSearch(search) {
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
     agreeView: parseAgree(params),
+    combineView: parseCombine(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -343,6 +351,7 @@ function buildURL(state) {
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
   if (onAgree(state.entity)) for (const k of AGREE_PARAMS) if (state.agreeView?.[k] != null) params.set(k, state.agreeView[k]);
+  if (onCombine(state.entity)) for (const k of COMBINE_PARAMS) if (state.combineView?.[k] != null) params.set(k, state.combineView[k]);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -400,6 +409,7 @@ export function navigate(patch, { replace = false } = {}) {
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
   if ('entity' in patch && !('agreeView' in patch) && previousEntity?.slug !== current.entity?.slug) current.agreeView = null;
+  if ('entity' in patch && !('combineView' in patch) && previousEntity?.slug !== current.entity?.slug) current.combineView = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -476,7 +486,8 @@ export function patchFromLink(href) {
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
     ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
-    ['ag1', 'agreeView'], ['ag2', 'agreeView'], ['ag3', 'agreeView'], ['ag4', 'agreeView']];
+    ['ag1', 'agreeView'], ['ag2', 'agreeView'], ['ag3', 'agreeView'], ['ag4', 'agreeView'],
+    ['cw1', 'combineView'], ['cw2', 'combineView'], ['cw3', 'combineView'], ['cw4', 'combineView']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

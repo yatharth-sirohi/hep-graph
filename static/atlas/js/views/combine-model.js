@@ -212,6 +212,9 @@ export function leaveOneOut(facts, raw = {}) {
   return experiments.map((left) => ({ left, result: evaluate(facts, { ...raw, experiments: experiments.filter((id) => id !== left) }) }));
 }
 
+/** The abstract's "91 % without CDF" belongs to the default set and published correlations. */
+export const abstractApplies = (facts, result) => result.published?.id === 'no-cdf' && result.inputs.pdfSet === facts.default_set;
+
 // ------------------------------------------------------------------ taking it away
 
 export const CSV_HEADER = ['section', 'name', 'value', 'error', 'unit', 'source_id', 'reference', 'locator', 'quote', 'note'];
@@ -278,6 +281,23 @@ export function downloadRows(facts, raw = {}, sources = {}) {
     published(`The paper's probability, per cent (${table})`, row, { value: row.p });
     const found = facts.published.find((c) => c.id === r.published.id);
     for (const id of r.ids) published(`The paper's weight of ${label(id)}, per cent`, found.weights[id], { value: weights[id] });
+  }
+  // the two tables under the result: every PDF set, and each experiment left out in turn
+  for (const other of acrossSets(facts, raw)) {
+    const set = other.inputs.pdfSet;
+    add('output under each PDF set', set, { value: other.mean, error: other.quoted, unit, note: `chi-square ${other.chi2}, probability ${other.p ?? 'none'}` });
+    if (other.published && set !== pdfSet) {
+      const { row, table } = other.published;
+      published(`The paper's combination under ${set} (${table})`, row, { value: row.value, error: row.error, unit });
+      published(`The paper's chi-square under ${set} (${table})`, row, { value: row.chi2 });
+      published(`The paper's probability under ${set}, per cent (${table})`, row, { value: row.p });
+    }
+  }
+  for (const { left, result } of leaveOneOut(facts, raw)) {
+    add('output leaving one out', `without ${label(left)}`, { value: result.mean, error: result.quoted, unit, note: `chi-square ${result.chi2}, probability ${result.p ?? 'none'}` });
+  }
+  if (abstractApplies(facts, r)) {
+    published("The abstract's probability without CDF, per cent", facts.abstract_without_cdf, { value: facts.abstract_without_cdf.p });
   }
   for (const rule of facts.rules) {
     add('method', rule.title, { source_id: rule.sources.join(' '), reference: reference(rule), locator: rule.locator, quote: rule.quote, note: rule.formula });

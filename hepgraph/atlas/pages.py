@@ -90,6 +90,9 @@ VIEW_PAGES = {
                  ('theta13', 'Mixing angle θ₁₃', 'mixing angle θ₁₃'),
                  ('dm2-21', 'Mass splitting Δm²₂₁', 'mass splitting Δm²₂₁'),
                  ('theta12', 'Mixing angle θ₁₂', 'mixing angle θ₁₂'))))},
+    'view/combine/w-mass': ('Combine the W mass with shared uncertainties',  # as registry.js writes it
+                            'Put five W boson mass results together with their shared proton-structure errors: '
+                            'choose experiments and PDF set, and compare with the published row.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '
                                          'and see which particles the detector can name. A rule-of-thumb drawing.'),
 }
