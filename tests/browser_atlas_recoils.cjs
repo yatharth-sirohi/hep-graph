@@ -198,6 +198,27 @@ const ROUTE = '/atlas/view/recoils';
     }
   });
 
+  await record('plot lines and the point stand out from the page in both themes', async (open) => {
+    for (const theme of ['standard', 'projector']) {
+      const page = await open(`?theme=${theme}`);
+      const faint = await page.evaluate(() => {
+        const rgb = (text) => text.match(/[\d.]+/g).slice(0, 3).map(Number);
+        const light = (text) => rgb(text).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+          .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+        let el = document.querySelector('.wr-figure');
+        while (getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)') el = el.parentElement;
+        const back = light(getComputedStyle(el).backgroundColor);
+        return ['.wr-all', '.wr-kept', '.wr-mark', '.wr-lz', '.wr-count', '.wr-scaled', '.wr-point'].map((cls) => {
+          const style = getComputedStyle(document.querySelector(`.wr-svg ${cls}`));
+          const ink = light(cls === '.wr-point' ? style.fill : style.stroke);
+          return [cls, (Math.max(ink, back) + 0.05) / (Math.min(ink, back) + 0.05)];
+        }).filter(([, ratio]) => !(ratio >= 3));
+      });
+      assert.deepEqual(faint, [], theme);
+      await page.context().close();
+    }
+  });
+
   await record('save image makes a picture of the two plots', async (open) => {
     const page = await open('', { ...DESKTOP, acceptDownloads: true });
     await clickMenu(page, '#export-btn');
