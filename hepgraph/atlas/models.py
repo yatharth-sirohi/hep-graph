@@ -2236,7 +2236,8 @@ def _cr_facts() -> dict:
            'auger_intensity_above_5e19': ('integral_intensity', ('km^-2 sr^-1 yr^-1',)),
            'ta_area': area, 'ta_theta_max': angle, 'ta_threshold': energy, 'ta_aperture': aperture,
            'ta_years': time, 'ta_duty': percent, 'tax4_area': area,
-           'gcos_area': area, 'gcos_threshold': energy, 'gcos_years': time, 'gcos_auger_years': time,
+           'gcos_area': area, 'gcos_sites': count, 'gcos_threshold': energy,
+           'gcos_years': time, 'gcos_auger_years': time,
            'grand10k_area': area, 'grand200k_area': area, 'grand_theta_min': angle, 'grand_theta_max': angle,
            'grand_aperture': aperture, 'grand_exposure_5yr': exposure}
     out.update({f'spectrum_gamma{i}': number for i in (1, 2, 3, 4)})

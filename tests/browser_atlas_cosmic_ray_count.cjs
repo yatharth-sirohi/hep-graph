@@ -137,7 +137,7 @@ const ROUTE = '/atlas/view/cosmic-ray-count';
     assert.equal(await page.locator('[data-warning="threshold"]').count(), 1);
     await page.locator('#cc-preset-gcos').click();
     assert.equal(await page.locator('[data-warning="threshold"]').count(), 0);
-    await page.waitForFunction(() => /holds no site for this design/.test(document.querySelector('#cc-map-note').textContent));
+    await page.waitForFunction(() => /split its area over at least 2 sites/.test(document.querySelector('#cc-map-note').textContent));
   });
 
   await record('the address restores the state', async (open) => {

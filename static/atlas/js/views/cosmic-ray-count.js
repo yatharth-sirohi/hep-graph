@@ -231,7 +231,7 @@ export async function mount(ctx) {
       cite('auger_cell_area', 'one cell per station'), '). ',
       c.cells > MOST_DOTS ? 'Too many stations to draw one by one. ' : '',
       'A plain circle of this area, not the array’s outline. ',
-      preset && !preset.site ? 'The Atlas holds no site for this design; it is drawn at Auger’s, for scale. ' : '',
+      ...(preset?.id === 'gcos' ? ['GCOS would split its area over ', fact('gcos_sites').display, ' (', cite('gcos_sites', fact('gcos_sites').locator), '); the Atlas holds none of them, so the whole area is drawn as one circle at Auger’s, for scale. '] : []),
       site ? `Centred on the Atlas’s approximate point for ${site.name}, which is not the centre of the array. ` : '',
       site ? h('a', { href: `/atlas/map/${site.map_id?.replace(/^map:/, '')}` }, 'Open the local map') : '');
     mapNote.dataset.site = siteId;
