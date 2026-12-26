@@ -289,16 +289,18 @@ const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/atlas_
   assert.equal(edge.shown, true, 'the part in view is named');
   pass('tags');
 
-  // Arrays are cut too: the units in the quarter x > 0, z > 0 go.
+  // Strings are cut too: the sensors in the quarter x > 0, z > 0 go. Stations on the ground
+  // have no inside to open: the same cut leaves every one of them standing.
   state = await open('every_kind');
   for (const id of ['strings', 'ground']) {
     const open3 = layer(state, id);
     const whole = layer(await run('window.stage.setCut(false);'), id);
     state = await run('window.stage.setCut(true);');
     assert.equal(whole.units, id === 'strings' ? 190 : 19, `${id}: all drawn`);
-    assert.ok(open3.units < whole.units && open3.units > 0, `${id}: ${open3.units} of ${whole.units} when open`);
+    if (id === 'ground') assert.equal(open3.units, whole.units, `${id}: ${open3.units} of ${whole.units} when open`);
+    else assert.ok(open3.units < whole.units && open3.units > 0, `${id}: ${open3.units} of ${whole.units} when open`);
   }
-  pass('arrays are cut open');
+  pass('strings are cut open, ground stations are left whole');
 
   // A saved picture, a track laid over the model, a close look at one part.
   state = await open('collider');

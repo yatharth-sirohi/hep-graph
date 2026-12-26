@@ -470,9 +470,9 @@ const noWebGL = () => {
         await until(page, (walk) => window.__hepAtlasModel.state.walk === walk, at / 100);
         const seen = (await page.evaluate(() => window.__hepAtlasModel.inView())).filter((l) => l.share >= 0.005);
         if (seen.length < 2 || seen.every((l) => l.faint)) thin.push(`${slug} at ${at} per cent: ${JSON.stringify(seen)}`);
-        assert.match(await page.locator('#m3-where').innerText(), /^You are (inside|facing|outside|between) .+\.$/, `${slug} ${at}`);
+        assert.match(await page.locator('#m3-where').innerText(), /^You are (inside|facing|outside|between|among) .+\.$/, `${slug} ${at}`);
         // a part ahead of the eye is not one it is "in": the slider agrees with the line above it
-        if (/^You are facing /.test(await page.locator('#m3-where').innerText())) {
+        if (/^You are (facing|among) /.test(await page.locator('#m3-where').innerText())) {
           for (const said of [await page.locator('#m3-distance').getAttribute('aria-valuetext'),
             await page.locator('.m3-distance-text').textContent()]) {
             assert.doesNotMatch(said, /, in /, `${slug} ${at}`);
@@ -492,7 +492,7 @@ const noWebGL = () => {
     }
     assert.deepEqual(thin, []);
     // two stations in a line, and a name that counts
-    for (const [slug, words] of [['flys-eye', /^You are (inside|facing|between) /], ['kims', /^You are inside one CsI\(Tl\) crystal\.$/]]) {
+    for (const [slug, words] of [['flys-eye', /^You are (inside|between|among the) /], ['kims', /^You are inside one CsI\(Tl\) crystal\.$/]]) {
       await page.goto(`${base}/atlas/view/model/${slug}`);
       await until(page, () => window.__hepAtlasModel?.state.ready);
       await page.locator('#m3-walk').click();
