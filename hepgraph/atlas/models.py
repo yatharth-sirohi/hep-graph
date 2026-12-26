@@ -2215,6 +2215,21 @@ def _discovery(record: dict) -> _Reader:
 
 BUDGET_SLUG = 'error-budget'
 BUDGET_TOLERANCE = 0.05          # of the total: a paper's parts and total are each rounded
+BUDGET_GROUPS = ('stat', 'syst', 'external', 'term')      # of one line of a paper's table
+
+
+def _printed_values(quote: str) -> list[float]:
+    """The uncertainties a quote of one line can hold: its last number (a table row ends in the
+    uncertainty) and every bracketed one, `718.8(2)` meaning 0.2 and `115.5(9.9)` meaning 9.9."""
+    text = _text(quote)
+    found = [float(n) for n in re.findall(r'\d+(?:\.\d+)?', text)[-1:]]
+    for decimals, inside in re.findall(r'\d(?:\.(\d+))?\((\d+(?:\.\d+)?)\)', text):
+        found.append(float(inside) if '.' in inside else float(inside) / 10 ** len(decimals))
+    return found
+
+
+def _says(quote: str, value: float) -> bool:
+    return any(math.isclose(value, v, rel_tol=1e-9, abs_tol=1e-12) for v in _printed_values(quote))
 
 
 def _is_budget(record: dict) -> bool:
@@ -2260,8 +2275,9 @@ def _budget(record: dict, atlas) -> _Reader:
         at = split.get('point')
         _, point = measured(at, tokens)
         parts = split.get('parts') or []
-        if at in seen or [p.get('type') for p in parts] != ['stat', 'syst']:
-            reader.error('model-type', tokens, 'one split for a value, with a `stat` and a `syst` part')
+        if at in seen or [p.get('type') for p in parts] not in (['stat', 'syst'], ['stat', 'syst', 'other']):
+            reader.error('model-type', tokens, 'one split for a value, with a `stat` and a `syst` part '
+                         '(and, after them, an `other` one the paper keeps apart)')
             continue
         seen.add(at)
         if point is None:
@@ -2269,14 +2285,20 @@ def _budget(record: dict, atlas) -> _Reader:
         own = {u.get('type'): u for u in point.get('uncertainties') or []}
         if set(own) - {'total'}:
             reader.error('model-budget', tokens, 'the record holds its own parts: a part is never counted twice')
-        factor = split.get('factor', 1)
         for n, part in enumerate(parts):
+            factor = part.get('factor', split.get('factor', 1))
+            printed = part.get('from')                  # several printed numbers, or a long factor
             for side in ('minus', 'plus'):
                 value = part.get(side)
-                if not (_number(value) and value > 0 and _number(factor) and factor > 0
-                        and plots._in_quote(round(value / factor, 9), split['quote'])):
+                ok = _number(value) and value > 0 and _number(factor) and factor > 0
+                if ok and printed is None:
+                    ok = plots._in_quote(round(value / factor, 9), split['quote'])
+                elif ok:
+                    ok = bool(printed) and all(_number(v) and plots._in_quote(v, split['quote']) for v in printed) \
+                        and abs(math.hypot(*printed) * factor - value) <= 1e-4 * value
+                if not ok:
                     reader.error('model-quote', (*tokens, 'parts', n, side), 'a part is a number of the quote '
-                                 '(times `factor`)')
+                                 '(times `factor`), or the numbers `from` it added in quadrature (times `factor`)')
         if 'total' in own and not reader.failed:
             for side in ('minus', 'plus'):
                 whole = math.hypot(*(p[side] for p in parts))
@@ -2294,7 +2316,54 @@ def _budget(record: dict, atlas) -> _Reader:
             if field == 'remarks' and point is not None and (row['point'] in seen or any(
                     u.get('type') != 'total' for u in point.get('uncertainties') or [])):
                 reader.error('model-budget', tokens, 'a remark is for a value with no parts printed; this one has them')
+    _budget_tables(record, atlas, reader, sets)
     return reader
+
+
+def _budget_tables(record: dict, atlas, reader: _Reader, sets: dict) -> None:
+    """A paper's own line-by-line uncertainty table (`budgets`).  Each line's number is the one
+    its quoted row prints, and the lines added in quadrature make the printed total."""
+    rows = record.get('budgets', [])
+    if not isinstance(rows, list):
+        reader.error('model-type', ('budgets',), '`budgets` is a list')
+        return
+    seen = set()
+    for index, budget in enumerate(rows):
+        tokens = ('budgets', index)
+        if not reader.cited(budget, tokens):
+            continue
+        if budget.get('set') not in sets or budget.get('record') not in atlas.measurements:
+            reader.error('model-reference', tokens, 'a budget names its `set` and the measurement `record` of its paper')
+        ident = budget.get('id')
+        if not _text(ident) or ident in seen or not _text(budget.get('title')) or budget.get('unit') not in ('ppb', '10^-11'):
+            reader.error('model-type', tokens, 'a budget needs its own `id`, a `title` and a `unit` (ppb or 10^-11)')
+        seen.add(ident)
+        point = budget.get('point')
+        if point is not None and not any(point == f'{budget.get("record")}#{p.get("key")}'
+                                         for p in (atlas.measurements.get(budget.get('record')) or {}).get('points') or []):
+            reader.error('model-reference', (*tokens, 'point'), 'the `point` is a value of the budget\u2019s record')
+        total, lines = budget.get('total'), budget.get('lines') or []
+        if not (_number(total) and total > 0 and _says(budget['quote'], total)):
+            reader.error('model-quote', (*tokens, 'total'), 'the total is the number its quote prints')
+            continue
+        values = []
+        for n, line in enumerate(lines):
+            at = (*tokens, 'lines', n)
+            if not reader.cited(line, at):
+                continue
+            if not _text(line.get('name')) or line.get('group') not in BUDGET_GROUPS:
+                reader.error('model-type', at, f'a line needs a `name` and a `group` of {list(BUDGET_GROUPS)}')
+            value = line.get('value')
+            if not (_number(value) and value >= 0 and _says(line['quote'], value)):
+                reader.error('model-quote', at, 'a line\u2019s value is the uncertainty its quoted row prints')
+                continue
+            size = line.get('size')
+            if size is not None and not (_number(size) and f'{size:.12g}' in line['quote'].replace(' ', '')):
+                reader.error('model-quote', (*at, 'size'), 'the size of a term is printed in its quote')
+            values.append(value)
+        if len(values) == len(lines) and abs(math.hypot(*values) - total) > BUDGET_TOLERANCE * total:
+            reader.error('model-budget', tokens, f'the lines make {math.hypot(*values):g} in quadrature, the printed '
+                         f'total is {total:g}')
 
 
 # ---------------------------------------------------------------------------

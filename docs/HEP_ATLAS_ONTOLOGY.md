@@ -995,6 +995,14 @@ says of its total in words). A split's `note` is shown to the reader. `models.py
 measured value; that a part is a number of its quote; that no record holding its
 own parts is split again (`model-budget`); and that the parts make the record's
 total in quadrature within 5 %.
+A split may add a third part, `other`, that the paper keeps apart (with its `label`),
+and a part may give the printed numbers it is made of (`from`, added in quadrature)
+and its own `factor`.  `budgets` are papers' line-by-line tables (the muon g−2): each
+has `id`, `set`, `record` (the measurement or prediction of the paper), `unit` (ppb or
+10^-11), `total` and `lines` (`name`, `group` stat/syst/external/term, `value`, `quote`,
+`locator`, for a theory term its `size`).  A line's value is the last number of its
+quoted row or a bracketed uncertainty of it, and the lines make the total in
+quadrature within 5 %.
 
 ## 0. Ground rules
 

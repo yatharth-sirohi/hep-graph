@@ -14,7 +14,7 @@ export const DATA_RANGE = [0.1, 100];
 export const SYST_RANGE = [0, 1.5];
 /** Units of a panel written in a set's unit: the factor to multiply by. */
 const UNIT_FACTOR = { 'GeV>MeV': 1000 };
-export const UNIT_TEXT = { GeV: 'GeV', MeV: 'MeV', '': '' };
+export const UNIT_TEXT = { GeV: 'GeV', MeV: 'MeV', '': '', '10^-11': '×10⁻¹¹', ppb: 'ppb' };
 
 const tidy = (v) => Number(v.toPrecision(12));
 export const clampData = (k) => (Number.isFinite(k) && k > 0 ? Math.min(DATA_RANGE[1], Math.max(DATA_RANGE[0], k)) : 1);
@@ -70,6 +70,8 @@ export function buildRows(set, bundles, data) {
           value: tidy(point.value * factor), parts, splitFrom, total, totalFrom,
           point, paper, panel, split, named: named.get(point.id) || null, remark: remarks.get(point.id) || null,
           superseded: !!point.superseded_by,
+          // A paper's own name for the part it keeps apart from "statistical" and "systematic".
+          otherName: splitFrom === 'budget' ? split.parts.find((u) => u.type === 'other')?.label || '' : '',
         });
       }
     }
@@ -154,7 +156,7 @@ const bars = (parts, total) => Object.fromEntries([...PARTS.map((t) => [t, parts
 
 /** The rows of the downloaded file: the visitor's inputs, what was worked out for the
  * chosen result, and every published value used with its quote. */
-export function csvRows(rows, chosen, k, s) {
+export function csvRows(rows, chosen, k, s, tables = []) {
   const inputs = csvRow({ row: 'input', id: chosen.id, name: chosen.name, data_factor: k, systematic_factor: s });
   const at = project(chosen, k, s);
   const output = at ? [csvRow({
@@ -170,21 +172,48 @@ export function csvRows(rows, chosen, k, s) {
     largest_systematic_quote: r.named?.quote, largest_systematic_locator: r.named?.locator,
     source_ids: [...new Set([...(r.point.sources || []), ...(r.split?.sources || []), ...(r.named?.sources || []), ...(r.remark?.sources || [])])].join(' '),
     arxiv: r.paper.paper?.arxiv, doi: r.paper.paper?.doi, paper: r.paper.paper?.title,
-  }))];
+  })), ...tables.flatMap((b) => [...b.lines, { name: 'Total, as printed', value: b.total, quote: b.quote, locator: b.locator }]
+    .map((line) => csvRow({
+      row: 'budget line', id: b.id, name: b.title, which_value: line.name, unit: b.unit,
+      total_minus: line.value, total_plus: line.value, quote: line.quote, locator: line.locator,
+      source_ids: b.sources.join(' '), arxiv: b.paper?.paper?.arxiv, doi: b.paper?.paper?.doi, paper: b.paper?.paper?.title,
+    })))];
 }
 
 /** What citationText and bibtexText (plot-model.js) read of a model: each paper once. */
-export const citable = (title, version, rows) => ({
-  panelName: title, version, items: rows.map((r) => ({ name: r.short, paper: r.paper, point: r.point })),
+export const citable = (title, version, rows, tables = []) => ({
+  panelName: title, version,
+  items: [...rows.map((r) => ({ name: r.short, paper: r.paper, point: r.point })),
+    ...tables.filter((b) => b.paper).map((b) => ({ name: b.paper.short_label || b.title, paper: b.paper, point: { from: b.record } }))],
 });
+
+/** A value's digits, all of them; a number of millions is set in threes, as the g−2 papers do. */
+export function grouped(value) {
+  const [whole, decimals] = String(tidy(value)).split('.');
+  const set = whole.length > 6 ? whole.replace(/\B(?=(\d{3})+$)/g, ' ') : whole;
+  return decimals ? `${set}.${decimals}` : set;
+}
+
+/** The papers' own line-by-line tables of one set, newest first: each line with its share of the
+ * total's square (the lines add in quadrature), largest first. */
+export function budgetTables(data, slug, bundles) {
+  const papers = Object.assign({}, ...bundles.map((b) => b.papers));
+  return (data.budgets || []).filter((b) => b.set === slug).map((b) => {
+    const sum = b.lines.reduce((all, line) => all + line.value ** 2, 0);
+    return {
+      ...b, paper: papers[b.record], quadrature: Math.sqrt(sum),
+      lines: b.lines.map((line) => ({ ...line, share: line.value ** 2 / sum })).sort((x, y) => y.value - x.value),
+    };
+  });
+}
 
 /** A published number as the paper prints it, each part named.  Its own digits are kept only
  * where they are in the set's unit: a value printed in GeV is written in MeV like its parts. */
 export function publishedText(row) {
   const printed = row.point.as_written;
   const value = printed && Number(String(printed).replace(/[\s,]/g, '')) === row.value
-    ? printed : String(tidy(Number(row.value.toPrecision(9))));
-  const parts = PARTS.filter((t) => row.parts[t]).map((t) => `${barText(row.parts[t])} (${{ stat: 'stat.', syst: 'syst.', theory: 'theory', other: 'other' }[t]})`);
+    ? printed : grouped(row.value);
+  const parts = PARTS.filter((t) => row.parts[t]).map((t) => `${barText(row.parts[t])} (${{ stat: 'stat.', syst: 'syst.', theory: 'theory', other: row.otherName || 'other' }[t]})`);
   const unit = UNIT_TEXT[row.unit];
   if (!parts.length) return [value, row.total ? barText(row.total) : '', unit].filter(Boolean).join(' ');
   const text = [value, ...parts, unit].filter(Boolean).join(' ');

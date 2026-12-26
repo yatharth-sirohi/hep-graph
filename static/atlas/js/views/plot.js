@@ -137,7 +137,7 @@ export async function mount(ctx) {
     ]));
   }
   // What each plus-or-minus is made of, on a page of its own (views/error-budget.js).
-  const budget = { 'higgs-mass/main': 'higgs-mass', 'w-mass/main': 'w-mass', 'w-mass/first': 'w-mass', 'neutrino-mixing/theta13': 'theta13' }[`${slug}/${panel.id}`];
+  const budget = { 'higgs-mass/main': 'higgs-mass', 'w-mass/main': 'w-mass', 'w-mass/first': 'w-mass', 'neutrino-mixing/theta13': 'theta13', 'muon-g-2/value': 'muon-g-2', 'muon-g-2/precision': 'muon-g-2' }[`${slug}/${panel.id}`];
   if (budget) {
     root.append(h('p', { class: 'pp-own' }, [
       appLink(ctx, { type: 'view', slug: `error-budget/${budget}` }, 'Error bars apart: statistical and systematic parts, and what more data would do.'),

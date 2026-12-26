@@ -43,15 +43,18 @@ for (const [slug, set] of Object.entries(data.sets)) {
   const rows = m.buildRows(set, bundles[slug], data);
   const byId = (id) => rows.find((r) => r.id === id);
   const chosen = byId(set.default);
-  const cited = m.citable('T', 'v', rows);
+  const tables = m.budgetTables(data, slug, bundles[slug]);
+  const cited = m.citable('T', 'v', rows, tables);
   out.sets[slug] = {
+    tables: tables.map((b) => ({ id: b.id, total: b.total, quadrature: b.quadrature, paper: b.paper?.paper?.arxiv,
+      lines: b.lines.map((l) => [l.name, l.value, l.share]) })),
     rows: rows.map((r) => ({
       id: r.id, value: r.value, parts: r.parts, total: r.total, totalFrom: r.totalFrom, splitFrom: r.splitFrom,
       text: m.publishedText(r), label: `${r.name} ${r.which}`, short: `${r.short} ${r.which}`, published: m.project(r, 1, 1), four: m.project(r, 4, 1), none: m.project(r, 4, 0),
       cross: m.crossover(r, 1), share: m.canProject(r) ? m.statShare(r.parts) : null,
       larger: m.canProject(r) ? m.larger(r.parts) : null,
     })),
-    csv: buildCsv({ preamble: ['x'], header: m.CSV_HEADER, rows: m.csvRows(rows, chosen, 4, 0.5) }),
+    csv: buildCsv({ preamble: ['x'], header: m.CSV_HEADER, rows: m.csvRows(rows, chosen, 4, 0.5, tables) }),
     bibtex: plot.bibtexText(cited),
     citation: plot.citationText(cited, { link: 'https://example.org', accessed: '2026-12-22' }),
     curve: m.curve(chosen, 1),
@@ -173,12 +176,12 @@ def test_the_csv_holds_the_inputs_the_outputs_and_every_published_value(out) -> 
     assert "0.11 (stat)" in cms["split_quote"] and cms["split_from"] == "budget"
     assert cms["total_from"] == "printed" and cms["total_plus"] == "0.14"
     assert found["bibtex"].count("@") == len({r["id"].split("#")[0] for r in found["rows"]})
+    assert "budget line" not in found["csv"]
     assert "arXiv:2308.04775" in found["citation"]
 
 
 def test_what_a_paper_says_in_words_is_kept_with_its_quote(out, atlas) -> None:
-    found = out["sets"]["theta13"]
-    table = {r["id"]: r for r in csv.DictReader(io.StringIO("\n".join(
+    table = {r["id"]: r for found in out["sets"].values() for r in csv.DictReader(io.StringIO("\n".join(
         line for line in found["csv"].lstrip("\ufeff").splitlines() if not line.startswith("#")))) if r["row"] == "published"}
     for remark in FILE["remarks"]:
         row = table[remark["point"]]
@@ -190,6 +193,72 @@ def test_what_a_paper_says_in_words_is_kept_with_its_quote(out, atlas) -> None:
     own = copy.deepcopy(FILE)
     own["remarks"].append({**copy.deepcopy(FILE["remarks"][0]), "point": "atlas-2023-higgs-mass#mh"})
     assert any("this one has them" in m for _, m in findings(atlas, own))
+
+
+def test_the_muon_splits_are_the_papers_in_units_of_the_value(out) -> None:
+    found = rows(out, "muon-g-2")
+    # Run 1: 434, 157 and 25 ppb of a = 116592040 x 10^-11; the paper prints the total 54.
+    one = found["muon-g-2-2021-g-2#amu"]
+    unit = 116592040e-9
+    assert [one["parts"][t]["plus"] for t in ("stat", "syst", "other")] == pytest.approx([434 * unit, 157 * unit, 25 * unit], abs=1e-4)
+    assert one["published"]["total"]["plus"] == pytest.approx(54, abs=0.2) and one["total"]["plus"] == 54
+    # Runs 1-6: 98 and 78 ppb (from (36)(29) on the ratio) and 4 with 22 ppb of constants make 127 ppb.
+    all_ = found["muon-g-2-2025-g-2#amu"]
+    ppb = {t: all_["parts"][t]["plus"] / 116592070.5e-9 for t in ("stat", "syst", "other")}
+    assert ppb == pytest.approx({"stat": 97.1, "syst": 78.2, "other": math.hypot(4, 22)}, abs=0.1)
+    assert math.hypot(*ppb.values()) == pytest.approx(127, abs=0.5)
+    # Four times the data halves the statistical part only; the constants stay with the systematic off.
+    assert all_["four"]["stat"]["plus"] == pytest.approx(all_["parts"]["stat"]["plus"] / 2)
+    assert all_["none"]["total"]["plus"] == pytest.approx(math.hypot(all_["parts"]["stat"]["plus"] / 2, all_["parts"]["other"]["plus"]))
+    assert all_["text"].startswith("116 592 070.5 ± 11.3 (stat.) ± 9.12 (syst.) ± 2.61 (external constants) ×10⁻¹¹; total ± 14.8")
+    # Brookhaven's 2000 paper has no parts to scale, only words.
+    assert found["e821-2000-g-2#amu"]["parts"] == {}
+
+
+def test_the_papers_tables_add_up_and_each_line_is_read_from_its_row(out, atlas) -> None:
+    tables = {b["id"]: b for b in out["sets"]["muon-g-2"]["tables"]}
+    assert list(tables) == ["fermilab-run456", "fermilab-run23", "fermilab-run1", "theory-2025", "theory-2020"]
+    for slug in ("higgs-mass", "w-mass", "theta13"):
+        assert out["sets"][slug]["tables"] == []
+    for b in tables.values():
+        assert b["paper"] and sum(share for *_, share in b["lines"]) == pytest.approx(1)
+        assert [v for _, v, _ in b["lines"]] == sorted((v for _, v, _ in b["lines"]), reverse=True)
+        assert b["quadrature"] == pytest.approx(b["total"], rel=0.05)
+    assert tables["fermilab-run456"]["lines"][0][:2] == ["Counting the decays (statistical)", 114]
+    # The largest term of the prediction (QED) is its most certain one; the strong force is nearly all of the ±.
+    hvp = tables["theory-2025"]["lines"][0]
+    assert hvp[1] == 61 and hvp[2] > 0.97
+    table = list(csv.DictReader(io.StringIO("\n".join(
+        line for line in out["sets"]["muon-g-2"]["csv"].lstrip("\ufeff").splitlines() if not line.startswith("#")))))
+    lines = [r for r in table if r["row"] == "budget line"]
+    assert len(lines) == sum(len(b["lines"]) + 1 for b in FILE["budgets"])
+    assert all(r["quote"] and r["locator"] and r["unit"] in ("ppb", "10^-11") for r in lines)
+    assert "2006.04822" in out["sets"]["muon-g-2"]["bibtex"]
+
+
+def test_a_broken_table_or_part_is_an_error(atlas) -> None:
+    def broken(change):
+        record = copy.deepcopy(FILE)
+        change(record["budgets"], record["splits"])
+        return findings(atlas, record)
+
+    def line(budgets, ident, n):
+        return next(b for b in budgets if b["id"] == ident)["lines"][n]
+
+    # A number that is in the row but is the correction, not its uncertainty.
+    assert any("its quoted row prints" in m for _, m in broken(lambda b, s: line(b, "fermilab-run456", 2).update(value=347)))
+    # A bracketed uncertainty read in the wrong place: 718.8(2) is 0.2, not 2.
+    assert any("its quoted row prints" in m for _, m in broken(lambda b, s: line(b, "theory-2025", 3).update(value=2)))
+    assert any("in quadrature" in m for _, m in broken(lambda b, s: b[0]["lines"].pop(0)))
+    assert any("size of a term" in m for _, m in broken(lambda b, s: line(b, "theory-2025", 0).update(size=7054)))
+    assert any(r == "model-reference" for r, _ in broken(lambda b, s: b[0].update(record="nobody")))
+    assert any(r == "model-reference" for r, _ in broken(lambda b, s: b[2].update(point="muon-g-2-2025-g-2#amu")))
+
+    def part(splits):
+        return next(x for x in splits if x["point"] == "muon-g-2-2025-g-2#amu")["parts"][0]
+
+    assert any(r == "model-quote" for r, _ in broken(lambda b, s: part(s).update(minus=11.9, plus=11.9)))
+    assert any(r == "model-quote" for r, _ in broken(lambda b, s: part(s).update({"from": [37]})))
 
 
 def context(atlas):

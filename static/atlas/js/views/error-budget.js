@@ -1,4 +1,4 @@
-// error-budget.js — /atlas/view/error-budget/<higgs-mass|w-mass|theta13>: what the
+// error-budget.js — /atlas/view/error-budget/<higgs-mass|w-mass|theta13|muon-g-2>: what the
 // plus-or-minus of a published result is made of.  The numbers are the plot bundles' own
 // values and models/error-budget.json; all the arithmetic is error-budget-model.js.
 // The state is in the address: eb1 the result, eb2 the data factor, eb3 the systematic
@@ -12,7 +12,7 @@ import { quoteView } from '../tex.js';
 import { buildCsv, accessDate, downloadFile, fileName } from '../research/files.js';
 import {
   CSV_HEADER, DATA_RANGE, PARTS, PART_NAMES, UNIT_TEXT, barText, buildRows, canProject, citable, clampData,
-  clampSyst, crossover, csvRows, curve, larger, number, project, publishedText, statShare,
+  clampSyst, crossover, csvRows, curve, larger, budgetTables, grouped, number, project, publishedText, statShare,
 } from './error-budget-model.js';
 
 export const VIEW = 'error-budget';
@@ -33,6 +33,7 @@ const paperLinks = (paper) => [
   paper.paper?.doi ? external(`https://doi.org/${paper.paper.doi}`, `doi:${paper.paper.doi}`) : null,
 ].filter(Boolean).flatMap((link, i) => (i ? [' · ', link] : [link]));
 
+const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 const SHARE = (share) => `${Math.round(share * 100)}%`;
 const factorText = (k) => number(k);
 
@@ -76,7 +77,8 @@ function barsFigure(width, row, at, apart, changed) {
   const mid = width / 2;
   const scale = (width / 2 - 14) / reach;
   const unit = UNIT_TEXT[row.unit];
-  const lines = types.map((t) => `${t === 'total' ? 'Total' : PART_NAMES[t]} ${barText(now[t])} ${unit}`);
+  const named = (t) => (t === 'other' && row.otherName ? capital(row.otherName) : PART_NAMES[t]);
+  const lines = types.map((t) => `${t === 'total' ? 'Total' : named(t)} ${barText(now[t])} ${unit}`);
   const svg = svgBox('eb-bars', width, height, 'The error bar of the chosen result, its parts apart', `${lines.join('; ')}.`);
   svg.append(patterns('ebb'), s('line', { class: 'eb-centre', x1: mid, x2: mid, y1: 4, y2: height - 22 }));
   types.forEach((type, i) => {
@@ -92,7 +94,7 @@ function barsFigure(width, row, at, apart, changed) {
       svg.append(s('rect', { class: 'eb-ghost', x: mid - was.minus * scale, y: y + 18, width: (was.minus + was.plus) * scale, height: 20 }));
     }
   });
-  svg.append(s('text', { x: mid, y: height - 6, 'text-anchor': 'middle', class: 'eb-axis-text', text: `the value ${number(row.value) === '0' ? '' : String(Number(row.value.toPrecision(9)))} ${unit}` }));
+  svg.append(s('text', { x: mid, y: height - 6, 'text-anchor': 'middle', class: 'eb-axis-text', text: `the value ${number(row.value) === '0' ? '' : grouped(row.value)} ${unit}` }));
   return svg;
 }
 
@@ -197,6 +199,37 @@ function historyFigure(width, rows, chosen, apart, choose) {
   return svg;
 }
 
+const KINDS = { stat: 'statistical', syst: 'systematic', external: 'a constant taken from elsewhere' };
+const percent = (share) => (share < 0.001 ? 'under 0.1%' : `${share < 0.095 ? (100 * share).toFixed(1) : Math.round(100 * share)}%`);
+
+/** One paper's own table: each line's ±, and its share of the total's square. */
+function budgetBlock(budget) {
+  const unit = UNIT_TEXT[budget.unit];
+  const rows = budget.lines.map((line) => h('tr', {}, [
+    h('th', { scope: 'row' }, [line.name,
+      h('span', { class: 'eb-sub' }, line.size === undefined ? KINDS[line.group] : `the term itself: ${grouped(line.size).replace(/ /g, '\u00a0')}\u00a0${unit}`)]),
+    h('td', { class: 'eb-pm' }, `± ${grouped(line.value)}`),
+    h('td', { class: 'eb-share' }, [h('span', {}, percent(line.share)),
+      h('span', { class: `eb-fill eb-fill-${line.group}`, style: `width:${(100 * line.share).toFixed(2)}%`, 'aria-hidden': 'true' })]),
+  ]));
+  const printed = h('details', { class: 'eb-quote' }, [
+    h('summary', {}, 'The rows as the paper prints them'),
+    h('ul', { class: 'eb-printed' }, [...budget.lines, { quote: budget.quote, locator: budget.locator }]
+      .map((line) => h('li', {}, [h('code', {}, line.quote), h('span', { class: 'eb-sub' }, line.locator)]))),
+  ]);
+  return h('details', { class: 'eb-budget', id: `eb-budget-${budget.id}` }, [
+    h('summary', {}, [h('strong', {}, budget.title), ` — total ± ${grouped(budget.total)} ${unit}`]),
+    h('table', { class: 'eb-lines' }, [
+      h('caption', {}, `${budget.title}: each line’s ± in ${unit}, and its share of the total ± squared`),
+      h('thead', {}, h('tr', {}, ['Part', `± (${unit})`, 'Share'].map((t) => h('th', { scope: 'col' }, t)))),
+      h('tbody', {}, rows),
+    ]),
+    budget.note ? h('p', { class: 'eb-sub' }, budget.note) : null,
+    printed,
+    budget.paper ? h('p', {}, paperLinks(budget.paper)) : null,
+  ].filter(Boolean));
+}
+
 export async function mount(ctx) {
   const { host, loader } = ctx;
   host.setTitle('What the plus-or-minus is made of');
@@ -279,9 +312,25 @@ export async function mount(ctx) {
     button.addEventListener('click', run);
     return button;
   };
+  const tables = budgetTables(data, slug, bundles);
+  const blocks = new Map(tables.map((b) => [b.id, budgetBlock(b)]));
+  const predictions = tables.filter((b) => b.lines.every((l) => l.group === 'term'));
+  if (predictions.length) blocks.get(predictions[0].id).open = true;
+  const group = (title, lede, list) => (list.length ? [h('h3', {}, title), h('p', {}, lede), ...list.map((b) => blocks.get(b.id))] : []);
+  const budgetSection = tables.length ? h('section', { class: 'eb-block', id: 'eb-budgets' }, [
+    ...group('Line by line: the experiment’s own tables',
+      'Each paper lists what its ± is made of. The lines add as squares, so the biggest few make up almost all of it.',
+      tables.filter((b) => !predictions.includes(b))),
+    ...group('The prediction has a ± too',
+      'The predicted value is a sum of four terms. The largest term is not the least certain one.', predictions),
+  ]) : null;
+  const openBudget = () => {
+    const own = tables.find((b) => b.record === byKey.get(key).id.split('#')[0]);
+    if (own) blocks.get(own.id).open = true;
+  };
   const link = () => window.location.origin + routePath({ type: 'view', slug: `${VIEW}/${slug}` }) + window.location.search;
   const version = bundles[0].version;
-  const cited = () => citable(`What the plus-or-minus is made of: ${set.title}`, version, rows);
+  const cited = () => citable(`What the plus-or-minus is made of: ${set.title}`, version, rows, tables);
   const csv = () => buildCsv({
     preamble: [
       `HEP Atlas: what the plus-or-minus is made of, ${set.title}`,
@@ -293,7 +342,7 @@ export async function mount(ctx) {
       'Totals marked quadrature were added by HEP Atlas; the parts and the printed totals are the papers’ own.',
     ],
     header: CSV_HEADER,
-    rows: csvRows(rows, byKey.get(key), Number(k.toPrecision(3)), sys),
+    rows: csvRows(rows, byKey.get(key), Number(k.toPrecision(3)), sys, tables),
   });
   const actions = h('div', { class: 'eb-actions' }, [
     action('eb-csv', 'Download the numbers (CSV)', () => downloadFile(fileName(['error-budget', slug], 'csv'), csv(), 'text/csv')),
@@ -312,16 +361,17 @@ export async function mount(ctx) {
     action('eb-bib', 'Download BibTeX', () => downloadFile(fileName(['error-budget', slug], 'bib'), bibtexText(cited()), 'application/x-bibtex')),
   ]);
 
-  const cell = (bar) => (bar ? barText(bar) : '');
+  const cell = (bar) => (bar ? barText(bar).replace('± ', '±\u00a0') : '');
+  const otherNames = new Set(rows.filter((r) => r.parts.other).map((r) => r.otherName));
   const table = dataTable({
     className: 'eb-table',
-    caption: `${set.title}: what each published uncertainty is made of${set.unit ? `, in ${set.unit}` : ''}`,
+    caption: `${set.title}: what each published uncertainty is made of${set.unit ? `, in ${UNIT_TEXT[set.unit]}` : ''}`,
     columns: [
       { label: 'Result', header: true, cell: (r) => [h('span', {}, r.name), r.which ? h('span', { class: 'eb-sub' }, r.which) : null, h('span', { class: 'eb-sub' }, [r.date, r.superseded ? ' · replaced later' : ''].join(''))] },
       { label: 'Statistical', cell: (r) => cell(r.parts.stat) || '—' },
       { label: 'Systematic', cell: (r) => cell(r.parts.syst) || '—' },
       ...(rows.some((r) => r.parts.theory) ? [{ label: 'Theory or modelling', cell: (r) => cell(r.parts.theory) || '—' }] : []),
-      ...(rows.some((r) => r.parts.other) ? [{ label: 'Other', cell: (r) => cell(r.parts.other) || '—' }] : []),
+      ...(rows.some((r) => r.parts.other) ? [{ label: otherNames.size === 1 && !otherNames.has('') ? capital([...otherNames][0]) : 'Other', cell: (r) => cell(r.parts.other) || '—' }] : []),
       { label: 'Total', cell: (r) => (r.total ? [cell(r.total), r.totalFrom === 'quadrature' ? h('span', { class: 'eb-sub' }, 'added in quadrature') : null] : 'none given') },
       { label: 'Larger part', cell: (r) => (canProject(r) ? { stat: 'statistical', rest: 'the rest', equal: 'equal' }[larger(r.parts)] : r.remark ? `in words only: ${r.remark.name}` : 'no statistical and systematic split in the paper read') },
       { label: 'Paper', cell: (r) => paperLinks(r.paper) },
@@ -333,8 +383,10 @@ export async function mount(ctx) {
   const root = h('div', { class: 'eb' }, [
     h('p', { class: 'eb-lede' }, 'A published ± has parts. The statistical part shrinks as more data are taken; the systematic part comes from the detector and the method, and does not by itself. Add data and see which result would gain.'),
     h('nav', { class: 'eb-sets', 'aria-label': 'Quantity' }, h('ul', {}, Object.entries(data.sets).sort((a, b) => a[1].order - b[1].order).map(([other, o]) => h('li', {}, setLink(other, o.short, other === slug ? { 'aria-current': 'page' } : {}))))),
+    set.note ? h('p', { class: 'eb-sub', id: 'eb-units' }, set.note) : null,
     controls, badge, chosenBox,
     curveSection,
+    budgetSection,
     h('section', { class: 'eb-block' }, [h('h3', {}, 'Year by year: which part was larger?'), historyBox, legend,
       h('p', { class: 'eb-sub' }, 'Click a mark to choose that result (or use the list above). Marks that would cover each other are moved sideways, so a mark can stand off its date; the table has the dates.')]),
     actions, copyBox,
@@ -365,7 +417,7 @@ export async function mount(ctx) {
     if (!apart) view.view = 'total';
     state.patchQuietly({ errorBudget: Object.keys(view).length ? view : null });
   };
-  const choose = (next) => { key = next; draw(); save(); host.announce(`${byKey.get(key).name}: ${publishedText(byKey.get(key))}`); };
+  const choose = (next) => { key = next; draw(); openBudget(); save(); host.announce(`${byKey.get(key).name}: ${publishedText(byKey.get(key))}`); };
 
   function chosenWords(row, at) {
     const unit = UNIT_TEXT[row.unit];
@@ -437,7 +489,10 @@ export async function mount(ctx) {
     curveBox.replaceChildren(...(at ? [curveFigure(width, row, k, sys)] : []));
     historyBox.replaceChildren(historyFigure(width, rows, row, apart, choose));
     const used = new Set(rows.flatMap((r) => Object.keys(r.parts)));
-    legend.replaceChildren(...(apart ? PARTS.filter((t) => used.has(t)).map((t) => swatch(t, PART_NAMES[t])) : []),
+    // Where the set's "other" parts all have the paper's own name, the key says it.
+    const others = new Set(rows.filter((r) => r.parts.other).map((r) => r.otherName));
+    const keyName = (t) => (t === 'other' && others.size === 1 && !others.has('') ? capital([...others][0]) : PART_NAMES[t]);
+    legend.replaceChildren(...(apart ? PARTS.filter((t) => used.has(t)).map((t) => swatch(t, keyName(t))) : []),
       swatch('total', apart ? 'Only a total: no parts printed' : 'Total'));
     for (const tr of table.querySelectorAll('tr[data-id]')) tr.classList.toggle('is-chosen', tr.dataset.id === key);
   }
@@ -448,6 +503,7 @@ export async function mount(ctx) {
   apartInput.addEventListener('change', () => { apart = apartInput.checked; draw(); save(); });
   reset.addEventListener('click', () => { key = defaultKey; k = 1; sys = 1; apart = true; draw(); save(); host.announce('The published case.'); });
   draw();
+  openBudget();
 
   let drawn = widthOf();
   const observer = new ResizeObserver(() => { if (widthOf() !== drawn) { drawn = widthOf(); draw(); } });
