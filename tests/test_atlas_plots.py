@@ -92,7 +92,8 @@ def test_shipped_plots_validate(atlas):
         "strong-coupling",
         "missing-solar-neutrinos",
         "proton-radius",
-        "lepton-universality"])
+        "lepton-universality",
+        "weak-mixing-angle"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -118,6 +119,24 @@ def test_the_headline_and_supersession_rules_in_the_shipped_data(atlas):
         assert [p for p in atlas.measurements[slug]["points"] if p.get("x") == 1 and p["y"] in (0.055, 0.4, 4e-3)]
 
 
+def test_the_two_most_precise_weak_angles_disagree(atlas):
+    """The weak mixing angle plot's lede: the b-quark asymmetry at LEP and SLD's left-right
+    asymmetry are the two most precise results of single methods, about three standard
+    deviations apart, on either side of the prediction its caption names."""
+    rows = [p for r in atlas.measurements.values() if r["plot"] == "weak-mixing-angle"
+            and r["role"] == "data" for p in r["points"] if p["series"] != "combination"]
+    def size(p):   # the parts a paper prints are added in quadrature
+        return sum(u["plus"] ** 2 for u in p["uncertainties"]) ** 0.5
+
+    best = sorted(rows, key=size)[:2]
+    low, high = sorted(best, key=lambda p: p["value"])
+    assert (low["series"], high["series"], high.get("tag")) == ("sld", "lep", "b quarks")
+    errors = [size(p) for p in best]
+    assert (high["value"] - low["value"]) / (errors[0] ** 2 + errors[1] ** 2) ** 0.5 > 3
+    predicted = atlas.measurements["gfitter-2018-weak-angle"]["points"][0]["value"]
+    assert low["value"] < predicted < high["value"]
+
+
 # The lower end of each target of the specification (plots.md section 3), in drawn points.
 # Sterile electron is below its 14: the STEREO, DANSS and other curves exist only as figures
 # or on a data site that refuses automated reading, and nothing is read off a picture.
@@ -133,6 +152,7 @@ MINIMUM = {
     "top-mass": {"main": 35, "early": 9},
     "muon-to-e-gamma": {"main": 15, "others": 14},
     "lepton-universality": {"rk": 10, "rkstar": 6},
+    "weak-mixing-angle": {"main": 18},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
     "neutron-lifetime": {"main": 18},

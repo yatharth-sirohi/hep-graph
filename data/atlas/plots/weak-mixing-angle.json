@@ -1,0 +1,38 @@
+{
+  "aliases": ["weak mixing angle", "weinberg angle", "sin2 theta w", "effective leptonic weak mixing angle", "electroweak mixing angle"],
+  "default_panel": "main",
+  "description": "The two most precise measurements of the weak mixing angle disagree. Measurements made at the Z, each one cited.",
+  "order": 9,
+  "panels": [
+    {
+      "id": "main",
+      "lede": "The weak mixing angle sets how electromagnetism and the weak force blend. The two most precise measurements of it disagree.",
+      "left_out": [
+        "Experiments at low energy, such as scattering of electrons or neutrinos, measure the angle at another energy or in another definition, so they cannot share this axis.",
+        "Some preliminary and earlier results are not drawn, so this is not every measurement ever made.",
+        "Combinations reuse the measurements they combine, so the marks are not independent."
+      ],
+      "read": "The band is the Standard Model prediction. The SLD result from Stanford, made with a polarised electron beam, lies below it; the bottom quark asymmetry from CERN lies above. They differ by about three times their combined uncertainty. The newest results, from proton collisions at CERN, lie between them.",
+      "series": [
+        {"id": "lep", "label": "LEP experiments", "style": 0},
+        {"id": "sld", "label": "SLD (Stanford)", "style": 1},
+        {"id": "tevatron", "label": "CDF and D0 (Tevatron)", "style": 2},
+        {"id": "atlas", "label": "ATLAS", "style": 3},
+        {"id": "cms", "label": "CMS", "style": 4},
+        {"id": "lhcb", "label": "LHCb", "style": 5},
+        {"id": "combination", "label": "Combinations", "style": 6},
+        {"id": "prediction", "label": "Prediction", "style": null}
+      ],
+      "short": "Angle",
+      "title": "Weak mixing angle",
+      "x": {"kind": "year", "label": "Year the result was first public"},
+      "y": {"domain": null, "kind": "linear", "label": "Weak mixing angle, sin²θ (effective, leptons)", "compact": "sin²θ (effective)", "offset": 0, "unit": ""}
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "weak-mixing-angle",
+  "status": "published",
+  "title": "The weak mixing angle",
+  "topics": [],
+  "type": "plot"
+}

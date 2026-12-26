@@ -1,0 +1,50 @@
+{
+  "date": "2017-10-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1710.03951, submission history",
+  "date_quote": "Submitted on 11 Oct 2017",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0, muon and electron pairs (2017)",
+  "paper": {
+    "arxiv": "1710.03951",
+    "doi": "10.1103/PhysRevLett.120.241802",
+    "journal": null,
+    "title": "Measurement of the Effective Weak Mixing Angle in $p\\bar{p}\\rightarrow Z/\\gamma^* \\rightarrow \\ell^+\\ell^-$ Events"
+  },
+  "plot": "weak-mixing-angle",
+  "points": [
+    {
+      "as_written": "0.23095",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "angle",
+      "kind": "value",
+      "locator": "arXiv:1710.03951, abstract",
+      "panel": "main",
+      "quote": "resulting in $\\sin^2θ_\\text{eff}^{\\ell} [\\text{comb.}]=0.23095 \\pm 0.00040$",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "0.00040",
+          "minus": 0.0004,
+          "plus": 0.0004,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.23095,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 2017",
+  "slug": "d0-2017-weak-angle",
+  "sources": [
+    "src:plots-d0-2017-weak-angle"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

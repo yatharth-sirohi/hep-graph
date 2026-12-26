@@ -1,0 +1,177 @@
+{
+  "date": "2005-09-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0509008, submission history",
+  "date_quote": "Submitted on 7 Sep 2005 (v1)",
+  "experiment_id": null,
+  "experiment_name": "LEP and SLD",
+  "experiment_page_ids": [
+    "experiment:aleph",
+    "experiment:delphi",
+    "experiment:l3",
+    "experiment:opal",
+    "experiment:sld"
+  ],
+  "label": "LEP and SLD, final Z-pole report (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0509008",
+    "doi": "10.1016/j.physrep.2005.12.006",
+    "journal": null,
+    "title": "Precision Electroweak Measurements on the Z Resonance"
+  },
+  "plot": "weak-mixing-angle",
+  "points": [
+    {
+      "as_written": "0.23220",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "afb-c",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0509008, Figure 7.6",
+      "note": "The figure lists the five quantities and then their values in the same order.",
+      "panel": "main",
+      "quote": "0.23220 ± 0.00081 0.2324 ± 0.0012",
+      "series": "lep",
+      "tag": "c quarks",
+      "uncertainties": [
+        {
+          "as_written": "0.00081",
+          "minus": 0.00081,
+          "plus": 0.00081,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.2322,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.2324",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "qfb",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0509008, Figure 7.6",
+      "note": "The figure lists the five quantities and then their values in the same order.",
+      "panel": "main",
+      "quote": "0.23220 ± 0.00081 0.2324 ± 0.0012",
+      "series": "lep",
+      "tag": "quark charge asymmetry",
+      "uncertainties": [
+        {
+          "as_written": "0.0012",
+          "minus": 0.0012,
+          "plus": 0.0012,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.2324,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.23099",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "afb-l",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0509008, Figure 7.6",
+      "panel": "main",
+      "quote": "Afb 0,l 0.23099 ± 0.00053",
+      "series": "lep",
+      "tag": "lepton asymmetry",
+      "uncertainties": [
+        {
+          "as_written": "0.00053",
+          "minus": 0.00053,
+          "plus": 0.00053,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.23099,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.23159",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "p-tau",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0509008, equation 4.12",
+      "panel": "main",
+      "quote": "This value of Aℓ corresponds to a value of: lept sin2 θeff = 0.23159 ± 0.00041",
+      "series": "lep",
+      "tag": "tau polarisation",
+      "uncertainties": [
+        {
+          "as_written": "0.00041",
+          "minus": 0.00041,
+          "plus": 0.00041,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.23159,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.23221",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "afb-b",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0509008, Figure 7.6",
+      "note": "The figure lists the five quantities and then their values in the same order. The paper says this value and the one from the lepton asymmetry of SLD differ by 3.2 standard deviations (section 7.3.4).",
+      "panel": "main",
+      "priority": 3,
+      "quote": "Al(SLD) 0.23098 ± 0.00026 0,b Afb 0,c Afb had Qfb 0.23221 ± 0.00029",
+      "series": "lep",
+      "tag": "b quarks",
+      "uncertainties": [
+        {
+          "as_written": "0.00029",
+          "minus": 0.00029,
+          "plus": 0.00029,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.23221,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.23153",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "average",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0509008, equation 7.11",
+      "panel": "main",
+      "quote": "The average of all six sin2 θeff determinations is: lept sin2 θeff = 0.23153 ± 0.00016",
+      "series": "combination",
+      "tag": "average of LEP and SLD",
+      "uncertainties": [
+        {
+          "as_written": "0.00016",
+          "minus": 0.00016,
+          "plus": 0.00016,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.23153,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:lep-electroweak-precision-2006",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Z pole 2005",
+  "slug": "lep-2005-weak-angle",
+  "sources": [
+    "src:lep-arxiv-precision-electroweak-2006"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

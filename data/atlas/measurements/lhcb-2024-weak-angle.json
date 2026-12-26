@@ -1,0 +1,64 @@
+{
+  "date": "2024-10-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2410.02502, submission history",
+  "date_quote": "Submitted on 3 Oct 2024 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, proton collisions at 13 TeV (2024)",
+  "paper": {
+    "arxiv": "2410.02502",
+    "doi": "10.1007/JHEP12(2024)026",
+    "journal": null,
+    "title": "Measurement of the effective leptonic weak mixing angle"
+  },
+  "plot": "weak-mixing-angle",
+  "points": [
+    {
+      "as_written": "0.23147",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "angle",
+      "kind": "value",
+      "locator": "arXiv:2410.02502, abstract",
+      "note": "The third uncertainty is from the fit model used to extract the angle.",
+      "panel": "main",
+      "quote": "$\\sin^2θ_{\\rm eff}^\\ell = 0.23147 \\pm 0.00044 \\pm 0.00005 \\pm 0.00023$",
+      "run": "13 TeV",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "0.00044",
+          "minus": 0.00044,
+          "plus": 0.00044,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.00005",
+          "minus": 5e-05,
+          "plus": 5e-05,
+          "type": "syst"
+        },
+        {
+          "as_written": "0.00023",
+          "minus": 0.00023,
+          "plus": 0.00023,
+          "type": "theory"
+        }
+      ],
+      "unit": "",
+      "value": 0.23147,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2024",
+  "slug": "lhcb-2024-weak-angle",
+  "sources": [
+    "src:plots-lhcb-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
