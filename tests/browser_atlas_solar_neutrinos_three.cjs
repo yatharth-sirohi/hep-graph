@@ -133,6 +133,13 @@ const ROUTE = '/atlas/view/solar-neutrinos-three';
     await page.locator('#sn-total-box').fill('99');
     await page.locator('#sn-total-box').blur();
     await waitQuery(page, 'so1=10&so2=45.5&so3=cc.nc');
+    // Enter keeps the focus in the box: it must still show the value the page uses.
+    for (const [typed, used] of [['99', '10'], ['-3', '0'], ['', '5.17']]) {
+      await page.locator('#sn-total-box').fill(typed);
+      await page.keyboard.press('Enter');
+      assert.equal(await value(page, '#sn-total-box'), used);
+      assert.equal(await value(page, '#sn-total'), used);
+    }
   });
 
   await record('the 2011 point carries its two caveats', async (open) => {

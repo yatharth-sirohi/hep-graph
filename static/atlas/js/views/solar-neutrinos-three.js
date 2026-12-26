@@ -94,7 +94,10 @@ export async function mount(ctx) {
     const box = h('input', { type: 'number', id: `${id}-box`, ...LIMITS[key], inputmode: 'decimal', 'aria-label': `${words}, ${unit}, typed` });
     const param = key === 'total' ? 'so1' : 'so2';
     range.addEventListener('input', () => change({ [param]: range.value }));
-    box.addEventListener('change', () => change({ [param]: box.value === '' ? null : box.value }, true));
+    box.addEventListener('change', () => {
+      change({ [param]: box.value === '' ? null : box.value }, true);
+      box.value = String(now[key]); // Enter keeps the focus here: show the value used, not the one typed
+    });
     const el = h('div', { class: 'sn-control' }, [h('label', { class: 'sn-label', for: id }, `${words} (${unit})`), range, box]);
     return { el, range, box };
   };
@@ -209,7 +212,7 @@ export async function mount(ctx) {
 
   const HEADS = ['Reaction', 'Measured, as published', 'One standard deviation used', 'At your point', 'Pull', 'Counted'];
   const tbody = h('tbody', {});
-  const FIT_HEADS = ['Quantity', 'Fit of the counted reactions', 'Paper, all three reactions'];
+  const FIT_HEADS = ['Quantity', 'Fit of the counted reactions', 'In the paper'];
   const fitBody = h('tbody', {});
   const table = (id, caption, heads, body) => h('div', { class: 'sn-scroll', tabindex: '0', role: 'region', 'aria-labelledby': `${id}-caption` },
     h('table', { class: 'sn-table', id }, [
@@ -357,7 +360,7 @@ export async function mount(ctx) {
         h('p', { class: 'sn-faint-note' }, `All fluxes are boron-8 solar neutrinos, in ${UNIT}.`)]),
     ]),
     table('sn-table', 'The three reactions: measured and at your point', HEADS, tbody),
-    table('sn-fit', 'The best point, beside the paper', FIT_HEADS, fitBody),
+    table('sn-fit', 'The best point, beside the paper (which counts all three reactions)', FIT_HEADS, fitBody),
     actions, method, omitted,
   ]);
   host.body.append(root);
