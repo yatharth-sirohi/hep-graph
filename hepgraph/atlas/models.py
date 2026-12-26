@@ -2212,6 +2212,68 @@ def _discovery(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# The missing solar neutrinos, from three reactions (views/solar-neutrinos-three-model.js), A67
+# ---------------------------------------------------------------------------
+
+SOLAR_SLUG = 'solar-neutrinos-three'
+SOLAR_FLUX_UNIT = '10^6 cm^-2 s^-1'
+# fact -> (dimension, unit, the two-sided errors it must carry)
+SOLAR_FACTS = {
+    **{key: ('neutrino_flux', SOLAR_FLUX_UNIT, ('stat', 'syst'))
+       for key in ('cc', 'es', 'nc', 'electron_flux', 'total_2011')},
+    'other_flux': ('neutrino_flux', SOLAR_FLUX_UNIT, ('error',)),
+    'ssm_flux': ('neutrino_flux', SOLAR_FLUX_UNIT, ('error',)),
+    'significance': ('significance', '', ()), 'es_ratio': ('ratio', '', ()), 'es_ratio_2011': ('ratio', '', ()),
+    'survival_2011': ('ratio', '', ('stat', 'syst')),
+}
+SOLAR_FORMULAE = ('reactions', 'sensitivity', 'elastic', 'electron_cross_sections', 'correlations')
+
+
+def _is_solar(record: dict) -> bool:
+    return record.get('type') == 'solar_facts'
+
+
+def _solar(record: dict) -> _Reader:
+    """The findings about `solar-neutrinos-three.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts, formulae = record.get('facts'), record.get('formulae')
+    if record.get('schema') != SCHEMA or record.get('slug') != SOLAR_SLUG or record.get('flux_unit') != SOLAR_FLUX_UNIT \
+            or not isinstance(facts, dict) or set(facts) != set(SOLAR_FACTS) \
+            or not isinstance(formulae, dict) or set(formulae) != set(SOLAR_FORMULAE):
+        reader.error('model-type', (), f'the solar file needs `schema`, `slug` "{SOLAR_SLUG}", `flux_unit` '
+                     f'"{SOLAR_FLUX_UNIT}", `formulae` {", ".join(SOLAR_FORMULAE)} and `facts` '
+                     + ', '.join(SOLAR_FACTS))
+        return reader
+    for key, (dimension, unit, errors) in SOLAR_FACTS.items():
+        tokens, node = ('facts', key), facts[key]
+        if not reader.cited(node, tokens):
+            continue
+        if node.get('dimension') != dimension or node.get('unit') != unit:
+            reader.error('model-dimension', tokens, f'`dimension` must be {dimension!r} and `unit` {unit!r}')
+        if not _text(node.get('display')):
+            reader.error('model-dimension', tokens, 'needs `display`, the value as it is to be shown')
+        numbers = [node.get('value')]
+        for field in errors:
+            pair = node.get(field)
+            if not (isinstance(pair, list) and len(pair) == 2):
+                reader.error('model-type', (*tokens, field), f'`{field}` is [upper, lower]')
+                continue
+            numbers += pair
+        if not all(_number(v) and v > 0 for v in numbers):
+            reader.error('model-dimension', tokens, 'the value and its errors are positive numbers')
+            continue
+        # Every number stands in the quote as a whole number of its own (5.0 is not found in 5.05).
+        printed = {float(t) for t in re.findall(r'\d+(?:\.\d+)?', _text(node.get('quote')))}
+        missing = [v for v in numbers if float(v) not in printed]
+        if missing:
+            reader.error('model-quote', tokens, f'not printed in the quote: {", ".join(map(str, missing))}')
+    for key in SOLAR_FORMULAE:
+        reader.cited(formulae[key], ('formulae', key))
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2236,6 +2298,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _ride_facts(record)
     if _is_discovery(record):
         return _discovery(record)
+    if _is_solar(record):                                            # A67
+        return _solar(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2289,7 +2353,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_solar(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]
