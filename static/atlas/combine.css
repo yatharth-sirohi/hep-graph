@@ -66,3 +66,4 @@
   .cw-table td::before { content: attr(data-label) ": "; color: var(--muted); }
   .cw-matrix th, .cw-matrix td { padding: 4px; }
 }
+:root[data-theme='projector'] .cw-figure { max-width: none; } /* the drawing's words, read from the back row */

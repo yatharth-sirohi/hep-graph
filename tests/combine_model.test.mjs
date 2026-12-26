@@ -163,9 +163,13 @@ test('the download rows: inputs, outputs, the covariance, every published value 
   assert.equal(of('weight').length, 5);
   assert.equal(of('covariance used').length, 15);
   near(of('output')[0].value, A.evaluate(facts).mean, 0, 'mean');
-  // 5 values, 4 PDF errors, 6 + CDF-D0 + LEP correlations, the paper's value, chi2, p and 5 weights
+  // 5 values, 4 PDF errors, 6 + CDF-D0 + LEP correlations, the paper's value, PDF part, chi2, p and 5 weights
   // ... and the paper's value, chi2 and p under each of the six other sets
-  assert.equal(of('published value').length, 5 + 4 + 8 + 8 + 6 * 3);
+  assert.equal(of('published value').length, 5 + 4 + 8 + 9 + 6 * 3);
+  assert.equal(rows.find((row) => row.name.startsWith("The paper's PDF part")).value, 7.7);
+  const ownRows = A.downloadRows(facts, { rho: 0.3, scale: true }, sources).filter((row) => /^output (under|leaving)/.test(row.section));
+  assert.equal(ownRows.length, 12);
+  assert.ok(ownRows.every((row) => /your assumption/.test(row.note) && /error scaled/.test(row.note)));
   assert.equal(of('output under each PDF set').length, 7);
   assert.equal(of('output leaving one out').length, 5);
   near(of('output leaving one out')[0].value, A.leaveOneOut(facts)[0].result.mean, 0, 'without CDF');

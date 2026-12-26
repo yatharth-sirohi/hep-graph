@@ -149,10 +149,17 @@ export async function mount(ctx) {
   const inputs = table('cw-inputs', 'The five results as the study uses them, under the chosen set', ['Experiment', `Value (${unit})`, `Total error (${unit})`, `PDF part (${unit})`, 'Weight', 'Pull (σ)']);
   const sets = table('cw-sets', 'The same choice under each PDF set', ['PDF set', `Mass here (${unit})`, `Error (${unit})`, 'χ² / ndof', 'Probability', 'The paper’s row']);
   const without = table('cw-without', 'Each ticked experiment left out in turn', ['Left out', `Mass (${unit})`, `Error (${unit})`, 'χ² / ndof', 'Probability']);
+  const setNotes = h('div', { id: 'cw-set-notes' });
+  /** The tables follow the visitor's assumption and scaling, so their captions say so. */
+  const caption = (t, words) => {
+    const extra = [now.assumption ? 'your assumed correlation' : '', now.inputs.scale ? 'errors enlarged where χ² exceeds the degrees of freedom' : ''].filter(Boolean);
+    t.el.caption.textContent = `${words}${extra.length ? ` (${extra.join('; ')})` : ''}`;
+  };
   const matrixHost = h('div', { class: 'cw-scroll', tabindex: '0', role: 'region', 'aria-label': 'Correlation of the PDF errors' });
 
   // ------------------------------------------------------------------ drawing the numbers
   const meanText = (r) => `${one(r.mean)} ± ${one(r.quoted)} ${unit}`;
+  const enlarged = (r) => (r.inputs.scale && r.factor > 1 ? `, error enlarged ${r.factor.toFixed(2)} times` : '');
   const chiText = (r) => (r.ndof ? `${one(r.chi2)} / ${r.ndof}` : 'none');
   const has = (r, group) => r.ids.some((id) => facts.experiments.find((e) => e.id === id).group === group);
 
@@ -162,10 +169,10 @@ export async function mount(ctx) {
     return h('div', { class: 'cw-published', id: 'cw-published' }, [
       h('p', {}, ['The paper’s own combination (', `${label}, ${where}`, '): ',
         h('strong', { class: 'cw-num' }, `${one(row.value)} ± ${one(row.error)} ${unit}`),
-        `, χ² ${row.chi2}, probability ${row.p} %. `, src?.url ? external(src.url, 'arXiv:2308.09417') : null]),
+        `, of which ${one(row.pdf)} ${unit} is the proton-structure part; χ² ${row.chi2}, probability ${row.p} %. `, src?.url ? external(src.url, 'arXiv:2308.09417') : null]),
       h('p', { id: 'cw-gap' }, `This page minus the paper: ${signed(r.gap.value)} ${unit} in the mass, ${signed(r.gap.error)} ${unit} in the error before any scaling.`),
       has(r, 'atlas') && has(r, 'tevatron') && r.gap.error < -0.2 ? h('p', { class: 'cw-note', id: 'cw-why' },
-        'The smaller error here is in the proton-structure part, where ATLAS meets CDF and D0: this page gives ATLAS one averaged correlation with them, while the paper combines its separate fits and channels, and it does not print enough to close the gap.') : null,
+        'The smaller error here is in the proton-structure part, where ATLAS meets the Tevatron experiments: this page gives ATLAS one averaged correlation with them, while the paper combines its separate fits and channels, and it does not print enough to close the gap.') : null,
       row.note ? h('p', { class: 'cw-warn', id: 'cw-rownote' }, `About the printed row: ${row.note}`) : null,
       abstractApplies(facts, r) ? h('p', { id: 'cw-abstract' }, `The paper’s abstract gives ${facts.abstract_without_cdf.p} % without CDF; its Table 17 prints ${row.p} %.`) : null,
       h('details', {}, [h('summary', {}, 'The paper’s line'), quoteView(row.quote), h('p', { class: 'cw-note' }, row.locator)]),
@@ -175,7 +182,7 @@ export async function mount(ctx) {
   function resultBlock(r) {
     const stat = (name, value, id) => h('div', {}, [h('dt', {}, name), h('dd', { id, class: 'cw-num' }, value)]);
     const out = [
-      h('p', { class: 'cw-what' }, `${BADGE}: ${r.ids.length} result${r.ids.length > 1 ? 's' : ''}, PDF set ${r.inputs.pdfSet}`),
+      h('p', { class: 'cw-what' }, `${BADGE}: ${r.ids.length} result${r.ids.length > 1 ? 's' : ''}, PDF set ${r.inputs.pdfSet}${enlarged(r)}`),
       r.assumption ? h('p', { class: 'cw-assumption', id: 'cw-assumption' }, [h('strong', {}, 'ASSUMPTION'), ` Correlation ${two(r.inputs.rho)}: your assumption, not the published one.`]) : null,
       h('p', { class: 'cw-mean', id: 'cw-mean' }, `mW = ${meanText(r)}`),
       h('p', { class: 'cw-verdict', id: 'cw-verdict' }, verdict(r)),
@@ -292,7 +299,12 @@ export async function mount(ctx) {
       one(e.value), one(e.error), e.id === 'lep' ? 'none shared' : one(e.pdf), e.included ? percent(e.weight) : 'not ticked',
       e.pull === null ? '—' : `${e.pull >= 0 ? '+' : '−'}${Math.abs(e.pull).toFixed(2)}`,
     ], { class: e.included ? '' : 'is-off' }]));
-    sets.fill(acrossSets(facts, raw).map((r) => [r.inputs.pdfSet, [
+    caption(sets, 'The same choice under each PDF set');
+    caption(without, 'Each ticked experiment left out in turn');
+    const each = acrossSets(facts, raw);
+    setNotes.replaceChildren(...each.filter((r) => r.published?.row.note)
+      .map((r) => h('p', { class: 'cw-note' }, `Note on the paper’s ${r.inputs.pdfSet} row: ${r.published.row.note}`)));
+    sets.fill(each.map((r) => [r.inputs.pdfSet, [
       r.inputs.pdfSet, one(r.mean), one(r.quoted), chiText(r), probability(r.p),
       r.published ? `${one(r.published.row.value)} ± ${one(r.published.row.error)}, χ² ${r.published.row.chi2}, ${r.published.row.p} %${r.published.row.note ? ' (see note)' : ''}` : 'none printed',
     ], r.inputs.pdfSet === i.pdfSet ? { class: 'is-on', 'aria-current': 'true' } : {}]));
@@ -374,9 +386,9 @@ export async function mount(ctx) {
 
   const root = h('div', { class: 'cw-page' }, [
     h('p', { class: 'cw-intro' }, ['Experiments that measure the W mass lean on the same knowledge of what is inside a proton, so their errors move together. Change which results go in and how strongly they are linked. It opens on the published case. ',
-      appLink('agree/w-mass', 'The same results averaged as if independent'), '.']),
+      appLink('agree/w-mass', 'The experiments’ own published values, averaged as if independent'), '.']),
     result, controls, figure, paper,
-    inputs.wrap, sets.wrap, without.wrap, matrixHost,
+    inputs.wrap, sets.wrap, setNotes, without.wrap, matrixHost,
     actions, method, simplified, omitted,
   ]);
   host.body.append(root);
@@ -393,7 +405,7 @@ export async function mount(ctx) {
   host.setExporter(() => ({
     figures: [svg],
     notes: [
-      `${BADGE}: ${meanText(now)}, PDF set ${now.inputs.pdfSet}.${now.assumption ? ` ASSUMPTION: correlation ${two(now.inputs.rho)}, not the published one.` : ''}`,
+      `${BADGE}: ${meanText(now)}, PDF set ${now.inputs.pdfSet}${enlarged(now)}.${now.assumption ? ` ASSUMPTION: correlation ${two(now.inputs.rho)}, not the published one.` : ''}`,
       `Inputs from arXiv:2308.09417. ${where()}`,
     ],
   }));

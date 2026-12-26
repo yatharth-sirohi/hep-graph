@@ -1,4 +1,4 @@
-/* Bend a track (views/bend.js).
+/* Combine the W mass with shared uncertainties (views/combine.js).
      HEP_URL=http://127.0.0.1:8790 node tests/browser_atlas_combine.cjs
    Uses the generated data tree. Every check waits on state, never on a number of milliseconds.
    HEP_ONLY="words" runs only the checks whose name holds them. */
@@ -67,6 +67,9 @@ const ROUTE = '/atlas/view/combine/w-mass';
     assert.equal(await text(page, '#cw-chi2'), '14.6 / 4');
     assert.match(await text(page, '#cw-published'), /80394\.6 ± 11\.5 MeV.*χ² 15.*0\.5 %/s);
     assert.match(await text(page, '#cw-gap'), /\+0\.1 MeV in the mass, −0\.6 MeV/);
+    // Every "(see note)" in the table has its note on the page.
+    assert.equal(await page.locator('#cw-sets td', { hasText: 'see note' }).count(), 2);
+    assert.match(await text(page, '#cw-set-notes'), /ABMP16 row.*NNPDF3\.1 row/s);
     assert.match(await text(page, '#cw-badge'), /not the published fit/);
     assert.match(await text(page, '.cw-simplified'), /one number here.*W\+ and W−.*common model/s);
     assert.equal(await page.locator('#cw-assumption').count(), 0);
@@ -97,6 +100,8 @@ const ROUTE = '/atlas/view/combine/w-mass';
     await press(page, '#cw-scale', 'Space');
     await waitQuery(page, 'cw3=1&cw4=1');
     assert.match(await text(page, '#cw-scaled'), /unlikely to be right/);
+    assert.match(await text(page, '.cw-what'), /error enlarged \d\.\d\d times/);
+    assert.match(await text(page, '#cw-sets-caption'), /your assumed correlation; errors enlarged/);
     await press(page, '#cw-reset', 'Enter');
     await waitQuery(page, '');
     assert.equal(await text(page, '#cw-mean'), 'mW = 80394.7 ± 10.9 MeV');
