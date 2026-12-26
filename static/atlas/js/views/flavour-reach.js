@@ -131,7 +131,12 @@ export async function mount(ctx) {
   const show = h('select', { id: 'fl-show' }, [['none', 'nothing else'], ['limits', 'today’s limits'], ['aims', 'design aims']]
     .map(([value, words]) => h('option', { value }, words)));
   kappaRange.addEventListener('input', () => change({ kappa: Number((10 ** (X_LO + Number(kappaRange.value) / KAPPA_STEPS)).toPrecision(3)) }));
-  kappaBox.addEventListener('change', () => change({ kappa: kappaBox.value === '' ? undefined : Number(kappaBox.value) }, true));
+  // A typed value is kept to three figures, as the slider's is (so the address can hold it), and the
+  // box then says what is used: out of range is the nearest end, empty is the published case.
+  kappaBox.addEventListener('change', () => {
+    change({ kappa: kappaBox.value === '' ? undefined : Number(Number(kappaBox.value).toPrecision(3)) }, true);
+    kappaBox.value = String(now.kappa);
+  });
   nucleus.addEventListener('change', () => change({ nucleus: nucleus.value }, true));
   show.addEventListener('change', () => change({ show: show.value }, true));
 

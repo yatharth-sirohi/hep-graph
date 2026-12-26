@@ -107,6 +107,19 @@ const ROUTE = '/atlas/view/flavour-reach';
     assert.equal(await value(page, '#fl-kappa-box'), '0.01');
   });
 
+  await record('a typed kappa is kept in range and survives a reload', async (open) => {
+    const page = await open();
+    for (const [typed, used] of [['5000', '1000'], ['0.0012345678', '0.00123']]) {
+      await page.locator('#fl-kappa-box').fill(typed);
+      await page.locator('#fl-kappa-box').press('Enter');
+      assert.equal(await value(page, '#fl-kappa-box'), used);
+      await waitQuery(page, `fl1=${used}`);
+    }
+    await page.reload();
+    await page.locator('#fl-table tbody tr').first().waitFor();
+    assert.equal(await value(page, '#fl-kappa-box'), '0.00123');
+  });
+
   await record('the address restores the state, and nonsense in it is the published case', async (open) => {
     const page = await open('?fl1=30&fl2=12,14.5,17&fl3=au&fl4=aims');
     const read = () => Promise.all(['#fl-kappa-box', '#fl-eg', '#fl-eee', '#fl-conv', '#fl-nucleus', '#fl-show'].map((id) => value(page, id)));
