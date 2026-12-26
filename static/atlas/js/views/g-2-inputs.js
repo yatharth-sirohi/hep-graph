@@ -48,7 +48,9 @@ function styles() {
 const minus = (text) => String(text).replace(/^-/, '\u2212');
 const one = (x) => minus(Math.round(x * 10) / 10);
 const whole = (x) => minus(Math.round(x));
-const grouped = (x) => String(Math.round(x * 10) / 10).replace(/^(\d+)/, (d) => d.replace(/\B(?=(\d{3})+$)/g, '\u2009'));
+const grouped = (x) => minus(String(Math.round(x * 10) / 10).replace(/\d+/, (d) => d.replace(/\B(?=(\d{3})+$)/g, '\u2009')));
+const signed = (x) => (Math.round(x) > 0 ? `+${whole(x)}` : whole(x));
+const capital = (words) => words[0].toUpperCase() + words.slice(1);
 const sigmaText = (x) => `${x.toFixed(1)}\u03c3`;
 
 function referenceText(source) {
@@ -181,12 +183,12 @@ export async function mount(ctx) {
     ];
     const lo = Math.min(1600, ...rows.map((r) => r.value - r.unc - 30));
     const hi = Math.max(2200, ...rows.map((r) => r.value + r.unc + 30));
-    const x = (v) => 14 + ((v - lo) / (hi - lo)) * (W - 28);
+    const x = (v) => 26 + ((v - lo) / (hi - lo)) * (W - 52);
     const parts = [points.title, points.desc];
     for (const v of span(lo, hi, 5)) parts.push(line(x(v), 30, x(v), 214, 'gt-grid'), text(x(v), 232, grouped(v), { class: 'gt-tick', 'text-anchor': 'middle' }));
     for (const r of rows) {
       const anchor = x(r.value) > W * 0.6 ? 'end' : x(r.value) < W * 0.4 ? 'start' : 'middle';
-      parts.push(text(x(r.value), r.y - 18, `${r.label} ${grouped(r.value)} \u00b1 ${whole(r.unc)}`, { class: `gt-head gt-${r.id}`, 'text-anchor': anchor }),
+      parts.push(text(x(r.value), r.y - 18, `${r.label} ${grouped(r.value)} \u00b1 ${one(r.unc)}`, { class: `gt-head gt-${r.id}`, 'text-anchor': anchor }),
         line(x(r.value - r.unc), r.y, x(r.value + r.unc), r.y, `gt-bar gt-${r.id}`),
         ...[-1, 1].map((k) => line(x(r.value + k * r.unc), r.y - 7, x(r.value + k * r.unc), r.y + 7, `gt-bar gt-${r.id}`)),
         s('circle', { cx: x(r.value), cy: r.y, r: 5.5, class: `gt-dot gt-${r.id}`, 'data-point': r.id }));
@@ -239,11 +241,11 @@ export async function mount(ctx) {
     let run = 0;
     const bars = rest.map((t) => { const from = run; run += t.value; return { ...t, from, to: run }; });
     const hi = Math.max(7600, ...bars.map((b) => Math.max(b.from, b.to)));
-    const x = (v) => 118 + (v / hi) * 150;
+    const x = (v) => 126 + (v / hi) * 145;
     parts.push(text(4, 16, `QED ${grouped(qed.value)} (not drawn)`, { class: 'gt-head' }));
     [...bars, { id: 'sum', from: 0, to: run, value: run, uncertainty: null }].forEach((b, i) => {
       const y = 42 + i * 34;
-      parts.push(text(4, y + 4, b.id === 'sum' ? 'Sum without QED' : SHORT[b.id], { class: b.id === 'sum' ? 'gt-head' : 'gt-tick' }),
+      parts.push(text(4, y + 4, b.id === 'sum' ? 'Sum, no QED' : SHORT[b.id], { class: b.id === 'sum' ? 'gt-head' : 'gt-tick' }),
         s('rect', { class: `gt-term gt-term-${b.id}`, 'data-term': b.id, x: x(Math.min(b.from, b.to)).toFixed(1), y: y - 8, height: 16, width: Math.max(1.5, x(Math.abs(b.value)) - x(0)).toFixed(1) }),
         text(W - 4, y + 4, b.uncertainty === null ? grouped(b.value) : `${one(b.value)} \u00b1 ${one(b.uncertainty)}`, { class: 'gt-tick', 'text-anchor': 'end' }));
     });
@@ -306,12 +308,14 @@ export async function mount(ctx) {
         ? `For ${want.target}\u03c3 with this measurement: not even a perfect prediction would do it at this difference.`
         : `For ${want.target}\u03c3 at this difference, the whole prediction would need an uncertainty of at most ${whole(want.theoryUncertainty)} (now ${whole(out.theory.uncertainty)})${want.hvpUncertainty === null
           ? '; even an exact leading-order HVP would not be enough' : `, or the leading-order HVP alone at most ${whole(want.hvpUncertainty)} (now ${whole(out.hvp.uncertainty)})`}.`,
-      `Since the April 2021 case (${whole(delta.from)}, ${sigmaText(delta.sigmaFrom)}) the difference has changed by ${whole(delta.to - delta.from)}: ${whole(delta.fromTheory)} from the prediction and ${whole(delta.fromExperiment)} from the measurement.`,
     ];
+    if (Math.abs(delta.fromTheory) > 0.05 || Math.abs(delta.fromExperiment) > 0.05) {
+      items.push(`Since the April 2021 case (${whole(delta.from)}, ${sigmaText(delta.sigmaFrom)}) the difference has changed by ${signed(delta.to - delta.from)}: ${signed(delta.fromTheory)} from the change of prediction and ${signed(delta.fromExperiment)} from the change of measurement.`);
+    }
     reading.replaceChildren(...items.map((words) => h('li', {}, words)));
 
     termsBody.replaceChildren(...[
-      ...out.terms.map((t) => [t.id, t.label, grouped(t.value), one(t.uncertainty)]),
+      ...out.terms.map((t) => [t.id, capital(t.label), grouped(t.value), one(t.uncertainty)]),
       ['prediction', 'Prediction (sum)', grouped(out.theory.value), one(out.theory.uncertainty)],
       ['experiment', 'Experiment', grouped(out.experiment.value), one(out.experiment.uncertainty)],
       ['difference', 'Experiment minus prediction', one(out.difference), one(out.differenceUncertainty)],
