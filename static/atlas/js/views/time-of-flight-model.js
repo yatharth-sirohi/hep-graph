@@ -214,21 +214,40 @@ export function results(data, inputs) {
 }
 
 /** The two peaks, for the drawing: time after the lighter particle's arrival (ps) against the
- * density of each (per ps, each of unit area). */
+ * density of each (per ps, each of unit area). When the peaks are far apart the points are kept
+ * close to each of them, so that neither slips between two samples. */
 export function peaks(data, inputs, points = 241) {
   const gap = timeGap(data, inputs);
   const s = inputs.resolution;
-  const from = -4 * s;
-  const to = gap + 4 * s;
   const bell = (x) => Math.exp(-0.5 * (x / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+  const spans = gap > 8 * s ? [[-4 * s, 4 * s], [gap - 4 * s, gap + 4 * s]] : [[-4 * s, gap + 4 * s]];
+  const n = Math.ceil(points / spans.length);
   return {
     centres: [0, gap],
-    points: Array.from({ length: points }, (_, i) => {
-      const t = from + ((to - from) * i) / (points - 1);
+    points: spans.flatMap(([from, to]) => Array.from({ length: n }, (_, i) => {
+      const t = from + ((to - from) * i) / (n - 1);
       return { t, light: bell(t), heavy: bell(t - gap) };
-    }),
+    })),
   };
 }
+
+/** What the address holds: only what differs from the published case, to three decimals.
+ * `null` when nothing does. */
+export function tidy(data, view = {}) {
+  const initial = defaultInputs(data);
+  const all = normaliseInputs(data, view || {});
+  const out = {};
+  for (const name of Object.keys(CONTROLS)) {
+    if (view?.[name] === undefined || view[name] === null || view[name] === '') continue;
+    const v = name === 'pair' ? all.pair : Math.round(all[name] * 1000) / 1000;
+    if (v !== initial[name]) out[name] = v;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+/** Slower than this (GeV/c) the straight path is only a guide: twice the momentum that curls up
+ * in ALICE's field, below which the curled path is several per cent longer. */
+export const guideBelow = (data) => 2 * minimumPt(data, metres(data, 'alice_path'));
 
 /** The presets whose layer (path and resolution) the inputs are on, with the published limit. */
 export function publishedFor(data, inputs) {

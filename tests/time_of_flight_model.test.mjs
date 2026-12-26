@@ -114,3 +114,26 @@ test('download the numbers', () => {
   // The caveats travel with the numbers: STAR's limits are in transverse momentum.
   assert.match(published.find((r) => r.name === 'star_reach_kp').note, /Transverse momentum/);
 });
+
+test('peaks far apart: both are still sampled at their tops', () => {
+  const inputs = { momentum: 0.3, path: 15, resolution: 10, pair: 'kp' };
+  const p = m.peaks(data, inputs, 481);
+  assert.ok(p.centres[1] > 1000 * inputs.resolution);
+  const top = 1 / (inputs.resolution * Math.sqrt(2 * Math.PI));
+  for (const which of ['light', 'heavy']) {
+    near(Math.max(...p.points.map((q) => q[which])) / top, 1, 0.01, which);
+  }
+});
+
+test('the address keeps only what differs from the published case, inside the controls', () => {
+  assert.equal(m.tidy(data, {}), null);
+  assert.equal(m.tidy(data, m.defaultInputs(data)), null);
+  assert.equal(m.tidy(data, { momentum: null, pair: null }), null);
+  assert.deepEqual(m.tidy(data, { momentum: 99, path: 3.7, resolution: 80.12345, pair: 'kp' }),
+    { momentum: 10, resolution: 80.123, pair: 'kp' });
+});
+
+test('slow particles: the straight path is only a guide below twice the curl momentum', () => {
+  // c B L / 2 = 299792458 x 0.5 x 3.7 / 2e9 = 0.277 GeV/c, twice that 0.555.
+  near(m.guideBelow(data), 0.5546, 1e-3);
+});

@@ -130,6 +130,24 @@ const parseDesign = (params) => (DESIGN_PARAMS.some(([k]) => params.has(k))
 const onSees = (entity) => entity?.type === 'view' && /^sees(\/|$)/.test(String(entity.slug));
 const seesCase = (value) => (/^[a-z]{1,10}\.[a-z]{1,10}\.\d{1,4}$/.test(String(value ?? '')) ? String(value) : null);
 
+// ---- kaon or pion by timing (views/time-of-flight.js): `tf1` momentum in GeV/c, `tf2` flight path
+// in m, `tf3` time resolution in ps, `tf4` the pair (`pik`, `kp`). Only what was changed.
+const onTof = (entity) => entity?.type === 'view' && /^time-of-flight\/?$/.test(entity.slug);
+const TOF_PARAMS = [['tf1', 'momentum'], ['tf2', 'path'], ['tf3', 'resolution'], ['tf4', 'pair']];
+function parseTof(params) {
+  const out = {};
+  for (const [param, key] of TOF_PARAMS) {
+    const text = params.get(param);
+    if (text === null) continue;
+    if (key === 'pair') { if (/^(pik|kp)$/.test(text)) out.pair = text; }
+    else if (/^\d{1,4}(\.\d{1,3})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeTof(params, view) {
+  for (const [param, key] of TOF_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -173,6 +191,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    tof: parseTof(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +353,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onTof(state.entity)) writeTof(params, state.tof);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +410,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onTof(current.entity)) current.tof = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +486,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['tf1', 'tof'], ['tf2', 'tof'], ['tf3', 'tof'], ['tf4', 'tof']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

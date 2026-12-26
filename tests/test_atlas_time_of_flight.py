@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from hepgraph.atlas import load, models
+from hepgraph.atlas import load, models, pages
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE = shutil.which('node')
@@ -57,3 +57,12 @@ def test_the_model_in_node():
     result = subprocess.run([NODE, '--test', 'tests/time_of_flight_model.test.mjs'], cwd=ROOT,
                             capture_output=True, text=True, timeout=120)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_the_page_is_hooked_in():
+    """One row in each shared list, and the bundle is not taken for a detector model."""
+    assert pages.VIEW_PAGES["view/time-of-flight"][0] == "Tell a kaon from a pion by timing it"
+    js = ROOT / "static" / "atlas" / "js"
+    rows = (js / "views" / "activity-rows.js").read_text(encoding="utf-8")
+    assert rows.count("href: '/atlas/view/time-of-flight'") == 1
+    assert "'time-of-flight'].includes(slug)" in (js / "loader.js").read_text(encoding="utf-8")

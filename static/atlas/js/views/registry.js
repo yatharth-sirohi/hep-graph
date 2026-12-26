@@ -242,6 +242,13 @@ export const VIEWS = {
       subtitle: 'Made-up events fill a histogram until the bump appears',
     }],
   },
+  // ---- kaon or pion by timing: /atlas/view/time-of-flight (views/time-of-flight.js)
+  'time-of-flight': {
+    title: 'Kaon or pion? Time it',
+    load: () => import('./time-of-flight.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'Tell a kaon from a pion by timing it'),
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {

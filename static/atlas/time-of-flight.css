@@ -1,0 +1,63 @@
+/* "Kaon or pion? Time it" (js/views/time-of-flight.js). Tokens from atlas.css. */
+.tf-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.tf-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1200px; }
+.tf-page p { margin: 0; max-width: 80ch; }
+.tf-page h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.tf-verdict { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
+.tf-verdict[data-state="not"], .tf-verdict[data-state="curls"] { border-left-color: var(--amber); }
+.tf-published { font-size: var(--text-sm); }
+.tf-warnings:empty { display: none; }
+.tf-warn { font-size: var(--text-sm); color: var(--amber); }
+.tf-muted { font-size: var(--text-sm); color: var(--muted); }
+.tf-controls { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-2); margin: 0; min-width: 0; }
+.tf-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.tf-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-2) var(--space-3); margin-top: var(--space-2); }
+.tf-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-2); }
+.tf-control label { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--muted); }
+.tf-control input { min-height: 44px; min-width: 0; }
+.tf-control input[type="range"] { width: 100%; }
+.tf-typed { display: flex; align-items: center; gap: var(--space-1); }
+.tf-typed input { width: 5.5em; }
+.tf-unit { min-width: 3em; }
+.tf-inline { display: flex; flex-wrap: wrap; align-items: center; align-self: end; gap: var(--space-2); }
+.tf-page select, .tf-page input[type="number"] { min-height: 44px; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+.tf-btn { min-height: 44px; min-width: 44px; }
+.tf-btn[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 -3px 0 var(--teal); }
+.tf-num { font-variant-numeric: tabular-nums; }
+.tf-main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); gap: var(--space-3); align-items: start; }
+.tf-figure { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2); min-width: 0; }
+.tf-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.tf-svg text { fill: currentColor; font-family: var(--font-ui); font-size: 13px; }
+.tf-svg .tf-name, .tf-svg .tf-gap-words { font-size: 15px; font-weight: 700; }
+.tf-svg .tf-name.tf-light { fill: var(--teal); }
+.tf-svg .tf-name.tf-heavy { fill: var(--amber); }
+.tf-peak { fill: none; stroke-width: 2.5; }
+.tf-peak.tf-light { stroke: var(--teal); }
+.tf-peak.tf-heavy { stroke: var(--amber); stroke-dasharray: 7 3; }
+.tf-fill-light { fill: var(--teal); opacity: 0.18; }
+.tf-fill-heavy { fill: var(--amber); opacity: 0.18; }
+.tf-axis, .tf-gap { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.tf-cut { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.7; }
+.tf-stats { margin: 0; }
+.tf-stats div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-2); border-bottom: 1px solid var(--line); padding: 6px 0; }
+.tf-stats dt { color: var(--muted); font-size: var(--text-sm); }
+.tf-stats dd { margin: 0 0 0 auto; font-weight: 700; text-align: right; }
+.tf-scroll { overflow-x: auto; }
+.tf-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); }
+.tf-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.tf-table th, .tf-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.tf-left ul { margin: 0 0 var(--space-2); padding-left: 1.2em; max-width: 80ch; }
+@media (max-width: 800px) {
+  .tf-main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .tf-svg text { font-size: 16px; }
+  .tf-svg .tf-name, .tf-svg .tf-gap-words { font-size: 18px; }
+  .tf-sliders { grid-template-columns: minmax(0, 1fr); }
+  .tf-actions .tf-btn { flex: 1 1 100%; }
+  .tf-table, .tf-table caption, .tf-table tbody, .tf-table tr, .tf-table th, .tf-table td { display: block; }
+  .tf-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tf-table tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  .tf-table th, .tf-table td { border: 0; padding: 1px 0; }
+  .tf-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+}
