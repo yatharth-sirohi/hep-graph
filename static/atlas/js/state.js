@@ -297,6 +297,23 @@ function parseCpCounts(params) {
 function writeCpCounts(params, view) {
   for (const [param, key] of CP_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
 }
+// ---- one sterile neutrino (views/sterile-consistency.js): `st1` |Ue4|^2, `st2` |Um4|^2,
+// `st3` the mass splitting in eV^2, `st4` the experiment left out. Only what was changed.
+const onSterile = (entity) => entity?.type === 'view' && /^sterile-consistency\/?$/.test(entity.slug);
+const STERILE_PARAMS = [['st1', 'ue4'], ['st2', 'um4'], ['st3', 'dm2'], ['st4', 'without']];
+function parseSterile(params) {
+  const out = {};
+  for (const [param, key] of STERILE_PARAMS) {
+    const text = params.get(param);
+    if (text === null) continue;
+    if (key === 'without') { if (/^[a-z0-9-]{1,30}$/.test(text)) out[key] = text; }
+    else if (/^\d{1,3}(\.\d{1,20})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeSterile(params, view) {
+  for (const [param, key] of STERILE_PARAMS) if (view?.[key] != null && view[key] !== '') params.set(param, String(view[key]));
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -538,6 +555,7 @@ function parseSearch(search) {
     flavour: parseFlavour(params),
     g2: parseG2(params),
     cpCounts: parseCpCounts(params),
+    sterile: parseSterile(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -722,6 +740,7 @@ function buildURL(state) {
   if (onFlavour(state.entity)) writeFlavour(params, state.flavour);
   if (onG2(state.entity)) writeG2(params, state.g2);
   if (onCpCounts(state.entity)) writeCpCounts(params, state.cpCounts);
+  if (onSterile(state.entity)) writeSterile(params, state.sterile);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -800,6 +819,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onFlavour(current.entity)) current.flavour = null;
   if (!onG2(current.entity)) current.g2 = null;
   if (!onCpCounts(current.entity)) current.cpCounts = null;
+  if (!onSterile(current.entity)) current.sterile = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -898,6 +918,7 @@ export function patchFromLink(href) {
     ['fl1', 'flavour'], ['fl2', 'flavour'], ['fl3', 'flavour'], ['fl4', 'flavour'],
     ['gt1', 'g2'], ['gt2', 'g2'], ['gt3', 'g2'],
     ['cp1', 'cpCounts'], ['cp2', 'cpCounts'], ['cp3', 'cpCounts'], ['cp4', 'cpCounts'], ['cp5', 'cpCounts'],
+    ['st1', 'sterile'], ['st2', 'sterile'], ['st3', 'sterile'], ['st4', 'sterile'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

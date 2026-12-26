@@ -245,6 +245,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- one sterile neutrino: /atlas/view/sterile-consistency (does not read the year)
+  'sterile-consistency': {
+    title: 'One sterile neutrino, three kinds of experiment',
+    load: () => import('./sterile-consistency.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'One sterile neutrino, three kinds of experiment'),
+  },
   // ---- three muon searches: /atlas/view/flavour-reach (views/flavour-reach.js)
   'flavour-reach': {
     title: 'Three muon searches, one new physics',

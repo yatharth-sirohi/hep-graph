@@ -1267,6 +1267,16 @@ The page is `/atlas/view/cp-counts`; `cp1`..`cp5` hold the CP phase, the mass
 ordering, sin² θ23, the exposure multiple and the rock density, each only when
 it differs from the opening case.
 
+**A62. Stretch data: one sterile neutrino, three kinds of experiment (2026-12-25).**
+`data/atlas/models/sterile-consistency.json` has `type: "sterile_facts"`: the
+relations between the mixings (`formulae`), one paper's `best_fits`, its combined
+answer (`tension`, `pg_rows`), another paper's printed combined exclusion
+(`combined`), and for every line of the muon panel which variable it is printed in
+(`muon_variables`). The lines themselves stay in the sterile plot's measurement
+records and are not copied. `models.py` checks that every number stands in its
+quote and that the named plot points exist, and warns for a drawn muon line with no
+variable. It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

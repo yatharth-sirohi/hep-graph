@@ -148,6 +148,9 @@ VIEW_PAGES = {
     'view/cp-counts': ('CP violation or mass ordering? T2K and NOvA event counts',
                        'Change the CP phase, the mass ordering and the exposure, and compare the electron-neutrino '
                        'counts T2K and NOvA should see with the counts they published.'),
+    'view/sterile-consistency': ('One sterile neutrino, three kinds of experiment',
+                                 'Choose the mixings and mass of a sterile neutrino and see which published searches, '
+                                 'of electron, appearance and muon neutrinos, rule that point out.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js

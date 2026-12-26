@@ -730,6 +730,10 @@ and `statements`. It is not in `models/index.json`.
 `models/g-2-inputs.json` (A55) is `data/atlas/models/g-2-inputs.json` as authored,
 read by `views/g-2-inputs-model.js`. It is not in `models/index.json`.
 
+`models/sterile-consistency.json` (A62) is `data/atlas/models/sterile-consistency.json`
+as authored, read by `views/sterile-consistency-model.js` together with the three
+panel bundles of the sterile-neutrinos plot. It is not in `models/index.json`.
+
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as

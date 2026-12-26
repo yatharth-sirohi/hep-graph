@@ -431,6 +431,7 @@ export async function getModel(slug) {
     'flavour-reach',
     'g-2-inputs',
     'cp-counts',
+    'sterile-consistency',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -588,6 +589,12 @@ export async function getG2Inputs() {
 export async function getCpCounts() {
   if (!(await isBundleListed('models/cp-counts.json'))) throw new Error('this Atlas data has no T2K and NOvA event counts');
   return fetchJSON('models/cp-counts.json');
+}
+
+// ---- one sterile neutrino (views/sterile-consistency.js, A62): fits, p-values and formulae
+export async function getSterile() {
+  if (!(await isBundleListed('models/sterile-consistency.json'))) throw new Error('this Atlas data has no sterile-neutrino figures');
+  return fetchJSON('models/sterile-consistency.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------
