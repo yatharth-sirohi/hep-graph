@@ -171,8 +171,7 @@
   "notes": [
     "The CERN page says 'By July 1973 they had confirmed as many as 166 hadronic events, and one electron event'; the CERN Courier article says 'by March 1973 there were as many as 166 hadronic NC candidates (102 neutrino events and 64 antineutrino events)'. The count agrees, the date and the word (confirmed events vs candidates) do not. The Courier wording is recorded on the result because it is the more specific; a reader should say 'as many as 166 candidates'.",
     "No beamline record exists for the CERN PS neutrino beam (the Atlas's CERN beamlines are CNGS and the later SPS lines), so `beamline_ids` is empty. The PS and SPS appear as accelerators with the interval each fed the chamber.",
-    "INSPIRE was not consulted for this record (the supervised importer owns that rate budget), so `external.inspire_experiment` is null.",
-    "The detector has no placement (see its record): no fetched source gives the hall of the PS neutrino area or of the later SPS West Area. The place is facility:cern, with the campus site as the collaboration's host site."
+    "INSPIRE was not consulted for this page (the supervised importer owns that rate budget), so `external.inspire_experiment` is null."
   ],
   "physics_goals": [
     {

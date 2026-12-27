@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "UCR",
+    "Universidad de Costa Rica"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 9.93388,
+    "locator": "ROR organization record https://ror.org/02yzgww51, locations[0]",
+    "lon": -84.08489,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-02yzgww51"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CR"
+  ],
+  "country": "CR",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02yzgww51"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-costa-rica",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-02yzgww51"
+      ],
+      "value": "https://www.ucr.ac.cr/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Costa Rica",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "San José",
+    "country": "CR",
+    "region": "San José"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-02yzgww51"
+  ],
+  "summary": {
+    "plain": "A university in San José, Costa Rica.",
+    "technical": "University (ROR https://ror.org/02yzgww51); established 1940."
+  },
+  "type": "institution"
+}

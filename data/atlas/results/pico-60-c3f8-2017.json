@@ -41,9 +41,9 @@
     "approx": false,
     "confidence": "verified",
     "dimension": "cross_section",
-    "display": "3.4 x 10^-41 cm^2",
+    "display": "< 3.4 x 10^-41 cm^2 (90% CL, at 30 GeV/c²)",
     "locator": "arXiv:1702.07666, abstract",
-    "note": "Spin-dependent WIMP-proton limit at 30 GeV/c^2; the abstract gives no confidence level.",
+    "note": "Spin-dependent WIMP-proton limit at 30 GeV/c^2. The abstract gives no confidence level; the paper calculates its upper limits at the 90% C.L.",
     "quote": "3.4 $\\times$ 10$^{-41}$ cm$^2$ for a 30-GeV$\\thinspace$c$^{-2}$ WIMP",
     "sources": [
       "src:pico-60-c3f8-2017"
@@ -100,7 +100,7 @@
   ],
   "summary": {
     "plain": "PICO-60 refilled with 52 kg of C3F8 saw no dark-matter-like events in a blind analysis, and set the strongest limit then on dark matter that couples to the spin of the proton.",
-    "technical": "52 kg C3F8; blind analysis of an efficiency-corrected 1167 kg-day exposure at a 3.3 keV thermodynamic threshold (taken November 2016-January 2017) reveals no single-scattering nuclear-recoil candidates, consistent with the predicted background; limit 3.4e-41 cm^2 for a 30 GeV/c^2 WIMP (Phys. Rev. Lett. 118, 251301). The abstract does not state the confidence level."
+    "technical": "52 kg C3F8; blind analysis of an efficiency-corrected 1167 kg-day exposure at a 3.3 keV thermodynamic threshold (taken November 2016-January 2017) reveals no single-scattering nuclear-recoil candidates, consistent with the predicted background; limit 3.4e-41 cm^2 for a 30 GeV/c^2 WIMP (Phys. Rev. Lett. 118, 251301). The limit is at 90% confidence (Fig. 3 of the paper)."
   },
   "title": "Dark Matter Search Results from the PICO-60 C$_3$F$_8$ Bubble Chamber",
   "topic_ids": [

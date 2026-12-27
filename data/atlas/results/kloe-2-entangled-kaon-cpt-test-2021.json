@@ -1,0 +1,101 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2111.04328, abstract",
+    "quote": "The results are consistent with no deviation from quantum mechanics and CPT symmetry",
+    "sources": [
+      "src:kloe-2-entangled-kaon-cpt-test-2021"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:kloe-2"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2111.04328, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 8 Nov 2021 (v1)",
+    "sources": [
+      "src:kloe-2-entangled-kaon-cpt-test-2021"
+    ],
+    "value": "2021-11-08",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:kloe"
+  ],
+  "experiment_ids": [
+    "experiment:kloe-2"
+  ],
+  "facility_ids": [
+    "facility:infn-lnf-frascati"
+  ],
+  "hepdata": null,
+  "id": "result:kloe-2-entangled-kaon-cpt-test-2021",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2111.04328, abstract",
+    "note": "",
+    "quote": "They provide the most stringent limits up to date on the considered models.",
+    "sources": [
+      "src:kloe-2-entangled-kaon-cpt-test-2021"
+    ],
+    "value": "No deviation from quantum mechanics or CPT symmetry; most stringent limits at the time on the considered decoherence and CPT-violation models",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:kloe-2-entangled-kaon-cpt-test-2021"
+      ],
+      "value": "https://arxiv.org/abs/2111.04328",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Precision tests of Quantum Mechanics and CPT symmetry with entangled neutral kaons at KLOE",
+  "notes": [
+    "The paper is by the KLOE-2 Collaboration but analyses data collected with the KLOE detector (about 1.7 fb^-1), not the 2014-2018 KLOE-2 run."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:kloe-2-entangled-kaon-cpt-test-2021"
+    ],
+    "value": "https://arxiv.org/abs/2111.04328",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2111.04328",
+    "url": "https://arxiv.org/abs/2111.04328"
+  },
+  "publication_source_id": "src:kloe-2-entangled-kaon-cpt-test-2021",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:kloe-2-entangled-kaon-cpt-test-2021"
+  ],
+  "summary": {
+    "plain": "The KLOE-2 team studied pairs of neutral kaons born linked by quantum entanglement. Their decay pattern behaved as quantum mechanics predicts, with no sign of broken matter-antimatter-mirror-time symmetry, giving the tightest limits at the time on several models of such effects.",
+    "technical": "φ → K_S K_L → π⁺π⁻π⁺π⁻ interference in about 1.7 fb⁻¹ (about 1.7×10⁹ K_S K_L pairs) of data collected with the KLOE detector at DAΦNE. Fits to the decay-time difference give decoherence and CPT-violation parameters consistent with zero, the most stringent limits at the time on the considered models."
+  },
+  "title": "Precision tests of Quantum Mechanics and CPT symmetry with entangled neutral kaons at KLOE",
+  "topic_ids": [
+    "topic:precision-and-rare-processes",
+    "topic:cp-violation",
+    "topic:flavor-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "For some parameters the precision reaches a level where, in the most optimistic scenarios, quantum gravity effects might show up."
+}

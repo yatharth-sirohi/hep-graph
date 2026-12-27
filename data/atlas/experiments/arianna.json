@@ -145,7 +145,7 @@
   "name": "ARIANNA",
   "notes": [
     "External INSPIRE experiment recid 1108245 confirmed against the INSPIRE experiment API record.",
-    "Conflict: the official home page (undated, fetched 2026-09-17) calls ARIANNA 'the now decommissioned ARIANNA pilot experiment'; the official research page (also undated, same domain) says 'Currently, eight ARIANNA stations are taking data'. Both are official-tier sources but cannot both be true today; the home page's explicit 'decommissioned' wording is treated as the more current/authoritative statement (home pages are typically kept more current than inner content pages), so status is set to decommissioned, but the research page's 8-station claim is kept as a separate interval for the historical record rather than discarded.",
+    "Conflict: the official home page (undated, read 2026-09-17) calls ARIANNA 'the now decommissioned ARIANNA pilot experiment'; the official research page (also undated, same domain) says 'Currently, eight ARIANNA stations are taking data'. Both are official-tier sources but cannot both be true today; the home page's explicit 'decommissioned' wording is treated as the more current/authoritative statement (home pages are typically kept more current than inner content pages), so status is set to decommissioned, but the research page's 8-station claim is kept as a separate interval for the historical record rather than discarded.",
     "The 2023 results paper (arXiv:2304.07179) mentions RNO-G in Greenland as ARIANNA's larger planned successor array ('a larger array of autonomous radio detector stations is being constructed in Greenland (RNO-G)'); the Atlas models RNO-G as its own experiment (experiment:rno-g), not as part of ARIANNA's lineage, since no source frames it as a formal predecessor/successor relationship rather than a separate, related programme."
   ],
   "physics_goals": [
@@ -173,7 +173,7 @@
   ],
   "status": "decommissioned",
   "summary": {
-    "plain": "A small, now-shut-down array of radio antennas that once sat on the surface of Antarctica's Ross Ice Shelf, listening for the crackle of ultra-high-energy neutrinos, and testing ideas for a much bigger array that was never built.",
+    "plain": "ARIANNA was a small set of radio antennas on an Antarctic ice shelf that listened for signals from ultra-high-energy neutrinos. Now shut down, it tested ideas for a much bigger array that was never built.",
     "technical": "ARIANNA: surface-deployed radio (Askaryan-effect) neutrino pathfinder on the Ross Ice Shelf. Single prototype station deployed December 2009 (ice thickness 572±6 m); 7-station Hexagonal Radio Array pilot commissioned November 2014 (data through February 2019, described elsewhere as 'completed' in 2015); expanded to 8 stations per the official research page; now decommissioned per the collaboration's own home page. Full ~1000-station design was never built."
   },
   "topic_ids": [

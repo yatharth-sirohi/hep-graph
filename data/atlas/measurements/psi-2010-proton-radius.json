@@ -1,0 +1,55 @@
+{
+  "date": "2010-07",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1038/nature09250, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2010,7]]",
+  "experiment_id": null,
+  "experiment_name": "Muonic hydrogen at PSI",
+  "label": "Muonic hydrogen, first Lamb shift measurement (2010)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1038/nature09250",
+    "journal": "Nature 466 213-216 (2010)",
+    "title": "The size of the proton"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.84184",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "PDG 2025 proton listing, charge radius, entry POHL 10; R. Pohl et al., doi:10.1038/nature09250",
+      "panel": "main",
+      "quote": "0.84184± 0.00036 ± 0.00056",
+      "series": "muonic",
+      "uncertainties": [
+        {
+          "as_written": "0.00036",
+          "minus": 0.00036,
+          "plus": 0.00036,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.00056",
+          "minus": 0.00056,
+          "plus": 0.00056,
+          "type": "syst"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.84184,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Muonic H 2010",
+  "slug": "psi-2010-proton-radius",
+  "sources": [
+    "src:plots-pdg-proton-radius"
+  ],
+  "superseded_by": "psi-2013-proton-radius",
+  "type": "measurement"
+}

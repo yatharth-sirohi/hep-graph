@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "ISS",
+    "Istituto Superiore di Sanità"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 41.89193,
+    "locator": "ROR organization record https://ror.org/02hssy432, locations[0]",
+    "lon": 12.51133,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-02hssy432"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "IT"
+  ],
+  "country": "IT",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02hssy432"
+  },
+  "facility_id": null,
+  "id": "institution:national-institute-of-health",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-02hssy432"
+      ],
+      "value": "https://www.iss.it/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "National Institute of Health",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Rome",
+    "country": "IT",
+    "region": "Lazio"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-02hssy432"
+  ],
+  "summary": {
+    "plain": "A research institute in Rome, Italy.",
+    "technical": "Research institute (ROR https://ror.org/02hssy432); established 1941."
+  },
+  "type": "institution"
+}

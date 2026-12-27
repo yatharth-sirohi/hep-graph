@@ -1,0 +1,49 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cosine-100-initial-performance-2018"
+    ],
+    "text": "The shield at the Yangyang laboratory as described in the initial performance paper: the volume its steel frame surrounds."
+  },
+  "detector_id": "detector:cosine-100",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the shield"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "shield",
+      "name": "Shield, inside its steel frame",
+      "role": "shielding",
+      "shape": "box",
+      "what": "Nested plastic scintillator, lead, copper and liquid scintillator that keep outside radiation away from the sodium iodide crystals."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Muon panels, lead castle, copper box and liquid scintillator",
+      "reason": "This outline shows the shield as one solid."
+    },
+    {
+      "name": "Sodium iodide crystals",
+      "reason": "This outline shows the shield only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cosine-100",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

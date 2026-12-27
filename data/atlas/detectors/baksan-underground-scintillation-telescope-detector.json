@@ -63,11 +63,27 @@
     "src:baksan-bust-1907-05183"
   ],
   "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "11 m",
+      "locator": "arXiv:1907.03019, section 2",
+      "note": "Height: the INR laboratory page says the building is 11.1 m tall on a 16.7 x 16.7 m base.",
+      "quote": "The facility has dimensions 17 × 17 × 11 m3",
+      "sources": [
+        "src:baksan-bust-1907-03019",
+        "src:geo-baksan-inr-bust"
+      ],
+      "unit": "m",
+      "value": 11,
+      "verified_at": "2026-12-22"
+    },
     "length": {
       "approx": false,
       "confidence": "verified",
       "dimension": "length",
-      "display": "17 × 17 × 11 m³",
+      "display": "17 m",
       "locator": "§2 The facility",
       "note": "Plan 17 m x 17 m, height 11 m.",
       "quote": "The facility has dimensions 17 × 17 × 11 m3",
@@ -98,6 +114,7 @@
       "confidence": "verified",
       "dimension": "mass",
       "display": "330 t",
+      "label": "liquid scintillator",
       "locator": "§3",
       "note": "",
       "quote": "The total scintillator mass is 330 t",
@@ -107,12 +124,28 @@
       "unit": "t",
       "value": 330,
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "17 m",
+      "locator": "arXiv:1907.03019, section 2",
+      "note": "Side of the square plan. The INR laboratory page gives the base as 16.7 x 16.7 m and the height as 11.1 m.",
+      "quote": "The facility has dimensions 17 × 17 × 11 m3",
+      "sources": [
+        "src:baksan-bust-1907-03019",
+        "src:geo-baksan-inr-bust"
+      ],
+      "unit": "m",
+      "value": 17,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "active",
   "subsystems": [],
   "summary": {
-    "plain": "A tall block of 3,184 scintillator tanks, stacked in planes, that records the track and timing of every particle passing through.",
+    "plain": "A tall block of 3,184 tanks of flashing liquid, stacked in layers, that records the track and timing of every particle passing through.",
     "technical": "Aluminium tanks (0.7 x 0.7 x 0.3 m^3) of white-spirit scintillator with PPO and POPOP, one 15 cm PMT each; four horizontal and four vertical layers in a concrete-block building; time-of-flight direction measurement (2 ns) separates upward from downward muons."
   },
   "technology": {

@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:solid-jinst-2021-detector"
+    ],
+    "text": "One part, not the whole detector: the cooled cargo container that holds the five SoLid detector modules at the BR2 reactor."
+  },
+  "detector_id": "detector:solid-detector",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the container"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.6 m",
+          "locator": "arXiv:2002.05914, container integration",
+          "note": "The paper prints three sizes without saying which is which; drawn as width, height, length in that order.",
+          "quote": "The detector and its electronics are installed in a cooled cargo container with dimensions of 2.4×2.6×3.8 m3",
+          "sources": [
+            "src:solid-jinst-2021-detector"
+          ],
+          "unit": "m",
+          "value": 2.6,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.8 m",
+          "locator": "arXiv:2002.05914, container integration",
+          "note": "The paper prints three sizes without saying which is which; drawn as width, height, length in that order.",
+          "quote": "The detector and its electronics are installed in a cooled cargo container with dimensions of 2.4×2.6×3.8 m3",
+          "sources": [
+            "src:solid-jinst-2021-detector"
+          ],
+          "unit": "m",
+          "value": 3.8,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.4 m",
+          "locator": "arXiv:2002.05914, container integration",
+          "note": "The paper prints three sizes without saying which is which; drawn as width, height, length in that order.",
+          "quote": "The detector and its electronics are installed in a cooled cargo container with dimensions of 2.4×2.6×3.8 m3",
+          "sources": [
+            "src:solid-jinst-2021-detector"
+          ],
+          "unit": "m",
+          "value": 2.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "container",
+      "name": "Cooled cargo container",
+      "role": "support",
+      "shape": "box",
+      "what": "A cooled cargo container that holds the five detector modules and their electronics."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Fifty detector planes of scintillator cubes, 0.8 m by 0.8 m",
+      "reason": "No length of the stack was found."
+    },
+    {
+      "name": "Water wall and polyethylene shield around the container",
+      "reason": "Only the container is outlined."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "solid-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

@@ -88,7 +88,15 @@
   "kind": "astrophysical_neutrino",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-grand"
+      ],
+      "value": "https://grand.cnrs.fr/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "GRAND",
   "notes": [
@@ -116,7 +124,8 @@
   "sources": [
     "src:astro-neutrino-grand-white-paper-2018",
     "src:astro-neutrino-grand-prototypes-jinst-2026",
-    "src:astro-neutrino-grandproto300-progress-icrc2025"
+    "src:astro-neutrino-grandproto300-progress-icrc2025",
+    "src:site-grand"
   ],
   "status": "commissioning",
   "summary": {

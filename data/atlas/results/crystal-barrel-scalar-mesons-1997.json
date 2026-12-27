@@ -1,0 +1,91 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "abstract",
+    "quote": "From three-body annihilations three scalar mesons, a0(1450), f0(1370) and f0(1500) have been established in various decay modes.",
+    "sources": [
+      "src:lm-crystal-barrel-review-1997"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:crystal-barrel"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "abstract",
+    "note": "Date of the review that summarises the results; the individual analyses were published in 1994-1996.",
+    "quote": "From three-body annihilations three scalar mesons, a0(1450), f0(1370) and f0(1500) have been established in various decay modes.",
+    "sources": [
+      "src:lm-crystal-barrel-review-1997"
+    ],
+    "value": "1997-08",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:crystal-barrel"
+  ],
+  "experiment_ids": [
+    "experiment:crystal-barrel"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:crystal-barrel-scalar-mesons-1997",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/9708025, abstract",
+    "note": "The numbers in the names are the masses in MeV.",
+    "quote": "three scalar mesons, a0(1450), f0(1370) and f0(1500) have been established in various decay modes",
+    "sources": [
+      "src:lm-crystal-barrel-review-1997"
+    ],
+    "value": "Three scalar mesons: a0(1450), f0(1370) and f0(1500)",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": null
+  },
+  "name": "Three scalar mesons, including the glueball candidate f0(1500), established",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-crystal-barrel-review-1997"
+    ],
+    "value": "https://arxiv.org/pdf/hep-ex/9708025",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "hep-ex/9708025",
+    "doi": null,
+    "url": "https://arxiv.org/pdf/hep-ex/9708025"
+  },
+  "publication_source_id": "src:lm-crystal-barrel-review-1997",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-crystal-barrel-review-1997"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "Crystal Barrel established three short-lived particles. One of them, f0(1500), is a candidate for a glueball, a particle made only of the gluons that hold quarks together.",
+    "technical": "Review of Crystal Barrel results: a0(1450), f0(1370) and f0(1500) established in proton-antiproton annihilation; f0(1500) may be identified with the scalar ground-state glueball."
+  },
+  "title": "Three scalar mesons, including the glueball candidate f0(1500), established",
+  "topic_ids": [
+    "topic:qcd"
+  ],
+  "type": "result",
+  "why_it_matters": "Finding a glueball would confirm that gluons alone can bind into matter, as the theory of the strong force suggests."
+}

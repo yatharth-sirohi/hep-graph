@@ -61,11 +61,11 @@
   "id": "experiment:babar",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "proposed",
       "locator": "INSPIRE experiment record 1108553",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "date_proposed: 1994-06",
       "sources": [
         "src:colliders-historical-babar-inspire-experiment-record"
@@ -75,11 +75,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "approved",
       "locator": "INSPIRE experiment record 1108553",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "date_approved: 1996-01-31",
       "sources": [
         "src:colliders-historical-babar-inspire-experiment-record"
@@ -108,7 +108,7 @@
       "end": "2008-04-08",
       "label": "PEP-II/BaBar physics running",
       "locator": "CERN Courier, \"BaBar celebrates its 25th anniversary\" (2019); end date per Symmetry Magazine, \"End of PEP-II and BaBar runs at SLAC\" (2008-04-08)",
-      "note": "Symmetry Magazine's own dateline is 2008-04-08, but its text says the beams were dumped and BaBar took its last data \"last night\" -- i.e. the calendar day of the last collisions could be 2008-04-07 by the time zone the article was written in, not the publication day itself. INSPIRE's date_completed for BaBar is month-precision only (2008-04), which does not resolve the day. Recorded here as the article's own dateline rather than an independently confirmed event day; verification review, 2026-09-17.",
+      "note": "Symmetry Magazine's own dateline is 2008-04-08, but its text says the beams were dumped and BaBar took its last data \"last night\" -- i.e. the calendar day of the last collisions could be 2008-04-07 by the time zone the article was written in, not the publication day itself. INSPIRE's end date for BaBar is month-precision only (2008-04), which does not resolve the day. Recorded here as the article's own dateline rather than an independently confirmed event day; verification review, 2026-09-17.",
       "quote": "the first collision events were collected on 26 May 1999",
       "sources": [
         "src:colliders-historical-babar-cerncourier-25th-anniversary-2019",
@@ -124,7 +124,7 @@
       "end": null,
       "label": "PEP-II shutdown; BaBar data-taking ends",
       "locator": "Symmetry Magazine, \"End of PEP-II and BaBar runs at SLAC\" (2008-04-08)",
-      "note": "Symmetry Magazine's own dateline is 2008-04-08, but its text says the beams were dumped and BaBar took its last data \"last night\" -- i.e. the actual last-data day could be 2008-04-07, one day before the article's own dateline. INSPIRE's date_completed for BaBar is month-precision only (2008-04). Day given as the article's dateline, not an independently confirmed event day; verification review, 2026-09-17.",
+      "note": "Symmetry Magazine's own dateline is 2008-04-08, but its text says the beams were dumped and BaBar took its last data \"last night\" -- i.e. the actual last-data day could be 2008-04-07, one day before the article's own dateline. INSPIRE's end date for BaBar is month-precision only (2008-04). Day given as the article's dateline, not an independently confirmed event day; verification review, 2026-09-17.",
       "quote": "Last night, the beams were dumped for the final time from the PEP-II rings and the BaBar experiment took its last data. It was the end of nine years of operation.",
       "sources": [
         "src:colliders-historical-babar-symmetry-2008-pepii-end"
@@ -143,7 +143,7 @@
   "name": "BaBar",
   "notes": [
     "No official BaBar/PEP-II homepage URL was confirmed live (the historical www-public.slac.stanford.edu/babar/ address was not checked), so no website is recorded rather than an unverified URL.",
-    "CERN Courier reports BaBar's organizational predecessor (\"the Detector Collaboration for the PEP-II asymmetric electron-positron collider\") held its inaugural meeting at SLAC at the end of 1993, and the collaboration adopted the name \"BaBar\" by May 1994 -- distinct from, and earlier than, the 1994-06 date_proposed field on the INSPIRE experiment record, which likely reflects the formal proposal submission rather than the informal organizing meeting."
+    "CERN Courier reports BaBar's organizational predecessor (\"the Detector Collaboration for the PEP-II asymmetric electron-positron collider\") held its inaugural meeting at SLAC at the end of 1993, and the collaboration adopted the name \"BaBar\" by May 1994 -- distinct from, and earlier than, the 1994-06 proposal date field on the INSPIRE experiment record, which likely reflects the formal proposal submission rather than the informal organizing meeting."
   ],
   "physics_goals": [
     {

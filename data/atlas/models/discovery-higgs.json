@@ -1,0 +1,423 @@
+{
+  "facts": {
+    "higgs_mass": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "126.0 GeV",
+      "locator": "arXiv:1207.7214, abstract",
+      "note": "",
+      "quote": "a neutral boson with a measured mass of 126.0 ± 0.4 (stat) ± 0.4 (sys) GeV",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "GeV",
+      "value": 126.0,
+      "verified_at": "2026-12-22"
+    },
+    "lumi_7tev": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "integrated_luminosity",
+      "display": "4.8 fb⁻¹ at 7 TeV (2011)",
+      "locator": "arXiv:1207.7214, Figure 3 (ZZ to four leptons)",
+      "note": "",
+      "quote": "s = 7 TeV: ∫ Ldt = 4.8 fb-1",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "fb^-1",
+      "value": 4.8,
+      "verified_at": "2026-12-22"
+    },
+    "lumi_8tev": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "integrated_luminosity",
+      "display": "5.8 fb⁻¹ at 8 TeV (2012)",
+      "locator": "arXiv:1207.7214, Figure 3 (ZZ to four leptons)",
+      "note": "",
+      "quote": "s = 8 TeV: ∫ Ldt = 5.8 fb-1",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "fb^-1",
+      "value": 5.8,
+      "verified_at": "2026-12-22"
+    },
+    "observed_2e2mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "5 events",
+      "locator": "arXiv:1207.7214, Table 3 (ZZ to four leptons, window of 5 GeV either side of 125 GeV, 7 and 8 TeV together), column \"Observed\", row 2e2µ/2µ2e",
+      "note": "",
+      "quote": "Observed 6 5 2",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "",
+      "value": 5,
+      "verified_at": "2026-12-22"
+    },
+    "observed_4e": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "2 events",
+      "locator": "arXiv:1207.7214, Table 3 (ZZ to four leptons, window of 5 GeV either side of 125 GeV, 7 and 8 TeV together), column \"Observed\", row 4e",
+      "note": "",
+      "quote": "Observed 6 5 2",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "",
+      "value": 2,
+      "verified_at": "2026-12-22"
+    },
+    "observed_4mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "6 events",
+      "locator": "arXiv:1207.7214, Table 3 (ZZ to four leptons, window of 5 GeV either side of 125 GeV, 7 and 8 TeV together), column \"Observed\", row 4µ",
+      "note": "",
+      "quote": "Observed 6 5 2",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "",
+      "value": 6,
+      "verified_at": "2026-12-22"
+    },
+    "resolution_2e2mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "1.7 GeV (2e2µ)",
+      "locator": "arXiv:1207.7214, section 4 (ZZ to four leptons), mass resolution",
+      "note": "",
+      "quote": "The typical mass resolutions for mH = 125 GeV are 1.7 GeV, 1.7 GeV/2.2 GeV and 2.3 GeV for the 4µ, 2e2µ/2µ2e and 4e sub-channels, respectively.",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "GeV",
+      "value": 1.7,
+      "verified_at": "2026-12-22"
+    },
+    "resolution_2mu2e": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "2.2 GeV (2µ2e)",
+      "locator": "arXiv:1207.7214, section 4 (ZZ to four leptons), mass resolution",
+      "note": "",
+      "quote": "The typical mass resolutions for mH = 125 GeV are 1.7 GeV, 1.7 GeV/2.2 GeV and 2.3 GeV for the 4µ, 2e2µ/2µ2e and 4e sub-channels, respectively.",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "GeV",
+      "value": 2.2,
+      "verified_at": "2026-12-22"
+    },
+    "resolution_4e": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "2.3 GeV (4e)",
+      "locator": "arXiv:1207.7214, section 4 (ZZ to four leptons), mass resolution",
+      "note": "",
+      "quote": "The typical mass resolutions for mH = 125 GeV are 1.7 GeV, 1.7 GeV/2.2 GeV and 2.3 GeV for the 4µ, 2e2µ/2µ2e and 4e sub-channels, respectively.",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "GeV",
+      "value": 2.3,
+      "verified_at": "2026-12-22"
+    },
+    "resolution_4mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "1.7 GeV (4µ)",
+      "locator": "arXiv:1207.7214, section 4 (ZZ to four leptons), mass resolution",
+      "note": "",
+      "quote": "The typical mass resolutions for mH = 125 GeV are 1.7 GeV, 1.7 GeV/2.2 GeV and 2.3 GeV for the 4µ, 2e2µ/2µ2e and 4e sub-channels, respectively.",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "GeV",
+      "value": 1.7,
+      "verified_at": "2026-12-22"
+    },
+    "signal_2e2mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "2.29 events",
+      "locator": "arXiv:1207.7214, Table 3 (ZZ to four leptons, window of 5 GeV either side of 125 GeV, 7 and 8 TeV together), column \"Signal\", row 2e2µ/2µ2e",
+      "note": "",
+      "quote": "Signal 2.09±0.30 2.29± 0.33 0.90±0.14",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "",
+      "value": 2.29,
+      "verified_at": "2026-12-22"
+    },
+    "signal_4e": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "0.90 events",
+      "locator": "arXiv:1207.7214, Table 3 (ZZ to four leptons, window of 5 GeV either side of 125 GeV, 7 and 8 TeV together), column \"Signal\", row 4e",
+      "note": "",
+      "quote": "Signal 2.09±0.30 2.29± 0.33 0.90±0.14",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "",
+      "value": 0.9,
+      "verified_at": "2026-12-22"
+    },
+    "signal_4mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "2.09 events",
+      "locator": "arXiv:1207.7214, Table 3 (ZZ to four leptons, window of 5 GeV either side of 125 GeV, 7 and 8 TeV together), column \"Signal\", row 4µ",
+      "note": "",
+      "quote": "Signal 2.09±0.30 2.29± 0.33 0.90±0.14",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "",
+      "value": 2.09,
+      "verified_at": "2026-12-22"
+    },
+    "window_centre": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "125 GeV",
+      "locator": "arXiv:1207.7214, section 4.4 (Results)",
+      "note": "",
+      "quote": "The numbers of observed and expected events in a window of ±5 GeV around mH = 125 GeV",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "GeV",
+      "value": 125,
+      "verified_at": "2026-12-22"
+    },
+    "window_half": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "±5 GeV",
+      "locator": "arXiv:1207.7214, section 4.4 (Results)",
+      "note": "",
+      "quote": "The numbers of observed and expected events in a window of ±5 GeV around mH = 125 GeV",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "GeV",
+      "value": 5,
+      "verified_at": "2026-12-22"
+    },
+    "zjets_2e2mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "1.27 events",
+      "locator": "arXiv:1207.7214, Table 3 (ZZ to four leptons, window of 5 GeV either side of 125 GeV, 7 and 8 TeV together), column \"Z + jets, tt\", row 2e2µ/2µ2e",
+      "note": "",
+      "quote": "Z + jets, tt¯ 0.13±0.04 1.27±0.19 1.09±0.20",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "",
+      "value": 1.27,
+      "verified_at": "2026-12-22"
+    },
+    "zjets_4e": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "1.09 events",
+      "locator": "arXiv:1207.7214, Table 3 (ZZ to four leptons, window of 5 GeV either side of 125 GeV, 7 and 8 TeV together), column \"Z + jets, tt\", row 4e",
+      "note": "",
+      "quote": "Z + jets, tt¯ 0.13±0.04 1.27±0.19 1.09±0.20",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "",
+      "value": 1.09,
+      "verified_at": "2026-12-22"
+    },
+    "zjets_4mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "0.13 events",
+      "locator": "arXiv:1207.7214, Table 3 (ZZ to four leptons, window of 5 GeV either side of 125 GeV, 7 and 8 TeV together), column \"Z + jets, tt\", row 4µ",
+      "note": "",
+      "quote": "Z + jets, tt¯ 0.13±0.04 1.27±0.19 1.09±0.20",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "",
+      "value": 0.13,
+      "verified_at": "2026-12-22"
+    },
+    "zz_2e2mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "0.80 events",
+      "locator": "arXiv:1207.7214, Table 3 (ZZ to four leptons, window of 5 GeV either side of 125 GeV, 7 and 8 TeV together), column \"ZZ\", row 2e2µ/2µ2e",
+      "note": "",
+      "quote": "ZZ (∗) 1.12±0.05 0.80±0.05 0.44±0.04",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "",
+      "value": 0.8,
+      "verified_at": "2026-12-22"
+    },
+    "zz_4e": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "0.44 events",
+      "locator": "arXiv:1207.7214, Table 3 (ZZ to four leptons, window of 5 GeV either side of 125 GeV, 7 and 8 TeV together), column \"ZZ\", row 4e",
+      "note": "",
+      "quote": "ZZ (∗) 1.12±0.05 0.80±0.05 0.44±0.04",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "",
+      "value": 0.44,
+      "verified_at": "2026-12-22"
+    },
+    "zz_4mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "1.12 events",
+      "locator": "arXiv:1207.7214, Table 3 (ZZ to four leptons, window of 5 GeV either side of 125 GeV, 7 and 8 TeV together), column \"ZZ\", row 4µ",
+      "note": "",
+      "quote": "ZZ (∗) 1.12±0.05 0.80±0.05 0.44±0.04",
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "unit": "",
+      "value": 1.12,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "schema": "hep-atlas/0.2",
+  "slug": "discovery-higgs",
+  "stages": [
+    {
+      "confidence": "verified",
+      "experiment": "ATLAS",
+      "id": "atlas-2011",
+      "locator": "arXiv:1207.7214, Introduction (in the order named there: ATLAS, then CMS)",
+      "note": "",
+      "quote": "124–126 GeV, with significances of 2.9 and 3.1 standard",
+      "sigma": 2.9,
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Excess reported in the 2011 data",
+      "when": "2011 data"
+    },
+    {
+      "confidence": "verified",
+      "experiment": "CMS",
+      "id": "cms-2011",
+      "locator": "arXiv:1207.7214, Introduction (in the order named there: ATLAS, then CMS)",
+      "note": "",
+      "quote": "124–126 GeV, with significances of 2.9 and 3.1 standard",
+      "sigma": 3.1,
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Excess reported in the 2011 data",
+      "when": "2011 data"
+    },
+    {
+      "confidence": "verified",
+      "expected": 2.7,
+      "expected_quote": "E(Zl ) [σ] 1.6 2.1 2.7",
+      "experiment": "ATLAS",
+      "id": "atlas-4l",
+      "locator": "arXiv:1207.7214, Table 7, row H to ZZ to 4 leptons, 7 and 8 TeV: observed local significance 3.6, expected 2.7",
+      "note": "",
+      "quote": "Zl [σ] 2.5 2.6 3.6",
+      "sigma": 3.6,
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Four leptons alone (the channel of this toy)",
+      "when": "2011 and 2012 data"
+    },
+    {
+      "confidence": "verified",
+      "expected": 3.8,
+      "experiment": "CMS",
+      "id": "cms-4l",
+      "locator": "arXiv:1207.7235, section 5.2 (H to ZZ to four leptons), at 125.6 GeV",
+      "note": "",
+      "quote": "has a significance of 3.2 σ (expected 3.8 σ)",
+      "sigma": 3.2,
+      "sources": [
+        "src:cms-higgs-observation-arxiv-2012"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Four leptons alone (the channel of this toy)",
+      "when": "2011 and 2012 data"
+    },
+    {
+      "confidence": "verified",
+      "expected": 4.9,
+      "expected_quote": "6.0 σ, with an expected value in the presence of a SM Higgs boson signal at that mass of 4.9 σ",
+      "experiment": "ATLAS",
+      "global_quote": "The global significance of a local 5.9 σ excess anywhere in the mass range 110–600 GeV is estimated to be approximately 5.1 σ",
+      "global_sigma": 5.1,
+      "id": "atlas-all",
+      "locator": "arXiv:1207.7214, abstract (5.9 observed); section 9, combination of the 7 and 8 TeV data at 126.5 GeV (4.9 expected, beside 6.0 observed)",
+      "note": "",
+      "quote": "This observation, which has a significance of 5.9 standard deviations, corresponding to a background fluctuation probability of 1.7 × 10−9",
+      "sigma": 5.9,
+      "sources": [
+        "src:atlas-higgs-observation-arxiv-1207-7214"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "All channels combined: the observation",
+      "when": "July 2012 paper"
+    },
+    {
+      "confidence": "verified",
+      "expected": 5.8,
+      "expected_quote": "The expected significance for a standard model Higgs boson of that mass is 5.8 standard deviations",
+      "experiment": "CMS",
+      "id": "cms-all",
+      "locator": "arXiv:1207.7235, abstract; 5.8 expected",
+      "note": "",
+      "quote": "An excess of events is observed above the expected background, with a local significance of 5.0 standard deviations, at a mass near 125 GeV",
+      "sigma": 5.0,
+      "sources": [
+        "src:cms-higgs-observation-arxiv-2012"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "All channels combined: the observation",
+      "when": "July 2012 paper"
+    }
+  ],
+  "type": "discovery_facts"
+}

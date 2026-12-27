@@ -1,4 +1,5 @@
 /* Source-context panel -> existing Fermilab player -> predict/trace -> primary papers. */
+const {clickMenu}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');const {openPrimary}=require('./browser_support/primary.cjs');
 const engine=process.env.HEP_BROWSER||'chromium';const base=process.env.HEP_URL||'http://127.0.0.1:8876';
@@ -9,10 +10,10 @@ const output=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/
    ...(mobile?{isMobile:true,hasTouch:true}:{}),reducedMotion:'reduce'});
   const page=await context.newPage();page.setDefaultTimeout(30000);page.on('pageerror',e=>errors.push(e.message));
   await page.goto(`${base}/atlas?data=generated&y=2026&r=2025-2026&lv=old-map-level&sel=old-map-feature&theme=projector#/experiment/nova`,{waitUntil:'networkidle'});
-  const lesson=page.locator('.status-follow-up a[data-map-step-link]');await lesson.waitFor();
-  if(!mobile){await page.locator('#theme-btn').click();await page.waitForURL(u=>u.searchParams.get('theme')==='standard')}
+  const lesson=page.locator('.status-context a[data-map-step-link]');await lesson.waitFor();
+  if(!mobile){await clickMenu(page,'#theme-btn');await page.waitForURL(u=>u.searchParams.get('theme')==='standard')}
   const href=await lesson.getAttribute('href');const native=new URL(href,page.url());
-  assert.equal(native.hash,'#/map/fermilab');assert.equal(native.searchParams.get('y'),'2016');assert.equal(native.searchParams.get('proton'),'7');
+  assert.equal(native.pathname,'/atlas/map/fermilab');assert.equal(native.searchParams.get('y'),'2016');assert.equal(native.searchParams.get('proton'),'7');
   assert.equal(native.searchParams.get('data'),'generated');assert.equal(native.searchParams.get('theme'),mobile?'projector':'standard');
   await lesson.focus();await page.keyboard.press('Enter');await page.locator('#pr-card:not(.hidden)').waitFor();
   await page.locator('#pr-beam-question[open]').waitFor();assert.match(await page.locator('#pr-stage-name').innerText(),/Main Injector/);
@@ -67,10 +68,10 @@ const output=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/
   await page.goto(native.href,{waitUntil:'networkidle'});await page.locator('#pr-beam-question[open]').waitFor();
   assert.equal(await page.locator('#pr-beam-answer').isVisible(),false,'copied deep link starts a fresh prediction');
   await page.goto(`${base}/atlas?data=generated&y=2026&embed=1&theme=projector#/experiment/nova`,{waitUntil:'networkidle'});
-  const embedded=new URL(await page.locator('.status-follow-up a[data-map-step-link]').getAttribute('href'),page.url());
+  const embedded=new URL(await page.locator('.status-context a[data-map-step-link]').getAttribute('href'),page.url());
   assert.equal(embedded.searchParams.get('embed'),'1');assert.equal(embedded.searchParams.get('theme'),'projector');
-  await page.locator('.status-follow-up a[data-map-step-link]').click();await page.locator('#pr-beam-question[open]').waitFor();
-  await page.goBack();await page.locator('.status-follow-up').waitFor();assert.equal(new URL(page.url()).searchParams.get('y'),'2026');
+  await page.locator('.status-context a[data-map-step-link]').click();await page.locator('#pr-beam-question[open]').waitFor();
+  await page.goBack();await page.locator('.status-context').waitFor();assert.equal(new URL(page.url()).searchParams.get('y'),'2026');
   await page.goto(`${base}/atlas?data=generated&y=1960&proton=1#/map/fermilab`,{waitUntil:'networkidle'});
   await page.locator('#pr-card:not(.hidden)').waitFor();assert.equal(await page.locator('#pr-beam-question').count(),0);
   await context.close();console.log(`PASS ${engine} ${mobile?'360px mobile':'desktop'}: native lesson link, radio keys, prediction/trace, source paths, reset, native link and Back`);

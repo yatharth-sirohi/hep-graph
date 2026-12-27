@@ -1,0 +1,69 @@
+{
+  "date": "2018-07-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1807.06209, submission history",
+  "date_quote": "Submitted on 17 Jul 2018 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Planck",
+  "label": "Planck 2018",
+  "paper": {
+    "arxiv": "1807.06209",
+    "doi": "10.1051/0004-6361/201833910",
+    "journal": null,
+    "title": "Planck 2018 results. VI. Cosmological parameters"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.12",
+      "confidence": "verified",
+      "definition": "Planck with galaxy clustering, assuming the standard model of cosmology",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1807.06209, abstract (95% on upper limits)",
+      "panel": "cosmology",
+      "quote": "and the neutrino mass is tightly constrained to $\\sum m_ν< 0.12$eV",
+      "series": "planck",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.12,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.24",
+      "channel": "microwave alone",
+      "confidence": "verified",
+      "definition": "Planck microwave data alone, with its lensing",
+      "key": "summnu-cmb",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1807.06209, eq. 59b",
+      "panel": "cosmology",
+      "quote": "mν < 0.24 eV (95 %, TT,TE,EE+lowE+lensing)",
+      "series": "planck",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Planck 2018",
+  "slug": "planck-2018-neutrino-mass",
+  "sources": [
+    "src:plots-planck-2018"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

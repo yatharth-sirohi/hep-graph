@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "UDP",
+    "Universidad Diego Portales"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": -33.45694,
+    "locator": "ROR organization record https://ror.org/03gtdcg60, locations[0]",
+    "lon": -70.64827,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-03gtdcg60"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CL"
+  ],
+  "country": "CL",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/03gtdcg60"
+  },
+  "facility_id": null,
+  "id": "institution:diego-portales-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-03gtdcg60"
+      ],
+      "value": "https://www.udp.cl/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Diego Portales University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Santiago",
+    "country": "CL",
+    "region": "Santiago Metropolitan"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-03gtdcg60"
+  ],
+  "summary": {
+    "plain": "A university in Santiago, Chile.",
+    "technical": "University (ROR https://ror.org/03gtdcg60); established 1982."
+  },
+  "type": "institution"
+}

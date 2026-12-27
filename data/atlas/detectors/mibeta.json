@@ -1,0 +1,90 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "experiment_ids": [
+    "experiment:mibeta"
+  ],
+  "id": "detector:mibeta",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "2003",
+      "kind": "lifecycle",
+      "label": "high statistics measurement",
+      "locator": "arXiv:1511.00968, section 6.5",
+      "note": "",
+      "quote": "The MIBETA experiment ran between 2002 and 2003 an array of 10 AgReO4 microcalorimeters for a high statistics measurement",
+      "sources": [
+        "src:plots-manu-2001"
+      ],
+      "start": "2002",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "followed by the MARE project",
+      "locator": "arXiv:1511.00968, introduction to section 6",
+      "note": "No source consulted gives the last day of data.",
+      "quote": "In 2005, the MANU and MIBETA experiments merged in the international project MARE.",
+      "sources": [
+        "src:plots-manu-2001"
+      ],
+      "start": "2003",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {},
+  "name": "MIBETA microcalorimeter array",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "2003",
+      "locator": "arXiv:1511.00968, section 6.5",
+      "note": "No source read names the room.",
+      "quote": "The Milano program for a neutrino mass measurement with 187 Re started in 1992",
+      "role": "main",
+      "site_id": "site:milano-bicocca-university-campus",
+      "sources": [
+        "src:plots-manu-2001"
+      ],
+      "start": "2002",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-manu-2001"
+  ],
+  "specs": {},
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "Ten tiny crystals containing rhenium that warm up measurably when a single atom decays inside them.",
+    "technical": "Array of 10 AgReO4 microcalorimeters measuring the 187Re beta spectrum."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:1511.00968, section 6.5",
+    "note": "",
+    "quote": "an array of 10 AgReO4 microcalorimeters for a high statistics measurement",
+    "sources": [
+      "src:plots-manu-2001"
+    ],
+    "value": "Silver perrhenate microcalorimeters",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "cryogenic_bolometer",
+  "technology_classes": [
+    "cryogenic_bolometer"
+  ],
+  "type": "detector"
+}

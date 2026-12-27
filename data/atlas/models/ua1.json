@@ -1,0 +1,49 @@
+{
+  "configuration": {
+    "sources": [
+      "src:t2k-nim-2011"
+    ],
+    "text": "The outer size of the UA1 magnet, as printed for its later reuse in the ND280 detector in Japan. Muon chambers and other parts of UA1 outside the magnet are not shown."
+  },
+  "detector_id": "detector:ua1",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "magnet-outline",
+      "name": "Magnet and iron yoke (outer size)",
+      "role": "magnet",
+      "shape": "box",
+      "what": "Aluminium coils and an iron yoke. The magnetic field inside curves the paths of charged particles so that their momentum can be measured."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Central detector and calorimeters",
+      "reason": "They sat inside or around the magnet; this outline shows the magnet's outer size only."
+    },
+    {
+      "name": "Muon chambers",
+      "reason": "No size was found for them."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "ua1",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

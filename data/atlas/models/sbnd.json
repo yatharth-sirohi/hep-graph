@@ -1,0 +1,45 @@
+{
+  "configuration": {
+    "sources": [
+      "src:sbn-proposal-2015"
+    ],
+    "text": "The near detector as designed in the 2015 Short-Baseline Neutrino proposal, where it is called LAr1-ND."
+  },
+  "detector_id": "detector:sbnd",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the liquid-argon active volume"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "active_height"
+        },
+        "length": {
+          "from_spec": "active_length"
+        },
+        "width": {
+          "from_spec": "active_width"
+        }
+      },
+      "id": "active-volume",
+      "name": "Liquid-argon active volume",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "The liquid argon in which the tracks of charged particles are recorded."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cryostat, photon detectors and cosmic-ray taggers",
+      "reason": "This outline shows the liquid-argon active volume only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "sbnd",
+  "template": "lar-box",
+  "type": "detector_model"
+}

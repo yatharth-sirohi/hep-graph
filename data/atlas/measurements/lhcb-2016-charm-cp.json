@@ -1,0 +1,84 @@
+{
+  "date": "2016-10-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1610.09476, submission history",
+  "date_quote": "Submitted on 29 Oct 2016 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, combined (2016)",
+  "paper": {
+    "arxiv": "1610.09476",
+    "doi": "10.1016/j.physletb.2017.01.061",
+    "journal": null,
+    "title": "Measurement of $CP$ asymmetry in $D^0\\rightarrow K^-K^+$ decays"
+  },
+  "plot": "charm-cp-violation",
+  "points": [
+    {
+      "as_written": "0.04",
+      "confidence": "verified",
+      "key": "kk",
+      "kind": "value",
+      "locator": "arXiv:1610.09476, abstract",
+      "note": "Combined with LHCb's earlier measurements.",
+      "panel": "kk",
+      "quote": "A combination of this result with previous LHCb measurements yields $A_{CP}(K^-K^+)=(0.04\\pm0.12(stat)\\pm0.10(syst))\\%$, $A_{CP}(π^-π^+)=(0.07\\pm0.14(stat)\\pm0.11(syst))\\%$.",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "0.12",
+          "minus": 0.12,
+          "plus": 0.12,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.10",
+          "minus": 0.1,
+          "plus": 0.1,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": 0.04,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.07",
+      "confidence": "verified",
+      "key": "pipi",
+      "kind": "value",
+      "locator": "arXiv:1610.09476, abstract",
+      "note": "Combined with LHCb's earlier measurements.",
+      "panel": "pipi",
+      "quote": "A combination of this result with previous LHCb measurements yields $A_{CP}(K^-K^+)=(0.04\\pm0.12(stat)\\pm0.10(syst))\\%$, $A_{CP}(π^-π^+)=(0.07\\pm0.14(stat)\\pm0.11(syst))\\%$.",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "0.14",
+          "minus": 0.14,
+          "plus": 0.14,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.11",
+          "minus": 0.11,
+          "plus": 0.11,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": 0.07,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2016",
+  "slug": "lhcb-2016-charm-cp",
+  "sources": [
+    "src:plots-lhcb-2016-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -24,6 +24,8 @@ from pathlib import Path
 
 import pytest
 
+from atlas_records import whole_atlas
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "atlas"
 VIEWS = ROOT / "static" / "atlas" / "js" / "views"
@@ -137,11 +139,11 @@ console.log(JSON.stringify(out));
 
 @pytest.fixture(scope="module")
 def built_atlas() -> dict:
-    """atlas.json as the browser receives it, built in memory from data/atlas (nothing is written)."""
+    """The records as the browser completes them, built in memory from data/atlas (nothing is written)."""
     from hepgraph.atlas.build import build
 
     result = build(DATA, ROOT / "static" / "atlas" / "generated", check=True)
-    return json.loads(result.files["atlas.json"])
+    return whole_atlas(result.files)
 
 
 @pytest.mark.skipif(NODE is None, reason="node is not installed")
@@ -179,8 +181,8 @@ def test_the_browser_modules_agree_with_the_python_reference(built_atlas: dict) 
 # Wiring
 # ---------------------------------------------------------------------------
 def test_the_view_route_and_registry_are_wired() -> None:
-    state = (ROOT / "static/atlas/js/state.js").read_text(encoding="utf-8")
-    assert re.search(r"\bview:\s*'view'", state)
+    address = (ROOT / "static/atlas/js/address.js").read_text(encoding="utf-8")
+    assert re.search(r"^  'view',$", address, re.M)
     registry = (VIEWS / "registry.js").read_text(encoding="utf-8")
     assert "load: () => import('./beam-section.js')" in registry
     # Nothing loads until asked: no module imports the view statically.

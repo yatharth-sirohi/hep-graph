@@ -1,4 +1,5 @@
 /* The existing underground chart gains a comparison, not another tour/player. */
+const {clickMenu}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');const {openPrimary}=require('./browser_support/primary.cjs');
 const engine=process.env.HEP_BROWSER||'chromium';const base=process.env.HEP_URL||'http://127.0.0.1:8876';
@@ -26,6 +27,12 @@ const output=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/
   assert.match(await page.locator('#ug-compare-math').innerText(),/dimensionless/);
   assert.match(await page.locator('#ug-compare-values').innerText(),/3\.43.*10⁻⁸/s);
   assert.match(await page.locator('.ug-unit-conversion').innerText(),/10,000/);
+  assert.doesNotMatch(await page.locator('.ug-unit-conversion').innerText(),/86,400/,'no day conversion for a flux given per second');
+  // Every depth is written one way, and an uncertainty stays with its power of ten.
+  const depths=await page.locator('.ug-table tbody tr td:nth-child(3)').allInnerTexts();
+  assert(depths.length>10&&depths.every(text=>/^(< |about |at least )?[\d.]+( ± \d+)? m\.w\.e\.( \(average\))?$/.test(text.trim())),depths.join('|'));
+  assert.match(await page.locator('.ug-table').innerText(),/\(3\.432 ± 0\.003\) × 10⁻⁴ m⁻² s⁻¹/);
+  assert.match(await page.locator('.ug-figure .ch-caption').innerText(),/outlines marked A and B/);
   assert.match(await page.locator('#ug-compare-limit').innerText(),/reference surfaces|angular cuts/);
   assert.match(await page.locator('#ug-compare-limit').innerText(),/central values/);
   assert.equal(sources.length,0,'selected sources stay lazy');
@@ -88,12 +95,12 @@ const output=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.screenshot({path:path.join(output,`${engine}-${mobile?'360':'desktop'}-underground-compare.png`)});
   if(!mobile&&engine==='chromium'){
-   await page.locator('#export-btn').click();const download=page.getByRole('button',{name:'Download PNG',exact:true});
-   await page.waitForFunction(()=>!document.querySelector('.export-download')?.disabled);
+   await clickMenu(page,'#export-btn');const download=page.getByRole('button',{name:'Download PNG',exact:true});
+   await page.waitForFunction(()=>document.querySelector('.export-download')?.disabled===false);
    await page.locator('.export-image-notes > summary').click();
    assert.match(await page.locator('.export-image-notes').innerText(),/Central-value comparison.*2\.02/s);
    const reopen=new URL(await page.locator('.export-image-notes a[href*="uf="]').getAttribute('href'));
-   assert.equal(reopen.searchParams.get('uf'),pair);assert.equal(reopen.hash,'#/view/underground');
+   assert.equal(reopen.searchParams.get('uf'),pair);assert.equal(reopen.pathname,'/atlas/view/underground');
    const savedImage=page.waitForEvent('download');await download.click();
    const file=path.join(output,'cycle10-underground-comparison.png');await (await savedImage).saveAs(file);
    const bytes=fs.readFileSync(file);assert.equal(bytes.subarray(1,4).toString(),'PNG');assert(bytes.readUInt32BE(16)>500);
@@ -113,7 +120,7 @@ const output=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/
   assert.equal(await page.locator('#tour-blank').evaluate(n=>n.hidden),true,'native B selection must not blank the presenter');
   assert.equal(await a.evaluate(n=>n===document.activeElement),true,'URL update retains selector focus');
   assert.equal(new URL(page.url()).searchParams.get('uf').split(',')[0],await a.inputValue());
-  assert.equal(await page.locator('#ug-chart .ch-point').count(),15);
+  assert.equal(await page.locator('#ug-chart .ch-point').count(),21);
   assert.equal(new URL(saved).searchParams.get('theme'),'projector');
   if(!mobile){
    await page.goto(`${base}/atlas?data=generated&y=1990#/view/energy-frontier`,{waitUntil:'networkidle'});

@@ -57,6 +57,21 @@
   "links": {
     "website": null
   },
+  "muon_flux": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "muon_flux",
+    "display": "(6.33 ± 0.04 stat., ± 0.35 syst.) × 10⁻⁸ cm⁻² s⁻¹",
+    "locator": "arXiv:2603.11981, abstract",
+    "note": "First measurement at the laboratory, with muon veto panels of the SABRE South experiment. A preprint.",
+    "quote": "The measured muon flux is f = (6.33 ± 0.04stat ± 0.35sys ) × 10−8 [s−1 cm−2 ].",
+    "sources": [
+      "src:sabre-south-muon-flux-supl-2026"
+    ],
+    "unit": "cm^-2 s^-1",
+    "value": 6.33e-08,
+    "verified_at": "2026-12-22"
+  },
   "name": "Stawell Underground Physics Laboratory (Stawell Gold Mine)",
   "notes": [
     "A17: the coordinate rests on a geocoder (rank 8), so it is a campus-grade point marked approximate; it is not relabelled as a detector or underground-lab position."
@@ -71,7 +86,8 @@
   "sources": [
     "src:supl-our-story",
     "src:supl-osm-nominatim",
-    "src:sabre-south-experiment-supl-2022"
+    "src:sabre-south-experiment-supl-2022",
+    "src:sabre-south-muon-flux-supl-2026"
   ],
   "summary": {
     "plain": "The underground laboratory inside the Stawell Gold Mine in Victoria, Australia, a kilometre below the surface.",

@@ -1,0 +1,54 @@
+{
+  "date": "1999-07-13",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9907014, submission history",
+  "date_quote": "Submitted on 13 Jul 1999",
+  "experiment_id": "experiment:ktev",
+  "experiment_name": null,
+  "label": "KTeV, Dalitz-pair search (1999)",
+  "paper": {
+    "arxiv": "hep-ex/9907014",
+    "doi": "10.1103/PhysRevD.61.072006",
+    "journal": null,
+    "title": "Search for the Decay K_L -> pi^0 nu nubar using pi^0 -> e^+ e^- gamma"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "5.9",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-07
+        },
+        "rule": "scale"
+      },
+      "key": "bkl",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/9907014, abstract",
+      "panel": "neutral",
+      "quote": "we set an upper limit B(K_L -> pi^0 nu nubar) < 5.9 times 10^-7 at the 90% confidence level",
+      "run": "E799-II, 1997",
+      "series": "ktev",
+      "side": "upper",
+      "unit": "",
+      "value": 5.9e-07,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KTeV 1999",
+  "slug": "ktev-1999-kaon",
+  "sources": [
+    "src:plots-ktev-1999"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

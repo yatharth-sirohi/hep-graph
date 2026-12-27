@@ -1,0 +1,42 @@
+{
+  "date": "2024-11-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2411.11237, submission history",
+  "date_quote": "Submitted on 18 Nov 2024 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Grossman-Nir bound",
+  "label": "Grossman-Nir bound, as KOTO gives it (2024)",
+  "paper": {
+    "arxiv": "2411.11237",
+    "doi": "10.1103/PhysRevLett.134.081802",
+    "journal": "Phys. Rev. Lett. 134, 081802 (2025)",
+    "title": "Search for the $K_{L} \\to \\pi^{0} \\nu \\bar{\\nu}$ Decay at the J-PARC KOTO Experiment"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "gn",
+      "kind": "limit",
+      "locator": "arXiv:2411.11237, introduction",
+      "panel": "neutral",
+      "quote": "A model-independent upper limit of 4.6 × 10−10 is derived from the Grossman-Nir bound",
+      "series": "prediction",
+      "side": "upper",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "A ceiling that follows from the measured charged decay through the Grossman-Nir relation, not a search for the neutral one."
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Grossman-Nir 2024",
+  "slug": "theory-grossman-nir-2024-kaon",
+  "sources": [
+    "src:koto-klpi0nunu-limit-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

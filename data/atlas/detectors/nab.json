@@ -50,7 +50,7 @@
       "confidence": "approximate",
       "end": null,
       "locator": "arXiv:1811.10047, abstract",
-      "note": "SNS complex campus-grade site; the Fundamental Neutron Physics Beamline hall is not located in a fetched source.",
+      "note": "SNS complex campus-grade site; the Fundamental Neutron Physics Beamline hall is not located in a source consulted.",
       "quote": "The Nab spectrometer is being commissioned at the Fundamental Neutron Physics Beamline at the Spallation Neutron Source at Oak Ridge National Lab.",
       "role": "main",
       "site_id": "site:ornl-sns-complex",
@@ -63,6 +63,8 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
+    "src:nab-correlations-arxiv-1812-08258",
+    "src:nab-neutron-decay-dalitz-plot-2025",
     "src:precision-2-nab-detector-systems-arxiv-2511-16678",
     "src:precision-2-nab-experiment-arxiv-1811-10047",
     "src:precision-2-nab-principles-arxiv-0810-0251"

@@ -1,0 +1,85 @@
+{
+  "aliases": [
+    "Bs to mu mu",
+    "B_s dimuon decay",
+    "rare B decays",
+    "bs2mumu"
+  ],
+  "default_panel": "main",
+  "description": "The long search for a Bs meson decaying to two muons: limits, then measurements, against theory, each one cited.",
+  "order": 14,
+  "panels": [
+    {
+      "id": "main",
+      "lede": "Theory says only a few Bs mesons in a billion decay to two muons. Experiments chased that number for a quarter of a century.",
+      "left_out": [
+        "Limits are quoted at 90% or 95% confidence; each mark says which.",
+        "Many later results reuse earlier data, so the marks are not all independent.",
+        "A 2020 combination of ATLAS, CMS and LHCb is not drawn: it came out only as a conference note."
+      ],
+      "read": "The scale steps by factors of ten. A mark with an arrow is a ceiling: the experiment ruled out anything more frequent. A mark without one is a measurement; the line through it is the uncertainty. The hatched bands are the theory predictions, newer than most marks and drawn across all years only for comparison.",
+      "series": [
+        {
+          "id": "lep",
+          "label": "L3 (LEP)",
+          "style": 6
+        },
+        {
+          "id": "tevatron",
+          "label": "CDF and D0 (Tevatron)",
+          "style": 1
+        },
+        {
+          "id": "atlas",
+          "label": "ATLAS",
+          "style": 2
+        },
+        {
+          "id": "cms",
+          "label": "CMS",
+          "style": 3
+        },
+        {
+          "id": "lhcb",
+          "label": "LHCb",
+          "style": 4
+        },
+        {
+          "id": "combination",
+          "label": "Combinations",
+          "style": 5
+        },
+        {
+          "id": "prediction",
+          "label": "Prediction",
+          "style": null
+        }
+      ],
+      "short": "Fraction",
+      "title": "How often a Bs meson decays to two muons",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "compact": "Decay fraction (10⁻⁹)",
+        "domain": null,
+        "kind": "log",
+        "label": "Fraction of Bs mesons decaying to two muons (10⁻⁹)",
+        "offset": 0,
+        "unit": "10^-9"
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "bs-to-mumu",
+  "status": "published",
+  "title": "The hunt for a Bs meson turning into two muons",
+  "topics": [
+    {
+      "panel": "main",
+      "topic_id": "topic:b-physics"
+    }
+  ],
+  "type": "plot"
+}

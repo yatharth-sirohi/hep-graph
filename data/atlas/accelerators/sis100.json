@@ -48,7 +48,15 @@
   "is_collider": false,
   "kind": "synchrotron",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:hadron2-fair-accelerator-page"
+      ],
+      "value": "https://fair-center.eu/overview/accelerator",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "SIS100 superconducting synchrotron",
   "notes": [
@@ -85,7 +93,7 @@
   },
   "status": "construction",
   "summary": {
-    "plain": "SIS100 is the central new ring of the FAIR facility, a 1.1-kilometre superconducting accelerator in an underground tunnel that will accelerate ions of all elements to 99% of the speed of light. It is under construction, with beam commissioning planned for the second half of 2027.",
+    "plain": "The central new ring of a German accelerator facility, being built to speed atomic nuclei of all elements to 99 percent of the speed of light.",
     "technical": "SIS100: superconducting 100 Tm heavy-ion synchrotron (1100 m circumference, tunnel up to 17 m deep) of the first FAIR project stage with the Super-FRS and beam transport lines; injected from the SIS18; installation in the tunnels since early 2024, beam commissioning scheduled for the second half of 2027."
   },
   "superseded_by": null,

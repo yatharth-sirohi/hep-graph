@@ -38,14 +38,16 @@
         "note": "Ends at the LHC-wide start of Long Shutdown 3 (June 2026); ALICE cannot record collisions the LHC is not delivering."
       },
       "label": "operating",
-      "locator": "INSPIRE experiment record 1110642, field date_started",
-      "note": "The original ITS1/MWPC-TPC configuration operated 2009-2018; the upgraded ITS2/GEM-TPC configuration (ALICE 2) operates from 2021. Both are recorded as a single 'operating' interval since the detector identity (detector:alice) persists across the upgrade; the upgrade itself is a separate interval below.",
+      "locator": "CERN, The Large Hadron Collider",
+      "note": "CERN dates the first LHC collisions; this is when data taking could begin. One operating interval covers both the original detector (2009-2018) and ALICE 2 (from 2021); the upgrade is a separate interval below.",
+      "quote": "producing its first collisions on 23 November 2009",
       "sources": [
-        "src:colliders-lhc-alice-inspire-experiment-record"
+        "src:colliders-lhc-alice-inspire-experiment-record",
+        "src:cern-lhc-page"
       ],
       "start": "2009-11-23",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "verified",
@@ -92,7 +94,7 @@
   "name": "ALICE detector",
   "notes": [
     "specs.total_mass/length/diameter reflect the as-built (2008) detector; the ALICE 2 upgrade (2021) replaced the ITS and TPC internals but no source consulted gives updated overall mass/dimension figures, so the original detector-paper values are kept with a note.",
-    "Placed at site:cern-point-2-alice, whose coordinate is an approximate geocoder-derived campus point (see that record's notes) rather than a surveyed cavern coordinate.",
+    "Placed at site:cern-point-2-alice, whose coordinate is an approximate geocoder-derived campus point (see the notes on that page) rather than a surveyed cavern coordinate.",
     "The detector record carries the same Long Shutdown 3 interval and status as experiment:alice, so that the two agree."
   ],
   "parent_detector_id": null,
@@ -117,7 +119,8 @@
   "sources": [
     "src:colliders-lhc-alice-detector-jinst-2008",
     "src:lep-cern-alice-experiment-page",
-    "src:cern-ls3-farewell-2026"
+    "src:cern-ls3-farewell-2026",
+    "src:cern-lhc-page"
   ],
   "specs": {
     "calorimeters": {
@@ -298,7 +301,7 @@
     }
   ],
   "summary": {
-    "plain": "A 10,000-tonne detector at CERN built to study collisions of lead nuclei. Layers of tracking and identification detectors sit inside a large recycled magnet, surrounded by a forward arm that catches muons, letting physicists reconstruct the thousands of particles each collision produces.",
+    "plain": "A 10,000-tonne detector at CERN built to study collisions of lead nuclei and to reconstruct the thousands of particles that each collision produces.",
     "technical": "General-purpose heavy-ion detector: six-layer silicon Inner Tracking System, cylindrical Time-Projection Chamber, TOF/HMPID/TRD particle-identification arrays and PHOS/EMCal calorimeters inside the 0.5 T L3 solenoid (reused from LEP), plus a forward muon spectrometer (2-9 degrees) with a dipole magnet and 14 tracking/trigger chamber planes. Upgraded (ALICE 2: new ITS2 pixel tracker, GEM-based continuous-readout TPC) for LHC Run 3."
   },
   "technology": {

@@ -24,7 +24,7 @@ keyed by entity id and by an RFC 6901 JSON pointer into the *authored* record.
 Usage::
 
     python -m hepgraph.atlas.build [--data DIR] [--out DIR]
-                                   [--build-date YYYY-MM-DD] [--check]
+                                   [--build-date YYYY-MM-DD] [--check | --with-drafts]
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
 
-from . import geo, load, schema, tours
+from . import geo, load, models, pages, plots, schema, tours
 
 
 def _bundle_text(value: Any) -> str:
@@ -502,10 +502,11 @@ class _Context:
             for source in sources:
                 for m0, m1, status, certainty in schema.state_segments(source, build_day):
                     for month in range(m0, m1 + 1):
-                        # An operating state beats a speculative one when two
-                        # experiments share a hall.
+                        # What runs in a hall wins over what has finished or is paused
+                        # there (SITE_STATE_PRECEDENCE); of two that say the same, the
+                        # certain one.
                         previous = merged.get(month)
-                        if previous is None or _state_rank(status) > _state_rank(previous[0]):
+                        if previous is None or _site_rank(status, certainty) > _site_rank(*previous):
                             merged[month] = (status, certainty)
             if merged:
                 self.segments[site_id] = _run_length(merged)
@@ -570,27 +571,44 @@ class _Context:
 # Bundles
 # ---------------------------------------------------------------------------
 
-def build_atlas_bundle(ctx: _Context, coverage_flags: dict[str, dict]) -> tuple[dict, dict[str, int]]:
-    """`atlas.json`: one key per entity type, each an object keyed by id."""
+def build_atlas_bundle(ctx: _Context, coverage_flags: dict[str, dict]) -> dict:
+    """The whole records: one key per entity type, each an object keyed by id.
+
+    `split_details` makes `atlas.json` and `details.json` of them."""
     bundle: dict[str, Any] = {
         'schema': schema.SCHEMA_TAG,
         'build_date': ctx.build_date,
     }
-    sizes: dict[str, int] = {}
     for entity_type in ATLAS_TYPES:
         plural = schema.ENTITY_DIRS[entity_type]
         table: dict[str, dict] = {}
         for entity_id in sorted(ctx.atlas.by_type(entity_type)):
             table[entity_id] = _atlas_record(ctx, entity_type, entity_id, coverage_flags)
         bundle[plural] = table
-        sizes[plural] = len(_bundle_text(table).encode('utf-8'))
     # A25: the maps table is built from its own shape (contract §3), not by
     # stripping a record, so it is not one of ATLAS_TYPES.  It is emitted even
     # when it is empty, so the browser can rely on the key existing.
-    maps = build_maps_table(ctx)
-    bundle['maps'] = maps
-    sizes['maps'] = len(_bundle_text(maps).encode('utf-8'))
-    return bundle, sizes
+    bundle['maps'] = build_maps_table(ctx)
+    return bundle
+
+
+def split_details(atlas_bundle: dict) -> tuple[dict, dict[str, int]]:
+    """Take `schema.DETAIL_FIELDS` out of the records of `atlas_bundle` (in place).
+
+    Returns `details.json`, `{entity_id: {field: value}}`, and the size of each table that is
+    left.  The two together are the whole record: the page writes the fields back unchanged.
+    """
+    details: dict[str, Any] = {'schema': schema.SCHEMA_TAG}
+    sizes: dict[str, int] = {}
+    for entity_type in ATLAS_TYPES:
+        plural = schema.ENTITY_DIRS[entity_type]
+        for entity_id, record in atlas_bundle[plural].items():
+            moved = {name: record.pop(name) for name in schema.DETAIL_FIELDS if name in record}
+            if moved:
+                details[entity_id] = moved
+        sizes[plural] = len(_bundle_text(atlas_bundle[plural]).encode('utf-8'))
+    sizes['maps'] = len(_bundle_text(atlas_bundle['maps']).encode('utf-8'))
+    return details, sizes
 
 
 def _atlas_record(ctx: _Context, entity_type: str, entity_id: str,
@@ -609,6 +627,19 @@ def _atlas_record(ctx: _Context, entity_type: str, entity_id: str,
             record[name] = ctx.links.one(entity_id, name)
         else:
             record[name] = ctx.links.ids(entity_id, name)
+
+    if entity_type == 'detector' and record.get('experiment_ids'):
+        # An entry may be written `{id, note, sources}`; the browser reads ids, and the
+        # note and sources stay in provenance.json under /experiment_ids/<n>.
+        record['experiment_ids'] = schema.ref_ids(record['experiment_ids'])
+
+    if entity_type == 'collaboration' and isinstance(record.get('membership'), dict):
+        # The counts collapse to bare numbers; "over" / "about" / "almost" travels beside them.
+        authored_counts = authored.get('membership') or {}
+        qualifiers = {key: authored_counts[key]['qualifier'] for key in schema.COUNT_KEYS
+                      if isinstance(authored_counts.get(key), dict) and authored_counts[key].get('qualifier')}
+        if qualifiers:
+            record['membership'] = dict(record['membership'], qualifiers=qualifiers)
 
     if entity_type == 'experiment':
         lineage = list(record.get('lineage') or [])
@@ -637,10 +668,12 @@ def _atlas_record(ctx: _Context, entity_type: str, entity_id: str,
 
 
 def build_provenance_bundle(ctx: _Context) -> dict:
-    """`provenance.json`: `{entity_id: {json_pointer: record}}` (A14)."""
+    """`provenance.json`: `{entity_id: {json_pointer: record}}` (A14).  What the author did not
+    give is left out: written as null it was a fifteenth of the file."""
     bundle: dict[str, Any] = {'schema': schema.SCHEMA_TAG}
     for entity_id in sorted(ctx.stripper.provenance):
-        bundle[entity_id] = ctx.stripper.provenance[entity_id]
+        bundle[entity_id] = {pointer: {key: value for key, value in record.items() if value not in (None, '')}
+                             for pointer, record in ctx.stripper.provenance[entity_id].items()}
     return bundle
 
 
@@ -748,10 +781,19 @@ def build_sources_bundle(ctx: _Context) -> dict:
 def build_institutions_bundle(ctx: _Context) -> dict:
     """`institutions.json`: every institution plus its collaborations."""
     bundle: dict[str, Any] = {'schema': schema.SCHEMA_TAG}
+    rosters: dict[str, dict[str, list]] = {}   # institution -> collaboration -> [kind of evidence, its date]
+    for collaboration_id, payload in sorted(ctx.atlas.memberships.items()):
+        for row in payload.get('members') or []:
+            if isinstance(row, dict) and isinstance(row.get('institution_id'), str):
+                paper = str(row.get('evidence_class')).startswith('publication_affiliation')
+                date = schema.date_text(row.get('evidence_date') or payload.get('as_of'))
+                rosters.setdefault(row['institution_id'], {})[collaboration_id] = ['paper' if paper else 'list', date]
     for entity_id in sorted(ctx.atlas.by_type('institution')):
         record = dict(ctx.stripped[entity_id])
         record.pop('schema', None)
         record['collaboration_ids'] = ctx.links.ids(entity_id, 'collaboration_ids')
+        if entity_id in rosters:
+            record['rosters'] = rosters[entity_id]
         bundle[entity_id] = record
     return bundle
 
@@ -855,9 +897,9 @@ def _status_from_segments(segments: list[list], build_day: _dt.date) -> str | No
     return segments[-1][2] if segments else None
 
 
-def _state_rank(status: str) -> int:
+def _site_rank(status: str, certainty: str) -> tuple[int, bool]:
     """How strongly a status claims a site; unknown statuses rank lowest."""
-    return schema.STATE_RANK.get(status, -1)
+    return schema.SITE_STATE_RANK.get(status, -1), certainty == 'certain'
 
 
 def _run_length(months: dict[int, tuple[str, str]]) -> list[list]:
@@ -1020,7 +1062,7 @@ def _subtitle(ctx: _Context, entity_type: str, record: dict, stripped: dict) -> 
         # first: DUNE's prototypes live at CERN, and labelling DUNE "CERN" in
         # search results is simply wrong.
         return _join([humanise(record.get('kind')),
-                      ctx.name_of(_principal_facility(ctx, record)) or ''])
+                      ctx.name_of(_principal_facility(ctx, record)) or ('in orbit' if record.get('in_orbit') else '')])
     if entity_type == 'detector':
         classes = record.get('technology_classes') or []
         experiments = schema.ref_ids(record.get('experiment_ids'))
@@ -1079,7 +1121,9 @@ def build_graph_bundle(ctx: _Context) -> dict:
                 continue
             emit('MEMBER_OF', row.get('institution_id'), collaboration_id,
                  interval={'start': row.get('start') or row.get('known_since'),
-                           'end': row.get('end')},
+                           # A paper says who was on it, not who stayed.
+                           'end': row.get('end') or (row.get('known_until') if row.get('evidence_class')
+                                                     == 'publication_affiliation_historical' else None)},
                  hull_from=get(row.get('institution_id')), hull_to=collaboration)
 
     # PERSON --MEMBER_OF--> COLLABORATION and --AFFILIATED_WITH--> INSTITUTION.
@@ -1737,10 +1781,13 @@ def build_limits_bundles(ctx: _Context) -> dict[str, dict]:
 
 def build_manifest(ctx: _Context, files: dict[str, str], sizes: dict[str, int]) -> dict:
     """`manifest.json`: version, counts, timeline bounds and bundle sizes."""
+    # Which bundles exist, and how big each is. No per-file hash: the manifest is part of the
+    # first screen, nothing read the hashes, and 64 hex characters a file do not compress (they
+    # were 27 kB of its 33 kB at 641 files). `version` below is the hash of all the content, and
+    # the server sends each file's own hash as its ETag.
     bundles: dict[str, dict] = {}
     for path in sorted(files):
-        raw = files[path].encode('utf-8')
-        bundles[path] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+        bundles[path] = {'bytes': len(files[path].encode('utf-8'))}
     months = [month for segments in ctx.segments.values() for segment in segments
               for month in (segment[0], segment[1])]
     timeline = {
@@ -1778,14 +1825,20 @@ def content_version(files: dict[str, str]) -> str:
 # ---------------------------------------------------------------------------
 
 def build(data_dir: Path | str | None = None, out_dir: Path | str | None = None, *,
-          build_date: Any = None, check: bool = False) -> BuildResult:
+          build_date: Any = None, check: bool = False, with_drafts: bool = False) -> BuildResult:
     """Build every bundle from `data_dir`.
 
     With `check=False` the bundles are written to `out_dir` and files that the
     build no longer produces are removed; with `check=True` nothing is written
     and `BuildResult.drift` lists every path that differs, is missing or is
     left over on disk.
+
+    `with_drafts=True` also writes the plots still marked `draft` (A33), for
+    looking at them locally; such output is never committed, so it cannot be
+    combined with `check`.
     """
+    if check and with_drafts:
+        raise ValueError('with_drafts writes bundles that are never committed; it cannot be checked')
     data_path = Path(data_dir) if data_dir is not None else load.DATA_DIR
     out_path = Path(out_dir) if out_dir is not None else load.GENERATED_DIR
     build_day = schema.as_date(build_date) or _dt.date.today()
@@ -1798,7 +1851,7 @@ def build(data_dir: Path | str | None = None, out_dir: Path | str | None = None,
 
     ctx = _Context(atlas, build_day)
     coverage_bundle, coverage_flags = build_coverage_bundle(ctx)
-    atlas_bundle, sizes = build_atlas_bundle(ctx, coverage_flags)
+    atlas_bundle = build_atlas_bundle(ctx, coverage_flags)
     atlas_bundle['version'] = ''        # filled in below, once the version is known
 
     files: dict[str, Any] = {
@@ -1827,6 +1880,22 @@ def build(data_dir: Path | str | None = None, out_dir: Path | str | None = None,
     result.errors.extend(tour_errors)
     limits_bundles = build_limits_bundles(ctx)                       # A29
     files.update(limits_bundles)
+    try:                                                             # A32
+        model_bundles = models.build_bundles(atlas)
+    except models.ModelError as error:
+        model_bundles = {}
+        result.errors.append(f'models: {error}')
+    files.update(model_bundles)
+    plot_bundles = plots.build_bundles(ctx, drafts=with_drafts)      # A33
+    files.update(plot_bundles)
+    # Every page's title and description, for the server (link previews, the sitemap).
+    files['pages.json'] = pages.build_pages(
+        atlas_bundle,
+        {'result': files['results.json'], 'document': files['documents.json'],
+         'institution': files['institutions.json']},
+        tours_bundle, model_bundles, plot_bundles)
+    # Last, once every reader of whole records above is done.
+    files['details.json'], sizes = split_details(atlas_bundle)
 
     # `atlas.json` repeats the data version, so the version must be computed
     # from the bundle text with the field blanked, then written back.
@@ -1837,9 +1906,14 @@ def build(data_dir: Path | str | None = None, out_dir: Path | str | None = None,
     # A geometry bundle loads on its own, long after atlas.json, so it repeats
     # the version the rest of the data was built at: a stale cached bundle is
     # then visibly stale rather than silently mixed with fresh records.
-    for path, bundle in {**geometry_bundles, **limits_bundles}.items():
+    for path, bundle in {**geometry_bundles, **limits_bundles, **model_bundles, **plot_bundles}.items():
         bundle['version'] = version
         texts[path] = _bundle_text(bundle)
+    for path in sorted(plot_bundles):                                # A33
+        cap = schema.PLOT_INDEX_MAX_BYTES if path == 'plots/index.json' else schema.PLOT_BUNDLE_MAX_BYTES
+        size = len(texts[path].encode('utf-8'))
+        if size > cap:
+            result.errors.append(f'{path} is {size} bytes, over the {cap} byte limit')
 
     manifest = build_manifest(ctx, texts, sizes)
     manifest['version'] = version
@@ -1951,13 +2025,18 @@ def main(argv: list[str] | None = None) -> int:
                         help='build date used for open intervals (default: today)')
     parser.add_argument('--check', action='store_true',
                         help='compare with the files on disk and fail on any drift')
+    parser.add_argument('--with-drafts', action='store_true',
+                        help='also write draft plots, to look at locally (never commit that output)')
     args = parser.parse_args(argv)
+    if args.check and args.with_drafts:
+        parser.error('--with-drafts cannot be used with --check: draft output is never committed')
 
     build_date = args.build_date
     if build_date is not None and schema.as_date(build_date) is None:
         parser.error(f'--build-date {build_date!r} is not YYYY-MM-DD')
 
-    result = build(args.data, args.out, build_date=build_date, check=args.check)
+    result = build(args.data, args.out, build_date=build_date, check=args.check,
+                   with_drafts=args.with_drafts)
 
     print(size_table(result))
     for warning in result.warnings:

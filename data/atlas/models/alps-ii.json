@@ -1,0 +1,82 @@
+{
+  "configuration": {
+    "sources": [
+      "src:axions-alps-ii-dipole-straightening-2020",
+      "src:currency-alps-ii-first-science-arxiv-2512-14110"
+    ],
+    "text": "One part, not the whole detector: the cryostat of one of the 24 straightened HERA dipole magnets, twelve on each side of the wall."
+  },
+  "detector_id": "detector:alps-ii",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the cryostat"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "610 mm",
+          "locator": "arXiv:2004.13441, Figure 4, table of HERA dipole properties",
+          "note": "Diameter of the cryostat: label on the drawing (a table printed as a picture).",
+          "sources": [
+            "src:axions-alps-ii-dipole-straightening-2020"
+          ],
+          "unit": "mm",
+          "value": 610,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "9216 mm",
+          "locator": "arXiv:2004.13441, Figure 4, table of HERA dipole properties",
+          "note": "Length of the cryostat: label on the drawing (a table printed as a picture). The same table gives 9766 mm as the total length of the vacuum vessel.",
+          "sources": [
+            "src:axions-alps-ii-dipole-straightening-2020"
+          ],
+          "unit": "mm",
+          "value": 9216,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "dipole",
+      "name": "Cryostat of one HERA dipole magnet",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "It holds a superconducting magnet. In the magnet's field, laser light might turn into a new light particle, or such a particle back into light."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other 23 magnets",
+      "reason": "One stands for all of them."
+    },
+    {
+      "name": "Laser, wall and optical cavities",
+      "reason": "The papers read give no outline sizes."
+    },
+    {
+      "name": "Light detector",
+      "reason": "Small, not drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "size_note": {
+    "locator": "section on the site for ALPS-IIc",
+    "quote": "such a setup requires a total length of about 250 m including the space for the cleanrooms and laser huts.",
+    "sources": [
+      "src:axions-alps-ii-tdr-2013"
+    ],
+    "text": "The whole set-up was designed to be about 250 m long, with cleanrooms and laser huts."
+  },
+  "slug": "alps-ii",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

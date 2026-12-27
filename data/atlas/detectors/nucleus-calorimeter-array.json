@@ -71,6 +71,36 @@
     "src:cevns-nucleus-prospect-2026"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 cm",
+      "locator": "arXiv:1704.04320, caption of Fig. 7",
+      "note": "Diameter of the outer veto.",
+      "quote": "installed inside the CaWO4 outer veto with diameter of 10 cm",
+      "sources": [
+        "src:cevns-nucleus-founding-2017"
+      ],
+      "unit": "cm",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
+    "height": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 10 cm",
+      "locator": "arXiv:1704.04320, section 2.6",
+      "note": "The paper writes O(10 cm); the caption of Fig. 7 gives two parts with a height of 5 cm each.",
+      "quote": "cylindrical crystals with a diameter and height of O(10 cm)",
+      "sources": [
+        "src:cevns-nucleus-founding-2017"
+      ],
+      "unit": "cm",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",
@@ -105,7 +135,7 @@
   "status": "commissioning",
   "subsystems": [],
   "summary": {
-    "plain": "A tiny, extraordinarily sensitive detector made of a few grams of crystal, cooled almost to absolute zero, designed to feel the faint nudge of a reactor antineutrino bouncing off a whole atomic nucleus at the lowest energies yet attempted.",
+    "plain": "A tiny, very cold detector of a few grams of crystal, designed to feel the faint nudge of a reactor's antimatter neutrino bouncing off an atomic nucleus.",
     "technical": "NUCLEUS cryogenic calorimeter array: gram-scale CaWO4 (and, in the original concept, Al2O3) target crystals operated at millikelvin temperatures with a ~20 eV(nr) nuclear-recoil threshold; Technical Run target mass 7 g CaWO4; under construction by 2022, in commissioning (with an observed low-energy excess under study) by 2026."
   },
   "technology": {

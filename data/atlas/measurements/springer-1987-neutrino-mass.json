@@ -1,0 +1,48 @@
+{
+  "date": "1987-01-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevA.35.679, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1987,1,1]]",
+  "experiment_id": null,
+  "experiment_name": "Livermore holmium (Springer)",
+  "label": "Livermore holmium measurement (1987)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevA.35.679",
+    "journal": "Physical Review A 35 679-689 (1987)",
+    "title": "Measurement of the neutrino mass using the inner bremsstrahlung emitted in the electron-capture decay of     Ho      163"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "225",
+      "confidence": "verified",
+      "definition": "Holmium-163 electron capture",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row SPRINGER 87; paper: Phys. Rev. A35, 679",
+      "panel": "direct",
+      "quote": "<225 95 SPRINGER 87 CNTR 163 Ho decay",
+      "series": "holmium",
+      "side": "upper",
+      "unit": "eV",
+      "value": 225,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Livermore Ho 1987",
+  "slug": "springer-1987-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-2026-electron-neutrino-mass"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

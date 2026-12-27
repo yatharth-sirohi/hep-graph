@@ -1,0 +1,53 @@
+name: Atlas data, daily
+
+# The Atlas goes stale with the calendar alone: a planned restart passes, and the record still
+# says "planned". This job checks the data as of today, every morning, and keeps one open
+# issue with whatever is wrong. It closes the issue when the data is right again.
+#
+# GitHub runs a schedule only from the default branch, and pauses it after 60 days without a
+# commit to the repository (the Actions tab then has a button to resume it).
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  as-of-today:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: "Atlas data: records that need attention"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check the data as of today
+        id: check
+        run: |
+          today=$(date -u +%F)
+          python scripts/atlas_freshness.py --date "$today" > report.md && state=ok || state=attention
+          [ -s report.md ]   # an empty report is the script failing, not the data
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+      - name: Keep the issue up to date
+        env:
+          STATE: ${{ steps.check.outputs.state }}
+        run: |
+          number=$(gh issue list --state open --limit 200 --json number,title --jq '.[] | select(.title == "Atlas data: records that need attention") | .number' | head -n 1)
+          if [ "$STATE" = attention ]; then
+            head -c 60000 report.md > body.md   # an issue holds 65,536 characters
+            if [ -n "$number" ]; then gh issue edit "$number" --body-file body.md
+            else gh issue create --title "$TITLE" --body-file body.md; fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "The data passes as of $(date -u +%F)."
+          fi
+      - name: Fail when something needs attention
+        if: steps.check.outputs.state == 'attention'
+        run: exit 1

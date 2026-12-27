@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "LNL"
+  ],
+  "countries": [
+    "IT"
+  ],
+  "country": [
+    "IT"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "id": "facility:infn-lnl-legnaro",
+  "intervals": [
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "hosting the search recorded here",
+      "locator": "arXiv:1903.06547, section II B",
+      "note": "No source consulted gives a founding date; the start is the first paper of the search here, a lower bound for hosting.",
+      "quote": "mounted in the experimental site at Laboratori Nazionali di Legnaro (LNL), which hosts an apparatus capable to search for galactic axions",
+      "sources": [
+        "src:plots-quax-2019"
+      ],
+      "start": "2019",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "kind": "research_laboratory",
+  "links": {
+    "website": null
+  },
+  "name": "INFN Laboratori Nazionali di Legnaro",
+  "notes": [
+    "Facility record at the level needed for one axion search."
+  ],
+  "operator_ids": [],
+  "operator_text": {
+    "confidence": "approximate",
+    "locator": "arXiv:1903.06547, affiliations",
+    "note": "Taken from the affiliation; no separate operator page was consulted.",
+    "quote": "INFN, Laboratori Nazionali di Legnaro, Legnaro (PD), Italy",
+    "sources": [
+      "src:plots-quax-2019"
+    ],
+    "value": "INFN",
+    "verified_at": "2026-12-22"
+  },
+  "primary_site_id": "site:infn-lnl-legnaro-campus",
+  "related_facility_ids": [],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-quax-2019",
+    "src:geo-infn-lnl-legnaro-nominatim"
+  ],
+  "specs": {},
+  "status": "active",
+  "summary": {
+    "plain": "An Italian national laboratory near Padua, where the QUAX experiment made its first searches for axions.",
+    "technical": "INFN laboratory at Legnaro hosting the first QUAX haloscopes."
+  },
+  "topic_ids": [
+    "topic:axions-alps"
+  ],
+  "type": "facility"
+}

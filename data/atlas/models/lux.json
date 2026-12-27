@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:lux-detector-paper-nima"
+    ],
+    "text": "The LUX water tank in the Davis laboratory at Lead, South Dakota, as described in the detector paper."
+  },
+  "detector_id": "detector:lux",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "tank",
+      "name": "Water tank (shield and muon tagger)",
+      "role": "shielding",
+      "shape": "tube",
+      "what": "Water that stops outside radiation before it reaches the liquid xenon; light sensors in it spot passing cosmic muons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Xenon cryostat and time projection chamber",
+      "reason": "This outline shows the water tank only."
+    },
+    {
+      "name": "Light sensors and support structures",
+      "reason": "This outline shows the water tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "lux",
+  "template": "water-tank",
+  "type": "detector_model"
+}

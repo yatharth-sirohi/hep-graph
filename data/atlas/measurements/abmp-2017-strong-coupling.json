@@ -1,0 +1,49 @@
+{
+  "date": "2017-01-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1701.05838, submission history",
+  "date_quote": "Submitted on 20 Jan 2017",
+  "experiment_id": null,
+  "experiment_name": "Alekhin, Blümlein and Moch",
+  "label": "ABMP16 parton fit (2017)",
+  "paper": {
+    "arxiv": "1701.05838",
+    "doi": "10.1103/PhysRevD.96.014011",
+    "journal": null,
+    "title": "Parton Distribution Functions, $\\alpha_s$ and Heavy-Quark Masses for LHC Run II"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1147",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1701.05838, abstract",
+      "panel": "main",
+      "quote": "At NNLO we (n =5) obtain the value α s f (MZ ) = 0.1147 ± 0.0008.",
+      "series": "pdf",
+      "uncertainties": [
+        {
+          "as_written": "0.0008",
+          "minus": 0.0008,
+          "plus": 0.0008,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1147,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ABMP16 2017",
+  "slug": "abmp-2017-strong-coupling",
+  "sources": [
+    "src:plots-abmp-2017"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

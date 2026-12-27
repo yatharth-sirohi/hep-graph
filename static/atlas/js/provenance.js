@@ -8,8 +8,8 @@
 // approximate-location note goes through `renderApproximateLocationNote` so
 // it gets the same shape (a labelled claim, never a bespoke one-off row).
 
-import { titleCase, fmtDate, quantityText } from './model.js';
-import { quoteView } from './tex.js';
+import { titleCase, specLabel, readerNote, fmtDate, quantityText } from './model.js';
+import { hasTex, quoteView, readableText, readableView } from './tex.js';
 
 // A flat id -> record index (facilities/sites/accelerators/beamlines/
 // experiments/detectors/collaborations/topics — the same one model.js's
@@ -88,6 +88,13 @@ function fallbackLabel(segs) {
 // indexed by each row's authored `source_index` (panels.js builds this from
 // the loaded membership bundle) so `/members/N` resolves to the right
 // institution rather than whatever the display-sorted roster put at N.
+// Pointers whose field names are not words a reader knows.
+const POINTER_NAMES = {
+  '/depth': 'Depth', '/depth_mwe': 'Depth (water equivalent)', '/depth_rock': 'Depth of rock', '/muon_flux': 'Cosmic-ray muon flux',
+  '/primary_beam/value/energy': 'Primary beam energy', '/membership/member_count': 'Number of members',
+  '/membership/institution_count': 'Number of institutions', '/membership/country_count': 'Number of countries',
+};
+
 export function claimLabel(pointer, record) {
   const field = String(pointer || '');
   const segs = pointerSegments(field);
@@ -95,6 +102,7 @@ export function claimLabel(pointer, record) {
   const val = (path) => getPath(record, path);
 
   if (!segs.length) return { label: 'Record', field };
+  if (Object.hasOwn(POINTER_NAMES, field)) return { label: POINTER_NAMES[field], field };
 
   // A22: the record-level `sources` pointer covers identity claims (name,
   // aliases, kind, external ids, summary, links, topic_ids, country, place).
@@ -115,7 +123,7 @@ export function claimLabel(pointer, record) {
     if (segs.length === 4 && segs[2] === 'specs') {
       const key = segs[3];
       const value = interval.specs && interval.specs[key];
-      return { label: `Timeline (${base}): ${titleCase(key)}${value != null ? ` ${quantityText(value)}` : ''}`, field };
+      return { label: `Timeline (${base}): ${specLabel(key)}${value != null ? ` ${quantityText(value)}` : ''}`, field };
     }
     return { label: `Timeline: ${base}`, field };
   }
@@ -124,7 +132,7 @@ export function claimLabel(pointer, record) {
   if (segs[0] === 'specs' && segs.length === 2) {
     const key = segs[1];
     const value = val(['specs', key]);
-    return { label: `${titleCase(key)}: ${quantityText(value)}`, field };
+    return { label: `${(value && value.label) ? value.label[0].toUpperCase() + value.label.slice(1) : specLabel(key)}: ${quantityText(value)}`, field };
   }
 
   // /key_specs/N or /key_specs/N/quantity — the experiment panel's own
@@ -298,6 +306,7 @@ const SOURCE_TYPE_WORDS = {
   journal_article: 'journal article',
   arxiv: 'arXiv preprint',
   inspire_literature_record: 'INSPIRE literature record',
+  openalex_record: 'OpenAlex record of the paper',
   wikipedia: 'Wikipedia',
   wikidata: 'Wikidata',
   secondary: 'secondary source',
@@ -368,14 +377,37 @@ export function sourcePdfUrl(src) {
   return arxivId ? `https://arxiv.org/pdf/${arxivId}` : null;
 }
 
+// What the last link check says about a source's page. Only a server fault, a page that is
+// gone or no answer at all counts as `down`: a 403 or a 406 is a refusal to a script, and a
+// reader's browser usually opens the page.
+export function sourceHealth(src) {
+  const check = (src && src.link_check) || {};
+  const status = check.http_status;
+  const down = status >= 500 || status === 404 || status === 410 || (!status && !!check.error);
+  const archive = src && /^https?:\/\//.test(src.archive_url || '') && src.archive_url !== src.url ? src.archive_url : null;
+  return { down, archive, checked: check.last_checked || null };
+}
+
+// The nodes that follow a source's title: the archived copy, and a plain warning beside a
+// page that could not be opened (no answer, an expired certificate, a 404). Nothing for a source with neither.
+export function sourceHealthNodes(src) {
+  const { down, archive, checked } = sourceHealth(src);
+  const title = src && src.title ? (hasTex(src.title) ? readableText(src.title) : src.title) : src && src.id;
+  return [
+    archive ? h('a', { class: 'source-archive', href: archive, target: '_blank', rel: 'noopener', 'aria-label': `Archived copy of ${title}` }, 'Archived copy') : null,
+    down ? h('span', { class: 'source-down' }, `This page could not be opened when last checked${checked ? ` (${fmtDate(checked)})` : ''}`) : null,
+  ].filter(Boolean);
+}
+
 function sourceRow(src) {
   const pdf = sourcePdfUrl(src);
   const href = src.url || '#';
   const titleIsPdf = !!pdf && pdf === href;
   return h('li', { class: 'claim-source' }, [
-    h('a', { href, target: '_blank', rel: 'noopener' }, src.title || src.id),
+    h('a', { href, target: '_blank', rel: 'noopener' }, src.title ? readableView(src.title) : src.id),
     titleIsPdf ? h('span', { class: 'source-type' }, 'PDF') : null,
-    pdf && !titleIsPdf ? h('a', { class: 'source-pdf', href: pdf, target: '_blank', rel: 'noopener', 'aria-label': `PDF of ${src.title || src.id}` }, 'PDF') : null,
+    pdf && !titleIsPdf ? h('a', { class: 'source-pdf', href: pdf, target: '_blank', rel: 'noopener', 'aria-label': `PDF of ${src.title ? (hasTex(src.title) ? readableText(src.title) : src.title) : src.id}` }, 'PDF') : null,
+    ...sourceHealthNodes(src),
     h('span', { class: 'source-type' }, sourceTypeWord(src.source_type)),
     src.accessed ? h('span', { class: 'source-access' }, `Accessed ${src.accessed}`) : null,
   ]);
@@ -445,6 +477,6 @@ export function renderApproximateLocationNote(site, note) {
   const { field } = claimLabel('/coordinates', site);
   return h('li', { class: 'claim-group approximate-location-note' }, [
     h('div', { class: 'claim-label', 'data-field': field }, `Approximate location — ${site.name}`),
-    h('div', { class: 'claim-evidence' }, note),
+    h('div', { class: 'claim-evidence' }, readerNote(note)),
   ]);
 }

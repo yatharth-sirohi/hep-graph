@@ -17,7 +17,8 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
   async function visibleInRecord(selector){
    await page.waitForFunction(selector=>{const node=document.querySelector(selector),panel=document.querySelector('#detail-panel');if(!node||!panel)return false;
     const bounds=panel.getBoundingClientRect(),bar=panel.querySelector(':scope > .sheet-bar')?.getBoundingClientRect(),box=node.getBoundingClientRect();
-    return box.top>=Math.max(bounds.top,bar?.bottom||bounds.top)&&box.bottom<=bounds.bottom;
+    // One pixel of slack: scrolling lands on whole pixels, the box it brings in need not.
+    return box.top>=Math.max(bounds.top,bar?.bottom||bounds.top)-1&&box.bottom<=bounds.bottom+1;
    },selector,{timeout:5000});
   }
   async function readableFlavorNames(){
@@ -29,7 +30,7 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
   await visit(`${base}/atlas?data=generated&theme=projector&e=1.2&th=15&le=1#/view/beam-section/j-parc-neutrino`);await page.locator('#osc-angle').waitFor();
   await page.locator('.osc-flavors > summary').focus();await page.keyboard.press('Enter');
   const measured=page.locator('.osc-flavors a[data-result-evidence-link]');await measured.waitFor();
-  const destination=new URL(await measured.getAttribute('href'),page.url());assert.equal(destination.hash,'#/result/sno-nc-evidence-2002');
+  const destination=new URL(await measured.getAttribute('href'),page.url());assert.equal(destination.pathname,'/atlas/result/sno-nc-evidence-2002');
   for(const key of ['e','th','le','step','present'])assert(!destination.searchParams.has(key),`${key} does not leak into a result link`);
   assert.equal(destination.searchParams.get('data'),'generated');assert.equal(destination.searchParams.get('theme'),'projector');
   await measured.focus();await page.keyboard.press('Enter');
@@ -56,8 +57,8 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
   }
   await page.bringToFront();
   const lesson=card.locator('.evidence-next-question a[data-tour-step-link]');const lessonURL=new URL(await lesson.getAttribute('href'),page.url());
-  assert.equal(lessonURL.hash,'#/tour/neutrino-oscillation-story');assert.equal(lessonURL.searchParams.get('step'),'3');await lesson.click();
-  await page.waitForURL(u=>u.hash==='#/tour/neutrino-oscillation-story'&&u.searchParams.get('step')==='3');await page.locator('.tour-question').waitFor();
+  assert.equal(lessonURL.pathname,'/atlas/tour/neutrino-oscillation-story');assert.equal(lessonURL.searchParams.get('step'),'3');await lesson.click();
+  await page.waitForURL(u=>u.pathname==='/atlas/tour/neutrino-oscillation-story'&&u.searchParams.get('step')==='3');await page.locator('.tour-question').waitFor();
   await page.locator('.tour-choices input[value=equal-inferred-flux]').check();await page.getByRole('button',{name:'Show answer',exact:true}).click();assert.match(await page.locator('.tour-q-answer').innerText(),/35%.*not this division/s);
   await page.goBack();await reader.waitFor();assert.equal(await reader.locator('input[value=cc]').isChecked(),true,'fresh record visits start at the first explanatory channel');
   await page.goBack();await page.waitForFunction(()=>document.querySelector('#osc-angle')?.value==='15');assert.equal(await page.locator('#osc-energy').inputValue(),'1.2');assert.equal(await page.locator('#osc-keep-ratio').isChecked(),true);

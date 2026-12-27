@@ -1,0 +1,50 @@
+{
+  "date": "2021-06-30",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/RevModPhys.93.025010, published",
+  "date_quote": "\"published\":{\"date-parts\":[[2021,6,30]]",
+  "experiment_id": null,
+  "experiment_name": "CODATA",
+  "label": "CODATA 2018 recommended value",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/RevModPhys.93.025010",
+    "journal": "Reviews of Modern Physics 93 025010 (2021)",
+    "title": "CODATA recommended values of the fundamental physical constants: 2018"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.8414",
+      "confidence": "verified",
+      "definition": "combination",
+      "key": "radius",
+      "kind": "value",
+      "locator": "PDG 2025 proton listing, charge radius, entry note above the table (TIESINGA 21)",
+      "panel": "main",
+      "quote": "the 2018 CODATA,\nTIESINGA 21, recommended value is 0.8414(19) fm",
+      "series": "codata",
+      "uncertainties": [
+        {
+          "as_written": "(19)",
+          "minus": 0.0019,
+          "plus": 0.0019,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.8414,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CODATA 2018",
+  "slug": "codata-2021-proton-radius",
+  "sources": [
+    "src:plots-pdg-proton-radius"
+  ],
+  "superseded_by": "codata-2024-proton-radius",
+  "type": "measurement"
+}

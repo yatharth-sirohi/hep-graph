@@ -1,0 +1,153 @@
+{
+  "aliases": [
+    "J-particle pair spectrometer"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:ags-e598-j-particle"
+  ],
+  "id": "detector:ags-e598-pair-spectrometer",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1974-04",
+      "kind": "lifecycle",
+      "label": "proposal",
+      "locator": "Ting Nobel Lecture, section I (caption text of Figure 3, the proposal page)",
+      "note": "Ting presented the proposal in the spring of 1972 (A4 season: middle month April); he says he decided on the experiment in 1971. The extracted text drops the e⁺e⁻ superscripts.",
+      "quote": "it gives some of the reasons I presented, in the spring of 1972, for performing an e + e experiment in a proton beam rather than in a photon beam",
+      "sources": [
+        "src:disc-nobel-lecture-ting-1976"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1972-04",
+        "display": "spring of 1972",
+        "earliest": "1972-03",
+        "latest": "1972-05"
+      },
+      "status": "proposed",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "verified",
+      "end": "1974-11-07",
+      "kind": "lifecycle",
+      "label": "discovery run",
+      "locator": "Ting Nobel Lecture, section II",
+      "note": "Month precision. Tune-ups ran from April to August 1974; the J peak was found at the end of August. The end is the day Ting changed the spectrometer to start a new experiment.",
+      "quote": "In April 1974, we finished the set-up of the experiment and started bringing an intense-proton beam into the area.",
+      "sources": [
+        "src:disc-nobel-lecture-ting-1976"
+      ],
+      "start": "1974-04",
+      "status": "active",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Ting Nobel Lecture, section III",
+      "note": "This page covers the discovery configuration of E598 only: on 7 November 1974 the group reconfigured the spectrometer for a new experiment, whose later history is not recorded here.",
+      "quote": "On Thursday, 7 November, we made a major change in the spectrometer (see Fig. 13) to start the new experiment to search for more particles.",
+      "sources": [
+        "src:disc-nobel-lecture-ting-1976"
+      ],
+      "start": "1974-11-07",
+      "status": "completed",
+      "verified_at": "2026-10-26"
+    }
+  ],
+  "links": {},
+  "name": "E598 double-arm spectrometer",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1974-11-07",
+      "locator": "Ting, Nobel lecture (1976)",
+      "note": "The laboratory campus; no source read gives the position of the experimental hall.",
+      "quote": "Our experiment (No. 598) was located in a specially designed beam line (the A-line).",
+      "role": "main",
+      "site_id": "site:bnl-upton-campus",
+      "sources": [
+        "src:disc-nobel-lecture-ting-1976"
+      ],
+      "start": "1974-04",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:disc-nobel-lecture-ting-1976"
+  ],
+  "specs": {
+    "shielding": {
+      "confidence": "verified",
+      "locator": "Ting, Nobel lecture (1976)",
+      "note": "",
+      "quote": "10,000 tons of concrete, b) 100 tons of lead, c) 5 tons of uranium, d) 5 tons of soap",
+      "sources": [
+        "src:disc-nobel-lecture-ting-1976"
+      ],
+      "value": "About 10,000 tons of concrete, with lead, uranium and soap",
+      "verified_at": "2026-12-22"
+    },
+    "tracker": {
+      "confidence": "verified",
+      "locator": "Ting, Nobel lecture (1976)",
+      "note": "",
+      "quote": "It is essential that all 8000 wires should function properly",
+      "sources": [
+        "src:disc-nobel-lecture-ting-1976"
+      ],
+      "value": "Multiwire proportional chambers, about 8000 wires",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "completed",
+  "subsystems": [
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "Ting, Nobel lecture (1976)",
+          "note": "",
+          "quote": "the observation that: the yield of e + e - from 3 Cerenkov counters = the yield of e + e - from 4 Cerenkov counters, ensures that we are measuring pure e + e - pairs",
+          "sources": [
+            "src:disc-nobel-lecture-ting-1976"
+          ],
+          "value": "Counters that separate electrons from hadrons by their Cherenkov light.",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "Cherenkov counters"
+    }
+  ],
+  "summary": {
+    "plain": "A two-armed machine at Brookhaven that measured pairs of electrons and positrons precisely enough to pick out the narrow J particle.",
+    "technical": "Double-arm magnetic spectrometer with dipole magnets, multiwire proportional chambers, scintillation hodoscopes and Cherenkov, lead-glass and shower counters for e+e- identification, behind about 10,000 tons of concrete shielding, on a segmented beryllium target in the AGS proton beam."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "Ting, Nobel lecture (1976)",
+    "note": "",
+    "quote": "the best way to build an electron-pair detector that could handle high intensities, and at the same time have a large mass acceptance and a good mass resolution, is to design a large double-arm spectrometer",
+    "sources": [
+      "src:disc-nobel-lecture-ting-1976"
+    ],
+    "value": "Double-arm magnetic spectrometer for electron-positron pairs",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "spectrometer",
+  "technology_classes": [
+    "spectrometer"
+  ],
+  "type": "detector"
+}

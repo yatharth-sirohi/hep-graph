@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:icarus-lngs-cryogenics-2015"
+    ],
+    "text": "One part of ICARUS T600, not the whole detector: one of its two identical liquid-argon containers. Outside dimensions, as run at Gran Sasso (2015 paper)."
+  },
+  "detector_id": "detector:icarus-t600",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the module"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.2 m",
+          "locator": "arXiv:1504.01556, section 2.2 (The T600 cryogenic plant)",
+          "note": "External size of one of the two aluminium argon containers, at Gran Sasso.",
+          "quote": "each one with an internal volume of 275 m3 and 4.2 h × 3.9 w × 19.9 l m3 external dimensions",
+          "sources": [
+            "src:icarus-lngs-cryogenics-2015"
+          ],
+          "unit": "m",
+          "value": 4.2,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19.9 m",
+          "locator": "arXiv:1504.01556, section 2.2 (The T600 cryogenic plant)",
+          "note": "External size of one of the two aluminium argon containers, at Gran Sasso. The same paper gives the internal length as 19.6 m.",
+          "quote": "each one with an internal volume of 275 m3 and 4.2 h × 3.9 w × 19.9 l m3 external dimensions",
+          "sources": [
+            "src:icarus-lngs-cryogenics-2015"
+          ],
+          "unit": "m",
+          "value": 19.9,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.9 m",
+          "locator": "arXiv:1504.01556, section 2.2 (The T600 cryogenic plant)",
+          "note": "External size of one of the two aluminium argon containers, at Gran Sasso.",
+          "quote": "each one with an internal volume of 275 m3 and 4.2 h × 3.9 w × 19.9 l m3 external dimensions",
+          "sources": [
+            "src:icarus-lngs-cryogenics-2015"
+          ],
+          "unit": "m",
+          "value": 3.9,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "module",
+      "name": "One of two liquid-argon modules",
+      "role": "cryostat",
+      "shape": "box",
+      "what": "One of two aluminium containers of liquid argon. Charged particles leave trails of free electrons that wires record."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The second module",
+      "reason": "An identical container stands beside this one; no position for it is printed in the sources read."
+    },
+    {
+      "name": "Common thermal insulation",
+      "reason": "The paper describes it around both modules but the sources read print no overall size for it."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "icarus-t600",
+  "template": "lar-box",
+  "type": "detector_model"
+}

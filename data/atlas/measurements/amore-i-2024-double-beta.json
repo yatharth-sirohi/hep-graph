@@ -1,0 +1,47 @@
+{
+  "date": "2024-07-08",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2407.05618, submission history",
+  "date_quote": "Submitted on 8 Jul 2024 (v1)",
+  "experiment_id": "experiment:amore-i",
+  "experiment_name": null,
+  "label": "AMoRE-I (2024)",
+  "paper": {
+    "arxiv": "2407.05618",
+    "doi": "10.1103/PhysRevLett.134.082501",
+    "journal": "Phys. Rev. Lett., 134, 082501 (2025)",
+    "title": "Improved limit on neutrinoless double beta decay of $^{100}$Mo from AMoRE-I"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "2.9\\times10^{24}",
+      "confidence": "verified",
+      "key": "mo100",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2407.05618, abstract (version 3)",
+      "panel": "main",
+      "quote": "report a new lower limit of the half-life of $^{100}$Mo $0\\nu\\beta\\beta$ decay as $ T^{0\\nu}_{1/2}>2.9\\times10^{24}~\\mathrm{yr}$ at 90\\% confidence level",
+      "series": "mo100",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.9e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:amore-i-improved-limit-2025",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "AMoRE-I 2024",
+  "slug": "amore-i-2024-double-beta",
+  "sources": [
+    "src:amore-i-improved-limit-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

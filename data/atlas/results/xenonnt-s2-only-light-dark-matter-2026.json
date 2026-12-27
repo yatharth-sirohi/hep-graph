@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2601.11296, abstract",
+    "quote": "we set 90\\% confidence level upper limits on spin-independent DM--nucleon and spin-dependent DM--neutron scattering for DM masses between 3 and 8",
+    "sources": [
+      "src:xenonnt-s2-only-light-dark-matter-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:xenon"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "A"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2601.11296, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 137, 051003 (2026).",
+    "quote": "Submitted on 16 Jan 2026 (v1)",
+    "sources": [
+      "src:xenonnt-s2-only-light-dark-matter-2026"
+    ],
+    "value": "2026-01-16",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:xenonnt"
+  ],
+  "experiment_ids": [
+    "experiment:xenonnt"
+  ],
+  "facility_ids": [
+    "facility:lngs"
+  ],
+  "hepdata": null,
+  "id": "result:xenonnt-s2-only-light-dark-matter-2026",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "cross_section",
+    "display": "< 6.0 × 10⁻⁴⁵ cm² (90% CL, at 5 GeV/c²)",
+    "locator": "arXiv:2601.11296, abstract",
+    "note": "90% CL spin-independent DM-nucleon upper limit at 5 GeV/c² (not the minimum of the curve).",
+    "quote": "we exclude cross sections above 6.0 × 10−45 cm2 at a DM mass of 5 GeV/c2",
+    "sources": [
+      "src:xenonnt-s2-only-light-dark-matter-2026"
+    ],
+    "unit": "cm^2",
+    "value": 6e-45,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:xenonnt-s2-only-light-dark-matter-2026"
+      ],
+      "value": "https://arxiv.org/abs/2601.11296",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Light Dark Matter Search with 7.8 Tonne-Year of Ionization-Only Data in XENONnT",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:xenonnt-s2-only-light-dark-matter-2026"
+    ],
+    "value": "https://arxiv.org/abs/2601.11296",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2601.11296",
+    "doi": "10.1103/2lrq-f6bk",
+    "url": "https://arxiv.org/abs/2601.11296"
+  },
+  "publication_source_id": "src:xenonnt-s2-only-light-dark-matter-2026",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:xenonnt-s2-only-light-dark-matter-2026"
+  ],
+  "summary": {
+    "plain": "XENONnT searched for light dark matter using only the electron (ionization) signal, which reaches lower energies. It saw no significant excess and set limits on several kinds of dark matter.",
+    "technical": "Blind ionization-only (S2-only) search, 7.83 tonne-year over 579 days in three science runs; nuclear recoils of 0.5-5.0 keV. No significant excess; 90% CL spin-independent limits for 3-8 GeV/c^2, excluding cross sections above 6.0e-45 cm^2 at 5 GeV/c^2 (power-constrained)."
+  },
+  "title": "Light Dark Matter Search with 7.8 Tonne-Year of Ionization-Only Data in XENONnT",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says this improves on previous constraints and brings XENONnT closer to the region where coherent neutrino scattering becomes an irreducible background."
+}

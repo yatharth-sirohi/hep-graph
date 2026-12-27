@@ -11,7 +11,7 @@
   "feature_type": "building",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM way/288988538 v2 (2021-04-03T17:47:57Z); extract: OSM API map call, bbox -17.915,28.745,-17.875,28.775, fetched 2026-10-25T10:38:47Z",
+    "locator": "OSM way/288988538 v2 (2021-04-03T17:47:57Z); extract: OSM API map call, bbox -17.915,28.745,-17.875,28.775, read 2026-10-25",
     "note": "OpenStreetMap footprint; no official dimension was found to check it against.",
     "sources": [
       "src:geo-arrays2-roque-osm-magic-counting-house"
@@ -72,7 +72,7 @@
     "website": null
   },
   "map_id": "map:roque-de-los-muchachos-observatory",
-  "method": "OpenStreetMap way 288988538 (building=yes, name='MAGIC counting house'), a closed 9-node polygon used verbatim.",
+  "method": "OpenStreetMap way 288988538 (building, name: 'MAGIC counting house'), a closed 9-node polygon used verbatim.",
   "name": "MAGIC counting house",
   "notes": [],
   "osm": {

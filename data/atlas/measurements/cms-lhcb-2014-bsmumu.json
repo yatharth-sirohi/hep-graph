@@ -1,0 +1,54 @@
+{
+  "date": "2014-11-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1411.4413, submission history",
+  "date_quote": "Submitted on 17 Nov 2014 (v1)",
+  "experiment_id": null,
+  "experiment_name": "CMS and LHCb",
+  "experiment_page_ids": [
+    "experiment:cms",
+    "experiment:lhcb"
+  ],
+  "label": "CMS and LHCb combined (2014)",
+  "paper": {
+    "arxiv": "1411.4413",
+    "doi": "10.1038/nature14474",
+    "journal": null,
+    "title": "Observation of the rare $B^0_s\\to\\mu^+\\mu^-$ decay from the combined analysis of CMS and LHCb data"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "2.8",
+      "confidence": "verified",
+      "definition": "combination",
+      "key": "bsmumu",
+      "kind": "value",
+      "locator": "arXiv:1411.4413, results (the exponent -9 is set apart in the text layer)",
+      "panel": "main",
+      "quote": "B(Bs0 → µ+ µ− ) = 2.8 +0.7 −0.6 × 10",
+      "series": "combination",
+      "uncertainties": [
+        {
+          "as_written": "+0.7 −0.6 × 10",
+          "minus": 0.6,
+          "plus": 0.7,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-9",
+      "value": 2.8,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:cms-lhcb-bs-to-mumu-observation-2015",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS+LHCb 2014",
+  "slug": "cms-lhcb-2014-bsmumu",
+  "sources": [
+    "src:cms-bs-mumu-arxiv-2014"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

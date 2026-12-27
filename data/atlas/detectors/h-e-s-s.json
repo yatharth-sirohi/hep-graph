@@ -70,10 +70,10 @@
   ],
   "specs": {
     "altitude": {
-      "approx": false,
+      "approx": true,
       "confidence": "verified",
       "dimension": "length",
-      "display": "1800 m",
+      "display": "about 1800 m",
       "note": "",
       "quote": "at about 1,800 m above sea level",
       "sources": [
@@ -83,6 +83,21 @@
       "unit": "m",
       "value": 1800,
       "verified_at": "2026-10-25"
+    },
+    "station_spacing": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "120 m",
+      "locator": "H.E.S.S. site page, the telescopes",
+      "note": "Side of the square of the four smaller telescopes.",
+      "quote": "the smaller telescopes forming a square with 120 m side length and the large telescope at the centre of the square.",
+      "sources": [
+        "src:cosmic-gamma-hess-official-site-page"
+      ],
+      "unit": "m",
+      "value": 120,
+      "verified_at": "2026-12-22"
     },
     "telescope_count": {
       "approx": false,
@@ -123,14 +138,14 @@
         {
           "confidence": "verified",
           "note": "",
-          "quote": "four 12-m telescopes surrounding a central 28-m telescope — the largest of its kind",
+          "quote": "Four 12-m telescopes surround a central 28-m telescope — the largest of its kind.",
           "sources": [
             "src:cosmic-gamma-hess-official-about-page",
             "src:rf06-hess-about-wayback",
             "src:rf06-hess-telescopes-wayback"
           ],
           "value": "A 28 m diameter telescope (CT5) at the centre of the CT1-CT4 square, described by the collaboration as the largest of its kind; using two telescope sizes enlarges the array's sensitive energy range.",
-          "verified_at": "2026-10-25"
+          "verified_at": "2026-12-22"
         }
       ],
       "name": "CT5 (28 m telescope)"

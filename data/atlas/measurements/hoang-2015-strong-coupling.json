@@ -1,0 +1,49 @@
+{
+  "date": "2015-01-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1501.04111, submission history",
+  "date_quote": "Submitted on 16 Jan 2015 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Hoang et al.",
+  "label": "C-parameter fit, Hoang et al. (2015)",
+  "paper": {
+    "arxiv": "1501.04111",
+    "doi": "10.1103/PhysRevD.91.094018",
+    "journal": null,
+    "title": "A Precise Determination of $\\alpha_s$ from the C-parameter Distribution"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1123",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1501.04111, abstract",
+      "panel": "main",
+      "quote": "We find $\\alpha_s(m_Z)=0.1123\\pm 0.0015$",
+      "series": "ee",
+      "uncertainties": [
+        {
+          "as_written": "0.0015",
+          "minus": 0.0015,
+          "plus": 0.0015,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1123,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "C-parameter 2015",
+  "slug": "hoang-2015-strong-coupling",
+  "sources": [
+    "src:plots-hoang-2015"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

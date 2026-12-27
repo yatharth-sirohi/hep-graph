@@ -1,7 +1,7 @@
 // results-story.js — "Results as a story": the Atlas's results on a timeline, in lanes,
 // one lane per physics question.
 //
-//   #/view/results-story[/<topic-slug>]
+//   /atlas/view/results-story[/<topic-slug>]
 //
 // Every mark is a result of the Atlas at its date. Its form is the claim the record carries
 // (an observation, evidence, a limit, or the neutral mark for anything else); the significance
@@ -17,6 +17,9 @@ import {
   FORMS, WORKING_TITLE, buildLanes, dateText, formCounts, lanesByResult, markForm, paperLink, parseArg,
   resultMoment, shortExperimentName,
 } from './results-rows.js';
+import { frontierTopicHref } from './plot-links.js';
+import { MARK, layoutLane, markLabel, yearTicks } from './results-layout.js';
+import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -74,7 +77,6 @@ function shape(form, size = 16) {
 }
 
 // ----------------------------------------------------------------- the strip's layout
-const MARK = 24; // a mark's box
 const ROW = 26; // a sub-row of a lane
 const LABEL_SIZE = 11.5; // the short name beside a mark (views.css .rs-mark-label)
 
@@ -84,42 +86,6 @@ function labelMeter() {
   const canvas = document.createElement('canvas').getContext('2d');
   canvas.font = `${LABEL_SIZE}px ${window.getComputedStyle(document.body).fontFamily}`;
   return (text) => canvas.measureText(text).width + 6;
-}
-
-/** Packs a lane's items (in date order) into sub-rows so no mark covers another, and says how
- * far each mark's row runs clear after it (`next`: the x of the next mark of its row). */
-function packLane(items, xOf) {
-  const rowEnds = [];
-  const placed = items.map((it) => {
-    const x = xOf(it.moment.t);
-    let row = rowEnds.findIndex((end) => x - end >= MARK);
-    if (row < 0) { row = rowEnds.length; rowEnds.push(-Infinity); }
-    rowEnds[row] = x;
-    return { it, x, row };
-  });
-  const lastByRow = new Map();
-  placed.forEach((p, i) => {
-    const prev = lastByRow.get(p.row);
-    if (prev !== undefined) placed[prev].next = p.x;
-    lastByRow.set(p.row, i);
-  });
-  return { placed, rowsN: Math.max(1, rowEnds.length) };
-}
-
-/** Whether the short label of the mark `p` fits beside it: clear of the next mark of its row, of the
- * strip's end, and of the edges of the timeline's band (a label that ran across a dashed edge would
- * be read through it). Returns the label's left edge, or null when it has no room. */
-function labelSpot(p, label, { trackW, padR, band: bandPx, measure }) {
-  if (!label) return null;
-  const left = p.x + MARK / 2 - 1; // a clear 3 px beyond the mark's own edge
-  let right = Math.min(p.next === undefined ? Infinity : p.next - MARK / 2 - 4, trackW + padR - 2);
-  if (bandPx) {
-    // From a mark left of the band the label must stop before the band; from inside it, before the
-    // band's far edge.
-    if (p.x < bandPx.left) right = Math.min(right, bandPx.left - 3);
-    else if (p.x <= bandPx.right) right = Math.min(right, bandPx.right - 3);
-  }
-  return right - left >= measure(label) ? left : null;
 }
 
 // ------------------------------------------------------------------------ mount
@@ -161,7 +127,7 @@ export async function mount(ctx) {
     moment: resultMoment(r),
     form: markForm(r),
     name: readableText(r.name || r.title || r.id),
-    experiment: experimentOf(r),
+    label: markLabel(r, experimentOf(r)),
   })).sort((a, b) => (a.moment.t - b.moment.t) || (a.id < b.id ? -1 : 1));
   const laneItems = new Map(model.lanes.map((lane) => [lane.id, itemsOf(lane)]));
   const allItems = [...laneItems.values()].flat();
@@ -170,10 +136,11 @@ export async function mount(ctx) {
   const d0 = Math.floor(minT) - 0.5;
   const d1 = Math.ceil(maxT) + 0.25;
 
-  host.setSubtitle(`${plural(model.total, 'result', 'results')} in ${plural(model.lanes.length, 'lane', 'lanes')} · ${Math.floor(minT)}–${Math.floor(maxT)}`);
+  const countLine = `${plural(model.total, 'result', 'results')} on ${plural(model.lanes.length, 'physics question', 'physics questions')}`;
+  host.setSubtitle(`${countLine} · ${Math.floor(minT)}–${Math.floor(maxT)}`);
 
   const link = (route, text, className = 'entity-link') => {
-    const a = h('a', { class: className, href: `#/${route.type}/${route.slug}` }, text);
+    const a = h('a', { class: className, href: routeHref(route) }, text);
     a.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -199,7 +166,10 @@ export async function mount(ctx) {
   ]));
   const example = results.find((r) => r.id === 'result:icecube-galactic-plane-neutrinos-2023');
   const key = h('div', { class: 'rs-key-wrap' }, [
-    h('ul', { class: 'rs-key', 'aria-label': 'What the marks mean' }, keyItems),
+    h('ul', { class: 'rs-key', 'aria-label': 'What the marks mean' }, [...keyItems, h('li', { class: 'rs-key-item rs-key-landmark' }, [
+      h('span', { class: 'rs-key-star', 'aria-hidden': 'true' }, '★'),
+      h('span', { class: 'rs-key-text' }, [h('strong', {}, 'Landmark'), h('span', { class: 'rs-key-meaning' }, 'picked by hand to meet first')]),
+    ])]),
     h('details', { class: 'rs-key-more' }, [
       h('summary', {}, 'Shape is the claim, not a number'),
       h('p', { class: 'rs-key-note' }, [
@@ -218,7 +188,7 @@ export async function mount(ctx) {
     }, `${lane.name} (${lane.results.length})`)))),
   ]);
   const scopeLine = scopeTopic ? h('p', { class: 'rs-scope' }, [
-    `Showing ${plural(model.lanes.length, 'lane', 'lanes')} under ${scopeTopic.name}. `,
+    `Showing ${plural(model.lanes.length, 'question', 'questions')} under ${scopeTopic.name}. `,
     link({ type: 'view', slug: 'results-story/all' }, 'Show every question'),
     ' · ', link(topicRoute(scopeTopic.id), `Open the topic ${scopeTopic.name}`),
   ]) : null;
@@ -264,6 +234,7 @@ export async function mount(ctx) {
   let frame = 0;
   let lastScroll = 0;
   let didInitialScroll = false;
+  let centredOn = ''; // the year or range (and width) the strips were last centred on
   let marksById = new Map(); // result id -> [button, ...]
   let laneMarks = new Map(); // lane id -> [button, ...] in date order
 
@@ -276,8 +247,22 @@ export async function mount(ctx) {
 
   function ariaLabel(it) {
     const sig = it.r.significance ? `, significance as reported: ${readableText(it.r.significance)}` : ', no significance recorded';
-    return `${it.name}. ${it.form.key === 'neutral' ? sentenceCase(it.r.result_type) : it.form.label}, ${dateText(it.r)}${sig}. Opens a card with the result and its paper.`;
+    return `${it.label.startsWith('★') ? 'Landmark: ' : ''}${it.name}. ${it.form.key === 'neutral' ? sentenceCase(it.r.result_type) : it.form.label}, ${dateText(it.r)}${sig}. Opens a card with the result and its paper.`;
   }
+
+  /** The items of a lane as the layout wants them: which labels are owed, which marks are dimmed. */
+  const laneLayout = (items, b, geometry) => {
+    const single = b && !(timelineState && timelineState.range);
+    return layoutLane(items.map((it) => {
+      const later = !!b && it.moment.t >= b.hi;
+      const earlier = !!b && b.lo > d0 && it.moment.t < b.lo && !!(timelineState && timelineState.range);
+      const selectedYear = !!single && it.moment.year === timelineState.year;
+      return {
+        it, t: it.moment.t, label: it.label, dim: later || earlier, selectedYear,
+        must: selectedYear || it.label.startsWith('★'),
+      };
+    }), geometry);
+  };
 
   function draw() {
     const width = Math.floor(scroller.clientWidth || 0);
@@ -294,9 +279,7 @@ export async function mount(ctx) {
     canvas.style.setProperty('--rs-head-w', `${headW}px`);
     canvas.style.setProperty('--rs-view-w', `${width}px`);
     const b = band();
-    const tickEvery = stacked ? 10 : (trackW < 700 ? 10 : 5);
-    const ticks = [];
-    for (let year = Math.ceil(d0 / tickEvery) * tickEvery; year <= d1; year += tickEvery) ticks.push(year);
+    const ticks = yearTicks(d0, d1, trackW);
 
     const bandPx = b ? { left: Math.max(0, xOf(b.lo)), right: Math.min(trackW, xOf(b.hi)) } : null;
     const measure = labelMeter();
@@ -304,20 +287,23 @@ export async function mount(ctx) {
     const nodes = [];
     marksById = new Map();
     laneMarks = new Map();
+    // A row of year numbers, with the group's name beside it where there are several lanes.
+    const axisRow = (group) => h('div', { class: `rs-group${group ? '' : ' is-bare'}`, role: 'presentation' }, [
+      group ? h('span', { class: 'rs-group-name' }, group) : null,
+      h('span', { class: 'rs-axis', 'aria-hidden': 'true', style: `left:${headW + padL}px;width:${trackW}px` }, ticks.map((year) => h('span', {
+        class: 'rs-axis-tick', style: `left:${xOf(year).toFixed(1)}px`,
+      }, String(year)))),
+    ]);
+    if (model.lanes.length === 1) nodes.push(axisRow(''));
     let lastGroup = null;
     for (const lane of model.lanes) {
       if (lane.group !== lastGroup && model.lanes.length > 1) {
         lastGroup = lane.group;
-        nodes.push(h('div', { class: 'rs-group', role: 'presentation' }, [
-          h('span', { class: 'rs-group-name' }, lane.group),
-          h('span', { class: 'rs-axis', 'aria-hidden': 'true', style: `left:${headW + padL}px;width:${trackW}px` }, ticks.map((year) => h('span', {
-            class: 'rs-axis-tick', style: `left:${xOf(year).toFixed(1)}px`,
-          }, String(year)))),
-        ]));
+        nodes.push(axisRow(lane.group));
       }
       const items = laneItems.get(lane.id);
-      // Pack the marks into sub-rows so none covers another.
-      const { placed, rowsN } = packLane(items, xOf);
+      // Pack the marks into sub-rows so none covers another or an owed label.
+      const { placed, rowsN } = laneLayout(items, b, { xOf, trackW, padL, padR, band: bandPx, measure });
       const trackH = rowsN * ROW + 12;
       const track = h('div', { class: 'rs-track', style: `height:${trackH}px;width:${trackW}px`, role: 'group', 'aria-label': `${lane.name}: ${plural(items.length, 'result', 'results')}` });
       for (const year of ticks) track.append(h('span', { class: 'rs-grid', 'aria-hidden': 'true', style: `left:${xOf(year).toFixed(1)}px` }));
@@ -328,12 +314,10 @@ export async function mount(ctx) {
       }
       const buttons = [];
       placed.forEach((p, i) => {
-        const { it } = p;
-        const later = b && it.moment.t >= b.hi;
-        const earlier = b && b.lo > d0 && it.moment.t < b.lo && !!(timelineState && timelineState.range);
+        const { it, dim, selectedYear } = p.item;
         const button = h('button', {
           type: 'button',
-          class: `rs-mark rs-form-${it.form.key}${later || earlier ? ' is-later' : ''}${it.moment.precision === 'year' ? ' is-year' : ''}`,
+          class: `rs-mark rs-form-${it.form.key}${dim ? ' is-later' : ''}${it.moment.precision === 'year' ? ' is-year' : ''}`,
           'data-id': it.id,
           'data-lane': lane.id,
           'aria-label': ariaLabel(it),
@@ -343,12 +327,12 @@ export async function mount(ctx) {
         }, shape(it.form.key));
         buttons.push(button);
         track.append(button);
-        const labelLeft = labelSpot(p, it.experiment, { trackW, padR, band: bandPx, measure });
-        if (labelLeft !== null) {
+        if (selectedYear) button.dataset.selectedYear = '';
+        if (p.labelLeft !== null) {
           track.append(h('span', {
-            class: `rs-mark-label${later || earlier ? ' is-later' : ''}`, 'aria-hidden': 'true',
-            style: `left:${labelLeft.toFixed(1)}px;top:${6 + p.row * ROW + 3}px`,
-          }, it.experiment));
+            class: `rs-mark-label${dim ? ' is-later' : ''}${selectedYear ? ' is-selected-year' : ''}${p.overBand ? ' is-over-band' : ''}${it.label.startsWith('★') ? ' is-landmark' : ''}`, 'aria-hidden': 'true',
+            style: `left:${p.labelLeft.toFixed(1)}px;top:${6 + p.row * ROW + 3}px`,
+          }, it.label));
         }
         if (!marksById.has(it.id)) marksById.set(it.id, []);
         marksById.get(it.id).push(button);
@@ -358,6 +342,9 @@ export async function mount(ctx) {
       const head = h('h3', { class: 'rs-lane-head' }, [
         lane.topicId && lane.id !== 'lane:other' ? link(topicRoute(lane.topicId), lane.name, 'rs-lane-link') : h('span', { class: 'rs-lane-link' }, lane.name),
         h('span', { class: 'rs-lane-count' }, plural(items.length, 'result', 'results')),
+        frontierTopicHref(lane.topicId) && lane.id !== 'lane:other' ? h('a', {
+          class: 'rs-lane-next', href: frontierTopicHref(lane.topicId), 'aria-label': `What comes next: ${lane.name}`,
+        }, 'What comes next') : null,
       ]);
       nodes.push(h('section', { class: 'rs-lane', 'data-lane': lane.id, 'aria-label': lane.name }, [head, track]));
     }
@@ -365,6 +352,14 @@ export async function mount(ctx) {
     nowNote.textContent = `${stacked ? 'Drag the strips sideways to move through the years. ' : ''}${b
       ? `The shaded band is ${timelineState && timelineState.range ? 'the timeline’s range' : 'the timeline’s year'}, ${b.label}; results after it are dimmed. Change it with the timeline below.`
       : ''}`;
+    // A year before the newest results is looked for: its band is brought to the middle of the strip.
+    const chosen = stacked && b && b.lo < Math.floor(maxT) ? `${b.label}|${width}` : '';
+    if (chosen && chosen !== centredOn) {
+      didInitialScroll = true;
+      scroller.scrollLeft = Math.max(0, headW + padL + (bandPx.left + bandPx.right) / 2 - width / 2);
+      lastScroll = scroller.scrollLeft;
+    }
+    centredOn = chosen;
     if (stacked && !didInitialScroll) {
       // The strips open on the stretch where most results are, not on the empty years before them.
       didInitialScroll = true;
@@ -391,8 +386,7 @@ export async function mount(ctx) {
     const b = band();
     const bandPx = b ? { left: Math.max(0, xOf(b.lo)), right: Math.min(trackW, xOf(b.hi)) } : null;
     const measure = labelMeter();
-    const ticks = [];
-    for (let year = Math.ceil(d0 / 5) * 5; year <= d1; year += 5) ticks.push(year);
+    const ticks = yearTicks(d0, d1, trackW);
     const svg = s('svg', { class: 'rs-fig', width: W, role: 'img', 'aria-hidden': 'true', focusable: 'false' });
     const rule = (yy, strong) => s('line', { class: `rs-fig-rule${strong ? ' is-strong' : ''}`, x1: 0, x2: W, y1: yy, y2: yy });
     const text = (cls, x, y, value, anchor) => {
@@ -416,6 +410,10 @@ export async function mount(ctx) {
     }
     y += 34;
 
+    if (model.lanes.length === 1) {
+      for (const year of ticks) put(text('rs-fig-tick', x0 + xOf(year), y + 20, String(year), 'middle'));
+      y += 30;
+    }
     let lastGroup = null;
     for (const lane of model.lanes) {
       if (lane.group !== lastGroup && model.lanes.length > 1) {
@@ -427,7 +425,7 @@ export async function mount(ctx) {
         for (const year of ticks) if (x0 + xOf(year) - 14 > nameEnd) put(text('rs-fig-tick', x0 + xOf(year), y + 20, String(year), 'middle'));
         y += 30;
       }
-      const { placed, rowsN } = packLane(laneItems.get(lane.id), xOf);
+      const { placed, rowsN } = laneLayout(laneItems.get(lane.id), b, { xOf, trackW, padL, padR, band: bandPx, measure });
       const nameLines = wrapName(lane.name, 27);
       const headH = 14 + nameLines.length * 16 + 22;
       const trackH = rowsN * ROW + 12;
@@ -441,15 +439,14 @@ export async function mount(ctx) {
         put(s('rect', { class: 'rs-fig-now', x: (x0 + bandPx.left).toFixed(1), y, width: Math.max(2, bandPx.right - bandPx.left).toFixed(1), height: laneH }));
       }
       for (const p of placed) {
-        const dim = b && (p.it.moment.t >= b.hi || (b.lo > d0 && p.it.moment.t < b.lo && !!(timelineState && timelineState.range)));
-        const mark = shape(p.it.form.key, 16);
+        const { it, dim } = p.item;
+        const mark = shape(it.form.key, 16);
         mark.setAttribute('x', (x0 + p.x - 8).toFixed(1));
         mark.setAttribute('y', (top + 9 + p.row * ROW).toFixed(1));
         if (dim) mark.setAttribute('class', `${mark.getAttribute('class')} rs-fig-later`);
         put(mark);
-        const labelLeft = labelSpot(p, p.it.experiment, { trackW, padR, band: bandPx, measure });
-        if (labelLeft !== null) {
-          put(text(`rs-fig-label${dim ? ' rs-fig-later' : ''}`, x0 + labelLeft, top + 6 + p.row * ROW + 16.5, p.it.experiment));
+        if (p.labelLeft !== null) {
+          put(text(`rs-fig-label${dim ? ' rs-fig-later' : ''}`, x0 + p.labelLeft, top + 6 + p.row * ROW + 16.5, it.label));
         }
       }
       y += laneH;
@@ -653,7 +650,7 @@ export async function mount(ctx) {
   draw();
   window.requestAnimationFrame(draw);
 
-  host.announce(`${WORKING_TITLE}: ${plural(model.total, 'result', 'results')} in ${plural(model.lanes.length, 'lane', 'lanes')}.`);
+  host.announce(`${WORKING_TITLE}: ${countLine}.`);
 
   return {
     update(next) {

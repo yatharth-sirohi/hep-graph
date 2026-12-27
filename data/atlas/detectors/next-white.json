@@ -47,7 +47,7 @@
   },
   "name": "NEXT-White",
   "notes": [
-    "Start/end years are from secondary summaries, not a directly fetched primary source; see interval note. `status: completed` itself is directly sourced."
+    "Start/end years are from secondary summaries, not a primary source read directly; see interval note. `status: completed` itself is directly sourced."
   ],
   "parent_detector_id": null,
   "placements": [
@@ -70,9 +70,25 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:next-arxiv-1210-4020-original-proposal",
-    "src:next-arxiv-2201-10907-status"
+    "src:next-arxiv-2201-10907-status",
+    "src:next-white-detector-paper-2018"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "derived",
+      "dimension": "length",
+      "display": "664 mm (640 mm inside, 12 mm wall)",
+      "locator": "arXiv:1804.02409, section on the pressure system",
+      "note": "Derived: the 640 mm inner diameter of the pressure vessel plus its 12 mm wall on each side.",
+      "quote": "The central body of the vessel (Fig. 18) has a total length of 950 mm an internal diameter of 640 mm, and wall thickness (in the barrel region) of 12 mm.",
+      "sources": [
+        "src:next-white-detector-paper-2018"
+      ],
+      "unit": "mm",
+      "value": 664,
+      "verified_at": "2026-12-22"
+    },
     "isotope": {
       "confidence": "verified",
       "locator": "NEXT original proposal, abstract",
@@ -84,6 +100,21 @@
       "unit": "",
       "value": "136Xe",
       "verified_at": "2026-09-17"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "950 mm",
+      "locator": "arXiv:1804.02409, section on the pressure system",
+      "note": "Total length of the central body of the pressure vessel.",
+      "quote": "The central body of the vessel (Fig. 18) has a total length of 950 mm an internal diameter of 640 mm, and wall thickness (in the barrel region) of 12 mm.",
+      "sources": [
+        "src:next-white-detector-paper-2018"
+      ],
+      "unit": "mm",
+      "value": 950,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

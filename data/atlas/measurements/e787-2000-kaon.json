@@ -1,0 +1,60 @@
+{
+  "date": "2000-02-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0002015, submission history",
+  "date_quote": "Submitted on 5 Feb 2000",
+  "experiment_id": null,
+  "experiment_name": "E787",
+  "experiment_page_ids": [
+    "experiment:e949"
+  ],
+  "label": "BNL E787, 1995-97 data (2000)",
+  "paper": {
+    "arxiv": "hep-ex/0002015",
+    "doi": "10.1103/PhysRevLett.84.3768",
+    "journal": null,
+    "title": "Further Search for the Decay K^+ --> pi^+ nu nubar"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "1.5",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "rule": "scale"
+      },
+      "definition": "One event",
+      "key": "bkpi",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0002015, abstract",
+      "note": "The text of the PDF puts the exponent −10 out of place; the paper prints the value with a factor of ten to the minus ten.",
+      "panel": "charged",
+      "quote": "Based on one observed event, the new branching ratio is B(K + → −10 . π + ν ν̄)= 1.5+3.4 −1.2 × 10",
+      "series": "bnl",
+      "uncertainties": [
+        {
+          "as_written": "+3.4 −1.2",
+          "minus": 12.0,
+          "plus": 34.0,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 15.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "E787 2000",
+  "slug": "e787-2000-kaon",
+  "sources": [
+    "src:plots-e787-2000"
+  ],
+  "superseded_by": "e787-2001-kaon",
+  "type": "measurement"
+}

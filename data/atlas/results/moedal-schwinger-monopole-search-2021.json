@@ -1,0 +1,104 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2106.11933, abstract",
+    "quote": "MMs with Dirac charges 1$g_D$ $\\leq$ $g$ $\\leq$ 3$g_D$ and masses up to 75 GeV/c$^2$ were excluded by the analysis.",
+    "sources": [
+      "src:moedal-schwinger-monopole-search-2021"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:moedal"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2106.11933, submission history",
+    "note": "arXiv v1 submission date. Published as Nature, 602 (2022) 63.",
+    "quote": "Submitted on 22 Jun 2021 (v1)",
+    "sources": [
+      "src:moedal-schwinger-monopole-search-2021"
+    ],
+    "value": "2021-06-22",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:moedal"
+  ],
+  "experiment_ids": [
+    "experiment:moedal"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:moedal-schwinger-monopole-search-2021",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "mass_energy",
+    "display": "masses up to 75 GeV/c² excluded (95% CL)",
+    "locator": "arXiv:2106.11933, abstract",
+    "note": "Schwinger-produced monopoles with Dirac charge 1 to 3 g_D, 95% confidence level. 75 GeV/c² is the highest limit; the paper gives 75 down to 70 GeV/c² for 1 to 3 g_D.",
+    "quote": "masses up to 75 GeV/c$^2$ were excluded by the analysis",
+    "sources": [
+      "src:moedal-schwinger-monopole-search-2021"
+    ],
+    "unit": "GeV/c^2",
+    "value": 75,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:moedal-schwinger-monopole-search-2021"
+      ],
+      "value": "https://arxiv.org/abs/2106.11933",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "First experimental search for production of magnetic monopoles via the Schwinger mechanism",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:moedal-schwinger-monopole-search-2021"
+    ],
+    "value": "https://arxiv.org/abs/2106.11933",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2106.11933",
+    "doi": "10.1038/s41586-021-04298-1",
+    "url": "https://arxiv.org/abs/2106.11933"
+  },
+  "publication_source_id": "src:moedal-schwinger-monopole-search-2021",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:moedal-schwinger-monopole-search-2021"
+  ],
+  "summary": {
+    "plain": "MoEDAL looked for magnetic monopoles, particles with a single magnetic pole, that the very strong magnetic fields in lead-ion collisions could create. None were found, ruling out such monopoles up to a certain mass.",
+    "technical": "MoEDAL trapping detectors exposed to 0.235 nb⁻¹ of Pb-Pb collisions at 5.02 TeV per nucleon (November 2018) and scanned with a SQUID magnetometer. Monopoles from the Schwinger mechanism with 1 g_D ≤ g ≤ 3 g_D and masses up to 75 GeV/c² are excluded at 95% CL; the mass limit falls from 75 GeV/c² at 1 g_D to 70 GeV/c² at 3 g_D."
+  },
+  "title": "First experimental search for production of magnetic monopoles via the Schwinger mechanism",
+  "topic_ids": [
+    "topic:collider-bsm-searches",
+    "topic:heavy-ion-physics-qgp",
+    "topic:collider-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper presented it as the first search for monopole production by the Schwinger mechanism and the first collider lower mass limit for finite-size monopoles."
+}

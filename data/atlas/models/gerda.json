@@ -1,0 +1,51 @@
+{
+  "configuration": {
+    "sources": [
+      "src:legend-200-gerda-experiment-paper-2012"
+    ],
+    "text": "GERDA as described in the 2012 experiment paper. The model shows the water tank that surrounds the argon cryostat."
+  },
+  "detector_id": "detector:gerda",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank cylinder"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "water-tank",
+      "name": "Water tank",
+      "role": "shielding",
+      "shape": "tube",
+      "what": "Ultra-pure water that shields the germanium crystals and, watched by light sensors, spots cosmic-ray muons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Conical roof",
+      "reason": "Only the cylindrical part of the tank is drawn."
+    },
+    {
+      "name": "Argon cryostat and germanium detectors",
+      "reason": "This outline shows the water tank only."
+    },
+    {
+      "name": "Clean room and lock system above the tank",
+      "reason": "This outline shows the water tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "gerda",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

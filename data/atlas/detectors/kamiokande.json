@@ -1,0 +1,196 @@
+{
+  "aliases": [
+    "KamiokaNDE",
+    "Kamiokande-II"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "A"
+  },
+  "distinct_from": [
+    "experiment:kamiokande"
+  ],
+  "experiment_ids": [
+    "experiment:kamiokande"
+  ],
+  "id": "detector:kamiokande",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1986-12",
+      "kind": "lifecycle",
+      "label": "Kamiokande operation (proton-decay search)",
+      "locator": "Super-Kamiokande history page, entry “Jul. 1983”",
+      "note": "",
+      "quote": "The Kamiokande experiment was launched to test the Grand Unified Theory of particle physics by searching for proton decay.",
+      "sources": [
+        "src:sk-history-page"
+      ],
+      "start": "1983-07",
+      "status": "active",
+      "verified_at": "2026-09-17"
+    },
+    {
+      "confidence": "verified",
+      "end": "1996",
+      "kind": "lifecycle",
+      "label": "Kamiokande-II (solar and supernova neutrino phase)",
+      "locator": "Super-Kamiokande history page, entry “Dec. 1986”",
+      "note": "The Hyper-Kamiokande overview page gives 1983 to 1996 as the years of Kamiokande.",
+      "quote": "Dec. 1986 Kamiokande modified its detector to observe solar neutrinos.",
+      "sources": [
+        "src:sk-history-page",
+        "src:hk-outline-page"
+      ],
+      "start": "1986-12",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Hyper-Kamiokande overview page, Kamiokande / Super-Kamiokande / Hyper-Kamiokande comparison table",
+      "note": "",
+      "quote": "Kamiokande 1983～1996",
+      "sources": [
+        "src:hk-outline-page"
+      ],
+      "start": "1996",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {},
+  "name": "Kamiokande detector",
+  "notes": [
+    "Two official pages differ on the size: the Hyper-Kamiokande overview gives 19 m x 16 m and 4500 t, of which 3000 t in the tank proper; the Super-Kamiokande history page gives 16 m x 16 m and 3000 t. The larger figures are recorded here."
+  ],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1996",
+      "locator": "arXiv:nucl-ex/0005002, on KamLAND",
+      "note": "The cavity was later reused for KamLAND. The point is the one the Atlas holds for that cavity, at campus precision.",
+      "quote": "liquid scintillator to be installed in the former Kamiokande cavity",
+      "role": "main",
+      "site_id": "site:kamioka-kamland",
+      "sources": [
+        "src:bugey-review-2000-reactor-oscillations"
+      ],
+      "start": "1983-07",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:sk-history-page",
+    "src:hk-outline-page",
+    "src:rfua-hk-outline-wayback",
+    "src:bugey-review-2000-reactor-oscillations"
+  ],
+  "specs": {
+    "depth": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1000 m underground",
+      "locator": "Super-Kamiokande history page, entry “Jul. 1983”",
+      "note": "",
+      "quote": "installed 1,000 meters underground in the Kamioka Mine",
+      "sources": [
+        "src:sk-history-page"
+      ],
+      "unit": "m",
+      "value": 1000,
+      "verified_at": "2026-12-22"
+    },
+    "pmt_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "948 × 50cm PMTs",
+      "locator": "Hyper-Kamiokande overview page, Kamiokande / Super-Kamiokande / Hyper-Kamiokande comparison table",
+      "note": "",
+      "quote": "50cm diameter / 948",
+      "sources": [
+        "src:hk-outline-page",
+        "src:rfua-hk-outline-wayback"
+      ],
+      "unit": "",
+      "value": 948,
+      "verified_at": "2026-10-25"
+    },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "19 m",
+      "locator": "Hyper-Kamiokande overview page, Kamiokande / Super-Kamiokande / Hyper-Kamiokande comparison table",
+      "note": "The Super-Kamiokande history page gives a tank 16 m in diameter and 16 m high with 3000 t of water; see the notes.",
+      "quote": "19m diameter x 16m hight",
+      "sources": [
+        "src:hk-outline-page",
+        "src:rfua-hk-outline-wayback"
+      ],
+      "unit": "m",
+      "value": 19,
+      "verified_at": "2026-10-25"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "16 m",
+      "locator": "Hyper-Kamiokande overview page, comparison table",
+      "note": "",
+      "quote": "19m diameter x 16m hight",
+      "sources": [
+        "src:hk-outline-page"
+      ],
+      "unit": "m",
+      "value": 16,
+      "verified_at": "2026-12-22"
+    },
+    "total_mass": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass",
+      "display": "4500 t",
+      "locator": "Hyper-Kamiokande overview page, Kamiokande / Super-Kamiokande / Hyper-Kamiokande comparison table",
+      "note": "The same table says the inner tank with its upper and bottom outer parts held 3000 t. The fiducial mass depended on the analysis (680 to 1040 t).",
+      "quote": "4500 ton※ (680~1040 ton)",
+      "sources": [
+        "src:hk-outline-page",
+        "src:rfua-hk-outline-wayback"
+      ],
+      "unit": "t",
+      "value": 4500,
+      "verified_at": "2026-10-25"
+    }
+  },
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A cylinder of water deep in a Japanese mine, watched by large light sensors: it was built to look for protons decaying and caught neutrinos from the Sun and from a supernova.",
+    "technical": "Underground water Cherenkov detector 19 m across and 16 m high, 1000 m down in the Kamioka mine, with 948 50 cm photomultiplier tubes; 4500 t of water in all, about 3000 t of it in the tank proper and 680 to 1040 t used as fiducial volume."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "Hyper-Kamiokande overview page, comparison table",
+    "note": "",
+    "quote": "50cm diameter / 948",
+    "sources": [
+      "src:hk-outline-page"
+    ],
+    "value": "Water Cherenkov detector with inward-facing 50 cm photomultiplier tubes",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "water_cherenkov",
+  "technology_classes": [
+    "water_cherenkov"
+  ],
+  "type": "detector"
+}

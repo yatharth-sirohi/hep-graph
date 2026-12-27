@@ -46,6 +46,8 @@ body.is-view-route .atlas-header > .mode-buttons {
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--paper);
+  /* text kept for screen readers only is placed absolutely: it must not stretch the page */
+  position: relative;
 }
 .view-host.hidden {
   display: none;
@@ -537,6 +539,11 @@ body.is-presenting.is-view-route .bs-stats {
   gap: var(--space-2);
   margin-bottom: var(--space-3);
 }
+@media (min-width: 1200px) {
+  :root[data-theme="projector"] body.is-presenting.is-view-route .bs-fig-grid {
+    grid-template-columns: minmax(0, 1fr) 400px;
+  }
+}
 body.is-presenting.is-view-route .bs-stat {
   padding: var(--space-2) var(--space-3);
 }
@@ -897,6 +904,51 @@ body.is-presenting.is-view-route .bs-stat-value {
   .view-body > .bs-stats {
     order: 2;
   }
+  /* The same for the other figures: the picture, then the words about it (text, so the order a screen
+     reader hears, words first, still reads as one page). */
+  .view-body > .ch-lede:first-child:has(+ .ef-figure),
+  .view-body > .ch-lede:first-child:has(+ .ug-figure),
+  .view-body > .bs-lede,
+  .view-body > .rs-lede,
+  .view-body > .rs-now-note {
+    order: 2;
+  }
+  .view-body > .ch-lede:first-child + .ef-figure,
+  .view-body > .ch-lede:first-child + .ug-figure,
+  .view-body > .rs-stage {
+    order: 1;
+  }
+  .view-body > .rs-scope,
+  .view-body > .rs-key-wrap,
+  .view-body > .rs-jump {
+    order: 0;
+  }
+  /* The results key in one compact row or two: each form's name; its meaning is for screen readers. */
+  .view-body .rs-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px var(--space-3);
+    font-size: var(--text-xs);
+  }
+  .view-body .rs-key-item {
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .view-body .rs-key-item .rs-shape {
+    margin-top: 0;
+  }
+  .view-body .rs-key-meaning,
+  .view-body .ds-controls-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   /* Two numbers across, not four tall cards. */
   .bs-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -997,11 +1049,11 @@ body.is-presenting.is-view-route .bs-stat-value {
   font-size: var(--text-xs);
   font-weight: 400;
 }
-.beam-section-links {
+.beam-section-links, .baseline-link {
   margin: 0 0 var(--space-3);
   font-size: var(--text-sm);
 }
-.beam-section-links a {
+.beam-section-links a, .baseline-link a {
   text-decoration: underline;
 }
 
@@ -1117,7 +1169,7 @@ body.is-presenting.is-view-route .bs-stat-value {
   text-decoration: underline;
 }
 .ch-leader {
-  stroke: var(--muted);
+  stroke: var(--tone, var(--muted));
   stroke-width: 1;
 }
 .ch-errbar {
@@ -1260,6 +1312,40 @@ body.is-presenting.is-view-route .bs-stat-value {
   border-collapse: collapse;
   font-size: var(--text-sm);
 }
+.collision-answer-first {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+/* A phone's question entry: the answer stays first and the bars stay on the first screen. */
+@media (max-width: 760px) {
+  .is-question-entry .collision-answer-first {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-sm);
+  }
+}
+.ch-picked:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.ch-picked p {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.ch-picked p > * {
+  display: block;
+}
+.view-host a.ch-picked-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .ch-table caption {
   text-align: left;
   color: var(--muted);
@@ -1347,6 +1433,7 @@ body.is-presenting.is-view-route .bs-stat-value {
     clip: rect(0 0 0 0);
   }
   .ch-table:not(.ch-method-table),
+  .ch-table:not(.ch-method-table) caption,
   .ch-table:not(.ch-method-table) tbody,
   .ch-table:not(.ch-method-table) tr,
   .ch-table:not(.ch-method-table) th,
@@ -1426,6 +1513,38 @@ body.is-presenting.is-view-route .bs-stat-value {
   stroke: var(--panel);
   stroke-width: 3px;
 }
+
+/* Limit arrows, bands, curves and bounds. Hatching is drawn as lines (chart.js), so it reaches the picture. */
+.ch-arrow, .ch-bound-line, .ch-curve-line, .ch-band-line, .ch-hatch {
+  fill: none;
+  stroke: var(--tone, var(--white));
+  stroke-width: 1.75;
+}
+.ch-arrow { stroke-width: 2; }
+.ch-errbar-inner { stroke-width: 3; }
+.ch-errbar.is-faded { opacity: 0.3; }
+.ch-core { fill: var(--paper); stroke: var(--white); stroke-width: 1; pointer-events: none; }
+.ch-nobar { fill: none; stroke: var(--white); stroke-width: 1.5; stroke-dasharray: 1.5 3; }
+.ch-label-bg { fill: var(--panel); fill-opacity: 0.9; pointer-events: none; }
+.ch-axis-break { stroke: var(--line-strong); stroke-width: 1.25; fill: none; }
+.ch-band-area {
+  fill: var(--tone, var(--white));
+  fill-opacity: 0.07;
+  stroke: var(--tone, var(--white));
+  stroke-opacity: 0.55;
+}
+.ch-band-area.is-plain { fill-opacity: 0.22; }
+.ch-hatch { stroke-width: 1; stroke-opacity: 0.45; }
+.ch-curve-fill { fill: var(--tone, var(--white)); fill-opacity: 0.14; stroke: none; pointer-events: none; }
+.ch-curve-hit { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; }
+.ch-point:focus-visible .ch-curve-line,
+.ch-point:focus-visible .ch-bound-line,
+.ch-point.is-selected .ch-curve-line,
+.ch-point.is-selected .ch-bound-line { stroke-width: 3.5; }
+.ch-point:focus-visible .ch-band-area,
+.ch-point.is-selected .ch-band-area { stroke: var(--white); stroke-opacity: 1; stroke-width: 2; }
+.ch-point.is-selected .ch-focus { opacity: 1; }
+.ch-point.is-faded :is(.ch-arrow, .ch-band-area, .ch-hatch, .ch-band-line, .ch-curve-fill, .ch-curve-line, .ch-bound-line) { opacity: 0.35; }
 
 .view-cta {
   border-color: var(--teal);
@@ -1573,7 +1692,7 @@ body.is-presenting.is-view-route .bs-stat-value {
 }
 .rs-group {
   position: relative;
-  height: 30px;
+  min-height: 30px;
   margin-top: var(--space-2);
   border-top: 1px solid var(--line-strong);
 }
@@ -1582,6 +1701,8 @@ body.is-presenting.is-view-route .bs-stat-value {
   left: 0;
   z-index: 2;
   display: inline-block;
+  box-sizing: border-box;
+  max-width: calc(var(--rs-head-w, 210px) - 8px); /* the first year's number stays clear */
   padding: 6px var(--space-3) 0;
   background: var(--panel);
   color: var(--teal);
@@ -1589,6 +1710,21 @@ body.is-presenting.is-view-route .bs-stat-value {
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+.rs-group.is-bare {
+  border-top: 0;
+  margin-top: 0;
+}
+/* Stacked (a phone): the numbers have a line of their own under the group's name. */
+.rs-canvas.is-stacked .rs-group:not(.is-bare) {
+  padding-bottom: 20px;
+}
+.rs-canvas.is-stacked .rs-group-name {
+  max-width: var(--rs-view-w);
+}
+.rs-canvas.is-stacked .rs-group:not(.is-bare) .rs-axis-tick {
+  top: auto;
+  bottom: 2px;
 }
 .rs-axis {
   position: absolute;
@@ -1624,6 +1760,13 @@ a.rs-lane-link {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.rs-lane-next {
+  display: inline-block;
+  min-height: 24px;
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+.rs-canvas.is-stacked .rs-lane-next { margin-left: var(--space-2); }
 .rs-lane-count {
   display: block;
   color: var(--muted);
@@ -1694,6 +1837,21 @@ a.rs-lane-link {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.3;
+}
+.rs-mark-label.is-landmark {
+  color: var(--white);
+}
+/* A label owed to the selected year may lie over its band: solid, so the dashed edge is not read through it. */
+.rs-mark-label.is-over-band,
+.rs-mark-label.is-selected-year {
+  background: var(--panel);
+  color: var(--white);
+}
+.rs-key-star {
+  flex: none;
+  width: 20px;
+  text-align: center;
+  color: var(--white);
 }
 .rs-mark-label {
   position: absolute;
@@ -1919,15 +2077,16 @@ a.rs-lane-link {
 
 /* ===== M4: the WIMP exclusion plot (js/views/limits.js) -- begin ===== */
 :root {
-  /* One hue per series, light enough for the dark stage (>= 4.5:1 on --panel) and apart
-     for colour-blind readers; a curve is also told apart by its direct label, and a
-     marker by its shape. */
+  /* One hue per experiment, light enough for the dark stage (>= 4.5:1 on --panel) and apart
+     for colour-blind readers; a curve is also told apart by its direct label and its dashes
+     (an older result of the same experiment), and a marker by its shape. */
   --limit-0: #7db4ff;
   --limit-1: #ffd36b;
   --limit-2: #f19ac4;
   --limit-3: #ff9f84;
   --limit-4: #b7a3ff;
   --limit-5: #9fe0d2;
+  --limit-6: #cfe06a;
 }
 .lm-s0 { --lm: var(--limit-0); }
 .lm-s1 { --lm: var(--limit-1); }
@@ -1953,7 +2112,7 @@ a.rs-lane-link {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin: 0 0 var(--space-3);
+  margin: var(--space-3) 0;
 }
 .lm-chip {
   appearance: none;
@@ -2037,6 +2196,24 @@ a.rs-lane-link {
   stroke-width: 2.5;
   stroke-linejoin: round;
   stroke-linecap: round;
+}
+.is-older-1 .lm-line {
+  stroke-dasharray: 9 6;
+}
+.is-older-2 .lm-line {
+  stroke-dasharray: 2 6;
+}
+.lm-label.is-small {
+  font-size: 12px;
+}
+.lm-leader {
+  fill: none;
+  stroke: var(--lm);
+  stroke-width: 1;
+  opacity: 0.75;
+}
+.lm-leader.is-dim {
+  opacity: 0.15;
 }
 .lm-dot {
   fill: var(--lm);
@@ -2436,6 +2613,20 @@ a.rs-lane-link {
 .ds-skipped {
   margin-bottom: var(--space-4);
 }
+.ds-skipped ul {
+  padding-left: var(--space-5);
+}
+.ds-skipped summary,
+.ds-method-list summary {
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 44px;
+}
+.ds-spec-note {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
 .ds-svg text {
   font-family: var(--font-ui);
   font-size: 12.5px;
@@ -2569,8 +2760,9 @@ a.rs-lane-link {
   .ds-lede {
     font-size: var(--text-md);
   }
+  /* The line-up first; the sentence about it follows. */
   .view-body > .ds-lede {
-    order: 0;
+    order: 2;
   }
   .view-body > .ds-figure {
     order: 1;
@@ -2688,3 +2880,11 @@ a.rs-lane-link {
 .osc-angle-controls input { min-width: 0; width: 100%; min-height: 44px; accent-color: var(--white); }
 .osc-angle-controls output { padding: 0; text-align: right; line-height: 1.3; }
 .osc-angle-experiment .text-btn { margin: .25rem .5rem .25rem 0; }
+
+/* The line-up table: the way into a detector that has a model. */
+.ds-3d { display: inline-block; min-width: 44px; min-height: 24px; text-align: center; }
+.quote-note { display: block; color: var(--muted); font-size: var(--text-xs); }
+
+/* Projector mode: the exclusion plot takes the room's width, with type to match (limits.js). */
+:root[data-theme='projector'] .view-page:has(.lm-figure) { max-width: 1680px; }
+:root[data-theme='projector'] .lm-svg.is-projected :is(.lm-tick, .lm-axis-title, .lm-label, .lm-region-note) { font-size: 18px; }

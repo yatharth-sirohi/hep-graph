@@ -144,6 +144,11 @@ phone):
 
 ## What shipped (2026-10-29)
 
+*The header described below has since been replaced. It is now the search box and four actions:
+Start (the front door of four picture tiles), Browse (globe, topics, results, documents, tours and
+"See and do": walk-in detectors, things to do, physics plots), Map key and Menu (filters, Projector
+mode, Save image, share, help). On a phone they are Start and one Menu button.*
+
 Every item above shipped, plus the Topics list. No record content was changed or
 removed.
 
@@ -189,3 +194,19 @@ removed.
 - **Topics.** Each field of physics is a heading with its question underneath
   ("Dark matter: What is the invisible matter that dominates the mass of
   galaxies…").
+
+## The physics plots (published)
+
+Twenty-three plots at `/atlas/view/plot`, each panel with a lede, a "how to read it", the
+chart, the table with every paper's words, what is not drawn and why, and what
+the picture leaves out. A topic page shows one plot: `missing-solar-neutrinos` heads the
+solar-neutrinos page in place of the mixing plot, and the lepton-universality, dipole-moment and
+weak-mixing-angle plots head none, because their topics have a figure already. Choices a later change should keep:
+
+- Filled marks stand; hollow or faint ones were replaced. A small mark is one
+  decay channel. Stars are hints (four-pointed for the gallium results).
+- On a crowded panel only the latest standing result of each series (on a plane,
+  of each experiment) is named; the tip and the table carry the rest. A name
+  never stands nearer to another mark than to its own: it moves or is left out.
+- A limit at one value of a mixing has a bar with ticks on the ruled-out side.
+- Narrow history panels offer "Recent years only".

@@ -1,0 +1,371 @@
+{
+  "configuration": {
+    "locator": "arXiv:1502.01323, abstract (PDF page 5)",
+    "quote": "The Observatory has been in successful operation since completion in 2008",
+    "sources": [
+      "src:geo-arrays-auger-nim-2015"
+    ],
+    "text": "The Observatory as described in its 2015 paper, before the AugerPrime upgrade added detectors on each tank."
+  },
+  "detector_id": "detector:pierre-auger-observatory",
+  "field": [],
+  "frame": {
+    "origin": "The ground at the middle of the array, where one station is drawn in detail"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.6 m",
+          "locator": "arXiv:1502.01323, section 3.1 (PDF page 15)",
+          "note": "The paper gives one diameter, for the tank. The water fills it, so its drawn edge lies in the tank wall.",
+          "quote": "A surface detector station consists of a 3.6 m diameter water tank containing a sealed liner with a reflective inner surface.",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "m",
+          "value": 3.6,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.2 m",
+          "locator": "arXiv:1502.01323, section 3.1 (PDF page 15)",
+          "note": "The paper calls this the tank height; the liner holds water up to 1.2 m.",
+          "quote": "The tank height of 1.2 m makes it also sensitive to high energy photons",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "m",
+          "value": 1.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tank-water",
+      "name": "Water in one station",
+      "rests_on": "floor",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Ultrapure water in a lined bag. Fast particles from an air shower give off light as they cross it."
+    },
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "3 photomultipliers",
+          "locator": "arXiv:1502.01323, section 3.1 (PDF page 15)",
+          "note": "",
+          "quote": "Three 9-inch diameter Photonis XP1805/D1 photomultiplier tubes (PMTs) are symmetrically distributed on the surface of the liner",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        },
+        "on": "tank-water",
+        "ring_radius": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.20 m",
+          "locator": "section 3.1",
+          "note": "",
+          "quote": "are symmetrically distributed on the surface of the liner at a distance of 1.20 m from the tank center axis and look downward",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "m",
+          "value": 1.2,
+          "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "9 inch",
+          "locator": "arXiv:1502.01323, section 3.1 (PDF page 15)",
+          "note": "",
+          "quote": "Three 9-inch diameter Photonis XP1805/D1 photomultiplier tubes (PMTs) are symmetrically distributed on the surface of the liner",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "inch",
+          "value": 9,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "top",
+      "id": "tank-photomultipliers",
+      "name": "Photomultipliers in one station",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Three light sensors on top of the water look down into it and record the flashes."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.6 m",
+          "locator": "arXiv:1502.01323, section 3.1 (PDF page 15)",
+          "note": "",
+          "quote": "A surface detector station consists of a 3.6 m diameter water tank containing a sealed liner with a reflective inner surface.",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "m",
+          "value": 3.6,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "at most 1.6 m",
+          "locator": "arXiv:1502.01323, section 3.2 (PDF page 16)",
+          "note": "The paper gives only a maximum, so that tanks can travel by road: an outside height. The 1.2 m elsewhere in the paper is the water.",
+          "quote": "The tanks do not exceed 1.6 m in height so that they can be shipped over the roads",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "m",
+          "value": 1.6,
+          "verified_at": "2026-12-22"
+        },
+        "wall": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.3 cm",
+          "locator": "arXiv:1502.01323, section 3.2 (PDF page 16)",
+          "note": "An average.",
+          "quote": "The tanks have an average wall thickness of 1.3 cm and a nominal weight of 530 kg.",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "cm",
+          "value": 1.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "station-tank",
+      "length_is": "outside",
+      "name": "Tank of one station",
+      "rests_on": "floor",
+      "role": "cryostat",
+      "shape": "vessel",
+      "what": "A light-tight plastic tank that holds the water and carries the solar power, radio and GPS. One of the 1,660 stations, drawn at the centre."
+    },
+    {
+      "dims": {
+        "spacing": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "750 m",
+          "locator": "arXiv:1502.01323, abstract (PDF page 5)",
+          "note": "",
+          "quote": "three high elevation fluorescence telescopes overlook a 23.5 km2 , 61-detector infilled array with 750 m spacing.",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "m",
+          "value": 750,
+          "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.6 m",
+          "locator": "arXiv:1502.01323, section 3.1 (PDF page 15)",
+          "note": "",
+          "quote": "A surface detector station consists of a 3.6 m diameter water tank containing a sealed liner with a reflective inner surface.",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "m",
+          "value": 3.6,
+          "verified_at": "2026-12-22"
+        },
+        "unit_height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "at most 1.6 m",
+          "locator": "arXiv:1502.01323, section 3.2 (PDF page 16)",
+          "note": "The paper gives only a maximum, so that tanks can travel by road: an outside height. The 1.2 m elsewhere in the paper is the water.",
+          "quote": "The tanks do not exceed 1.6 m in height so that they can be shipped over the roads",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "m",
+          "value": 1.6,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "61 stations",
+          "locator": "arXiv:1502.01323, abstract (PDF page 5)",
+          "note": "",
+          "quote": "three high elevation fluorescence telescopes overlook a 23.5 km2 , 61-detector infilled array with 750 m spacing.",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "",
+          "value": 61,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "infill-array",
+      "installed": {
+        "confidence": "verified",
+        "date": "2011-09",
+        "locator": "arXiv:1502.01323, section 13.2 (PDF page 75)",
+        "quote": "The SD 750 m array was completed in September 2011",
+        "sources": [
+          "src:geo-arrays-auger-nim-2015"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Infill array, 750 m spacing",
+      "positions_from": [
+        "geometry:auger-sd750-infill-stations"
+      ],
+      "positions_partial": "22 more of its stations also belong to the main array and are drawn there; the 2024 open data list 71 for it, the 2015 paper 61.",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "what": "Tanks set closer together near the western edge of the main array, to catch the smaller showers of lower-energy cosmic rays."
+    },
+    {
+      "dims": {
+        "area": {
+          "from_spec": "area"
+        },
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.6 m",
+          "locator": "arXiv:1502.01323, section 3.1 (PDF page 15)",
+          "note": "",
+          "quote": "A surface detector station consists of a 3.6 m diameter water tank containing a sealed liner with a reflective inner surface.",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "m",
+          "value": 3.6,
+          "verified_at": "2026-12-22"
+        },
+        "unit_height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "at most 1.6 m",
+          "locator": "arXiv:1502.01323, section 3.2 (PDF page 16)",
+          "note": "The paper gives only a maximum, so that tanks can travel by road: an outside height. The 1.2 m elsewhere in the paper is the water.",
+          "quote": "The tanks do not exceed 1.6 m in height so that they can be shipped over the roads",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "m",
+          "value": 1.6,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "from_spec": "station_count"
+        }
+      },
+      "id": "main-array",
+      "installed": {
+        "confidence": "verified",
+        "date": "2008",
+        "locator": "arXiv 1502.01323, section 12.2, Surface detector performance",
+        "quote": "Since completion of the array in 2008",
+        "sources": [
+          "src:geo-arrays-auger-nim-2015"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Main surface array, 1500 m spacing",
+      "positions_from": [
+        "geometry:auger-sd1500-stations-band-01",
+        "geometry:auger-sd1500-stations-band-02",
+        "geometry:auger-sd1500-stations-band-03",
+        "geometry:auger-sd1500-stations-band-04",
+        "geometry:auger-sd1500-stations-band-05",
+        "geometry:auger-sd1500-stations-band-06",
+        "geometry:auger-sd1500-stations-band-07",
+        "geometry:auger-sd1500-stations-band-08",
+        "geometry:auger-sd1500-stations-band-09",
+        "geometry:auger-sd1500-stations-band-10",
+        "geometry:auger-sd1500-stations-band-11",
+        "geometry:auger-sd1500-stations-band-12",
+        "geometry:auger-sd1500-stations-band-13",
+        "geometry:auger-sd1500-stations-band-14",
+        "geometry:auger-sd1500-stations-band-15",
+        "geometry:auger-sd1500-stations-band-16",
+        "geometry:auger-sd1500-stations-band-17",
+        "geometry:auger-sd1500-stations-band-18",
+        "geometry:auger-sd1500-stations-band-19",
+        "geometry:auger-sd1500-stations-band-20"
+      ],
+      "positions_partial": "They are the stations still working in the Collaboration's 2024 open data.",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "what": "Water tanks on a triangular grid across the plain sample the shower of particles that reaches the ground."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Fluorescence telescopes at four sites",
+      "reason": "Neither the 2015 detector paper nor the fluorescence detector paper gives a building size or a position that could place them."
+    },
+    {
+      "name": "High Elevation Auger Telescopes",
+      "reason": "Three telescopes about 180 m in front of the Coihueco fluorescence site. The paper gives no position for that site in numbers and no size for their enclosures."
+    },
+    {
+      "name": "Buried muon detectors (AMIGA)",
+      "reason": "In 2015 seven infill stations had 30 square metres of scintillator buried 2.3 m deep beside the tank, as a prototype; how the modules lie beside each tank is shown only in a drawing."
+    },
+    {
+      "name": "Radio antennas (AERA)",
+      "reason": "153 stations over 17 square kilometres, 150 m to 750 m apart; the paper prints no position for each."
+    },
+    {
+      "name": "AugerPrime scintillators and antennas",
+      "reason": "Added after the configuration shown here."
+    },
+    {
+      "name": "Atmospheric monitoring installations",
+      "reason": "Weather stations, lasers and lidars that check the air; no sizes or positions were taken from the paper."
+    },
+    {
+      "name": "Communications and data acquisition",
+      "reason": "The radio links and computers that collect the data; no sizes to draw."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "pierre-auger-observatory",
+  "template": "surface-array",
+  "type": "detector_model"
+}

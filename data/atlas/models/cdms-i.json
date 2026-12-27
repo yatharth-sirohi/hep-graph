@@ -1,0 +1,49 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cdms-i-exclusion-limits-2002"
+    ],
+    "text": "CDMS I at the Stanford Underground Facility: the layered shield, nearly a cube, round the cold detectors."
+  },
+  "detector_id": "detector:cdms-i",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the shield"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "shield",
+      "name": "Layered shield with muon veto",
+      "role": "shielding",
+      "shape": "box",
+      "what": "Layers that keep radiation and cosmic-ray particles away from the cold crystals inside."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cold volume, germanium and silicon detectors",
+      "reason": "They are inside the shield; this outline shows the shield only."
+    },
+    {
+      "name": "Dilution refrigerator and its stems",
+      "reason": "This outline shows the shield only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cdms-i",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

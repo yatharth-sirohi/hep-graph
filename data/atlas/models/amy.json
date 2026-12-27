@@ -1,0 +1,72 @@
+{
+  "configuration": {
+    "sources": [
+      "src:argus-lbl-major-detectors-1985"
+    ],
+    "text": "One part of AMY, not the whole detector: its magnet cryostat. AMY as listed in 1985, before it ran. The diameter is the inner one; the list does not call the length inside or outside."
+  },
+  "detector_id": "detector:amy",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the cryostat"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.22 m",
+          "locator": "LBL-91 Supplement (1985), entry AMY, MAGNET",
+          "note": "Inner diameter of the cryostat of the superconducting solenoid.",
+          "quote": "Cryostat inner diameter = 2.22 m, length = 2.10 m",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 2.22,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.10 m",
+          "locator": "LBL-91 Supplement (1985), entry AMY, MAGNET",
+          "note": "Length of the cryostat. The list does not say whether it is measured inside or outside.",
+          "quote": "Cryostat inner diameter = 2.22 m, length = 2.10 m",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 2.1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "magnet-cryostat",
+      "name": "Solenoid magnet cryostat",
+      "role": "magnet",
+      "shape": "vessel",
+      "what": "The cold vessel of a 3 tesla superconducting coil. The tracking and shower counters sit inside it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Return iron and muon tubes",
+      "reason": "No overall size of the detector is sourced here."
+    },
+    {
+      "name": "Tracking and shower counters",
+      "reason": "Only the magnet cryostat is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "amy",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

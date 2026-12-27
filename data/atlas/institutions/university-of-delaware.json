@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "UD",
+    "Universidad de Delaware",
+    "Université du Delaware"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 39.68372,
+    "locator": "ROR organization record https://ror.org/01sbq1a82, locations[0]",
+    "lon": -75.74966,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-01sbq1a82"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/01sbq1a82"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-delaware",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-01sbq1a82"
+      ],
+      "value": "https://www.udel.edu",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Delaware",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Newark",
+    "country": "US",
+    "region": "Delaware"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-01sbq1a82"
+  ],
+  "summary": {
+    "plain": "A university in Newark, United States.",
+    "technical": "University (ROR https://ror.org/01sbq1a82); established 1743."
+  },
+  "type": "institution"
+}

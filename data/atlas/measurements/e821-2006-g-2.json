@@ -1,0 +1,77 @@
+{
+  "date": "2006-02-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0602035, submission history",
+  "date_quote": "Submitted on 20 Feb 2006",
+  "experiment_id": "experiment:e821",
+  "experiment_name": null,
+  "label": "Brookhaven E821, final report (2006)",
+  "paper": {
+    "arxiv": "hep-ex/0602035",
+    "doi": "10.1103/PhysRevD.73.072003",
+    "journal": "Phys.Rev.D73:072003,2006",
+    "title": "Final Report of the Muon E821 Anomalous Magnetic Moment Measurement at BNL"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "as_written": "11 659 208.0",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "rule": "scale"
+      },
+      "definition": "Combined positive and negative muons, all E821 runs",
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, abstract",
+      "panel": "value",
+      "quote": "a_mu(Expt) = 11 659 208.0(5.4)(3.3) x 10^-10, where the statistical and systematic uncertainties are given, respectively. The combined uncertainty of 0.54 ppm",
+      "series": "bnl",
+      "uncertainties": [
+        {
+          "as_written": "5.4",
+          "minus": 54.0,
+          "plus": 54.0,
+          "type": "stat"
+        },
+        {
+          "as_written": "3.3",
+          "minus": 33.0,
+          "plus": 33.0,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 116592080.0,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.54",
+      "confidence": "verified",
+      "definition": "Combined positive and negative muons, all E821 runs",
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, abstract",
+      "panel": "precision",
+      "quote": "a_mu(Expt) = 11 659 208.0(5.4)(3.3) x 10^-10, where the statistical and systematic uncertainties are given, respectively. The combined uncertainty of 0.54 ppm",
+      "series": "bnl",
+      "uncertainties": [],
+      "unit": "ppm",
+      "value": 0.54,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:e821-final-report-2006",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Brookhaven 2006",
+  "slug": "e821-2006-g-2",
+  "sources": [
+    "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

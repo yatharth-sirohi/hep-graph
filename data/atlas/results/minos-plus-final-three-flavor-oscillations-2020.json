@@ -1,0 +1,101 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2006.15208, abstract",
+    "quote": "We report the final measurement of the neutrino oscillation parameters",
+    "sources": [
+      "src:minos-plus-final-three-flavor-oscillations-2020"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:minos"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2006.15208, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 125, 131802 (2020).",
+    "quote": "Submitted on 26 Jun 2020 (v1)",
+    "sources": [
+      "src:minos-plus-final-three-flavor-oscillations-2020"
+    ],
+    "value": "2020-06-26",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:minos-far-detector",
+    "detector:minos-near-detector"
+  ],
+  "experiment_ids": [
+    "experiment:minos-plus"
+  ],
+  "facility_ids": [
+    "facility:fermilab",
+    "facility:soudan-underground-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:minos-plus-final-three-flavor-oscillations-2020",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2006.15208, abstract",
+    "note": "",
+    "quote": "yields $|\\Delta m^2_{32}|=2.40^{+0.08}_{-0.09}~(2.45^{+0.07}_{-0.08}) \\times 10^{-3}$ eV$^2$",
+    "sources": [
+      "src:minos-plus-final-three-flavor-oscillations-2020"
+    ],
+    "value": "|Dm^2_32| = 2.40 +0.08 -0.09 × 10^-3 eV^2 and sin^2 theta_23 = 0.43 +0.20 -0.04 (normal ordering, 68% C.L.)",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:minos-plus-final-three-flavor-oscillations-2020"
+      ],
+      "value": "https://arxiv.org/abs/2006.15208",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Precision constraints for three-flavor neutrino oscillations from the full MINOS+ and MINOS data set",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:minos-plus-final-three-flavor-oscillations-2020"
+    ],
+    "value": "https://arxiv.org/abs/2006.15208",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2006.15208",
+    "doi": "10.1103/PhysRevLett.125.131802",
+    "url": "https://arxiv.org/abs/2006.15208"
+  },
+  "publication_source_id": "src:minos-plus-final-three-flavor-oscillations-2020",
+  "published": null,
+  "result_type": "precision_measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:minos-plus-final-three-flavor-oscillations-2020"
+  ],
+  "summary": {
+    "plain": "Using all data from the MINOS and MINOS+ runs, from an accelerator beam and from neutrinos made in the atmosphere, physicists made their final measurement of how muon neutrinos change type over long distances.",
+    "technical": "Full MINOS and MINOS+ data set: 23.76e20 protons on target and 60.75 kt yr of atmospheric exposure; nu_mu disappearance and nu_e appearance. |Dm^2_32| = 2.40 +0.08 -0.09 (2.45 +0.07 -0.08) e-3 eV^2 and sin^2 theta_23 = 0.43 +0.20 -0.04 (0.42 +0.07 -0.03) at 68% C.L. for normal (inverted) hierarchy."
+  },
+  "title": "Precision constraints for three-flavor neutrino oscillations from the full MINOS+ and MINOS data set",
+  "topic_ids": [
+    "topic:neutrino-oscillations",
+    "topic:atmospheric-neutrinos"
+  ],
+  "type": "result",
+  "why_it_matters": "It is the collaboration's final three-flavour measurement of the atmospheric mass splitting and mixing angle."
+}

@@ -94,6 +94,36 @@
       "value": "136Xe",
       "verified_at": "2026-09-17"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "13 m",
+      "locator": "arXiv:1805.11142, section 4.5.1, Water Tank",
+      "note": "Water tank assumed in the pre-conceptual design; not built.",
+      "quote": "For the purpose of this document, we assume a 13 m diameter, 14 m tall tank",
+      "sources": [
+        "src:nexo-arxiv-1805-pcdr"
+      ],
+      "unit": "m",
+      "value": 13,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "14 m",
+      "locator": "arXiv:1805.11142, section 4.5.1, Water Tank",
+      "note": "Water tank assumed in the pre-conceptual design; not built.",
+      "quote": "For the purpose of this document, we assume a 13 m diameter, 14 m tall tank",
+      "sources": [
+        "src:nexo-arxiv-1805-pcdr"
+      ],
+      "unit": "m",
+      "value": 14,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",

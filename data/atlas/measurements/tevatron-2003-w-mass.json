@@ -1,0 +1,60 @@
+{
+  "date": "2003-11-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0311039, submission history",
+  "date_quote": "Submitted on 18 Nov 2003 (v1)",
+  "experiment_id": null,
+  "experiment_name": "CDF and D0",
+  "experiment_page_ids": [
+    "experiment:cdf",
+    "experiment:d0"
+  ],
+  "label": "CDF and D0 combined (2003)",
+  "paper": {
+    "arxiv": "hep-ex/0311039",
+    "doi": "10.1103/PhysRevD.70.092008",
+    "journal": "Phys.Rev.D70:092008,2004",
+    "title": "Combination of CDF and D0 Results on W Boson Mass and Width"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.456",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "definition": "combination",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0311039, abstract",
+      "panel": "main",
+      "quote": "We report a Tevatron collider average M_W = 80.456 +- 0.059 GeV.",
+      "series": "combination",
+      "uncertainties": [
+        {
+          "as_written": "0.059",
+          "minus": 59.0,
+          "plus": 59.0,
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80456.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF+D0 2003",
+  "slug": "tevatron-2003-w-mass",
+  "sources": [
+    "src:plots-tevatron-2003"
+  ],
+  "superseded_by": "tevatron-2012-w-mass",
+  "type": "measurement"
+}

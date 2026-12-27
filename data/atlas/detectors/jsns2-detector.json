@@ -123,6 +123,36 @@
       "value": 120,
       "verified_at": "2026-10-26"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.6 m",
+      "locator": "arXiv:2602.06274, detector description",
+      "note": "Stainless-steel tank that holds the target, gamma-catcher and veto layers.",
+      "quote": "layers are housed within a stainless-steel tank with a diameter of 4.6 m and a height of 3.5 m",
+      "sources": [
+        "src:jsns2-2602-06274"
+      ],
+      "unit": "m",
+      "value": 4.6,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.5 m",
+      "locator": "arXiv:2602.06274, detector description",
+      "note": "Stainless-steel tank that holds the target, gamma-catcher and veto layers.",
+      "quote": "layers are housed within a stainless-steel tank with a diameter of 4.6 m and a height of 3.5 m",
+      "sources": [
+        "src:jsns2-2602-06274"
+      ],
+      "unit": "m",
+      "value": 3.5,
+      "verified_at": "2026-12-22"
+    },
     "target_distance": {
       "approx": false,
       "confidence": "verified",
@@ -157,7 +187,7 @@
   "status": "active",
   "subsystems": [],
   "summary": {
-    "plain": "The scintillator detector of JSNS2: a tank of gadolinium-loaded liquid scintillator watched by light sensors, 24 metres from the mercury target of J-PARC's neutron source, built to catch the flash of an antineutrino striking a proton.",
+    "plain": "A tank of liquid watched by light sensors, 24 metres from a target hit by a Japanese accelerator, built to catch the flash of an antimatter neutrino.",
     "technical": "Liquid-scintillator detector: acrylic vessel with 17 t (fiducial) 0.1 % Gd-loaded scintillator, unloaded scintillator in the surrounding stainless-steel tank (about 50 t in all), 120 PMTs as installed; 24 m from the mercury target on the 3rd floor of the MLF."
   },
   "technology": {

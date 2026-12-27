@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "FIAS"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 50.11552,
+    "locator": "ROR organization record https://ror.org/05vmv8m79, locations[0]",
+    "lon": 8.68417,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05vmv8m79"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "DE"
+  ],
+  "country": "DE",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05vmv8m79"
+  },
+  "facility_id": null,
+  "id": "institution:frankfurt-institute-for-advanced-studies",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05vmv8m79"
+      ],
+      "value": "https://fias.uni-frankfurt.de/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Frankfurt Institute for Advanced Studies",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Frankfurt am Main",
+    "country": "DE",
+    "region": "Hesse"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05vmv8m79"
+  ],
+  "summary": {
+    "plain": "A research institute in Frankfurt am Main, Germany.",
+    "technical": "Research institute (ROR https://ror.org/05vmv8m79); established 2003."
+  },
+  "type": "institution"
+}

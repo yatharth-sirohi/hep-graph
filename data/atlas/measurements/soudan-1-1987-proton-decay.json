@@ -1,0 +1,82 @@
+{
+  "date": "1987-10-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevD.36.1990, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1987,10,1]]",
+  "experiment_id": null,
+  "experiment_name": "Soudan 1",
+  "label": "Soudan 1 (1987)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevD.36.1990",
+    "journal": "Physical Review D 36 1990-2000 (1987)",
+    "title": "Monopole-flux and proton-decay limits from the Soudan 1 detector"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "1.3",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → e⁺π⁰; Soudan 1, the iron and concrete detector before Soudan 2",
+      "key": "e-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, BARTELT 87; the paper is doi:10.1103/PhysRevD.36.1990",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "e-pi0",
+      "quote": "τ N → e+ π LIMIT (1030 years) ... > 1.3 p 90 0 BARTELT 87",
+      "series": "other",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.3e+30,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.3",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → ν̄K⁺; Soudan 1 detector",
+      "key": "nu-kaon",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, BARTELT 87; the paper is doi:10.1103/PhysRevD.36.1990",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "nu-kaon",
+      "quote": "τ N → νK LIMIT (1030 years) ... > 0.3 p 90 0 BARTELT 87 SOUD",
+      "series": "other",
+      "side": "lower",
+      "unit": "yr",
+      "value": 3e+29,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Soudan 1 1987",
+  "slug": "soudan-1-1987-proton-decay",
+  "sources": [
+    "src:plots-pdg-2026-proton-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

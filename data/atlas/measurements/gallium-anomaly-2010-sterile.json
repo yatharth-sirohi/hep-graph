@@ -1,0 +1,52 @@
+{
+  "date": "2010-06-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1006.3244, submission history",
+  "date_quote": "Submitted on 16 Jun 2010 (v1)",
+  "experiment_id": null,
+  "experiment_name": "GALLEX and SAGE fit",
+  "experiment_page_ids": [
+    "experiment:gallex-gno",
+    "experiment:sage"
+  ],
+  "label": "Gallium anomaly fit, Giunti and Laveder (2010)",
+  "paper": {
+    "arxiv": "1006.3244",
+    "doi": "10.1103/PhysRevC.83.065504",
+    "journal": null,
+    "title": "Statistical Significance of the Gallium Anomaly"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "A fit by two theorists to the GALLEX and SAGE source rates, before BEST",
+      "key": "electron",
+      "kind": "best_fit",
+      "locator": "arXiv:1006.3244, section on the oscillation analysis, before equation (30)",
+      "panel": "electron",
+      "quote": "The best-fit values of the oscillation parameters are sin2 2ϑbf = 0.50 , ∆m2bf = 2.24 eV2 .",
+      "series": "gallium",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": {
+        "as_written": "0.50",
+        "value": 0.5
+      },
+      "y": {
+        "as_written": "2.24",
+        "value": 2.24
+      }
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Gallium fit 2010",
+  "slug": "gallium-anomaly-2010-sterile",
+  "sources": [
+    "src:plots-gallium-anomaly-2010"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

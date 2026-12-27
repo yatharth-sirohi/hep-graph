@@ -1,0 +1,372 @@
+{
+  "configuration": {
+    "sources": [
+      "src:sno-nim-detector-paper-2000"
+    ],
+    "text": "SNO as built, filled with heavy water, before salt or counters were added. The sphere, the sensors and the cavity are drawn centred on one another."
+  },
+  "detector_id": "detector:sno",
+  "envelope": {
+    "axis": "y",
+    "dims": {
+      "d_out": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "22 m",
+        "locator": "arXiv:nucl-ex/9910016, section 1",
+        "note": "The rock cavity that holds the detector, not the size of the detector itself.",
+        "quote": "The barrel-shaped cavity, 22 m in diameter and 34 m in height",
+        "sources": [
+          "src:sno-nim-detector-paper-2000"
+        ],
+        "unit": "m",
+        "value": 22,
+        "verified_at": "2026-12-22"
+      },
+      "length": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "34 m",
+        "locator": "arXiv:nucl-ex/9910016, section 1",
+        "note": "The rock cavity that holds the detector, not the size of the detector itself.",
+        "quote": "The barrel-shaped cavity, 22 m in diameter and 34 m in height",
+        "sources": [
+          "src:sno-nim-detector-paper-2000"
+        ],
+        "unit": "m",
+        "value": 34,
+        "verified_at": "2026-12-22"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [],
+  "frame": {
+    "origin": "The middle of the acrylic vessel"
+  },
+  "layers": [
+    {
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12.01 m",
+          "locator": "arXiv:nucl-ex/9910016, table 2",
+          "note": "At 20 degrees C. The text and the Atlas detector record round it to 12 m.",
+          "quote": "Vessel internal diameter 12.01 m",
+          "sources": [
+            "src:sno-nim-detector-paper-2000"
+          ],
+          "unit": "m",
+          "value": 12.01,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "heavy-water",
+      "material": {
+        "locator": "arXiv:nucl-ex/9910016, section 1",
+        "quote": "The sphere holds 1000 tonnes of heavy water.",
+        "sources": [
+          "src:sno-nim-detector-paper-2000"
+        ],
+        "value": "heavy water"
+      },
+      "name": "Heavy water",
+      "role": "target_volume",
+      "shape": "sphere",
+      "what": "A thousand tonnes of heavy water. A neutrino that reacts in it makes a faint flash of blue light or frees a neutron."
+    },
+    {
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12.01 m",
+          "locator": "arXiv:nucl-ex/9910016, table 2",
+          "note": "At 20 degrees C. The text and the Atlas detector record round it to 12 m.",
+          "quote": "Vessel internal diameter 12.01 m",
+          "sources": [
+            "src:sno-nim-detector-paper-2000"
+          ],
+          "unit": "m",
+          "value": 12.01,
+          "verified_at": "2026-12-22"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.5 cm",
+          "locator": "arXiv:nucl-ex/9910016, table 2",
+          "note": "Ten panels at the equator, which hold the ropes, are thicker.",
+          "quote": "Nominal wall thickness 5.5 cm",
+          "sources": [
+            "src:sno-nim-detector-paper-2000"
+          ],
+          "unit": "cm",
+          "value": 5.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "sphere",
+      "id": "acrylic-vessel",
+      "material": {
+        "locator": "arXiv:nucl-ex/9910016, section 1",
+        "quote": "consists of a transparent acrylic sphere 12 m in diameter",
+        "sources": [
+          "src:sno-nim-detector-paper-2000"
+        ],
+        "value": "acrylic"
+      },
+      "name": "Acrylic vessel",
+      "role": "support",
+      "shape": "vessel",
+      "what": "A clear plastic sphere, built underground from 122 panels, that keeps the heavy water apart from the ordinary water round it."
+    },
+    {
+      "at": {
+        "y": {
+          "from_face": "acrylic-vessel.y1",
+          "plus": {
+            "approx": false,
+            "confidence": "derived",
+            "dimension": "length",
+            "display": "0 m",
+            "locator": "arXiv:nucl-ex/9910016, section 3",
+            "note": "The chimney starts at the top of the sphere; the paper prints no gap.",
+            "quote": "First the upper hemisphere of the vessel was built and the chimney attached.",
+            "sources": [
+              "src:sno-nim-detector-paper-2000"
+            ],
+            "unit": "m",
+            "value": 0,
+            "verified_at": "2026-12-22"
+          }
+        }
+      },
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.46 m",
+          "locator": "arXiv:nucl-ex/9910016, table 2",
+          "note": "",
+          "quote": "Chimney internal diameter 1.46 m",
+          "sources": [
+            "src:sno-nim-detector-paper-2000"
+          ],
+          "unit": "m",
+          "value": 1.46,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.8 m",
+          "locator": "arXiv:nucl-ex/9910016, table 2",
+          "note": "",
+          "quote": "Chimney height 6.8 m",
+          "sources": [
+            "src:sno-nim-detector-paper-2000"
+          ],
+          "unit": "m",
+          "value": 6.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "chimney",
+      "material": {
+        "locator": "arXiv:nucl-ex/9910016, section 3",
+        "quote": "The chimney of the containment vessel was made of five cylinders of ultraviolet absorbing (UVA) cast acrylic",
+        "sources": [
+          "src:sno-nim-detector-paper-2000"
+        ],
+        "value": "acrylic"
+      },
+      "name": "Chimney of the vessel",
+      "role": "support",
+      "shape": "vessel",
+      "what": "The neck on top of the sphere. Pipes and calibration sources go in through it."
+    },
+    {
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17.8 m",
+          "locator": "arXiv:nucl-ex/9910016, section 1",
+          "note": "",
+          "quote": "is a geodesic structure 17.8 m in diameter made of stainless-steel struts",
+          "sources": [
+            "src:sno-nim-detector-paper-2000"
+          ],
+          "unit": "m",
+          "value": 17.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "sphere",
+      "id": "support-structure",
+      "material": {
+        "locator": "arXiv:nucl-ex/9910016, section 1",
+        "quote": "is a geodesic structure 17.8 m in diameter made of stainless-steel struts",
+        "sources": [
+          "src:sno-nim-detector-paper-2000"
+        ],
+        "value": "stainless steel"
+      },
+      "name": "Sensor support sphere",
+      "role": "support",
+      "shape": "vessel",
+      "what": "A frame of stainless-steel struts that carries the light sensors. With the sensor panels it separates the cleaner water inside from the water outside."
+    },
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "9,438",
+          "locator": "arXiv:nucl-ex/9910016, section 1",
+          "note": "The Atlas detector record says 9600, from the collaboration's web page.",
+          "quote": "carrying 9438 inward-looking photomultiplier tubes",
+          "sources": [
+            "src:sno-nim-detector-paper-2000"
+          ],
+          "unit": "",
+          "value": 9438,
+          "verified_at": "2026-12-22"
+        },
+        "on": "support-structure",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "27 cm",
+          "locator": "arXiv:nucl-ex/9910016, section 4",
+          "note": "The mirror ring round each tube. The tube itself is smaller.",
+          "quote": "a 27 cm diameter light concentrator is mounted on each PMT",
+          "sources": [
+            "src:sno-nim-detector-paper-2000"
+          ],
+          "unit": "cm",
+          "value": 27,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "inner",
+      "id": "light-sensors",
+      "name": "Light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors facing inwards, each in a ring of mirrors, record the flashes of light from the heavy water."
+    },
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "91",
+          "locator": "arXiv:nucl-ex/9910016, section 4",
+          "note": "",
+          "quote": "Another 91 PMTs without concentrators are mounted facing outward",
+          "sources": [
+            "src:sno-nim-detector-paper-2000"
+          ],
+          "unit": "",
+          "value": 91,
+          "verified_at": "2026-12-22"
+        },
+        "on": "support-structure"
+      },
+      "face": "outer",
+      "id": "outer-sensors",
+      "name": "Outward-facing light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors facing outwards spot light from muons and other sources in the water outside the frame."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "22 m",
+          "locator": "arXiv:nucl-ex/9910016, section 1",
+          "note": "The cavity bulges like a barrel; a straight cylinder is drawn.",
+          "quote": "The barrel-shaped cavity, 22 m in diameter and 34 m in height",
+          "sources": [
+            "src:sno-nim-detector-paper-2000"
+          ],
+          "unit": "m",
+          "value": 22,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "34 m",
+          "locator": "arXiv:nucl-ex/9910016, section 1",
+          "note": "",
+          "quote": "The barrel-shaped cavity, 22 m in diameter and 34 m in height",
+          "sources": [
+            "src:sno-nim-detector-paper-2000"
+          ],
+          "unit": "m",
+          "value": 34,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "water-cavity",
+      "material": {
+        "locator": "arXiv:nucl-ex/9910016, section 1",
+        "quote": "is filled with purified light water to provide support and shielding",
+        "sources": [
+          "src:sno-nim-detector-paper-2000"
+        ],
+        "value": "light water"
+      },
+      "name": "Water-filled cavity",
+      "role": "veto",
+      "shape": "vessel",
+      "what": "A barrel-shaped hole in the rock full of purified water, which supports the vessel and shields it. A plastic coating on the concrete walls keeps radon out."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Ten rope loops holding the vessel",
+      "reason": "They are thin ropes, 24.4 mm across."
+    },
+    {
+      "name": "Neutral-current counter strings",
+      "reason": "They were put in for the third phase; the model shows the pure heavy water."
+    },
+    {
+      "name": "Deck, control room and pipes above the cavity",
+      "reason": "The paper prints no sizes that would place them."
+    },
+    {
+      "name": "Coils that cancel the Earth's magnetic field (14)",
+      "reason": "The paper prints no sizes for them."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "sno",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

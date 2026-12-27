@@ -1,0 +1,49 @@
+{
+  "date": "2015-05",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/j.physletb.2015.04.021, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2015,5]]",
+  "experiment_id": null,
+  "experiment_name": "Double bottle, Arzumanov and others",
+  "label": "Double bottle, Arzumanov and others (2015)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/j.physletb.2015.04.021",
+    "journal": "Physics Letters B 745 79-89 (2015)",
+    "title": "A measurement of the neutron lifetime using the method of storage of ultracold neutrons and detection of inelastically up-scattered neutrons"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "880.2",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "PDG 2025 listing, n mean life, row ARZUMANOV 15; the paper is doi:10.1016/j.physletb.2015.04.021",
+      "panel": "main",
+      "quote": "880.2 ± 1.2",
+      "series": "bottle-walls",
+      "uncertainties": [
+        {
+          "as_written": "1.2",
+          "minus": 1.2,
+          "plus": 1.2,
+          "type": "total"
+        }
+      ],
+      "unit": "s",
+      "value": 880.2,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Arzumanov 2015",
+  "slug": "arzumanov-2015-neutron-lifetime",
+  "sources": [
+    "src:plots-pdg-2025-n-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

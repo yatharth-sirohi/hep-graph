@@ -1,0 +1,73 @@
+{
+  "date": "1999-02-22",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.82.1632, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1999,2,22]]",
+  "experiment_id": "experiment:e821",
+  "experiment_name": null,
+  "label": "Brookhaven E821, 1997 data (1999)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.82.1632",
+    "journal": "Physical Review Letters 82 1632-1635 (1999)",
+    "title": "New Measurement of the Anomalous Magnetic Moment of the Positive Muon"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "as_written": "11 659 251",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "rule": "scale"
+      },
+      "definition": "Positive muons, 1997 data",
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, Table I (Carey et al. 1999, the letter itself not opened)",
+      "note": "Read from the table of the E821 final report, which cites the 1999 letter.",
+      "panel": "value",
+      "quote": "BNL 1997 µ+ 11 659 251(150) 13",
+      "series": "bnl",
+      "uncertainties": [
+        {
+          "as_written": "150",
+          "minus": 1500.0,
+          "plus": 1500.0,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 116592510.0,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "13",
+      "confidence": "verified",
+      "definition": "Positive muons, 1997 data",
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, Table I",
+      "note": "Read from the table of the E821 final report, which cites the 1999 letter.",
+      "panel": "precision",
+      "quote": "BNL 1997 µ+ 11 659 251(150) 13",
+      "series": "bnl",
+      "uncertainties": [],
+      "unit": "ppm",
+      "value": 13,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Brookhaven 1999",
+  "slug": "e821-1999-g-2",
+  "sources": [
+    "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+  ],
+  "superseded_by": "e821-2006-g-2",
+  "type": "measurement"
+}

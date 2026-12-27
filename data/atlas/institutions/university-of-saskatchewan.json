@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "U of S",
+    "USASK",
+    "Université de la saskatchewan"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 52.13238,
+    "locator": "ROR organization record https://ror.org/010x8gc63, locations[0]",
+    "lon": -106.66892,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-010x8gc63"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CA"
+  ],
+  "country": "CA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/010x8gc63"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-saskatchewan",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-010x8gc63"
+      ],
+      "value": "https://www.usask.ca/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Saskatchewan",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Saskatoon",
+    "country": "CA",
+    "region": "Saskatchewan"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-010x8gc63"
+  ],
+  "summary": {
+    "plain": "A university in Saskatoon, Canada.",
+    "technical": "University (ROR https://ror.org/010x8gc63); established 1907."
+  },
+  "type": "institution"
+}

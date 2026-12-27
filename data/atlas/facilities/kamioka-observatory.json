@@ -18,6 +18,20 @@
   "intervals": [
     {
       "confidence": "verified",
+      "end": "1995",
+      "label": "Kamioka Underground Observatory",
+      "locator": "page 'Research History', 'Jul. 1983'",
+      "note": "The observatory under its earlier name.",
+      "quote": "The Kamioka Underground Observatory (presently Kamioka Observatory), Institute for Cosmic Ray Research, The University of Tokyo, was founded in 1983",
+      "sources": [
+        "src:sk-history-page"
+      ],
+      "start": "1983",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
       "end": null,
       "label": "established",
       "note": "",
@@ -44,8 +58,8 @@
   },
   "name": "Kamioka Observatory (ICRR, University of Tokyo)",
   "notes": [
-    "The observatory also hosts KAGRA, CANDLES, NEWAGE and XENONnT R&D according to the ICRR facility page; only the Super-Kamiokande and Hyper-Kamiokande sites are recorded here.",
-    "The 1995 founding date is when ICRR's own page says the 'Kamioka Observatory' as a named administrative facility was established; it is not the date underground physics began at this site. The Mozumi mine location was already in scientific use well before 1995: Kamiokande (experiment:kamiokande) started taking data there in 1983, and Super-Kamiokande's cavity excavation (experiment:super-kamiokande, detector:super-kamiokande) began in December 1991. Both experiments therefore start before the observatory's formal 1995 establishment; this reflects the mine's long history of use against the administrative facility's later formal founding, and is not an error in the sourced dates."
+    "According to the ICRR facility page, CANDLES, NEWAGE, XENONnT R&D and a 100 m laser interferometer are also at the observatory. KAGRA, ICRR's 3 km gravitational-wave detector, stands in the same mine and has its own site record (site:kamioka-kagra).",
+    "The Super-Kamiokande history page says the Kamioka Underground Observatory, today's Kamioka Observatory, was founded in 1983; ICRR's facility page dates the Kamioka Observatory under its present name to 1995. Both intervals are recorded."
   ],
   "operator": {
     "confidence": "verified",
@@ -66,7 +80,8 @@
   "sources": [
     "src:icrr-kamioka-observatory-page",
     "src:icrr-home",
-    "src:sk-outline-page"
+    "src:sk-outline-page",
+    "src:sk-history-page"
   ],
   "specs": {
     "depth": {
@@ -103,7 +118,7 @@
   },
   "status": "active",
   "summary": {
-    "plain": "An underground laboratory inside a mine in the Japanese Alps, a kilometre beneath a mountain. The rock above screens out most cosmic rays, so very rare signals from neutrinos can be seen.",
+    "plain": "An underground laboratory in a mine in the Japanese Alps, a kilometre below a mountain, where rock screens out most cosmic rays so very rare neutrino signals can be seen.",
     "technical": "Underground laboratory of the Institute for Cosmic Ray Research, University of Tokyo, in the Kamioka mine at Hida, Gifu. About 1000 m of rock (2700 m.w.e.) above Super-Kamiokande in the Mozumi mine; the Hyper-Kamiokande cavern is being built about 8 km south in the Tochibora mine."
   },
   "topic_ids": [

@@ -90,6 +90,36 @@
     "src:moscab-fast-neutron-detector-2021"
   ],
   "specs": {
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "600 mm",
+      "locator": "arXiv:1708.00101, section 2.2",
+      "note": "Internal diameter of the water-filled pressure tank around the quartz vessel.",
+      "quote": "The pressure-tank is a rounded-bottom cylinder with an internal diameter of 600 mm and a total height of 615 mm.",
+      "sources": [
+        "src:moscab-geyser-bubble-chamber-2017"
+      ],
+      "unit": "mm",
+      "value": 600,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "615 mm",
+      "locator": "arXiv:1708.00101, section 2.2",
+      "note": "Total height of the water-filled pressure tank.",
+      "quote": "The pressure-tank is a rounded-bottom cylinder with an internal diameter of 600 mm and a total height of 615 mm.",
+      "sources": [
+        "src:moscab-geyser-bubble-chamber-2017"
+      ],
+      "unit": "mm",
+      "value": 615,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "locator": "arXiv:2106.13654, Introduction",
@@ -105,7 +135,7 @@
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "A closed quartz vessel of superheated fluorine-rich liquid (C3F8) under its vapour, in a temperature-controlled water bath; a particle hit makes a bubble that rises and is detected.",
+    "plain": "A closed quartz vessel of superheated liquid in a warm water bath, where a particle hit makes a bubble that rises and is detected.",
     "technical": "Geyser technique (a variant of the superheated-liquid technique introduced by Hahn and Reist): the bottom part with the target liquid at Tliq, the vapour above at a lower Tvap, a buffer liquid in between; vessels of 0.7 L (surface), 2 L and 18 L (arXiv:1708.00101, arXiv:2106.13654)."
   },
   "technology": {

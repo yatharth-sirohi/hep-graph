@@ -1,0 +1,113 @@
+{
+  "date": "2014-05-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1405.2797, submission history",
+  "date_quote": "Submitted on 12 May 2014 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb (2014)",
+  "paper": {
+    "arxiv": "1405.2797",
+    "doi": "10.1007/JHEP07(2014)041",
+    "journal": null,
+    "title": "Measurement of $CP$ asymmetry in $D^0 \\rightarrow K^- K^+$ and $D^0 \\rightarrow \\pi^- \\pi^+$ decays"
+  },
+  "plot": "charm-cp-violation",
+  "points": [
+    {
+      "as_written": "+0.14",
+      "confidence": "verified",
+      "key": "diff",
+      "kind": "value",
+      "locator": "arXiv:1405.2797, abstract",
+      "panel": "difference",
+      "quote": "ΔA_{CP} = A_{CP}(K^-K^+)-A_{CP}(π^-π^+) = (+0.14 \\pm 0.16\\mathrm{\\,(stat)} \\pm 0.08\\mathrm{\\,(syst)})\\%",
+      "series": "lhcb",
+      "superseded_by": "lhcb-2019-charm-cp",
+      "tag": "muon-tagged",
+      "uncertainties": [
+        {
+          "as_written": "0.16",
+          "minus": 0.16,
+          "plus": 0.16,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.08",
+          "minus": 0.08,
+          "plus": 0.08,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": 0.14,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "-0.06",
+      "confidence": "verified",
+      "key": "kk",
+      "kind": "value",
+      "locator": "arXiv:1405.2797, abstract",
+      "panel": "kk",
+      "quote": "A_{CP}(K^-K^+) = (-0.06 \\pm 0.15\\mathrm{\\,(stat)} \\pm 0.10\\mathrm{\\,(syst)}) \\%",
+      "series": "lhcb",
+      "superseded_by": "lhcb-2016-charm-cp",
+      "uncertainties": [
+        {
+          "as_written": "0.15",
+          "minus": 0.15,
+          "plus": 0.15,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.10",
+          "minus": 0.1,
+          "plus": 0.1,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": -0.06,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "-0.20",
+      "confidence": "verified",
+      "key": "pipi",
+      "kind": "value",
+      "locator": "arXiv:1405.2797, abstract",
+      "panel": "pipi",
+      "quote": "$A_{CP}(π^-π^+)=(-0.20\\pm0.19\\mathrm{\\,(stat)}\\pm0.10\\mathrm{\\,(syst)})\\%$",
+      "series": "lhcb",
+      "superseded_by": "lhcb-2016-charm-cp",
+      "uncertainties": [
+        {
+          "as_written": "0.19",
+          "minus": 0.19,
+          "plus": 0.19,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.10",
+          "minus": 0.1,
+          "plus": 0.1,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": -0.2,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2014",
+  "slug": "lhcb-2014-charm-cp",
+  "sources": [
+    "src:plots-lhcb-2014-charm"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

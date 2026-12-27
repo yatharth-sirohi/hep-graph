@@ -1,0 +1,136 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cosmic-gamma-hess-official-site-page",
+      "src:cosmic-gamma-hess-official-about-page",
+      "src:geo-arrays-hess-telescopes-page"
+    ],
+    "text": "The five telescopes as they stand with CT5: four of 12 m at the corners of a square and one of 28 m at its centre, at mapped places."
+  },
+  "detector_id": "detector:h-e-s-s",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the array, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12 m",
+          "locator": "H.E.S.S. about page",
+          "note": "Size of one telescope.",
+          "quote": "Four 12-m telescopes surround a central 28-m telescope",
+          "sources": [
+            "src:cosmic-gamma-hess-official-about-page"
+          ],
+          "unit": "m",
+          "value": 12,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "4 telescopes",
+          "locator": "H.E.S.S. about page",
+          "note": "",
+          "quote": "Four 12-m telescopes surround a central 28-m telescope",
+          "sources": [
+            "src:cosmic-gamma-hess-official-about-page"
+          ],
+          "unit": "",
+          "value": 4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "small-telescopes",
+      "name": "Four 12 m telescopes",
+      "positions_from": [
+        "geometry:hess-ct-east",
+        "geometry:hess-ct-north",
+        "geometry:hess-ct-south",
+        "geometry:hess-ct-west"
+      ],
+      "role": "photodetectors",
+      "shape": "surface_array",
+      "unit_word": "telescopes",
+      "what": "Mirrors that catch the faint flashes of light made when gamma rays hit the air."
+    },
+    {
+      "dims": {
+        "spacing": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "120 m",
+          "locator": "H.E.S.S. site page, the telescopes",
+          "note": "Side of the square at whose centre this telescope stands, not a distance to a neighbour.",
+          "quote": "the smaller telescopes forming a square with 120 m side length and the large telescope at the centre of the square.",
+          "sources": [
+            "src:cosmic-gamma-hess-official-site-page"
+          ],
+          "unit": "m",
+          "value": 120,
+          "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "28 m",
+          "locator": "H.E.S.S. about page",
+          "note": "Size of the telescope.",
+          "quote": "Four 12-m telescopes surround a central 28-m telescope",
+          "sources": [
+            "src:cosmic-gamma-hess-official-about-page"
+          ],
+          "unit": "m",
+          "value": 28,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "1 telescope",
+          "locator": "H.E.S.S. telescopes page, Arrangement of the telescopes",
+          "note": "",
+          "quote": "an single huge dish with about 600 m2 mirror area was added at the center of the array",
+          "sources": [
+            "src:geo-arrays-hess-telescopes-page"
+          ],
+          "unit": "",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "large-telescope",
+      "name": "The 28 m telescope",
+      "positions_from": [
+        "geometry:hess-ct5"
+      ],
+      "role": "photodetectors",
+      "shape": "surface_array",
+      "unit_word": "telescopes",
+      "what": "A much larger mirror, added at the centre later, which widens the range of gamma-ray energies the array covers and makes it more sensitive."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Mounts, cameras and buildings",
+      "reason": "This outline shows only where the telescopes stand and how large their mirrors are."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "h-e-s-s",
+  "template": "surface-array",
+  "type": "detector_model"
+}

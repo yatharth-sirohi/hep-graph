@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2404.04453, abstract",
+    "quote": "We report no evidence of $0νββ$ and place a lower limit on the half-life of $T_{1/2} >3.5 \\times$ 10$^{25}$~years (90\\% C.I.)",
+    "sources": [
+      "src:cuore-arxiv-2404-lepton-number-violation"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:cuore"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2404.04453, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 5 Apr 2024 (v1)",
+    "sources": [
+      "src:cuore-arxiv-2404-lepton-number-violation"
+    ],
+    "value": "2024-04-05",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:cuore"
+  ],
+  "experiment_ids": [
+    "experiment:cuore"
+  ],
+  "facility_ids": [
+    "facility:lngs"
+  ],
+  "hepdata": null,
+  "id": "result:cuore-te130-0vbb-limit-2024",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "time",
+    "display": "> 3.5 × 10²⁵ yr (90% credible interval)",
+    "locator": "arXiv:2404.04453, abstract",
+    "note": "Lower limit on the 0νββ half-life of 130Te, 90% C.I.",
+    "quote": "lower limit on the half-life of $T_{1/2} >3.5 \\times$ 10$^{25}$~years (90\\% C.I.)",
+    "sources": [
+      "src:cuore-arxiv-2404-lepton-number-violation"
+    ],
+    "unit": "yr",
+    "value": 3.5e+25,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:cuore-arxiv-2404-lepton-number-violation"
+      ],
+      "value": "https://arxiv.org/abs/2404.04453",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Constraints on Lepton Number Violation with the 2 tonne$\\cdot$yr CUORE Dataset",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:cuore-arxiv-2404-lepton-number-violation"
+    ],
+    "value": "https://arxiv.org/abs/2404.04453",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2404.04453",
+    "doi": "10.1126/science.adp6474",
+    "url": "https://arxiv.org/abs/2404.04453"
+  },
+  "publication_source_id": "src:cuore-arxiv-2404-lepton-number-violation",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:cuore-arxiv-2404-lepton-number-violation"
+  ],
+  "summary": {
+    "plain": "CUORE cooled tellurium oxide crystals to near absolute zero and looked for a rare decay of tellurium-130 that would show neutrinos are their own antiparticles. No sign of it appeared, so the decay, if it happens, is extraordinarily slow.",
+    "technical": "Search for neutrinoless double-beta decay of 130Te with a tonne-scale array of TeO2 cryogenic calorimeters operated at millikelvin temperatures, using over 2 tonne yr of TeO2 exposure. No evidence for a signal; T1/2 > 3.5 x 10^25 yr (90% credibility interval)."
+  },
+  "title": "Constraints on Lepton Number Violation with the 2 tonne$\\cdot$yr CUORE Dataset",
+  "topic_ids": [
+    "topic:neutrinoless-double-beta-decay",
+    "topic:neutrino-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper presents the five years of stable operation of nearly 1000 detectors as a demonstration of infrastructure for a future experiment searching across several isotopes."
+}

@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2611.14350, abstract",
+    "quote": "The search found no events on an expected background of $0.13\\pm0.01\\text{ (stat.)}^{+0.05}_{-0.06}\\text{ (syst.)}$ events. The resulting upper limit is the most stringent from $50$ EeV to $1000$ EeV",
+    "sources": [
+      "src:ara-array-wide-uhe-neutrino-limit-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:ara"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2611.14350, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 10 Nov 2026 (v1)",
+    "sources": [
+      "src:ara-array-wide-uhe-neutrino-limit-2026"
+    ],
+    "value": "2026-11-10",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:ara"
+  ],
+  "experiment_ids": [
+    "experiment:ara"
+  ],
+  "facility_ids": [
+    "facility:amundsen-scott-south-pole-station"
+  ],
+  "hepdata": null,
+  "id": "result:ara-array-wide-uhe-neutrino-limit-2026",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2611.14350, abstract",
+    "note": "",
+    "quote": "The resulting upper limit is the most stringent from $50$ EeV to $1000$ EeV",
+    "sources": [
+      "src:ara-array-wide-uhe-neutrino-limit-2026"
+    ],
+    "value": "No events found; at the time of the paper, the most stringent neutrino flux upper limit from 50 to 1000 EeV.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ara-array-wide-uhe-neutrino-limit-2026"
+      ],
+      "value": "https://arxiv.org/abs/2611.14350",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "New Constraints on the Ultrahigh Energy Neutrino Flux from the First Array-Wide Search with the Askaryan Radio Array",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:ara-array-wide-uhe-neutrino-limit-2026"
+    ],
+    "value": "https://arxiv.org/abs/2611.14350",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2611.14350",
+    "url": "https://arxiv.org/abs/2611.14350"
+  },
+  "publication_source_id": "src:ara-array-wide-uhe-neutrino-limit-2026",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:ara-array-wide-uhe-neutrino-limit-2026"
+  ],
+  "summary": {
+    "plain": "Radio antennas buried in South Pole ice listened for the pulses that extremely energetic neutrinos would make. Combining the whole array, the search found none and set what was then the tightest upper limit at the very highest energies.",
+    "technical": "First array-wide Askaryan Radio Array search for diffuse neutrinos above about 100 PeV. Zero events observed on an expected background of 0.13±0.01(stat.)+0.05/-0.06(syst.). At the time of the paper (November 2026) its upper limit was the most stringent from 50 to 1000 EeV and excludes some source models with trans-GZK proton populations at 90% confidence level."
+  },
+  "title": "New Constraints on the Ultrahigh Energy Neutrino Flux from the First Array-Wide Search with the Askaryan Radio Array",
+  "topic_ids": [
+    "topic:high-energy-astrophysical-neutrinos",
+    "topic:cosmic-rays"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says it gives the first constraints on the flux reported by KM3NeT that are complementary to optical Cherenkov and particle detectors."
+}

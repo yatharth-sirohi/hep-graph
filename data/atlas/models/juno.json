@@ -1,0 +1,446 @@
+{
+  "configuration": {
+    "locator": "arXiv:2511.14590, section 2.1",
+    "quote": "The CD is a 20 kton LS target contained in a spherical acrylic vessel with an inner diameter of 35.4 m.",
+    "sources": [
+      "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+    ],
+    "text": "JUNO as built, from its 2025 performance paper. The sphere is taken to sit in the middle of the water pool."
+  },
+  "detector_id": "detector:juno",
+  "envelope": {
+    "axis": "y",
+    "dims": {
+      "d_out": {
+        "from_spec": "tank_diameter"
+      },
+      "length": {
+        "from_spec": "tank_height"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [],
+  "frame": {
+    "origin": "The centre of the liquid scintillator sphere"
+  },
+  "layers": [
+    {
+      "dims": {
+        "d_out": {
+          "from_spec": "central_detector_diameter"
+        }
+      },
+      "id": "liquid-scintillator",
+      "installed": {
+        "confidence": "verified",
+        "date": "2025-08-22",
+        "locator": "arXiv 2511.14590, section 1",
+        "note": "The day the filling with liquid scintillator ended.",
+        "quote": "The water in the CD was exchanged with purified LS between 8 February 2025 and 22 August 2025.",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "material": {
+        "locator": "section 2.1",
+        "quote": "The CD is a 20 kton LS target contained in a spherical acrylic vessel",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "value": "liquid scintillator"
+      },
+      "name": "Liquid scintillator",
+      "role": "target_volume",
+      "shape": "sphere",
+      "what": "Twenty thousand tonnes of liquid that gives off light when a neutrino interacts in it."
+    },
+    {
+      "dims": {
+        "d_in": {
+          "from_spec": "central_detector_diameter"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "120 mm",
+          "locator": "arXiv:2511.14590, section 2.1",
+          "note": "",
+          "quote": "The vessel has been built by bonding, in place, 263 pieces of highly transparent spherical panels, with a 120 mm thickness",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "mm",
+          "value": 120,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "sphere",
+      "id": "acrylic-vessel",
+      "installed": {
+        "confidence": "derived",
+        "date": "2024-10",
+        "locator": "IHEP news, 23 October 2024",
+        "note": "The news item of 23 October 2024 reports it as done; it gives no day of completion.",
+        "quote": "The Jiangmen Underground Neutrino Observatory (JUNO) has completed its innermost acrylic sphere",
+        "sources": [
+          "src:juno-news-acrylic-sphere-2024"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "material": {
+        "locator": "section 2.1",
+        "quote": "spherical acrylic vessel with an inner diameter of 35.4 m",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "value": "acrylic"
+      },
+      "name": "Acrylic vessel",
+      "role": "cryostat",
+      "shape": "vessel",
+      "what": "A clear plastic sphere holds the liquid and lets its light out. The gap between it and the steel frame is filled with pure water."
+    },
+    {
+      "dims": {
+        "count": {
+          "from_spec": "pmt_count"
+        },
+        "on": "steel-structure",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 inch",
+          "locator": "arXiv:2511.14590, section 2.1",
+          "note": "Drawn on the inner face of the steel frame. The 2021 design paper puts a water buffer 1.42 m thick between the acrylic vessel and the sensor surfaces, so they really sit further in.",
+          "quote": "The main system consists of 17596 20-inch PMTs",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "inch",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "large-sensors",
+      "installed": {
+        "confidence": "verified",
+        "date": "2024-12-17",
+        "locator": "arXiv 2511.14590, section 1",
+        "quote": "The installation of the photomultiplier tube (PMT) modules and electronics boxes started on 23 October 2022 and finished on 17 December 2024.",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "20-inch light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors on the steel sphere look inwards and count the light from each event."
+    },
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "25,587",
+          "locator": "arXiv:2511.14590, section 2.1",
+          "note": "",
+          "quote": "In addition, 25587 3-inch PMTs",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "",
+          "value": 25587,
+          "verified_at": "2026-12-22"
+        },
+        "on": "steel-structure",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 inch",
+          "locator": "arXiv:2511.14590, section 2.1",
+          "note": "",
+          "quote": "In addition, 25587 3-inch PMTs",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "inch",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "small-sensors",
+      "installed": {
+        "confidence": "verified",
+        "date": "2024-12-17",
+        "locator": "arXiv 2511.14590, section 1",
+        "quote": "The installation of the photomultiplier tube (PMT) modules and electronics boxes started on 23 October 2022 and finished on 17 December 2024.",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "3-inch light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Many small sensors fill the gaps between the large ones. They also look inwards at the liquid."
+    },
+    {
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "40.1 m",
+          "locator": "arXiv:2511.14590, section 2.1",
+          "note": "Inner diameter.",
+          "quote": "The SS structure has a spherical shape with an inner diameter of 40.1 m",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "m",
+          "value": 40.1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "sphere",
+      "id": "steel-structure",
+      "installed": {
+        "confidence": "verified",
+        "date": "2022-06-24",
+        "locator": "IHEP news, 23 July 2022",
+        "note": "The news item is dated 23 July 2022.",
+        "quote": "Assembly and installation of the main structure for the central detector of the Jiangmen Underground Neutrino Observatory (JUNO) were successfully completed on June 24.",
+        "sources": [
+          "src:juno-news-main-structure-2022"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "material": {
+        "locator": "section 2.1",
+        "quote": "connect the acrylic sphere to a stainless steel (SS) structure which supports the CD",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "value": "stainless steel"
+      },
+      "name": "Stainless steel support frame",
+      "role": "support",
+      "shape": "vessel",
+      "what": "An open frame of steel beams. Its 590 bars keep the acrylic vessel in place, which would otherwise float up. It also carries the light sensors and their electronics."
+    },
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "2,404",
+          "locator": "arXiv:2511.14590, section 2.2",
+          "note": "",
+          "quote": "by 2404 20-inch MCP-PMTs positioned on the SS structure and facing the outer walls of the water pool.",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "",
+          "value": 2404,
+          "verified_at": "2026-12-22"
+        },
+        "on": "steel-structure",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 inch",
+          "locator": "arXiv:2511.14590, section 2.2",
+          "note": "",
+          "quote": "by 2404 20-inch MCP-PMTs positioned on the SS structure and facing the outer walls of the water pool.",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "inch",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "outer",
+      "id": "veto-sensors",
+      "name": "Water pool light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors on the outside of the steel sphere look into the water. They flag muons crossing the pool."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "form": "cylinder",
+      "id": "water-pool",
+      "installed": {
+        "confidence": "verified",
+        "date": "2025-02-02",
+        "locator": "arXiv 2511.14590, section 1",
+        "note": "The day the water filling ended.",
+        "quote": "CD and WCD were filled with purified water between 18 December 2024 and 2 February 2025.",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "material": {
+        "locator": "arXiv:2104.02565, \"Water Cherenkov Detector (WCD)\"",
+        "quote": "which is filled with 35 ktons of ultrapure water",
+        "sources": [
+          "src:juno-physics-detector-arxiv-2021"
+        ],
+        "value": "ultra-pure water"
+      },
+      "name": "Water pool (cosmic-ray veto)",
+      "role": "veto",
+      "shape": "vessel",
+      "what": "Pure water shields the sphere from the rock. Cosmic muons crossing it give off light and are flagged."
+    },
+    {
+      "at": {
+        "y": {
+          "from_face": "water-pool.y0",
+          "plus": {
+            "approx": false,
+            "confidence": "verified",
+            "dimension": "length",
+            "display": "45 m",
+            "locator": "arXiv:2303.05172, PDF page 14, text of figure 20",
+            "note": "",
+            "quote": "Note that the bottom of the WCD is 45 m below the bottom of the TT",
+            "sources": [
+              "src:juno-top-tracker-arxiv-2023"
+            ],
+            "unit": "m",
+            "value": 45,
+            "verified_at": "2026-12-22"
+          }
+        }
+      },
+      "axis": "y",
+      "beyond_envelope": "It stands on a bridge above the water pool.",
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "3 layers",
+          "locator": "arXiv:2104.02565, section on the Top Tracker",
+          "note": "",
+          "quote": "The TT walls will be distributed on 3 horizontal layers, separated by 1.5 m, on a 3 × 7 horizontal grid",
+          "sources": [
+            "src:juno-physics-detector-arxiv-2021"
+          ],
+          "unit": "",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "47 m",
+          "locator": "arXiv:2104.02565, figure 13",
+          "note": "Label on the drawing. A 2023 paper (arXiv:2303.05172) gives 40 m. Which way it is turned here is a drawing.",
+          "sources": [
+            "src:juno-physics-detector-arxiv-2021"
+          ],
+          "unit": "m",
+          "value": 47,
+          "verified_at": "2026-12-22"
+        },
+        "pitch": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.5 m",
+          "locator": "arXiv:2104.02565, section on the Top Tracker",
+          "note": "The same report's figure 13 labels the whole stack 3 m high; each layer is drawn with a thickness of its own. The same section moves the three middle walls up, closer together: \"with a separation of only 23 cm\".",
+          "quote": "The TT walls will be distributed on 3 horizontal layers, separated by 1.5 m, on a 3 × 7 horizontal grid",
+          "sources": [
+            "src:juno-physics-detector-arxiv-2021"
+          ],
+          "unit": "m",
+          "value": 1.5,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 m",
+          "locator": "arXiv:2104.02565, figure 13",
+          "note": "Label on the drawing. A 2023 paper (arXiv:2303.05172) gives 21 m.",
+          "sources": [
+            "src:juno-physics-detector-arxiv-2021"
+          ],
+          "unit": "m",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "top-tracker",
+      "installed": {
+        "confidence": "verified",
+        "date": "2025-06-11",
+        "locator": "arXiv 2511.14590, section 1",
+        "quote": "The TT started to be assembled on 7 January 2025, after the top of the WCD was closed, and it was completed on 11 June 2025.",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Top Tracker",
+      "role": "veto",
+      "shape": "plane_stack",
+      "what": "Plastic scintillator walls above the pool record cosmic muons. Each layer is drawn as one full sheet; its direction is a drawing. Its real middle wall sits higher, leaving room for the chimney."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Rings of sensors on the water-pool walls",
+      "reason": "348 sensors of 20 inches in two rings 20.66 m and 18.98 m above the centre, and 600 of 8 inches in two rings at 17.05 m and 16.05 m. This model can only spread sensors over a whole surface."
+    },
+    {
+      "name": "Chimney and calibration house",
+      "reason": "The 2015 design report gives the chimney an inner diameter of about 1 m and says it will reach a few metres above the water, with no exact height. We found no size for the house."
+    },
+    {
+      "name": "Underwater electronics and liquid purification plants",
+      "reason": "No sizes and positions are published for them."
+    },
+    {
+      "name": "Geomagnetic compensation coils",
+      "reason": "32 circular coils; the papers we read print no sizes for them."
+    },
+    {
+      "name": "Supporting legs and connecting bars",
+      "reason": "Their sizes and positions are shown only in drawings."
+    },
+    {
+      "name": "Reflective foils, pool liner and pool cover",
+      "reason": "Thin sheets; the cover height is given only as about one metre above the water."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "juno",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

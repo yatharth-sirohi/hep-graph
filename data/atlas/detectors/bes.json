@@ -49,7 +49,7 @@
       "confidence": "approximate",
       "end": "1995",
       "locator": "Briere, Harris & Mitchell (2016), section 3",
-      "note": "Campus-grade placement: no fetched source locates the BES hall or interaction region; the marker is the IHEP Beijing campus point.",
+      "note": "Campus-grade placement: no source consulted locates the BES hall or interaction region; the marker is the IHEP Beijing campus point.",
       "quote": "BESI operated from 1989 until 1995, when it was upgraded to BESII, and BEPC was also upgraded.",
       "role": "main",
       "site_id": "site:ihep-beijing-campus",
@@ -62,13 +62,14 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:colliders2-bes-annual-review-briere-harris-mitchell"
+    "src:colliders2-bes-annual-review-briere-harris-mitchell",
+    "src:argus-lbl-major-detectors-1985"
   ],
   "specs": {},
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "The first Beijing Spectrometer: a drift-chamber and streamer-tube calorimeter detector around the collision point of BEPC, designed to measure charged particles and photons in the tau-charm energy region.",
+    "plain": "The first detector at a Beijing collider, built around the collision point to measure charged particles and particles of light.",
     "technical": "BESI: central drift chamber inside a main drift chamber, electromagnetic calorimeter of self-quenching streamer tubes interleaved with lead."
   },
   "technology": {

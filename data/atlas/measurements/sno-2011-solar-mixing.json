@@ -1,0 +1,132 @@
+{
+  "date": "2011-09-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1109.0763, submission history",
+  "date_quote": "Submitted on 4 Sep 2011",
+  "experiment_id": "experiment:sno",
+  "experiment_name": null,
+  "label": "SNO, all three phases (2011)",
+  "paper": {
+    "arxiv": "1109.0763",
+    "doi": "10.1103/PhysRevC.88.025501",
+    "journal": null,
+    "title": "Combined Analysis of all Three Phases of Solar Neutrino Data from the Sudbury Neutrino Observatory"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "5.6",
+      "confidence": "verified",
+      "definition": "SNO data alone, two-flavour",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:1109.0763, abstract",
+      "panel": "dm2-21",
+      "quote": "A two-flavor neutrino oscillation analysis yielded \\Deltam^2_{21} = (5.6^{+1.9}_{-1.4})\\times10^{-5} eV^2 and tan^2θ_{12}= 0.427^{+0.033}_{-0.029}.",
+      "series": "sno",
+      "uncertainties": [
+        {
+          "as_written": "^{+1.9}_{-1.4}",
+          "minus": 1.4,
+          "plus": 1.9,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 5.6,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.427",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives tan²θ₁₂.",
+        "rule": "sin2-from-tan2"
+      },
+      "definition": "SNO data alone, two-flavour",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:1109.0763, abstract",
+      "note": "Converted from tan²θ₁₂ to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "A two-flavor neutrino oscillation analysis yielded \\Deltam^2_{21} = (5.6^{+1.9}_{-1.4})\\times10^{-5} eV^2 and tan^2θ_{12}= 0.427^{+0.033}_{-0.029}.",
+      "series": "sno",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.033}_{-0.029}",
+          "minus": 0.0145367343276,
+          "plus": 0.0158393410834,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.299229152067,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "7.41",
+      "confidence": "verified",
+      "definition": "SNO with all solar experiments and KamLAND, three-flavour",
+      "key": "dm2-21-global",
+      "kind": "value",
+      "locator": "arXiv:1109.0763, abstract",
+      "panel": "dm2-21",
+      "quote": "A three-flavor neutrino oscillation analysis combining this result with results of all other solar neutrino experiments and the KamLAND experiment yielded \\Deltam^2_{21} = (7.41^{+0.21}_{-0.19})\\times10^{-5} eV^2, tan^2θ_{12} = 0.446^{+0.030}_{-0.029}",
+      "series": "sno",
+      "tag": "all solar and KamLAND",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.21}_{-0.19}",
+          "minus": 0.19,
+          "plus": 0.21,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 7.41,
+      "verified_at": "2026-12-22",
+      "with_others": true
+    },
+    {
+      "as_written": "0.446",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives tan²θ₁₂.",
+        "rule": "sin2-from-tan2"
+      },
+      "definition": "SNO with all solar experiments and KamLAND, three-flavour",
+      "key": "theta12-global",
+      "kind": "value",
+      "locator": "arXiv:1109.0763, abstract",
+      "note": "Converted from tan²θ₁₂ to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "A three-flavor neutrino oscillation analysis combining this result with results of all other solar neutrino experiments and the KamLAND experiment yielded \\Deltam^2_{21} = (7.41^{+0.21}_{-0.19})\\times10^{-5} eV^2, tan^2θ_{12} = 0.446^{+0.030}_{-0.029}",
+      "series": "sno",
+      "tag": "all solar and KamLAND",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.030}_{-0.029}",
+          "minus": 0.0141533698197,
+          "plus": 0.0140561571591,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.308437067773,
+      "verified_at": "2026-12-22",
+      "with_others": true
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO 2011",
+  "slug": "sno-2011-solar-mixing",
+  "sources": [
+    "src:plots-sno-2011"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,55 @@
+{
+  "date": "1998-06-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9806025, submission history",
+  "date_quote": "Submitted on 24 Jun 1998",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF, first result (1998)",
+  "paper": {
+    "arxiv": "hep-ex/9806025",
+    "doi": "10.1103/PhysRevLett.81.5513",
+    "journal": null,
+    "title": "Measurement of the CP-Violation Parameter $\\sin(2\\beta)$ in $B^0_d/\\bar{B}{^0_d} \\to J/\\psi K^0_S$ Decays"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "1.8",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9806025, abstract",
+      "panel": "first",
+      "quote": "Our analysis results in $\\sin(2β) = 1.8\\pm 1.1(stat)\\pm 0.3(syst)$",
+      "series": "cdf",
+      "uncertainties": [
+        {
+          "as_written": "1.1",
+          "minus": 1.1,
+          "plus": 1.1,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.3",
+          "minus": 0.3,
+          "plus": 0.3,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 1.8,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 1998",
+  "slug": "cdf-1998-beta",
+  "sources": [
+    "src:plots-cdf-1998-beta"
+  ],
+  "superseded_by": "cdf-1999-beta",
+  "type": "measurement"
+}

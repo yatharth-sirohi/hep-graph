@@ -1,0 +1,137 @@
+{
+  "accelerator_ids": [
+    "accelerator:sps"
+  ],
+  "aliases": [
+    "NA4",
+    "Bologna-CERN-Dubna-Munich-Saclay"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:bcdms"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:cern",
+      "locator": "CERN BE-EA, \"Giants\"",
+      "note": "",
+      "quote": "the BCDMS collaboration used at the NA4 experiment",
+      "role": "host",
+      "sources": [
+        "src:lm-cern-be-ea-giants-north-area"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:cern",
+      "locator": "arXiv:hep-ex/9703014",
+      "note": "",
+      "quote": "280 GeV CERN muon beam",
+      "role": "beam_source",
+      "sources": [
+        "src:lm-dis-unpolarised-review-1997"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:bcdms",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": {
+        "approx": true,
+        "date": "1989",
+        "note": "The source says only \"in the 1980s\"."
+      },
+      "label": "experiment",
+      "locator": "arXiv:hep-ex/9703014, section on muon experiments",
+      "note": "The source is not a primary record of the run.",
+      "quote": "In the 1980’s the high-intensity 280 GeV CERN muon beam served simultaneously the experiment of the BCDMS",
+      "sources": [
+        "src:lm-dis-unpolarised-review-1997"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1980",
+        "note": "The source says only \"in the 1980s\"."
+      },
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:hep-ex/9703014, section on muon experiments",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "In the 1980’s the high-intensity 280 GeV CERN muon beam served simultaneously the experiment of the BCDMS",
+      "sources": [
+        "src:lm-dis-unpolarised-review-1997"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1989",
+        "note": "The source says only \"in the 1980s\"."
+      },
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "hadron_structure",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "BCDMS",
+  "notes": [],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "CERN BE-EA, \"Giants\"",
+      "note": "",
+      "quote": "to determine the quark distributions",
+      "sources": [
+        "src:lm-cern-be-ea-giants-north-area"
+      ],
+      "value": "Measure the quark distributions of nucleons with muon scattering at large momentum transfer",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [
+    "fixed_target"
+  ],
+  "sources": [
+    "src:lm-cern-be-ea-giants-north-area",
+    "src:lm-dis-unpolarised-review-1997",
+    "src:lm-nnpdf40-2021",
+    "src:lm-emc-history-2019"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "BCDMS was a CERN experiment that sent muons down a very long iron magnet with targets inside it, to measure how quarks are arranged in protons and neutrons.",
+    "technical": "NA4 muon experiment on the CERN SPS M2 beam in the 1980s: a long toroidal iron spectrometer with targets 40 m long in total along its central bore. Its high-statistics F2 data remain inputs to parton distribution fits."
+  },
+  "topic_ids": [
+    "topic:qcd"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

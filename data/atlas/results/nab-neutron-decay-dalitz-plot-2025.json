@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2508.16045, title",
+    "quote": "First Full Dalitz Plot Measurement in Neutron $\\beta$-Decay using the Nab Spectrometer and Implications for New Physics",
+    "sources": [
+      "src:nab-neutron-decay-dalitz-plot-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:nab"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2508.16045, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 22 Aug 2025",
+    "sources": [
+      "src:nab-neutron-decay-dalitz-plot-2025"
+    ],
+    "value": "2025-08-22",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:nab"
+  ],
+  "experiment_ids": [
+    "experiment:nab"
+  ],
+  "facility_ids": [
+    "facility:oak-ridge-national-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:nab-neutron-decay-dalitz-plot-2025",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2508.16045, abstract",
+    "note": "",
+    "quote": "presents the first full Dalitz plot representation of the phase space of neutron $\\beta$-decay for all electrons >100 keV. In addition, new constraints are placed on a possible excited neutron state",
+    "sources": [
+      "src:nab-neutron-decay-dalitz-plot-2025"
+    ],
+    "value": "First full Dalitz plot of neutron beta decay for electrons above 100 keV, with new constraints on a hypothesized excited neutron state.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:nab-neutron-decay-dalitz-plot-2025"
+      ],
+      "value": "https://arxiv.org/abs/2508.16045",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "First Full Dalitz Plot Measurement in Neutron $\\beta$-Decay using the Nab Spectrometer and Implications for New Physics",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:nab-neutron-decay-dalitz-plot-2025"
+    ],
+    "value": "https://arxiv.org/abs/2508.16045",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2508.16045",
+    "doi": "10.1103/ksmp-zxsl",
+    "url": "https://arxiv.org/abs/2508.16045"
+  },
+  "publication_source_id": "src:nab-neutron-decay-dalitz-plot-2025",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:nab-neutron-decay-dalitz-plot-2025"
+  ],
+  "summary": {
+    "plain": "Nab recorded both the electron and the proton from decaying free neutrons and produced what was then the first full map of how they share energy and momentum, above an electron energy threshold. It also constrained one proposed explanation for conflicting neutron lifetime measurements.",
+    "technical": "Nab spectrometer at the SNS Fundamental Neutron Physics Beamline: proton momentum from time of flight and electron energy in silicon detectors, giving the first full Dalitz plot of neutron beta decay for electrons above 100 keV; new constraints on an excited neutron state proposed to explain the beam/storage lifetime discrepancy."
+  },
+  "title": "First Full Dalitz Plot Measurement in Neutron $\\beta$-Decay using the Nab Spectrometer and Implications for New Physics",
+  "topic_ids": [
+    "topic:neutron-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The authors say the plot holds the kinematic data needed to extract the electron-neutrino correlation a; this work does not yet give a value for it."
+}

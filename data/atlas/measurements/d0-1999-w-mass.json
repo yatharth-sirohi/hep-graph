@@ -1,0 +1,57 @@
+{
+  "date": "1999-08-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9908057, submission history",
+  "date_quote": "Submitted on 20 Aug 1999 (v1)",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0, Run I with forward electrons (1999)",
+  "paper": {
+    "arxiv": "hep-ex/9908057",
+    "doi": "10.1103/PhysRevD.62.092006",
+    "journal": null,
+    "title": "A measurement of the W boson mass using large rapidity electrons"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.482",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "definition": "Forward and central electrons, Run I",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9908057, abstract",
+      "panel": "main",
+      "quote": "Combining the forward calorimeter measurements with our previously published central calorimeter results, we obtain Mw = 80.482 +- 0.091 GeV.",
+      "run": "Run I",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "0.091",
+          "minus": 91.0,
+          "plus": 91.0,
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80482.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 1999",
+  "slug": "d0-1999-w-mass",
+  "sources": [
+    "src:plots-d0-1999"
+  ],
+  "superseded_by": "d0-2002-w-mass",
+  "type": "measurement"
+}

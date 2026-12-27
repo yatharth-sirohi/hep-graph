@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2306.06372, abstract",
+    "quote": "We report observations with the Large High Altitude Air Shower Observatory of the bright GRB 221009A, which serendipitously occurred within the instrument field of view.",
+    "sources": [
+      "src:lhaaso-grb-221009a-tev-afterglow-2023"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:lhaaso"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2306.06372, comments",
+    "note": "Online publication in Science (380, 1390); the arXiv copy was posted on 10 June 2023.",
+    "quote": "Online published by Journal Science on June 8, 2023",
+    "sources": [
+      "src:lhaaso-grb-221009a-tev-afterglow-2023"
+    ],
+    "value": "2023-06-08",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:lhaaso"
+  ],
+  "experiment_ids": [
+    "experiment:lhaaso"
+  ],
+  "facility_ids": [
+    "facility:lhaaso-daocheng"
+  ],
+  "hepdata": null,
+  "id": "result:lhaaso-grb-221009a-tev-afterglow-2023",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2306.06372, abstract",
+    "note": "",
+    "quote": "More than 64,000 photons (above 0.2~TeV) were detected within the first 3000 seconds.",
+    "sources": [
+      "src:lhaaso-grb-221009a-tev-afterglow-2023"
+    ],
+    "value": "More than 64,000 photons above 0.2 TeV detected within the first 3000 seconds.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:lhaaso-grb-221009a-tev-afterglow-2023"
+      ],
+      "value": "https://arxiv.org/abs/2306.06372",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "A tera-electronvolt afterglow from a narrow jet in an extremely bright gamma-ray burst 221009A",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lhaaso-grb-221009a-tev-afterglow-2023"
+    ],
+    "value": "https://arxiv.org/abs/2306.06372",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2306.06372",
+    "doi": "10.1126/science.adg9328",
+    "url": "https://arxiv.org/abs/2306.06372"
+  },
+  "publication_source_id": "src:lhaaso-grb-221009a-tev-afterglow-2023",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lhaaso-grb-221009a-tev-afterglow-2023"
+  ],
+  "summary": {
+    "plain": "LHAASO caught the very high-energy afterglow of an exceptionally bright cosmic explosion as it first rose, something not observed before. It recorded more than 64,000 gamma rays in the first 3000 seconds.",
+    "technical": "More than 64,000 photons above 0.2 TeV within 3000 s of GRB 221009A. The TeV flux began several minutes after the trigger, peaked about 10 s later and steepened its decay about 650 s after the peak; this is explained by a relativistic jet of half-opening angle about 0.8 deg."
+  },
+  "title": "A tera-electronvolt afterglow from a narrow jet in an extremely bright gamma-ray burst 221009A",
+  "topic_ids": [
+    "topic:gamma-rays",
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "result",
+  "why_it_matters": "The early onset of a TeV afterglow had not been observed until then, and the narrow jet could explain the burst's high isotropic energy."
+}

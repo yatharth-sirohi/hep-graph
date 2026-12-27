@@ -1,0 +1,41 @@
+{
+  "date": "2018-11-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1811.08508, submission history",
+  "date_quote": "Submitted on 20 Nov 2018 (v1)",
+  "experiment_id": "experiment:na62",
+  "experiment_name": null,
+  "label": "NA62, 2016 data (2018)",
+  "paper": {
+    "arxiv": "1811.08508",
+    "doi": "10.1016/j.physletb.2019.01.067",
+    "journal": null,
+    "title": "First search for $K^+\\rightarrow\\pi^+\\nu\\bar{\\nu}$ using the decay-in-flight technique"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "bkpi",
+      "kind": "limit",
+      "locator": "arXiv:1811.08508, abstract",
+      "panel": "charged",
+      "quote": "This leads to an upper limit of $14 \\times 10^{-10}$",
+      "series": "na62",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "A ceiling far above the measured rate, not a measurement: drawing it would squeeze the axis flat."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NA62 2018",
+  "slug": "na62-2018-kaon",
+  "sources": [
+    "src:plots-na62-2018"
+  ],
+  "superseded_by": "na62-2020-kaon",
+  "type": "measurement"
+}

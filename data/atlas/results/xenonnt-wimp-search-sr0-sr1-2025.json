@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2502.18005, abstract",
+    "quote": "We set new upper limits on the spin-independent WIMP-nucleon scattering cross section for WIMP masses above 10",
+    "sources": [
+      "src:xenonnt-wimp-search-sr0-sr1-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:xenon"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "A"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2502.18005, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 135, 221003 (2025).",
+    "quote": "Submitted on 25 Feb 2025 (v1)",
+    "sources": [
+      "src:xenonnt-wimp-search-sr0-sr1-2025"
+    ],
+    "value": "2025-02-25",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:xenonnt"
+  ],
+  "experiment_ids": [
+    "experiment:xenonnt"
+  ],
+  "facility_ids": [
+    "facility:lngs"
+  ],
+  "hepdata": null,
+  "id": "result:xenonnt-wimp-search-sr0-sr1-2025",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "cross_section",
+    "display": "< 1.7 × 10⁻⁴⁷ cm² (90% CL, at 30 GeV/c²)",
+    "locator": "arXiv:2502.18005, abstract",
+    "note": "Minimum of the 90% CL spin-independent WIMP-nucleon upper limit, at 30 GeV/c².",
+    "quote": "with a minimum of 1.7 × 10−47 cm2 at 90 % confidence level for a WIMP mass of 30 GeV/c2",
+    "sources": [
+      "src:xenonnt-wimp-search-sr0-sr1-2025"
+    ],
+    "unit": "cm^2",
+    "value": 1.7e-47,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:xenonnt-wimp-search-sr0-sr1-2025"
+      ],
+      "value": "https://arxiv.org/abs/2502.18005",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "WIMP Dark Matter Search using a 3.1 Tonne-Year Exposure of the XENONnT Experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:xenonnt-wimp-search-sr0-sr1-2025"
+    ],
+    "value": "https://arxiv.org/abs/2502.18005",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2502.18005",
+    "doi": "10.1103/msw4-t342",
+    "url": "https://arxiv.org/abs/2502.18005"
+  },
+  "publication_source_id": "src:xenonnt-wimp-search-sr0-sr1-2025",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:xenonnt-wimp-search-sr0-sr1-2025"
+  ],
+  "summary": {
+    "plain": "XENONnT combined two data campaigns and still saw no dark matter hitting xenon atoms, setting new limits on how often that happens.",
+    "technical": "Combined SR0+SR1, 3.1 tonne-years, blind analysis of nuclear recoils above 3.8 keV: no significant excess. 90% CL spin-independent upper limits for masses above 10 GeV/c^2, minimum 1.7e-47 cm^2 at 30 GeV/c^2; best median sensitivity 1.4e-47 cm^2 at 41 GeV/c^2."
+  },
+  "title": "WIMP Dark Matter Search using a 3.1 Tonne-Year Exposure of the XENONnT Experiment",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper reports a sensitivity up to 1.8 times better than that of the first XENONnT science dataset."
+}

@@ -1,0 +1,88 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2001.04784, abstract",
+    "quote": "we have measured the muon flux emanating from a SHiP-like target at the SPS.",
+    "sources": [
+      "src:ship-muon-flux-measurement-2020"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:ship"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2001.04784, submission history",
+    "note": "arXiv v1 submission date. Report number: CERN-EP-2020-006.",
+    "quote": "Submitted on 14 Jan 2020",
+    "sources": [
+      "src:ship-muon-flux-measurement-2020"
+    ],
+    "value": "2020-01-14",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:ship"
+  ],
+  "experiment_ids": [
+    "experiment:ship"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:ship-muon-flux-measurement-2020",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ship-muon-flux-measurement-2020"
+      ],
+      "value": "https://arxiv.org/abs/2001.04784",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Measurement of the muon flux for the SHiP experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:ship-muon-flux-measurement-2020"
+    ],
+    "value": "https://arxiv.org/abs/2001.04784",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2001.04784",
+    "url": "https://arxiv.org/abs/2001.04784"
+  },
+  "publication_source_id": "src:ship-muon-flux-measurement-2020",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:ship-muon-flux-measurement-2020"
+  ],
+  "summary": {
+    "plain": "While designing the SHiP experiment, its team sent a CERN proton beam into a target like the planned one and measured the muons (heavy relatives of electrons) coming out. This tests the simulations used to design protection against these muons, which could mimic the signals SHiP seeks.",
+    "technical": "400 GeV/c protons on 13 interaction lengths of Mo and W followed by a 2.4 m iron absorber (H4 line), drift-tube spectrometer and muon tagger; (3.27 +- 0.07) x 10^11 protons on target. The paper reports 20-30% differences in absolute rates between data and the Pythia/GEANT4 simulation, and calls the agreement remarkable given the complexity of the processes."
+  },
+  "title": "Measurement of the muon flux for the SHiP experiment",
+  "topic_ids": [
+    "topic:long-lived-particles",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper states that a precise knowledge of the muon spectrum is required to design SHiP so that the muon-induced background is minimised."
+}

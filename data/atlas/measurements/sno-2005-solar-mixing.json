@@ -1,0 +1,82 @@
+{
+  "date": "2005-02-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:nucl-ex/0502021, submission history",
+  "date_quote": "Submitted on 25 Feb 2005",
+  "experiment_id": "experiment:sno",
+  "experiment_name": null,
+  "label": "SNO, full salt phase (2005)",
+  "paper": {
+    "arxiv": "nucl-ex/0502021",
+    "doi": "10.1103/PhysRevC.72.055502",
+    "journal": "Phys.Rev.C72:055502,2005",
+    "title": "Electron Energy Spectra, Fluxes, and Day-Night Asymmetries of $^{8}$B Solar Neutrinos from the 391-Day Salt Phase SNO Data Set"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "8.0",
+      "confidence": "verified",
+      "definition": "two-flavour fit including other experiments",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:nucl-ex/0502021, abstract",
+      "panel": "dm2-21",
+      "quote": "Including results from other experiments, the best-fit values for two-neutrino mixing parameters are $Δm^2 = (8.0^{+0.6}_{-0.4}) \\times 10^{-5}$ eV$^2$ and $θ= 33.9 ^{+2.4}_{-2.2}$ degrees.",
+      "series": "sno",
+      "tag": "with others",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.6}_{-0.4}",
+          "minus": 0.4,
+          "plus": 0.6,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 8.0,
+      "verified_at": "2026-12-22",
+      "with_others": true
+    },
+    {
+      "as_written": "33.9",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives θ₁₂ in degrees.",
+        "rule": "sin2-from-degrees"
+      },
+      "definition": "two-flavour fit including other experiments",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:nucl-ex/0502021, abstract",
+      "note": "Converted from degrees to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "Including results from other experiments, the best-fit values for two-neutrino mixing parameters are $Δm^2 = (8.0^{+0.6}_{-0.4}) \\times 10^{-5}$ eV$^2$ and $θ= 33.9 ^{+2.4}_{-2.2}$ degrees.",
+      "series": "sno",
+      "tag": "with others",
+      "uncertainties": [
+        {
+          "as_written": "^{+2.4}_{-2.2}",
+          "minus": 0.0349591505102,
+          "plus": 0.0393999972812,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.311079606591,
+      "verified_at": "2026-12-22",
+      "with_others": true
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO 2005",
+  "slug": "sno-2005-solar-mixing",
+  "sources": [
+    "src:plots-sno-2005"
+  ],
+  "superseded_by": "sno-2008-solar-mixing",
+  "type": "measurement"
+}

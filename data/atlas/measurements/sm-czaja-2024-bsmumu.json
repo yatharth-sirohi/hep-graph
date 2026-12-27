@@ -1,0 +1,49 @@
+{
+  "date": "2024-07-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2407.03810, submission history",
+  "date_quote": "Submitted on 4 Jul 2024",
+  "experiment_id": null,
+  "experiment_name": "Czaja and Misiak",
+  "label": "Standard Model, Czaja and Misiak (2024)",
+  "paper": {
+    "arxiv": "2407.03810",
+    "doi": null,
+    "journal": null,
+    "title": "Current Status of the Standard Model Prediction for the B_s -> mu^+ mu^- Branching Ratio"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "3.64",
+      "confidence": "verified",
+      "key": "bsmumu",
+      "kind": "value",
+      "locator": "arXiv:2407.03810, abstract",
+      "panel": "main",
+      "quote": "theoretical prediction of (3.64 \\pm 0.12) x 10^-9 within the Standard Model",
+      "series": "prediction",
+      "uncertainties": [
+        {
+          "as_written": "0.12",
+          "minus": 0.12,
+          "plus": 0.12,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-9",
+      "value": 3.64,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Theory 2024",
+  "slug": "sm-czaja-2024-bsmumu",
+  "sources": [
+    "src:plots-sm-czaja-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

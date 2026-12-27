@@ -45,7 +45,7 @@
   },
   "name": "KM3NeT/ORCA",
   "notes": [
-    "sensor_count and depth_min left unset for the same reason given on detector:km3net-arca: no fetched source states a total ORCA-wide optical-module/PMT count or top-of-array depth directly."
+    "sensor_count and depth_min left unset for the same reason given on detector:km3net-arca: no source consulted states a total ORCA-wide optical-module/PMT count or top-of-array depth directly."
   ],
   "parent_detector_id": null,
   "placements": [
@@ -91,7 +91,7 @@
       "dimension": "volume",
       "display": "~0.007 km3 (~7 Mt of seawater; design, one building block of 115 detection units)",
       "locator": "The ARCA and ORCA detectors (km3net.org)",
-      "note": "Source states the design instrumented quantity as '7 Megatonnes of seawater'; converted to volume assuming seawater density approx. 1000 kg/m³ (1 t approx. 1 m³) to populate the schema's volume-dimension 'instrumented_volume' key. Design (final) figure for the completed 115-detection-unit building block; 42 detection units were actually installed as of 2026-07-08 (see intervals).",
+      "note": "Source states the design instrumented quantity as '7 Megatonnes of seawater'; converted to volume assuming seawater density approx. 1000 kg/m³ (1 t approx. 1 m³) to give an instrumented volume. Design (final) figure for the completed 115-detection-unit building block; 42 detection units were actually installed as of 2026-07-08 (see intervals).",
       "quote": "about 7 Megatonnes of seawater will be instrumented",
       "sources": [
         "src:astro-neutrino-km3net-arca-orca-detector-page"
@@ -114,12 +114,27 @@
       "unit": "",
       "value": 115,
       "verified_at": "2026-09-17"
+    },
+    "string_spacing": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 20 m",
+      "locator": "arXiv:1601.07459, section 1.2",
+      "note": "Average spacing in the design.",
+      "quote": "For the ORCA configuration, the average horizontal spacing between detection strings is about 20 m.",
+      "sources": [
+        "src:astro-neutrino-km3net-loi-2016"
+      ],
+      "unit": "m",
+      "value": 20,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "commissioning",
   "subsystems": [],
   "summary": {
-    "plain": "The smaller, more tightly packed of the two KM3NeT telescopes, built to study neutrinos made in Earth's atmosphere and work out how the three kinds of neutrino are ordered by mass. It sits 2450 metres down on the seabed off Toulon, France.",
+    "plain": "The smaller, denser of two neutrino telescopes on the seabed off France, built to work out how the three kinds of neutrino are ordered by mass.",
     "technical": "KM3NeT/ORCA (Oscillation Research with Cosmics in the Abyss): sea-water Cherenkov neutrino telescope at the KM3NeT-Fr site off Toulon, France (2450 m depth), designed as one building block of 115 detection units (~7 Mt instrumented seawater) for atmospheric neutrino oscillation measurements and neutrino mass ordering; 42 detection units were installed as of July 2026, with construction ongoing."
   },
   "technology": {

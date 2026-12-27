@@ -1,0 +1,47 @@
+{
+  "date": "2022-02-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2202.08716, submission history",
+  "date_quote": "Submitted on 17 Feb 2022 (v1)",
+  "experiment_id": "experiment:cupid-mo",
+  "experiment_name": null,
+  "label": "CUPID-Mo, final result (2022)",
+  "paper": {
+    "arxiv": "2202.08716",
+    "doi": "10.1140/epjc/s10052-022-10942-5",
+    "journal": "Eur. Phys. J. C 82, 1033 (2022)",
+    "title": "Final results on the $0\\nu\\beta\\beta$ decay half-life limit of $^{100}$Mo from the CUPID-Mo experiment"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.8 \\times 10^{24}",
+      "confidence": "verified",
+      "key": "mo100",
+      "kind": "limit",
+      "level": {
+        "display": "90% CI",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:2202.08716, abstract (version 2)",
+      "panel": "main",
+      "quote": "set a new limit on the $^{100}$Mo 0$\\nu\\beta\\beta$ decay half-life of $T^{0\\nu}_{1/2} > 1.8 \\times 10^{24}$ year (stat.+syst.) at 90% CI",
+      "series": "mo100",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.8e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CUPID-Mo 2022",
+  "slug": "cupid-mo-2022-double-beta",
+  "sources": [
+    "src:plots-cupid-mo-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

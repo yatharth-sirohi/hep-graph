@@ -30,10 +30,11 @@
 
 import * as state from './state.js';
 import * as loader from './loader.js';
-import * as localmap from './localmap.js';
+import { activeViewExportState, refreshExportButton as refreshHeaderButton } from './export-lazy.js';
+import { getView, parseViewSlug } from './views/registry.js';
 import { cssToken } from './globeicons.js';
 import {
-  kindLabel, statusForTimeline, timelineAbsenceReason, titleCase, quantityText,
+  kindLabel, regionName, statusForTimeline, timelineAbsenceReason, titleCase, specLabel, quantityText,
 } from './model.js';
 import {
   makeTransform, canvasX, canvasY, intersects, isShown, effectiveOpacity, paintBox,
@@ -50,7 +51,10 @@ const TILE_WAIT_MS = 9000;
 const MAX_SHEET_EXPERIMENTS = 30;
 const MAX_SHEET_SOURCES = 8;
 
-let env = null; // { atlas, index, manifest, getGlobe, views }
+let env = null; // { atlas, index, manifest, getGlobe, getLocalmap, views }
+
+// The local map is loaded by app.js with the first map route; until then there is no map.
+const localmap = { exportInfo: () => env?.getLocalmap()?.exportInfo() || null };
 
 const nextFrame = () => new Promise((resolve) => window.requestAnimationFrame(() => resolve()));
 const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -82,6 +86,13 @@ export function timelineText(current) {
   return { label: 'Timeline year', value: String(year), file: String(year) };
 }
 
+/** The same, or null for a view that does not follow the timeline (registry.js, readsYear): a year
+ * on such a picture reads as the date of what is drawn. */
+export function timelineFor(current, viewSlug) {
+  if (viewSlug && getView(parseViewSlug(viewSlug).name)?.readsYear === false) return null;
+  return timelineText(current);
+}
+
 function dataVersion() {
   const { manifest } = env;
   const version = manifest.data_version || manifest.version || 'unknown';
@@ -92,27 +103,16 @@ export function citationLine(date = todayISO()) {
   return `HEP Atlas — ${SITE_ADDRESS} — data version ${dataVersion()} — accessed ${date}`;
 }
 
-/** What the view host says about the view on screen (see views/host.js exportState). */
-function viewExportState(slug, figure) {
-  if (!env || !env.views) return { ready: false, reason: 'Views cannot be exported yet.' };
-  return env.views.exportState(slug, figure);
-}
-
-
-// Tours can be showing a chart/beam view even while the URL names the tour.
-function activeViewExportState(figure) {
-  const entity = state.get().entity;
-  if (entity?.type === 'view') return viewExportState(entity.slug, figure);
-  if (entity?.type === 'tour') {
-    const info = viewExportState(undefined, figure);
-    if (info.open) return info;
-  }
-  return null;
-}
-
 function panelHeading() {
   const heading = document.querySelector('#detail-panel h2, #map-drawer-panel h2');
   return heading ? heading.textContent.trim() : '';
+}
+
+/** Where this view opens: a view, a local map, a record beside the globe, or the globe itself. */
+function posterAddress(info) {
+  const { entity } = state.get();
+  if (info.viewRoute) return `${SITE_ADDRESS}/view/${info.viewRoute}`;
+  return entity ? `${SITE_ADDRESS}/${entity.type}/${entity.slug}` : SITE_ADDRESS;
 }
 
 /** What the picture is of: its kind, title, a line under the title, the timeline words,
@@ -122,7 +122,6 @@ function describeView(options = {}) {
   if (current.entity && current.entity.type === 'map' && !localmap.exportInfo()) {
     throw new ExportError('The local map has not finished opening, so there is nothing to export yet.');
   }
-  const timeline = timelineText(current);
   const entity = current.entity;
   const filtered = ['topic', 'status', 'era', 'facilityKind', 'experimentKind', 'region'].some((key) => current[key]);
   const mapInfo = entity && entity.type === 'map' ? localmap.exportInfo() : null;
@@ -152,12 +151,13 @@ function describeView(options = {}) {
     slug = entity.slug;
   }
   if (filtered) subtitle += ' · filtered view';
+  const timeline = timelineFor(current, viewInfo?.slug);
   return {
     kind,
     title,
     subtitle,
     timeline,
-    filename: `hep-atlas_${slugify(slug) || 'view'}_${timeline.file}.png`,
+    filename: `hep-atlas_${slugify(slug) || 'view'}${timeline ? `_${timeline.file}` : ''}.png`,
     mapInfo, viewRoute: viewInfo?.slug || null,
   };
 }
@@ -202,7 +202,7 @@ function footerLinesFor(info, tiles, date) {
   const lines = [citationLine(date)];
   if (info.kind === 'figure') {
     const entity = state.get().entity;
-    lines.push(`Figure: ${info.title} — ${SITE_ADDRESS}#/view/${info.viewRoute || (entity ? entity.slug : '')}`);
+    lines.push(`Figure: ${info.title} — ${SITE_ADDRESS}/view/${info.viewRoute || (entity ? entity.slug : '')}`);
     for (const note of info.notes || []) lines.push(note);
   }
   if (info.kind === 'map') {
@@ -229,7 +229,8 @@ function planLayout(options, stageW, stageH, footerLines) {
     return { headerH, footerH };
   };
   if (options.bands === false) {
-    const s = options.scale || 2;
+    // (`fit`: the largest scale at which the stage fits a box of this many pixels; a poster)
+    const s = options.fit ? Math.min(options.fit.width / stageW, options.fit.height / stageH) : options.scale || 2;
     return {
       W: Math.ceil(stageW * s), H: Math.ceil(stageH * s), s, u: Math.max(1, s), headerH: 0, footerH: 0, dx: 0, dy: 0,
     };
@@ -304,18 +305,21 @@ function paintHeader(ctx, layout, info) {
   ctx.fillRect(0, headerH - Math.max(2, Math.round(3 * u)), W, Math.max(2, Math.round(3 * u)));
   const pad = 28 * u;
   // Right: the timeline year, large, so it reads from the back of the room.
-  ctx.textAlign = 'right';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = amber;
-  ctx.font = `700 ${Math.round(40 * u)}px ${family}`;
-  ctx.fillText(info.timeline.value, W - pad, headerH * 0.6);
-  const yearWidth = ctx.measureText(info.timeline.value).width;
-  ctx.fillStyle = muted;
-  ctx.font = `600 ${Math.round(14 * u)}px ${family}`;
-  ctx.fillText(info.timeline.label.toUpperCase(), W - pad, headerH * 0.6 + 20 * u);
+  let room = W - 2 * pad;
+  if (info.timeline) {
+    ctx.textAlign = 'right';
+    ctx.fillStyle = amber;
+    ctx.font = `700 ${Math.round(40 * u)}px ${family}`;
+    ctx.fillText(info.timeline.value, W - pad, headerH * 0.6);
+    const yearWidth = ctx.measureText(info.timeline.value).width;
+    ctx.fillStyle = muted;
+    ctx.font = `600 ${Math.round(14 * u)}px ${family}`;
+    ctx.fillText(info.timeline.label.toUpperCase(), W - pad, headerH * 0.6 + 20 * u);
+    room -= Math.max(yearWidth, 150 * u) + 24 * u;
+  }
   // Left: what it is a picture of.
   ctx.textAlign = 'left';
-  const room = W - 2 * pad - Math.max(yearWidth, 150 * u) - 24 * u;
   const title = fitFont(ctx, info.title, 700, Math.round(34 * u), family, room);
   ctx.fillStyle = white;
   ctx.fillText(title, pad, headerH * 0.5);
@@ -447,9 +451,16 @@ async function paintMarker(ctx, marker, container, xf, stageRect) {
   }
 }
 
-function paintBeamLabel(ctx, outer, container, xf, stageRect) {
+/** Whether a beam's distance pill is seen on screen. A resting one (globe.css, is-resting)
+ * stays in the keyboard order at opacity 0, and must not turn up in the picture. */
+export function beamLabelSeen(outer, container) {
   const pill = outer.querySelector('.bl-pill');
-  if (!pill || !isShown(pill)) return;
+  return !!pill && isShown(pill) && effectiveOpacity(pill, container) > 0.01;
+}
+
+function paintBeamLabel(ctx, outer, container, xf, stageRect) {
+  if (!beamLabelSeen(outer, container)) return;
+  const pill = outer.querySelector('.bl-pill');
   const alpha = effectiveOpacity(outer, container);
   const rect = pill.getBoundingClientRect();
   if (!intersects(rect, stageRect)) return;
@@ -503,7 +514,8 @@ async function composeGlobe(info, options) {
   ctx.clip();
   await paintGlobeOverlays(ctx, container, xf, stageRect);
   ctx.restore();
-  paintViewFrame(ctx, layout, stageRect);
+  // No hairline frame round the globe: its sky and the slide's ground are one dark field, and a
+  // line down each side reads as a fault in the picture.
   if (layout.headerH) {
     paintHeader(ctx, layout, info);
     paintFooter(ctx, layout, footerLines);
@@ -859,13 +871,18 @@ const TALL_FIGURE_SCALE = 0.7;
  * own fonts, on a panel in the page's own colours, under the same title band and above the same
  * citation footer as a globe or a map. Several SVGs (the beam section and the whole Earth) stand
  * side by side ("row") or one above the other ("column"). */
-async function composeFigure(info, options) {
-  if (!env.views) throw new ExportError('Views cannot be exported yet.');
-  let exported = null;
+async function composeFigure(info, options, made = null) {
+  if (!made && !env.views) throw new ExportError('Views cannot be exported yet.');
+  let exported = made;
   try {
-    exported = await env.views.exportFigure(options.figure);
+    exported ||= await env.views.exportFigure(options.figure, options.poster && { poster: options.poster });
   } catch (error) {
     throw new ExportError(error.message);
+  }
+  // A view that drew its own pixels for the poster hands them straight over.
+  if (exported.poster?.picture) {
+    exported.release();
+    return { canvas: exported.poster.picture, notes: exported.notes, poster: exported.poster };
   }
   try {
     await ensureFonts();
@@ -916,7 +933,7 @@ async function composeFigure(info, options) {
       paintFooter(ctx, layout, footerLines);
     }
     return {
-      canvas, layout, info, footerLines, date, tiles: null, scaleBar: null,
+      canvas, layout, info, footerLines, date, tiles: null, scaleBar: null, notes: exported.notes, poster: exported.poster,
     };
   } finally {
     exported.release();
@@ -935,22 +952,53 @@ export async function composeView(options = {}) {
   if (!env) throw new ExportError('Export is not ready yet.');
   const info = describeView(options);
   const compose = { map: composeMap, figure: composeFigure, globe: composeGlobe }[info.kind];
-  const result = await compose(info, options);
+  let result;
+  if (options.preset === 'poster') {
+    let poster = null;
+    try {
+      poster = await import('./export-poster.js');
+    } catch (error) {
+      throw new ExportError('The poster part could not be loaded. Check the connection and try again.');
+    }
+    await ensureFonts();
+    result = await poster.composePoster(info, {
+      compose: (more) => compose(info, { ...options, preset: 'slide', bands: false, ...more }),
+      citation: citationLine(), date: todayISO(), address: posterAddress(info),
+      fontFamily: fontFamily(),
+    });
+    info.filename = info.filename.replace(/\.png$/, '_poster.png');
+  } else {
+    result = await compose(info, options);
+  }
   const summary = {
     kind: info.kind,
     filename: info.filename,
     title: info.title,
     subtitle: info.subtitle,
-    timeline: info.timeline.value,
+    timeline: info.timeline?.value ?? null,
     width: result.canvas.width,
     height: result.canvas.height,
     footerLines: result.footerLines,
     tiles: result.tiles,
     scaleBar: result.scaleBar,
     preset: options.preset || 'slide',
+    ...(result.boxes ? { boxes: result.boxes, texts: result.texts } : {}),
   };
   window.__hepAtlasExport = { ...(window.__hepAtlasExport || {}), last: summary };
   return { ...summary, canvas: result.canvas };
+}
+
+/** A figure that is not on screen as a view (the seminar kit's redrawn plots): `figure()` returns
+ * what a view's exporter returns (asked for once the fonts are in and the page has been laid out,
+ * because a chart draws itself again when its text changes size), `path` the address under /atlas/ that the footer cites. */
+export async function composeFigureOf(figure, { title, path }) {
+  if (!env) throw new ExportError('Export is not ready yet.');
+  await ensureFonts();
+  for (let i = 0; i < 2; i += 1) await new Promise((resolve) => { window.requestAnimationFrame(resolve); });
+  return composeFigure({
+    kind: 'figure', title, subtitle: 'A view of the HEP Atlas', timeline: timelineText(state.get()),
+    viewRoute: path.replace(/^view\//, ''),
+  }, { preset: 'slide' }, figure());
 }
 
 export function downloadCanvas(canvas, filename) {
@@ -1023,12 +1071,14 @@ function createDialog() {
   const sizes = h('fieldset', { class: 'export-sizes' }, [h('legend', {}, 'Size')]);
   const radios = {};
   const dims = {};
-  for (const [value, label] of [['slide', 'Slide'], ['double', 'Twice the figure size']]) {
+  const names = {}; // the choice's word: a figure too tall for a slide is not called one
+  for (const [value, label] of [['slide', 'Slide'], ['double', 'Twice the figure size'], ['poster', 'Poster (A3)']]) {
     const input = h('input', { type: 'radio', name: 'export-size', value });
     const dim = h('span', { class: 'export-dim' });
     radios[value] = input;
     dims[value] = dim;
-    sizes.appendChild(h('label', { class: 'export-size' }, [input, h('span', {}, [`${label} `, dim])]));
+    names[value] = h('span', {}, `${label} `);
+    sizes.appendChild(h('label', { class: 'export-size' }, [input, h('span', {}, [names[value], dim])]));
   }
   radios.slide.checked = true;
   const preview = h('div', { class: 'export-preview' });
@@ -1048,25 +1098,11 @@ function createDialog() {
   let current = null;
   let refreshTimer = 0;
 
-  // On a view the button is offered only while there is a figure to make the picture from. Where
-  // there is none (a table, an error, a view still loading) it is disabled and says why, in its
-  // tooltip and for a screen reader: it never opens a dialog that cannot do anything.
-  const reasonEl = h('span', { class: 'visually-hidden', id: 'export-reason' });
-  button.after(reasonEl);
   function refreshButton() {
-    let reason = '';
-    const info = activeViewExportState();
-    if (info && !info.ready) reason = info.reason || 'This view has no figure to export.';
-    button.disabled = !!reason;
-    button.title = reason ? `Save image: unavailable. ${reason}`
-      : 'Save image: download what is on screen as a picture for a slide, with its title, year and citation';
-    reasonEl.textContent = reason ? `Export is unavailable. ${reason}` : '';
-    if (reason) button.setAttribute('aria-describedby', 'export-reason');
-    else button.removeAttribute('aria-describedby');
-    if (reason && open) setOpen(false, { restoreFocus: false });
+    if (refreshHeaderButton() && open) setOpen(false, { restoreFocus: false });
   }
 
-  const presetValue = () => (radios.double.checked ? 'double' : 'slide');
+  const presetValue = () => Object.keys(radios).find((key) => radios[key].checked) || 'slide';
 
   function say(text) { status.textContent = text; }
 
@@ -1076,7 +1112,7 @@ function createDialog() {
     const contents = result.kind === 'map'
       ? 'In the image: the map, its title, the timeline year, a metre scale bar, a north arrow and the citation.'
       : (result.kind === 'figure'
-        ? 'In the image: the selected figure, its title, the timeline year, the address of the view and the citation.'
+        ? `In the image: the selected figure, its title${result.timeline ? ', the timeline year' : ''}, the address of the view and the citation.`
         : 'In the image: the globe with its markers, captions and beams, the title, the timeline year and the citation.');
     notes.appendChild(h('p', { class: 'export-contents' }, contents));
     if (result.tiles) {
@@ -1112,6 +1148,7 @@ function createDialog() {
       : document.getElementById(routeType() === 'map' ? 'map-canvas' : 'globe-container');
     const rect = stage ? stage.getBoundingClientRect() : null;
     dims.slide.textContent = `${SLIDE.width} × ${SLIDE.height} px`;
+    dims.poster.textContent = 'about 4000 px on the long side';
     dims.double.textContent = rect && rect.width ? `about ${Math.round(rect.width * 2)} × ${Math.round(rect.height * 2)} px` : '';
   }
 
@@ -1130,9 +1167,10 @@ function createDialog() {
       current = result;
       result.canvas.className = 'export-canvas';
       result.canvas.setAttribute('role', 'img');
-      result.canvas.setAttribute('aria-label', `Preview of the image: ${result.title}, ${result.timeline}. Notes and sources included in the image are available below.`);
+      result.canvas.setAttribute('aria-label', `Preview of the image: ${result.title}${result.timeline ? `, ${result.timeline}` : ''}. Notes and sources included in the image are available below.`);
       preview.replaceChildren(result.canvas);
       dims[presetValue()].textContent = `${result.width} × ${result.height} px`;
+      if (presetValue() === 'slide') names.slide.textContent = result.height > SLIDE.height ? 'Full figure ' : 'Slide ';
       showNotes(result);
       download.disabled = false;
       say(`Ready: ${result.width} by ${result.height} pixels.`);
@@ -1171,11 +1209,6 @@ function createDialog() {
     refreshButton();
     if (!button.disabled) setOpen(!open, { opener: opener || button });
   };
-  button.addEventListener('click', () => toggleExportDialog(button));
-  // Native export controls own their keys, including inside a presenter tour.
-  button.addEventListener('keydown', event => {
-    if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
-  });
   popover.addEventListener('keydown', event => event.stopPropagation());
   closeX.addEventListener('click', () => setOpen(false));
   dismiss.addEventListener('click', () => setOpen(false));
@@ -1227,14 +1260,6 @@ function createDialog() {
 
 // ------------------------------------------------------- facility sheet
 
-function regionName(code) {
-  try {
-    return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code;
-  } catch (error) {
-    return code;
-  }
-}
-
 function degrees(value, positive, negative) {
   return `${Math.abs(value).toFixed(4)}° ${value >= 0 ? positive : negative}`;
 }
@@ -1282,12 +1307,13 @@ const NOT_BUILT = { proposed: 'proposed', planned: 'planned', approved: 'approve
 const STATUS_NOTE = { construction: 'under construction', commissioning: 'commissioning' };
 
 function specRows(facility) {
-  const own = Object.entries(facility.specs || {}).map(([key, value]) => [titleCase(key), quantityText(value)]);
+  const own = Object.entries(facility.specs || {}).map(([key, value]) => [specLabel(key), quantityText(value)]);
   if (own.length) return { rows: own, proposed: [], note: '' };
   // An accelerator laboratory records its numbers on its accelerators.
   const accelerators = (facility.accelerator_ids || []).map((id) => env.atlas.accelerators[id]).filter(Boolean)
     .filter((a) => !['decommissioned', 'completed', 'cancelled'].includes(a.status));
-  const label = (key) => SPEC_WORDS[key] || titleCase(key).toLowerCase();
+  // Lower-cased inside a sentence-like list; abbreviations such as TPC keep their capitals.
+  const label = (key) => SPEC_WORDS[key] || specLabel(key).replace(/\b[A-Z][a-z]+/g, (word) => word.toLowerCase());
   const specText = (a) => Object.entries(a.specs || {}).slice(0, 3).map(([key, value]) => `${label(key)} ${quantityText(value)}`).join('; ');
   const rows = accelerators.filter((a) => !NOT_BUILT[a.status])
     .map((a) => [STATUS_NOTE[a.status] ? `${a.name} (${STATUS_NOTE[a.status]})` : a.name, specText(a)])
@@ -1342,7 +1368,8 @@ async function sheetData(facilityId) {
   const { atlas } = env;
   const facility = atlas.facilities[facilityId];
   const current = state.get();
-  const [text, provenance, sources] = await Promise.all([
+  const [, text, provenance, sources] = await Promise.all([
+    loader.getDetails(), // not caught: without it the sheet would say a facility has no specifications
     loader.getText().catch(() => ({})), loader.getProvenance().catch(() => ({})), loader.getSources().catch(() => ({ byId: {} })),
   ]);
   const site = atlas.sites[facility.primary_site_id];
@@ -1440,7 +1467,7 @@ function sheetNode(data, snapshot, date) {
       ? h('p', { class: 'ps-note' }, `and ${data.sources.length - shown.length} more, listed in the facility’s panel in the Atlas.`) : null));
   sheet.append(h('footer', { class: 'ps-foot' }, [
     h('p', {}, citationLine(date)),
-    h('p', {}, `Record: ${SITE_ADDRESS}#/facility/${slug}`),
+    h('p', {}, `Record: ${SITE_ADDRESS}/facility/${slug}`),
   ]));
   return sheet;
 }
@@ -1564,36 +1591,13 @@ export async function printFacilitySheet(facilityId) {
   return sheet;
 }
 
-/** The "Print facility sheet" action for a facility panel (panels.js): a button and the
- * line that says what is happening, or what went wrong. */
-export function facilityPrintAction(facilityId) {
-  const button = h('button', { type: 'button', class: 'text-btn print-sheet-btn' }, 'Print facility sheet');
-  const note = h('span', { class: 'print-sheet-note', role: 'status', 'aria-live': 'polite' });
-  button.addEventListener('click', async () => {
-    const label = button.textContent;
-    button.disabled = true;
-    button.textContent = 'Preparing the sheet\u2026';
-    note.textContent = '';
-    try {
-      await printFacilitySheet(facilityId);
-    } catch (error) {
-      window.console.error(error);
-      note.textContent = `The sheet could not be made: ${error.message}`;
-    } finally {
-      button.disabled = false;
-      button.textContent = label;
-    }
-  });
-  return h('p', { class: 'panel-actions' }, [button, note]);
-}
-
 // ------------------------------------------------------------------- init
 
 export function init({
-  atlas, index, manifest, getGlobe,
+  atlas, index, manifest, getGlobe, getLocalmap,
 }) {
   env = {
-    atlas, index, manifest, getGlobe, views: null,
+    atlas, index, manifest, getGlobe, getLocalmap, views: null,
   };
   window.__hepAtlasExport = window.__hepAtlasExport || {};
   createDialog();

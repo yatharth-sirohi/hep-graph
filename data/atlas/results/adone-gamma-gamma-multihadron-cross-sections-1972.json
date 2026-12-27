@@ -1,0 +1,91 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Phys. Lett. B 38, 551 (1972), title",
+    "quote": "Multihadronic cross sections from e+e− annihilation at C.M. energies between 1.4 and 2.4 GeV",
+    "sources": [
+      "src:adone-gamma-gamma-multihadron-cross-sections-1972"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:adone-gamma-gamma"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1016/0370-2693(72)90541-2, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:adone-gamma-gamma-multihadron-cross-sections-1972"
+    ],
+    "value": "1972-04",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:adone-gamma-gamma"
+  ],
+  "experiment_ids": [
+    "experiment:adone-gamma-gamma"
+  ],
+  "facility_ids": [
+    "facility:infn-lnf-frascati"
+  ],
+  "hepdata": null,
+  "id": "result:adone-gamma-gamma-multihadron-cross-sections-1972",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:adone-gamma-gamma-multihadron-cross-sections-1972"
+      ],
+      "value": "https://doi.org/10.1016/0370-2693(72)90541-2",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Multihadronic cross sections from e+e− annihilation at C.M. energies between 1.4 and 2.4 GeV",
+  "notes": [
+    "Attribution to the Gamma-Gamma (2-gamma) group: reference lists of arXiv:hep-ph/0110176 and arXiv:2502.09671; the latter also gives the multihadron / coloured-quark remark.",
+    "Only the title and bibliographic record of the paper were consulted; no numerical values are quoted."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:adone-gamma-gamma-multihadron-cross-sections-1972"
+    ],
+    "value": "https://doi.org/10.1016/0370-2693(72)90541-2",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1016/0370-2693(72)90541-2",
+    "url": "https://doi.org/10.1016/0370-2693(72)90541-2"
+  },
+  "publication_source_id": "src:adone-gamma-gamma-multihadron-cross-sections-1972",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:adone-gamma-gamma-multihadron-cross-sections-1972"
+  ],
+  "summary": {
+    "plain": "The Gamma-Gamma group at the Frascati collider measured how often electron-positron annihilation produces several strongly interacting particles, at collision energies from 1.4 to 2.4 billion electronvolts.",
+    "technical": "Cross sections for e+e− annihilation into multihadron final states at ADONE, centre-of-mass energies 1.4-2.4 GeV (Bacci et al., Phys. Lett. B 38, 551)."
+  },
+  "title": "Multihadronic cross sections from e+e− annihilation at C.M. energies between 1.4 and 2.4 GeV",
+  "topic_ids": [
+    "topic:collider-physics",
+    "topic:qcd",
+    "topic:hadron-structure"
+  ],
+  "type": "result",
+  "why_it_matters": "A later review of ADONE results counts this group among those that showed abundant multihadron production, pointing to the coloured quark model."
+}

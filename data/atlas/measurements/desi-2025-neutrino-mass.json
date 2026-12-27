@@ -1,0 +1,48 @@
+{
+  "date": "2025-03-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2503.14738, submission history",
+  "date_quote": "Submitted on 18 Mar 2025 (v1)",
+  "experiment_id": "experiment:desi",
+  "experiment_name": null,
+  "label": "DESI second release, with the microwave background (2025)",
+  "paper": {
+    "arxiv": "2503.14738",
+    "doi": "10.1103/tr6y-kpc6",
+    "journal": "Phys. Rev. D 112, 083515, 2025",
+    "title": "DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.064",
+      "confidence": "verified",
+      "definition": "Standard cosmology; 0.16 eV if dark energy may change with time",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2503.14738, abstract",
+      "panel": "cosmology",
+      "quote": "we derive 95% upper limits on the sum of neutrino masses, finding $\\sum m_ν<0.064$ eV assuming $Λ$CDM",
+      "series": "surveys",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.064,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:desi-dr2-bao-cosmology-2025",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "DESI 2025",
+  "slug": "desi-2025-neutrino-mass",
+  "sources": [
+    "src:c2-de-desi-dr2-bao-arxiv"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

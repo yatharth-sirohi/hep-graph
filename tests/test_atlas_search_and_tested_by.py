@@ -18,6 +18,8 @@ from pathlib import Path
 
 import pytest
 
+from atlas_records import whole_atlas
+
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static" / "atlas"
 JS = STATIC / "js"
@@ -75,7 +77,7 @@ def out() -> dict:
 
     built = build(DATA, STATIC / "generated", check=True)
     payload = {
-        "atlas": json.loads(built.files["atlas.json"]),
+        "atlas": whole_atlas(built.files),
         "results": json.loads(built.files["results.json"]),
         "search": json.loads(built.files["search.json"]),
         "text": json.loads(built.files["text.json"]),

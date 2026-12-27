@@ -1,3 +1,4 @@
+import { powerOfTen } from './chart.js';
 import { patchQuietly } from '../state.js';
 import { limitComparison, normaliseLimitProbe } from './limit-probe-model.js';
 
@@ -16,7 +17,10 @@ function h(tag, attrs = {}, children = []) {
   return el;
 }
 const external = (url, label) => h('a', { href:url, target:'_blank', rel:'noopener' }, label);
-const sci = value => Number(value).toExponential(3).replace('e', ' × 10^');
+const sci = value => {
+  const [mantissa, exponent] = Number(value).toExponential(3).split('e');
+  return `${mantissa} × ${powerOfTen(Number(exponent))}`;
+};
 
 /** Pilot using an already loaded, reviewed limit row. Predictions remain visit-local. */
 export function createLimitProbe({ row, value, onChange, onLocate, host }) {

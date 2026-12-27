@@ -1,0 +1,47 @@
+{
+  "date": "2020-01-31",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2001.11966, submission history",
+  "date_quote": "Submitted on 31 Jan 2020",
+  "experiment_id": "experiment:psi-nedm",
+  "experiment_name": null,
+  "label": "nEDM experiment at PSI (2020)",
+  "paper": {
+    "arxiv": "2001.11966",
+    "doi": "10.1103/PhysRevLett.124.081803",
+    "journal": "Phys. Rev. Lett. 124, 081803 (2020)",
+    "title": "Measurement of the permanent electric dipole moment of the neutron"
+  },
+  "plot": "electric-dipole-moment",
+  "points": [
+    {
+      "as_written": "1.8 × 10−26",
+      "confidence": "verified",
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2001.11966, page with equation (7)",
+      "panel": "neutron",
+      "quote": "upper limit of ∣dn ∣ < 1.8 × 10−26 e⋅cm (90% C.L.)",
+      "series": "psi",
+      "side": "upper",
+      "unit": "e cm",
+      "value": 1.8e-26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:psi-nedm-neutron-edm-2020",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "PSI 2020",
+  "slug": "psi-2020-edm",
+  "sources": [
+    "src:precision-2-psi-nedm-prl-2020-arxiv"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

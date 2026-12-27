@@ -166,8 +166,8 @@
   },
   "name": "Sloan Digital Sky Survey",
   "notes": [
-    "external.inspire_experiment is left null: INSPIRE-HEP was not contacted (STREAM_RULES forbid it), so no INSPIRE experiment recid could be fetched.",
-    "Structure decision: SDSS is recorded as the programme, with BOSS (SDSS-III) and eBOSS (SDSS-IV) as their own experiment records because they have their own dark-energy results, dates and target samples; they are tied to this record with same_program lineage rows (carried on the lexicographically smaller id per A1). Atlas kind dark_energy_survey is used for the programme because the BAO measurements of SDSS-I/II, BOSS and eBOSS are its headline cosmology; SDSS-V (Milky Way, Local Volume and Black Hole Mappers) is not a dark-energy survey.",
+    "external.inspire_experiment is left null: INSPIRE-HEP was not contacted (STREAM_RULES forbid it), so no INSPIRE experiment recid could be read.",
+    "Structure decision: SDSS is recorded as the programme, with BOSS (SDSS-III) and eBOSS (SDSS-IV) as their own experiment records because they have their own dark-energy results, dates and target samples; they are tied to this page with same_program lineage rows (carried on the lexicographically smaller id per A1). Atlas kind dark_energy_survey is used for the programme because the BAO measurements of SDSS-I/II, BOSS and eBOSS are its headline cosmology; SDSS-V (Milky Way, Local Volume and Black Hole Mappers) is not a dark-energy survey.",
     "SDSS-V also observes with the du Pont telescope at Las Campanas Observatory, Chile; that site is not recorded."
   ],
   "physics_goals": [

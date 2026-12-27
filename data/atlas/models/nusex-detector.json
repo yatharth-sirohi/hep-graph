@@ -1,0 +1,45 @@
+{
+  "configuration": {
+    "sources": [
+      "src:nusex-ntrs-icrc1985-cygnus"
+    ],
+    "text": "The NUSEX tracking calorimeter in the Mont Blanc tunnel as described in 1985: a cube of iron plates and streamer tubes."
+  },
+  "detector_id": "detector:nusex-detector",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "stack",
+      "name": "Iron plates and streamer tubes",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "Iron plates interleaved with gas-filled plastic tubes that record the tracks of charged particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Single iron plates and tube layers",
+      "reason": "The model is an outline; the layers inside are not drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "nusex-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

@@ -9,7 +9,7 @@
   ],
   "formation": {
     "confidence": "uncertain",
-    "locator": "INSPIRE experiment record 2032474, field date_approved",
+    "locator": "INSPIRE experiment record 2032474, approval date field",
     "note": "No separate proposal/Letter-of-Intent date distinct from the approval date was found (checked 2026-09-17), unlike FASER, whose INSPIRE record gives both; the approval date is used as a lower bound, marked uncertain rather than treated as a true formation date.",
     "sources": [
       "src:colliders-lhc-snd-lhc-inspire-experiment-record"
@@ -25,7 +25,7 @@
       "confidence": "uncertain",
       "end": null,
       "label": "collaboration",
-      "locator": "INSPIRE experiment record 2032474, field date_approved",
+      "locator": "INSPIRE experiment record 2032474, approval date field",
       "note": "Approval date used as a lower-bound proxy for formation; no separate proposal/Letter-of-Intent date was found (see the formation note).",
       "sources": [
         "src:colliders-lhc-snd-lhc-inspire-experiment-record"
@@ -43,7 +43,7 @@
     "as_of": null,
     "country_count": {
       "confidence": "uncertain",
-      "note": "INSPIRE experiment record 2032474 does not state this count; the official SND@LHC site could not be fetched (DNS failure, checked 2026-09-17). The value is left null; the source consulted is cited.",
+      "note": "INSPIRE experiment record 2032474 does not state this count; the official SND@LHC site could not be read (DNS failure, checked 2026-09-17). The value is left null; the source consulted is cited.",
       "sources": [
         "src:colliders-lhc-snd-lhc-inspire-experiment-record"
       ],
@@ -53,7 +53,7 @@
     "evidence_class": "official_institution_list",
     "institution_count": {
       "confidence": "uncertain",
-      "note": "INSPIRE experiment record 2032474 does not state this count; the official SND@LHC site could not be fetched (DNS failure, checked 2026-09-17). The value is left null; the source consulted is cited.",
+      "note": "INSPIRE experiment record 2032474 does not state this count; the official SND@LHC site could not be read (DNS failure, checked 2026-09-17). The value is left null; the source consulted is cited.",
       "sources": [
         "src:colliders-lhc-snd-lhc-inspire-experiment-record"
       ],
@@ -62,7 +62,7 @@
     },
     "member_count": {
       "confidence": "uncertain",
-      "note": "INSPIRE experiment record 2032474 does not state this count; the official SND@LHC site could not be fetched (DNS failure, checked 2026-09-17). The value is left null; the source consulted is cited.",
+      "note": "INSPIRE experiment record 2032474 does not state this count; the official SND@LHC site could not be read (DNS failure, checked 2026-09-17). The value is left null; the source consulted is cited.",
       "sources": [
         "src:colliders-lhc-snd-lhc-inspire-experiment-record"
       ],
@@ -73,7 +73,7 @@
   },
   "name": "SND@LHC Collaboration",
   "notes": [
-    "The official SND@LHC site could not be fetched (DNS failure, checked 2026-09-17; see the SND@LHC experiment record notes); membership figures and the website link are left null rather than guessed."
+    "The official SND@LHC site could not be read (DNS failure, checked 2026-09-17; see the notes on the SND@LHC experiment page); membership figures and the website link are left null rather than guessed."
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
@@ -81,7 +81,7 @@
   ],
   "status": "active",
   "summary": {
-    "plain": "The scientists who built and run the SND@LHC experiment at CERN.",
+    "plain": "The scientists behind SND@LHC, which catches neutrinos from CERN's collisions in a direction no other experiment there can see.",
     "technical": "Collaboration operating the SND@LHC forward neutrino/long-lived-particle detector in LHC's TI18 tunnel; approved 17 March 2021."
   },
   "type": "collaboration"

@@ -1,0 +1,114 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1709.07321, abstract",
+    "quote": "we report an anisotropy in the arrival directions. The anisotropy, detected at more than the 5.2$\\sigma$ level of significance, can be described by a dipole",
+    "sources": [
+      "src:pierre-auger-observatory-dipole-anisotropy-2017"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:pierre-auger-observatory"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1709.07321, submission history",
+    "note": "arXiv v1 submission date. Published in Science 357, 1266 (22 September 2017).",
+    "quote": "Submitted on 21 Sep 2017",
+    "sources": [
+      "src:pierre-auger-observatory-dipole-anisotropy-2017"
+    ],
+    "value": "2017-09-21",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:pierre-auger-observatory"
+  ],
+  "experiment_ids": [
+    "experiment:pierre-auger-observatory"
+  ],
+  "facility_ids": [
+    "facility:pierre-auger-observatory"
+  ],
+  "hepdata": null,
+  "id": "result:pierre-auger-observatory-dipole-anisotropy-2017",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "fraction",
+    "display": "6.5 (+1.3, −0.9)%",
+    "locator": "arXiv:1709.07321, abstract",
+    "note": "Dipole amplitude for cosmic rays above 8 EeV.",
+    "quote": "can be described by a dipole with an amplitude of $6.5_{-0.9}^{+1.3}$%",
+    "sources": [
+      "src:pierre-auger-observatory-dipole-anisotropy-2017"
+    ],
+    "unit": "%",
+    "value": 6.5,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:pierre-auger-observatory-dipole-anisotropy-2017"
+      ],
+      "value": "https://arxiv.org/abs/1709.07321",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Observation of a Large-scale Anisotropy in the Arrival Directions of Cosmic Rays above $8 \\times 10^{18}$ eV",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:pierre-auger-observatory-dipole-anisotropy-2017"
+    ],
+    "value": "https://arxiv.org/abs/1709.07321",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1709.07321",
+    "doi": "10.1126/science.aan4338",
+    "url": "https://arxiv.org/abs/1709.07321"
+  },
+  "publication_source_id": "src:pierre-auger-observatory-dipole-anisotropy-2017",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "locator": "arXiv:1709.07321, abstract",
+    "note": "",
+    "quote": "detected at more than the 5.2$\\sigma$ level of significance",
+    "sources": [
+      "src:pierre-auger-observatory-dipole-anisotropy-2017"
+    ],
+    "value": "more than 5.2σ",
+    "verified_at": "2026-12-22"
+  },
+  "sources": [
+    "src:pierre-auger-observatory-dipole-anisotropy-2017"
+  ],
+  "summary": {
+    "plain": "The observatory found that cosmic rays of extremely high energy do not arrive evenly from all directions: slightly more come from one side of the sky. The direction indicates that they originate outside our galaxy.",
+    "technical": "About 3x10^4 cosmic rays above 8 EeV, exposure 76,800 km^2 sr yr. Dipole amplitude 6.5 (+1.3, -0.9)% towards right ascension 100 +- 10 deg, declination -24 (+12, -13) deg; anisotropy significance above 5.2 sigma."
+  },
+  "title": "Observation of a Large-scale Anisotropy in the Arrival Directions of Cosmic Rays above $8 \\times 10^{18}$ eV",
+  "topic_ids": [
+    "topic:cosmic-rays",
+    "topic:astroparticle-physics",
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "result",
+  "why_it_matters": "The dipole direction indicates an extragalactic origin for ultra-high-energy cosmic rays."
+}

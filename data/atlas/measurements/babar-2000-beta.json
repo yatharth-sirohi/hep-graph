@@ -1,0 +1,57 @@
+{
+  "date": "2000-08-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0008048, submission history",
+  "date_quote": "Submitted on 23 Aug 2000",
+  "experiment_id": "experiment:babar",
+  "experiment_name": null,
+  "label": "BaBar, preliminary (2000)",
+  "paper": {
+    "arxiv": "hep-ex/0008048",
+    "doi": null,
+    "journal": null,
+    "title": "A study of time-dependent CP-violating asymmetries in B0 -> J/psi K0S and B0 -> psi(2S) K0S decays"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.12",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0008048, abstract",
+      "note": "A preliminary result. BaBar’s paper of July 2001 says the value published in February 2001 uses the data taken in 1999 and 2000, which include this sample.",
+      "panel": "first",
+      "quote": "to be sin2beta = 0.12+/-0.37 (stat) +/- 0.09 (syst) (preliminary)",
+      "series": "babar",
+      "tag": "preliminary",
+      "uncertainties": [
+        {
+          "as_written": "0.37",
+          "minus": 0.37,
+          "plus": 0.37,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.09",
+          "minus": 0.09,
+          "plus": 0.09,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.12,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BaBar 2000",
+  "slug": "babar-2000-beta",
+  "sources": [
+    "src:plots-babar-2000"
+  ],
+  "superseded_by": "babar-2001-first-beta",
+  "type": "measurement"
+}

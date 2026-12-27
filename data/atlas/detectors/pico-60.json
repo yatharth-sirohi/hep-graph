@@ -210,6 +210,36 @@
       "value": 1404,
       "verified_at": "2026-10-26"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.9 m",
+      "locator": "arXiv:1510.07754, Sec. II",
+      "note": "Water tank around the pressure vessel of the bubble chamber.",
+      "quote": "The pressure vessel is located in a 2.9-m-diameter by 3.7-m-tall water tank in the Ladder Labs area of SNOLAB",
+      "sources": [
+        "src:pico-60-cf3i-2016"
+      ],
+      "unit": "m",
+      "value": 2.9,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.7 m",
+      "locator": "arXiv:1510.07754, Sec. II",
+      "note": "Water tank around the pressure vessel of the bubble chamber.",
+      "quote": "The pressure vessel is located in a 2.9-m-diameter by 3.7-m-tall water tank in the Ladder Labs area of SNOLAB",
+      "sources": [
+        "src:pico-60-cf3i-2016"
+      ],
+      "unit": "m",
+      "value": 3.7,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",
@@ -255,7 +285,7 @@
   "status": "decommissioned",
   "subsystems": [],
   "summary": {
-    "plain": "A 30-cm-wide, 1-m-tall silica jar of superheated liquid (CF3I, then C3F8) in a water tank, watched by cameras and microphones for the tell-tale bubble of a dark matter collision.",
+    "plain": "A narrow jar of superheated liquid in a water tank, watched by cameras and microphones for the tell-tale bubble of a dark matter collision.",
     "technical": "30-cm-diameter by 1-m-long synthetic fused-silica bell jar sealed to a stainless-steel bellows, hydraulic fluid (propylene glycol), water buffer above the target, two (run 1) then more (run 2) cameras, piezoelectric sensors; 60 cm by 167 cm pressure vessel in a 2.9 m by 3.7 m water tank."
   },
   "technology": {

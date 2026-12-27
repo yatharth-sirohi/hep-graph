@@ -40,7 +40,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
-from . import geo, load, schema, tours
+from . import geo, load, models, plots, schema, tours
 
 __all__ = [
     'Finding', 'validate_atlas', 'errors', 'warnings', 'infos', 'group_findings',
@@ -238,6 +238,28 @@ class _Context:
     raw: _RawIndex
     selection: str                                  # build month, 'YYYY-MM'
     segments: dict[str, list[list]] = field(default_factory=dict)
+
+    # -- for the check modules of their own (models.py, plots.py), which do not
+    #    import this one ----------------------------------------------------
+    def finding(self, rule: str, path: str, tokens: tuple[Any, ...], message: str, *,
+                level: str = ERROR, entity_id: str | None = None) -> Finding:
+        """A finding about `path` (relative to the data root) at the pointer `tokens`."""
+        return Finding(level, rule, path, entity_id, _pointer(*tokens), message)
+
+    def provenance(self, path: str, tokens: tuple[Any, ...], node: dict, *,
+                   entity_id: str | None = None) -> Iterator[Finding]:
+        """The rules every sourced value obeys (`_provenance_findings`), plus:
+        `sources` is a list and every source it cites exists."""
+        cited = node.get('sources')
+        if not isinstance(cited, list):           # a bare id or a mapping cites nothing
+            cited = []
+            node = {**node, 'sources': cited}
+        yield from _provenance_findings(self, path, entity_id, tokens, node)
+        for index, source_id in enumerate(cited):
+            if self.source(source_id) is None:
+                yield self.finding('dangling-reference', path, (*tokens, 'sources', index),
+                                   f'cites {source_id!r}, which is not a source of the Atlas',
+                                   entity_id=entity_id)
 
     # -- lookups -----------------------------------------------------------
     def path_of(self, entity_id: str | None) -> str:
@@ -938,6 +960,73 @@ def check_quantities(ctx: _Context) -> Iterator[Finding]:
                               f'{(ratio - 1) * 100:.1f} % (A21 warns above 5 %)')
 
 
+def check_count_qualifiers(ctx: _Context) -> Iterator[Finding]:
+    """§3.7: a collaboration count whose quote says "over", "about" or "almost" carries
+    that word in `qualifier`, so that no card prints the number as exact."""
+    for entity_type, entity_id, record in ctx.atlas.iter_entities():
+        if entity_type != 'collaboration':
+            continue
+        membership = record.get('membership') or {}
+        for key in schema.COUNT_KEYS:
+            node = membership.get(key)
+            if not isinstance(node, dict) or not isinstance(node.get('value'), int):
+                continue
+            quoted = schema.quoted_qualifier(node['value'], node.get('quote') or '')
+            if node.get('qualifier') != quoted:
+                yield Finding(ERROR, 'count-qualifier', ctx.path_of(entity_id), entity_id,
+                              _pointer('membership', key, 'qualifier'),
+                              f'the quote hedges {node["value"]} as {quoted!r}, `qualifier` '
+                              f'is {node.get("qualifier")!r} (§3.7)')
+
+
+_BOUND_SHOWN = re.compile(r'[<>≤≥]|\b(?:limit|excluded|exclusion|below|above|up to|at most|at least)\b', re.I)
+
+
+def check_limit_display(ctx: _Context) -> Iterator[Finding]:
+    """A limit is never printed as a bare number: the key value of a `limit` result shows its
+    side ("<", ">" or words), unless a `label` says the number is something else."""
+    for entity_type, entity_id, record in ctx.atlas.iter_entities():
+        if entity_type != 'result' or record.get('result_type') != 'limit':
+            continue
+        value = record.get('key_value')
+        if not isinstance(value, dict) or value.get('label'):
+            continue
+        display = value.get('display')
+        if not isinstance(display, str) or not _BOUND_SHOWN.search(display):
+            yield Finding(ERROR, 'limit-shown-bare', ctx.path_of(entity_id), entity_id,
+                          _pointer('key_value', 'display'),
+                          f'the key value of a limit is shown as {display!r}: write its side '
+                          '("<" or ">") and, where a source states one, its confidence level')
+
+
+_HEDGE = r'(?:(?<![a-z])(?:about|around|approximately|approx\.|roughly|circa|ca\.)|(?<![=$}])~|[∼≈≃]|\\sim|\\approx)'
+_SHOWN_FIRST = re.compile(r'\d+(?:\.\d+)?')
+
+
+def check_quantity_hedges(ctx: _Context) -> Iterator[Finding]:
+    """§2.4: a figure whose quote says "about" (or "~") right before it is approximate, so no
+    card prints it as exact. Collaboration counts have their own rule (`count-qualifier`)."""
+    for entity_type, entity_id, record in ctx.atlas.iter_entities():
+        if entity_type == 'collaboration':
+            continue
+        for tokens, quantity in _iter_quantities(record):
+            quote, display = quantity.get('quote'), quantity.get('display')
+            if quantity.get('approx') or not quote or not isinstance(display, str):
+                continue
+            number = _SHOWN_FIRST.search(re.sub(r'(?<=\d)[, \u00a0\u202f](?=\d{3})', '', display))
+            if not number:
+                continue
+            text = re.sub(r'(?<=\d)[,\u00a0\u202f](?=\d{3})', '', quote)
+            figure = rf'(?<![\d.]){re.escape(number.group(0))}(?![\d]|\.\d)'
+            hedged = len(re.findall(rf'{_HEDGE}[\s$~{{}}]*{figure}', text, re.I))
+            # "a factor of ~300 ... the 300 MWE overburden": one plain mention says it exactly.
+            if hedged and hedged == len(re.findall(figure, text)):
+                yield Finding(ERROR, 'quantity-hedge', ctx.path_of(entity_id), entity_id,
+                              _pointer(*tokens, 'approx'),
+                              f'the quote hedges {number.group(0)} with "about": set `approx` '
+                              f'and write it in `display` ({display!r})')
+
+
 def check_sourced_values(ctx: _Context) -> Iterator[Finding]:
     """§2.1 / A17: every sourced value cites at least one source, explains a
     `confidence` other than `verified`, and backs a `verified` value with a
@@ -1059,9 +1148,34 @@ def check_people(ctx: _Context) -> Iterator[Finding]:
                           'A6: `identity_evidence` must cite the evidence it rests on')
 
 
+def _in_orbit(record: dict) -> bool:
+    """A38: the record carries an `in_orbit` marker with a value."""
+    marker = record.get('in_orbit')
+    return isinstance(marker, dict) and bool(_text(marker.get('value')))
+
+
+def check_in_orbit(ctx: _Context) -> Iterator[Finding]:
+    """A38: something in orbit has no place on the ground: no facility role,
+    site, placement or coordinates, on the record or on a detector of the experiment."""
+    experiments = ctx.atlas.by_type('experiment')
+    detectors = ctx.atlas.by_type('detector')
+    orbiting = {entity_id for entity_id, record in experiments.items() if _in_orbit(record)}
+    for entity_id, record in sorted({**experiments, **detectors}.items()):
+        of_orbiting = any(schema.canonical_id(other) in orbiting
+                          for other in schema.ref_ids(record.get('experiment_ids')))
+        if not _in_orbit(record) and not of_orbiting:
+            continue
+        for field in ('facility_roles', 'site_ids', 'placements', 'coordinates'):
+            if record.get(field):
+                yield Finding(ERROR, 'in-orbit-with-ground-place', ctx.path_of(entity_id),
+                              entity_id, _pointer(field),
+                              f'A38: something in orbit has no place on the ground, but '
+                              f'`{field}` names one')
+
+
 def check_experiments(ctx: _Context) -> Iterator[Finding]:
     """§9: an experiment has a collaboration (or a note saying why not) and is
-    somewhere — a `facility_roles` entry or a site."""
+    somewhere — a `facility_roles` entry, a site, or in orbit (A38)."""
     detector_sites: dict[str, set[str]] = {}
     for _id, detector in sorted(ctx.atlas.by_type('detector').items()):
         for row in detector.get('placements') or []:
@@ -1081,10 +1195,11 @@ def check_experiments(ctx: _Context) -> Iterator[Finding]:
         has_facility = bool([row for row in record.get('facility_roles') or []
                              if isinstance(row, dict) and row.get('facility_id')])
         has_site = bool(schema.ref_ids(record.get('site_ids')) or detector_sites.get(entity_id))
-        if not has_facility and not has_site:
+        if not has_facility and not has_site and not _in_orbit(record):
             yield Finding(ERROR, 'experiment-without-facility-or-site', path, entity_id,
                           _pointer('facility_roles'),
-                          'an experiment needs a `facility_roles` entry or a site (§9)')
+                          'an experiment needs a `facility_roles` entry, a site or, for one '
+                          'in orbit, `in_orbit` (§9, A38)')
 
 
 # ===========================================================================
@@ -1303,26 +1418,30 @@ def _check_planned_dates_passed(ctx: _Context, path: str, entity_id: str,
 
 
 def _check_experiment_timeline(ctx: _Context) -> Iterator[Finding]:
-    """A12: an experiment older than its host facility, or `active` in a month
-    when none of its accelerators or beamlines is."""
+    """A12: an experiment at a laboratory before the laboratory's first recorded
+    date, or `active` in a month when none of its accelerators or beamlines is."""
     for entity_id, record in sorted(ctx.atlas.by_type('experiment').items()):
         path = ctx.path_of(entity_id)
         starts = [schema.lo(row.get('start')) for row in _intervals(record)]
         starts = [day for day in starts if day is not None]
         if starts:
+            # Every laboratory link, from the later of the experiment's start and
+            # the link's own: the year slider never shows one before the other.
             for role in record.get('facility_roles') or []:
-                if not isinstance(role, dict) or role.get('role') != 'host':
+                if not isinstance(role, dict):
                     continue
                 facility = ctx.resolve(role.get('facility_id'))
                 if facility is None:
                     continue
                 founded = [schema.lo(row.get('start')) for row in _intervals(facility)]
                 founded = [day for day in founded if day is not None]
-                if founded and min(starts) < min(founded):
+                since = schema.lo(role.get('start'))
+                begins = max(min(starts), since) if since is not None else min(starts)
+                if founded and begins < min(founded):
                     yield Finding(WARNING, 'experiment-before-facility', path, entity_id,
                                   _pointer('intervals'),
-                                  f'A12: the experiment starts {min(starts).isoformat()}, before '
-                                  f'its host facility {facility.get("id")} '
+                                  f'A12: the experiment is at {facility.get("id")} from '
+                                  f'{begins.isoformat()}, before that facility\'s first date '
                                   f'({min(founded).isoformat()})')
         beams: set[int] = set()
         for field_name in ('accelerator_ids', 'beamline_ids'):
@@ -1410,6 +1529,23 @@ def check_schema_tag(ctx: _Context) -> Iterator[Finding]:
         if tag is not None and tag != schema.SCHEMA_TAG:
             yield Finding(ERROR, 'schema-tag', path, None, _pointer('schema'),
                           f'A11: `schema` must be {schema.SCHEMA_TAG!r}, got {tag!r}')
+
+
+_RECORD_ID = re.compile(r'\b(?:experiment|facility|site|detector|accelerator|collaboration|beamline|'
+                        r'geometry|src):[a-z0-9][a-z0-9-]*')
+
+
+def check_summary_words(ctx: _Context) -> Iterator[Finding]:
+    """A record's two summaries are read by people: they name a thing, never its record id."""
+    rows = [(entity_id, ctx.path_of(entity_id), record)
+            for _type, entity_id, record in ctx.atlas.iter_entities()]
+    for entity_id, path, record in rows:
+        summary = record.get('summary')
+        for name in ('plain', 'technical'):
+            found = _RECORD_ID.search(str((summary or {}).get(name) or '')) if isinstance(summary, dict) else None
+            if found:
+                yield Finding(ERROR, 'summary-record-id', path, entity_id, _pointer('summary', name),
+                              f'`summary.{name}` prints the record id {found[0]!r}: write the name')
 
 
 def check_claim_evidence(ctx: _Context) -> Iterator[Finding]:
@@ -1590,9 +1726,21 @@ def check_sources(ctx: _Context) -> Iterator[Finding]:
         for source_id in term.get('sources') or []:
             if isinstance(source_id, str):
                 cited.add(schema.canonical_id(source_id))
+    # A32/A33: a source may be cited only by a layer model, a plot or a measurement.
+    for table in (ctx.atlas.models, ctx.atlas.plots, ctx.atlas.measurements):
+        for record in table.values():
+            for _tokens, node in _iter_dicts(record):
+                references = node.get('sources')
+                for source_id in references if isinstance(references, list) else []:
+                    if isinstance(source_id, str):
+                        cited.add(schema.canonical_id(source_id))
 
     for entity_id, record in sorted(ctx.atlas.by_type('source').items()):
         path = ctx.path_of(entity_id)
+        doi = (record.get('reference') or {}).get('doi')
+        if isinstance(doi, str) and re.search(r'\s', doi):
+            yield Finding(ERROR, 'source-doi-space', path, entity_id, _pointer('reference', 'doi'),
+                          'one DOI, with no space: two in one field make a link that leads nowhere')
         if not _text(record.get('accessed')):
             yield Finding(ERROR, 'source-missing-accessed', path, entity_id, _pointer('accessed'),
                           'A18: `accessed` (the day an agent read the source) is required')
@@ -1703,7 +1851,8 @@ def check_membership_files(ctx: _Context) -> Iterator[Finding]:
         for index, row in enumerate(payload.get('members') or []):
             if not isinstance(row, dict):
                 continue
-            if terminal and row.get('end') is None:
+            dated = row.get('evidence_class') == 'publication_affiliation_historical' and row.get('known_until')
+            if terminal and row.get('end') is None and not dated:
                 yield Finding(WARNING, 'membership-open-end-terminal-collaboration', path,
                               collaboration_id, _pointer('members', index, 'end'),
                               'A12: the collaboration has finished; an open-ended membership is '
@@ -1813,8 +1962,14 @@ def _external_pairs(record: dict) -> list[tuple[str, str]]:
             if value in (None, '', [], {}):
                 continue
             normalised = _normalise_doi(value) if key == 'doi' else str(value).strip().lower()
-            pairs.append((key, normalised))
+            pairs.append((_paper_key(record, key), normalised))
     return pairs
+
+
+def _paper_key(record: dict, key: str) -> str:
+    """A30: a database's record of a paper is a second source beside the paper, and
+    names it by the same DOI; two such records of one paper are still a duplicate."""
+    return f'{key} (OpenAlex record)' if record.get('source_type') == 'openalex_record' else key
 
 
 def check_duplicate_externals(ctx: _Context) -> Iterator[Finding]:
@@ -1981,7 +2136,7 @@ def check_duplicate_source_urls(ctx: _Context) -> Iterator[Finding]:
         reference = record.get('reference')
         doi = _normalise_doi(reference.get('doi')) if isinstance(reference, dict) else ''
         if doi:
-            index.setdefault(('doi', doi), []).append(entity_id)
+            index.setdefault((_paper_key(record, 'doi'), doi), []).append(entity_id)
     for (bucket, value), ids in sorted(index.items()):
         if len(ids) < 2:
             continue
@@ -2965,12 +3120,48 @@ def _check_limit_marker(ctx: _Context, payload: dict, err) -> Iterator[Finding]:
             yield err('limit-reference', _pointer('sources'), f'{source_id!r} is not a source of the Atlas')
 
 
+def check_models(ctx: _Context) -> Iterator[Finding]:
+    """A32: the layer models' own rules (hepgraph/atlas/models.py)."""
+    yield from models.check(ctx)
+
+
+def check_plots(ctx: _Context) -> Iterator[Finding]:
+    """A33: the plot definitions' and measurement files' rules (hepgraph/atlas/plots.py)."""
+    yield from plots.check(ctx)
+
+
 # ===========================================================================
 # Dispatcher and reporting
 # ===========================================================================
 
 #: Every check, in the order they run.  The result is sorted afterwards, so
 #: this order only affects which defect a reader meets first while debugging.
+_READER_TEXT_KEYS = frozenset({'note', 'display', 'plain', 'technical'})
+_BARE_ERROR_AFTER_POWER = re.compile(r'×\s*10(?:[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+|\^\{?-?\d+\}?)[^()×]*\(\s*[±+](?![^)]*×\s*10)')
+_SNAKE_WORD = re.compile(r'(?<![\w./:-])[a-z][a-z0-9]*(?:_[a-z0-9]+)+(?![\w/])(?!\.\w)')
+
+
+def check_reader_text(ctx: _Context) -> Iterator[Finding]:
+    """Text a reader sees is written in words: no record field names (``tank_diameter``), and an
+    uncertainty stands inside the bracket its power of ten multiplies, ``(3.432 ± 0.003) × 10⁻⁴``."""
+    records = list(ctx.atlas.iter_entities())
+    fields = {key for _type, _id, record in records for _tokens, node in _iter_dicts(record)
+              for key in node if '_' in key}
+    for _entity_type, entity_id, record in records:
+        for tokens, node in _iter_dicts(record):
+            for key, value in node.items():
+                if key not in _READER_TEXT_KEYS or not isinstance(value, str):
+                    continue
+                named = sorted(set(_SNAKE_WORD.findall(value)) & fields)
+                if named:
+                    yield Finding(ERROR, 'field-name-in-text', ctx.path_of(entity_id), entity_id,
+                                  _pointer(*tokens, key), f'write words, not field names: {", ".join(named)}')
+                if key == 'display' and _BARE_ERROR_AFTER_POWER.search(value):
+                    yield Finding(ERROR, 'uncertainty-outside-power', ctx.path_of(entity_id), entity_id,
+                                  _pointer(*tokens, key),
+                                  'put the value and its uncertainty in one bracket before the power of ten')
+
+
 CHECKS = (
     check_load_problems,
     check_duplicate_ids,
@@ -2984,13 +3175,18 @@ CHECKS = (
     check_results,
     check_quantities,
     check_sourced_values,
+    check_reader_text,
     check_topics,
     check_documents,
     check_people,
     check_experiments,
+    check_in_orbit,
     check_dates,
     check_verified_at_order,
     check_result_dates,
+    check_count_qualifiers,
+    check_limit_display,
+    check_quantity_hedges,
     check_membership_dates,
     check_timeline_warnings,
     check_status_matches_state,
@@ -3002,6 +3198,7 @@ CHECKS = (
     check_evidence_classes,
     check_membership_files,
     check_record_sources,
+    check_summary_words,
     check_derived_fields,
     check_slist_shapes,
     check_duplicate_externals,
@@ -3019,6 +3216,8 @@ CHECKS = (
     check_geometry,
     check_tours,
     check_limits,
+    check_models,
+    check_plots,
 )
 
 

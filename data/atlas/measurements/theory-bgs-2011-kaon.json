@@ -1,0 +1,56 @@
+{
+  "date": "2011-02-22",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevD.83.034030, published",
+  "date_quote": "\"published\":{\"date-parts\":[[2011,2,22]]",
+  "experiment_id": null,
+  "experiment_name": "Brod, Gorbahn and Stamou",
+  "label": "Standard Model: Brod, Gorbahn, Stamou (2011)",
+  "paper": {
+    "arxiv": "1009.0947",
+    "doi": "10.1103/PhysRevD.83.034030",
+    "journal": "Phys.Rev.D83:034030,2011",
+    "title": "Two-Loop Electroweak Corrections for the K -> pi nu anti-nu Decays"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "bkpi",
+      "kind": "value",
+      "locator": "arXiv:1009.0947, abstract (version 2, as published)",
+      "note": "The first version (September 2010) gave other numbers; these are the published ones.",
+      "panel": "charged",
+      "quote": "Br(K+ -> pi+ nu anti-nu) = 7.81(75)(29) * 10^-11",
+      "series": "prediction",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "An earlier prediction, not drawn: the plot shows the two newer ones."
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "bkl",
+      "kind": "value",
+      "locator": "arXiv:1009.0947, abstract (version 2, as published)",
+      "note": "The first version (September 2010) gave other numbers; these are the published ones.",
+      "panel": "neutral",
+      "quote": "Br(K_L -> pi0 nu anti-nu) = 2.43(39)(6) * 10^-11",
+      "series": "prediction",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "An earlier prediction, not drawn: the plot shows the two newer ones."
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Brod et al. 2011",
+  "slug": "theory-bgs-2011-kaon",
+  "sources": [
+    "src:plots-theory-bgs-2011"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

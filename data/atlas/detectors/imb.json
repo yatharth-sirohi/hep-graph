@@ -1,0 +1,160 @@
+{
+  "aliases": [
+    "IMB",
+    "Irvine-Michigan-Brookhaven detector"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [
+    "experiment:imb"
+  ],
+  "experiment_ids": [
+    "experiment:imb"
+  ],
+  "id": "detector:imb",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1991",
+      "kind": "lifecycle",
+      "label": "IMB detector operating",
+      "locator": "APS news release, 27 August 2024",
+      "note": "Year precision. APS News: the detector \"began collecting data in 1982\" and \"IMB’s run ended in 1991\".",
+      "quote": "IMB was an 8,000 ton Cherenkov detector — a device able to spot a form of electromagnetic radiation that is used for particle identification — that operated between 1982 and 1991.",
+      "sources": [
+        "src:disc-aps-morton-salt-mine-historic-site",
+        "src:disc-apsnews-imb-underground-discovery-2024"
+      ],
+      "start": "1982",
+      "status": "active",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "APS News, October 2024",
+      "note": "Year precision.",
+      "quote": "IMB’s run ended in 1991, but its impact continues today.",
+      "sources": [
+        "src:disc-apsnews-imb-underground-discovery-2024"
+      ],
+      "start": "1991",
+      "status": "completed",
+      "verified_at": "2026-10-26"
+    }
+  ],
+  "links": {},
+  "name": "IMB detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1991",
+      "locator": "Bionta et al., Phys. Rev. Lett. 58, 1494 (1987)",
+      "note": "The marker is the village of Fairport Harbor, not the shaft.",
+      "quote": "at a depth of 1570 m water equivalent",
+      "role": "main",
+      "site_id": "site:imb-fairport-mine",
+      "sources": [
+        "src:disc-aps-bionta-imb-sn1987a-1987"
+      ],
+      "start": "1982",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:disc-aps-morton-salt-mine-historic-site",
+    "src:disc-apsnews-imb-underground-discovery-2024",
+    "src:disc-aps-bionta-imb-sn1987a-1987"
+  ],
+  "specs": {
+    "fiducial_mass": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass",
+      "display": "3300 metric tons",
+      "locator": "Bionta et al., PRL 58, 1494, text",
+      "note": "",
+      "quote": "compared to the nominal fiducial volume of 3300 metric tons used in the proton-decay search",
+      "sources": [
+        "src:disc-aps-bionta-imb-sn1987a-1987"
+      ],
+      "unit": "t",
+      "value": 3300,
+      "verified_at": "2026-10-26"
+    },
+    "overburden": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "depth_mwe",
+      "display": "1570 m water equivalent",
+      "locator": "Bionta et al., PRL 58, 1494, text",
+      "note": "",
+      "quote": "at a depth of 1570 m water equivalent",
+      "sources": [
+        "src:disc-aps-bionta-imb-sn1987a-1987"
+      ],
+      "unit": "m.w.e.",
+      "value": 1570,
+      "verified_at": "2026-10-26"
+    },
+    "pmt_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "2048 tubes (8-inch)",
+      "locator": "Bionta et al., PRL 58, 1494, text",
+      "note": "",
+      "quote": "with 2048 8-in. photomultiplier tubes",
+      "sources": [
+        "src:disc-aps-bionta-imb-sn1987a-1987"
+      ],
+      "unit": "",
+      "value": 2048,
+      "verified_at": "2026-10-26"
+    },
+    "total_mass": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "mass",
+      "display": "8,000 tons",
+      "locator": "APS news release, 27 August 2024",
+      "note": "",
+      "quote": "IMB was an 8,000 ton Cherenkov detector",
+      "sources": [
+        "src:disc-aps-morton-salt-mine-historic-site"
+      ],
+      "unit": "t",
+      "value": 8000,
+      "verified_at": "2026-10-26"
+    }
+  },
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A huge tank of water in a salt mine under the shore of Lake Erie, lined with light sensors: it waited for protons to decay and instead caught neutrinos from the 1987 supernova.",
+    "technical": "Rectangular water Cherenkov detector with 2048 8-inch photomultiplier tubes at 1570 m water equivalent in the Fairport Harbor salt mine; an 8,000 ton detector with a 3300 t fiducial volume for the proton-decay search."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "Bionta et al., Phys. Rev. Lett. 58, 1494 (1987)",
+    "note": "",
+    "quote": "with 2048 8-in. photomultiplier tubes",
+    "sources": [
+      "src:disc-aps-bionta-imb-sn1987a-1987"
+    ],
+    "value": "Water Cherenkov detector with photomultiplier tubes",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "water_cherenkov",
+  "technology_classes": [
+    "water_cherenkov"
+  ],
+  "type": "detector"
+}

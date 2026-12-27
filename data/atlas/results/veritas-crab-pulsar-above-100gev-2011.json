@@ -1,0 +1,109 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1108.3797, abstract",
+    "quote": "We report the detection of pulsed gamma rays from the Crab pulsar at energies above 100 Gigaelectronvolts (GeV) with the VERITAS array of atmospheric Cherenkov telescopes.",
+    "sources": [
+      "src:veritas-crab-pulsar-above-100gev-2011"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:veritas"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1108.3797, submission history",
+    "note": "arXiv v1 submission date. Published as Science 7 October 2011: Vol. 334 no. 6052 pp. 69-72.",
+    "quote": "Submitted on 18 Aug 2011",
+    "sources": [
+      "src:veritas-crab-pulsar-above-100gev-2011"
+    ],
+    "value": "2011-08-18",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:veritas"
+  ],
+  "experiment_ids": [
+    "experiment:veritas"
+  ],
+  "facility_ids": [
+    "facility:fred-lawrence-whipple-observatory"
+  ],
+  "hepdata": null,
+  "id": "result:veritas-crab-pulsar-above-100gev-2011",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1108.3797, abstract",
+    "note": "",
+    "quote": "pulsed gamma rays from the Crab pulsar at energies above 100 Gigaelectronvolts (GeV)",
+    "sources": [
+      "src:veritas-crab-pulsar-above-100gev-2011"
+    ],
+    "value": "Pulsed gamma rays above 100 GeV",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:veritas-crab-pulsar-above-100gev-2011"
+      ],
+      "value": "https://arxiv.org/abs/1108.3797",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Detection of Pulsed Gamma Rays Above 100 GeV from the Crab Pulsar",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:veritas-crab-pulsar-above-100gev-2011"
+    ],
+    "value": "https://arxiv.org/abs/1108.3797",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1108.3797",
+    "doi": "10.1126/science.1208192",
+    "url": "https://arxiv.org/abs/1108.3797"
+  },
+  "publication_source_id": "src:veritas-crab-pulsar-above-100gev-2011",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "locator": "arXiv:1108.3797, main text",
+    "note": "",
+    "quote": "corresponding to a significance of 6.0 standard deviations that pulsed emission is present in the data",
+    "sources": [
+      "src:veritas-crab-pulsar-above-100gev-2011"
+    ],
+    "value": "6.0σ (H-test for pulsed emission)",
+    "verified_at": "2026-12-22"
+  },
+  "sources": [
+    "src:veritas-crab-pulsar-above-100gev-2011"
+  ],
+  "summary": {
+    "plain": "The telescopes detected regular pulses of very high-energy gamma rays from the spinning neutron star in the Crab Nebula, far higher in energy than models of such stars at the time could explain.",
+    "technical": "Pulsed emission above 100 GeV; H-test significance 6.0 standard deviations. The 100 MeV to 400 GeV spectrum is better described by a broken power law than by a power law with exponential cutoff, and the emission is required to originate more than 10 stellar radii from the neutron star."
+  },
+  "title": "Detection of Pulsed Gamma Rays Above 100 GeV from the Crab Pulsar",
+  "topic_ids": [
+    "topic:gamma-rays",
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "result",
+  "why_it_matters": "The collaboration states that the detection cannot be explained on the basis of the pulsar models of the time."
+}

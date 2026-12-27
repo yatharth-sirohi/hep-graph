@@ -52,6 +52,7 @@
     "country_count": {
       "confidence": "approximate",
       "note": "The collaboration states \"more than 25\" nationalities; 25 is recorded as a lower bound, not an exact count.",
+      "qualifier": "over",
       "quote": "representing more than 25 different nationalities",
       "sources": [
         "src:dm-noble-liquid-xenon-official-collaboration"
@@ -73,6 +74,7 @@
     "member_count": {
       "confidence": "approximate",
       "note": "The collaboration states \"about 200\" scientists and students; not an exact count.",
+      "qualifier": "about",
       "quote": "About 200 scientists and students from 30 institutions across the world form the international XENON collaboration",
       "sources": [
         "src:dm-noble-liquid-xenon-official-collaboration"
@@ -87,7 +89,7 @@
   "name": "XENON Collaboration",
   "notes": [
     "No leadership list is recorded in the Atlas for this collaboration.",
-    "No institution-level member list is recorded in the Atlas for this collaboration: xenonexperiment.org publishes only an aggregate scientist/institution/country count, not a per-institution list."
+    "xenonexperiment.org publishes only an aggregate scientist/institution/country count, not a per-institution list."
   ],
   "schema": "hep-atlas/0.2",
   "sources": [

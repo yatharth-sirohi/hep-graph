@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2609.39100, abstract",
+    "quote": "successful readout of 81.4% of its optically-coupled bolometers, which exceeds projections",
+    "sources": [
+      "src:simons-observatory-lat-readout-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:simons-observatory"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2609.39100, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 30 Sep 2026",
+    "sources": [
+      "src:simons-observatory-lat-readout-2026"
+    ],
+    "value": "2026-09-30",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:simons-observatory"
+  ],
+  "experiment_ids": [
+    "experiment:simons-observatory"
+  ],
+  "facility_ids": [
+    "facility:parque-astronomico-atacama"
+  ],
+  "hepdata": null,
+  "id": "result:simons-observatory-lat-readout-2026",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "fraction",
+    "display": "81.4%",
+    "locator": "arXiv:2609.39100, abstract",
+    "note": "Fraction of optically coupled bolometers successfully read out in the Large Aperture Telescope, early phase of operation.",
+    "quote": "successful readout of 81.4% of its optically-coupled bolometers",
+    "sources": [
+      "src:simons-observatory-lat-readout-2026"
+    ],
+    "unit": "%",
+    "value": 81.4,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:simons-observatory-lat-readout-2026"
+      ],
+      "value": "https://arxiv.org/abs/2609.39100",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "The Simons Observatory: Design and Initial Performance of the Detector Readout System for the Large-Aperture Telescope",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:simons-observatory-lat-readout-2026"
+    ],
+    "value": "https://arxiv.org/abs/2609.39100",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2609.39100",
+    "url": "https://arxiv.org/abs/2609.39100"
+  },
+  "publication_source_id": "src:simons-observatory-lat-readout-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:simons-observatory-lat-readout-2026"
+  ],
+  "summary": {
+    "plain": "The Simons Observatory reported how the electronics reading its largest telescope's detectors, tiny sensitive thermometers that catch the Big Bang's afterglow, performed early in operation. About 81% of the light-sensitive detectors were read out successfully, better than expected.",
+    "technical": "Microwave-frequency-multiplexed transition-edge-sensor readout for the 6 m Large Aperture Telescope (63,000 detectors, 860 optically coupled bolometers per transmission line). Early-operation performance: 81.4% of optically coupled bolometers read out, readout noise-equivalent current consistent with pre-deployment specifications."
+  },
+  "title": "The Simons Observatory: Design and Initial Performance of the Detector Readout System for the Large-Aperture Telescope",
+  "topic_ids": [
+    "topic:cmb",
+    "topic:instrumentation",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper states that this readout enabled the largest deployment of superconducting sensors for astronomical observations to date."
+}

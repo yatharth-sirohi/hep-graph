@@ -50,7 +50,7 @@
       "confidence": "approximate",
       "end": null,
       "locator": "Berkaev et al., JETP 113 (2011) 213, abstract",
-      "note": "Campus-grade placement: no fetched source locates the detector hall; the marker is the BINP campus point in Akademgorodok. The abstract says the collider was built at the Institute of Nuclear Physics, Novosibirsk, and prints the detector name as KMD-3 (the body text of the paper names it CMD3).",
+      "note": "Campus-grade placement: no source consulted locates the detector hall; the marker is the BINP campus point in Akademgorodok. The abstract says the collider was built at the Institute of Nuclear Physics, Novosibirsk, and prints the detector name as KMD-3 (the body text of the paper names it CMD3).",
       "quote": "In 2007, at the Institute of Nuclear Physics (Novosibirsk), the construction of the VEPP-2000 electron–positron collider was completed ... In October 2009, a KMD-3 (cryogenic magnetic detector) was installed at the VEPP-2000 facility",
       "role": "main",
       "site_id": "site:binp-novosibirsk-akademgorodok",
@@ -63,9 +63,40 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:colliders2-solodov-cmd3-phipsi2026"
+    "src:colliders2-solodov-cmd3-phipsi2026",
+    "src:cmd-3-cmd2m-upgrade-2001"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1800 mm",
+      "locator": "arXiv:hep-ex/0106009, section 2 (general description of the CMD-2M detector)",
+      "note": "Height of the octagonal iron yoke, as designed in 2001 for CMD-2M.",
+      "quote": "The iron flux return yoke (8) is octagonal in shape with a length of 1660 mm and a height of 1800 mm.",
+      "sources": [
+        "src:cmd-3-cmd2m-upgrade-2001"
+      ],
+      "unit": "mm",
+      "value": 1800,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1660 mm",
+      "locator": "arXiv:hep-ex/0106009, section 2 (general description of the CMD-2M detector)",
+      "note": "Length of the iron yoke, as designed in 2001 for CMD-2M.",
+      "quote": "The iron flux return yoke (8) is octagonal in shape with a length of 1660 mm and a height of 1800 mm.",
+      "sources": [
+        "src:cmd-3-cmd2m-upgrade-2001"
+      ],
+      "unit": "mm",
+      "value": 1660,
+      "verified_at": "2026-12-22"
+    },
     "solenoid_field": {
       "approx": true,
       "confidence": "verified",

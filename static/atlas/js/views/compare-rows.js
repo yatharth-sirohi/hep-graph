@@ -14,10 +14,12 @@ import {
   fmtDate, idSlug, kindLabel, quantityText, statusForTimeline, timelineAbsenceReason, titleCase,
 } from '../model.js';
 import { buildCsv } from '../research/files.js';
+import { readableName } from '../tex.js';
 import { rowsForExperiment, shortPlaceName } from './beam-rows.js';
 import {
   chooseUnit, composeText, convert, formatNumber, isConvertible, parseSimpleDisplay,
 } from './compare-units.js';
+import { NOT_THE_SIZE } from './scale-detectors.js';
 
 export const NOT_RECORDED = 'not recorded';
 /** A row that does not apply to an experiment's kind: a dark-matter detector has no baseline. Unlike
@@ -42,7 +44,7 @@ export function shortExperimentName(record) {
 // ---- lines -------------------------------------------------------------------------
 function makeLine(text, extra = {}) {
   return {
-    label: null, text, suffix: '', original: null, note: null, route: null, indent: 0, kind: null,
+    label: null, text, suffix: '', original: null, note: null, detail: null, noteClaim: null, route: null, indent: 0, kind: null,
     claims: [], fallback: [], sourceIds: [], firstOnly: false, derived: false,
     ...extra,
   };
@@ -146,6 +148,11 @@ function hostLines(exp, ctx) {
     }
   }
   for (const site of sites) if (!placed.has(site.id)) lines.push(siteLine(site));
+  if (exp.in_orbit) {
+    lines.push(makeLine(`In orbit: ${exp.in_orbit}`, {
+      kind: 'site', claims: [claim(exp.id, '/in_orbit')], fallback: [claim(exp.id, '/sources')],
+    }));
+  }
   return lines;
 }
 
@@ -266,9 +273,35 @@ function quantityLines(perExperiment, caps = {}) {
         ...base, note: 'Shown as recorded: its wording has more than one figure, so it is not converted.',
       });
     }
-    return makeLine(composeText(simple.prefix, convert(simple.number, q.dimension, simple.unit, unit), unit), {
+    return makeLine(composeText(simple.prefix, convert(simple.number, q.dimension, simple.unit, unit), unit) + simple.suffix, {
       ...base, original: q.display,
     });
+  }));
+}
+
+// The outer sizes a detector's record can carry (plots 5.1), with the words for each. The
+// size of an inner volume (active_*, tpc_*, inner_detector_*) is not the detector's size.
+export const SIZE_KEYS = [
+  ['length', 'Length'], ['width', 'Width'], ['height', 'Height'], ['diameter', 'Diameter'],
+  ['tank_diameter', 'Tank diameter'], ['tank_height', 'Tank height'],
+  ['cryostat_length', 'Cryostat length'], ['cryostat_width', 'Cryostat width'], ['cryostat_height', 'Cryostat height'],
+  ['central_detector_diameter', 'Central detector diameter'],
+  ['main_spectrometer_length', 'Main spectrometer length'], ['main_spectrometer_diameter', 'Main spectrometer diameter'],
+  ['area', 'Area covered'], ['instrumented_volume', 'Instrumented volume'],
+];
+
+/** One line per recorded outer size of each of the experiment's detectors, as recorded (a
+ * diameter in centimetres is not turned into metres), with the record's note on what it is. */
+function sizeLines(exp, ctx) {
+  const detectors = (exp.detector_ids || []).map((id) => (ctx.atlas.detectors || {})[id]).filter(Boolean);
+  return detectors.flatMap((detector) => SIZE_KEYS.flatMap(([key, label]) => {
+    const quantity = (detector.specs || {})[key];
+    if (!usableQuantity(quantity) || (NOT_THE_SIZE[detector.id] || []).includes(key)) return [];
+    return [makeLine(quantityText(quantity), {
+      label: detectors.length > 1 ? `${detector.name}, ${label.toLowerCase()}` : label,
+      noteClaim: claim(detector.id, `/specs/${key}`),
+      claims: [claim(detector.id, `/specs/${key}`)], fallback: [claim(detector.id, '/sources')],
+    })];
   }));
 }
 
@@ -301,7 +334,7 @@ function resultLines(exp, ctx) {
     .sort((a, b) => dateSortKey(a).localeCompare(dateSortKey(b)) || (a.name || '').localeCompare(b.name || ''));
   return results.map((result) => {
     const date = fmtDate(result.date) || (result.year ? String(result.year) : '');
-    return makeLine(`${date ? `${date} · ` : ''}${result.name || result.title}`, {
+    return makeLine(`${date ? `${date} · ` : ''}${readableName(result)}`, {
       route: { type: 'result', slug: idSlug(result.id) }, kind: 'result',
       claims: [claim(result.id, '/date')], fallback: [claim(result.id, '/claim'), claim(result.id, '/sources')],
     });
@@ -317,14 +350,19 @@ function collaborationLines(exp, ctx) {
     const prefix = collaborations.length > 1 ? `${collaboration.name}: ` : '';
     const asOf = membership.as_of ? ` (as of ${membership.as_of})` : '';
     const sources = { sourceIds: membership.roster_source_ids || [] };
+    // The count with the "over", "about" or "almost" its source puts on it.
+    const own = (field) => {
+      const word = (membership.qualifiers || {})[field];
+      return `${word ? `${word} ` : ''}${formatNumber(membership[field])}`;
+    };
     if (typeof membership.member_count === 'number') {
-      lines.push(makeLine(`${prefix}${formatNumber(membership.member_count)} members${asOf}`, {
+      lines.push(makeLine(`${prefix}${own('member_count')} members${asOf}`, {
         claims: [claim(collaboration.id, '/membership/member_count')], ...sources,
       }));
     }
     if (typeof membership.institution_count === 'number') {
-      const countries = typeof membership.country_count === 'number' ? ` in ${formatNumber(membership.country_count)} countries` : '';
-      lines.push(makeLine(`${prefix}${formatNumber(membership.institution_count)} institutions${countries}${typeof membership.member_count === 'number' ? '' : asOf}`, {
+      const countries = typeof membership.country_count === 'number' ? ` in ${own('country_count')} countries` : '';
+      lines.push(makeLine(`${prefix}${own('institution_count')} institutions${countries}${typeof membership.member_count === 'number' ? '' : asOf}`, {
         claims: [claim(collaboration.id, '/membership/institution_count')], ...sources,
       }));
     }
@@ -352,19 +390,21 @@ export function buildComparison(ctx, experiments) {
   });
   const when = whenText(ctx.timelineState);
   plain('status', when ? `Status in ${when}` : 'Status', statusLines);
-  plain('dates', 'Dates', dateLines);
-  plain('host', 'Host facility and site', hostLines);
+  // What a reader compares first: how big, how heavy, how deep. The long lists of dates come last.
+  plain('size', 'Detector size', sizeLines);
+  quantity('mass', 'Mass', massCandidates);
   // A depth is read in metres (not 0.65 km), the way the sources give it.
   quantity('depth', 'Depth or overburden', depthCandidates, { length: 'm' });
   quantity('baseline', 'Baseline', baselineCandidates);
   rows[rows.length - 1].cells.forEach((cell, index) => {
     if (!cell.lines.length && !BASELINE_KINDS.has(experiments[index].kind)) cell.notApplicable = true;
   });
-  quantity('mass', 'Target or fiducial mass', massCandidates);
   quantity('energy', 'Energy', energyCandidates);
   plain('technology', 'Technology', technologyLines);
-  plain('results', 'Key results, with dates', resultLines);
+  plain('host', 'Host facility and site', hostLines);
   plain('collaboration', 'Collaboration size', collaborationLines);
+  plain('results', 'Key results, with dates', resultLines);
+  plain('dates', 'Dates', dateLines);
   return {
     experiments: experiments.map((record) => ({
       id: record.id,
@@ -411,6 +451,9 @@ export function attachSources(model, provenance, sourcesById) {
   for (const row of model.rows) {
     for (const cell of row.cells) {
       for (const line of cell.lines) {
+        // The record's note ("water shield tank") is kept in provenance.json, not in atlas.json.
+        const noted = line.noteClaim && provenance[line.noteClaim.id]?.[line.noteClaim.pointer];
+        line.detail = (noted && noted.note) || null;
         line.sources = lineSourceIds(line, provenance).filter((id) => sourcesById[id] && sourcesById[id].url);
         line.markers = line.sources.map((id) => {
           if (!numbers.has(id)) {
@@ -419,11 +462,16 @@ export function attachSources(model, provenance, sourcesById) {
             list.push({
               n: list.length + 1, id, url: source.url, title: source.title || id,
               type: source.source_type || null, accessed: source.accessed || null,
+              archive_url: source.archive_url || null, link_check: source.link_check || null,
             });
           }
           return numbers.get(id);
         });
       }
+      // Two sizes of one tank share a note: it is said once, under the second.
+      cell.lines.forEach((line, i) => {
+        if (line.detail && cell.lines[i + 1]?.noteClaim && provenance[cell.lines[i + 1].noteClaim.id]?.[cell.lines[i + 1].noteClaim.pointer]?.note === line.detail) line.detail = null;
+      });
     }
   }
   model.sourceList = list;
@@ -433,7 +481,7 @@ export function attachSources(model, provenance, sourcesById) {
 // ---- CSV ---------------------------------------------------------------------------
 /** A line as text: "Label: value (recorded: original)". */
 export function lineText(line) {
-  return `${line.label ? `${line.label}: ` : ''}${line.text}${line.suffix}${line.original ? ` (recorded: ${line.original})` : ''}`;
+  return `${line.label ? `${line.label}: ` : ''}${line.text}${line.suffix}${line.original ? ` (recorded: ${line.original})` : ''}${line.detail ? ` [${line.detail}]` : ''}`;
 }
 
 export function cellText(cell) {

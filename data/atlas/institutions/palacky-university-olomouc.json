@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "Univerzita Palackého",
+    "Univerzita Palackého v Olomouci"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 49.59552,
+    "locator": "ROR organization record https://ror.org/04qxnmv42, locations[0]",
+    "lon": 17.25175,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-04qxnmv42"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CZ"
+  ],
+  "country": "CZ",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/04qxnmv42"
+  },
+  "facility_id": null,
+  "id": "institution:palacky-university-olomouc",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-04qxnmv42"
+      ],
+      "value": "https://www.upol.cz",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Palacký University Olomouc",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Olomouc",
+    "country": "CZ",
+    "region": "Olomoucký"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-04qxnmv42"
+  ],
+  "summary": {
+    "plain": "A university in Olomouc, Czechia.",
+    "technical": "University (ROR https://ror.org/04qxnmv42); established 1573."
+  },
+  "type": "institution"
+}

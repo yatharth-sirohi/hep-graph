@@ -7,11 +7,12 @@
 // site and the sourced distance between them. The view's route names a row as
 // `<beamline-slug>` (the first row) or `<beamline-slug>~<row-index>`:
 //
-//   #/view/beam-section/lbnf           LBNF: Fermilab -> SURF (DUNE)
-//   #/view/beam-section/numi~1         NuMI's second row: Fermilab -> Ash River (NOvA)
+//   /atlas/view/beam-section/lbnf           LBNF: Fermilab -> SURF (DUNE)
+//   /atlas/view/beam-section/numi~1         NuMI's second row: Fermilab -> Ash River (NOvA)
 
 import { statusForTimeline, timelineAbsenceReason } from '../model.js';
 import { sectionGeometry, uncertainty } from './beam-geometry.js';
+import { routeHref } from '../address.js';
 
 export const VIEW_NAME = 'beam-section';
 // The owner names features; this is the working title, and the only place it is
@@ -130,8 +131,8 @@ export function rowArg(beamlineId, index) {
   return index === 0 ? slug : `${slug}~${index}`;
 }
 
-export function viewHash(arg) {
-  return `#/view/${VIEW_NAME}/${arg}`;
+export function viewHref(arg) {
+  return routeHref({ type: 'view', slug: `${VIEW_NAME}/${arg}` });
 }
 
 /** `{ slug, index }` from a route argument, or null when it is not one. */
@@ -151,7 +152,7 @@ function makeRow(atlas, beamline, baseline, index) {
   const arg = rowArg(beamline.id, index);
   return {
     arg,
-    hash: viewHash(arg),
+    href: viewHref(arg),
     beamline,
     index,
     baseline,

@@ -1,0 +1,49 @@
+{
+  "configuration": {
+    "sources": [
+      "src:dune-fd-vd-tdr-2023"
+    ],
+    "text": "The vertical-drift far detector module as designed in the 2023 technical design report."
+  },
+  "detector_id": "detector:dune-far-detector-2",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the cryostat"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "cryostat-outside",
+      "name": "Cryostat, outer structure",
+      "role": "cryostat",
+      "shape": "box",
+      "what": "The insulated tank that keeps the liquid argon cold around the charge readout planes and cathode."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cathode, charge readout planes and photon detectors",
+      "reason": "This outline shows the outside of the cryostat only."
+    },
+    {
+      "name": "Inside of the cryostat (62.0 m × 15.1 m × 14.0 m)",
+      "reason": "This outline shows the outside of the cryostat only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "dune-far-detector-2",
+  "template": "lar-box",
+  "type": "detector_model"
+}

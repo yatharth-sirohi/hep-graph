@@ -1,0 +1,89 @@
+{
+  "configuration": {
+    "sources": [
+      "src:rf06-karmen-prd-2002-arxiv-pdf"
+    ],
+    "text": "The liquid-scintillator tank of KARMEN at the ISIS source. The steel shielding and outer counters around it are not shown."
+  },
+  "detector_id": "detector:karmen",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the tank"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.96 m",
+          "locator": "arXiv:hep-ex/0203021, section on the detector",
+          "note": "The scintillator tank, not the steel blockhouse around it.",
+          "quote": "placed inside a rectangular tank with the dimensions of 3.53 m × 3.20 m × 5.96 m in length, width and height.",
+          "sources": [
+            "src:rf06-karmen-prd-2002-arxiv-pdf"
+          ],
+          "unit": "m",
+          "value": 5.96,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.53 m",
+          "locator": "arXiv:hep-ex/0203021, section on the detector",
+          "note": "The scintillator tank, not the steel blockhouse around it.",
+          "quote": "placed inside a rectangular tank with the dimensions of 3.53 m × 3.20 m × 5.96 m in length, width and height.",
+          "sources": [
+            "src:rf06-karmen-prd-2002-arxiv-pdf"
+          ],
+          "unit": "m",
+          "value": 3.53,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.20 m",
+          "locator": "arXiv:hep-ex/0203021, section on the detector",
+          "note": "The scintillator tank, not the steel blockhouse around it.",
+          "quote": "placed inside a rectangular tank with the dimensions of 3.53 m × 3.20 m × 5.96 m in length, width and height.",
+          "sources": [
+            "src:rf06-karmen-prd-2002-arxiv-pdf"
+          ],
+          "unit": "m",
+          "value": 3.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "scintillator-tank",
+      "name": "Liquid-scintillator tank",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "A rectangular tank of liquid scintillator divided into long modules; neutrino interactions in it make flashes of light."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Steel shielding",
+      "reason": "The 7000 t steel blockhouse has no overall size in this paper."
+    },
+    {
+      "name": "Veto counters",
+      "reason": "Their positions are not all given as sizes."
+    },
+    {
+      "name": "Modules",
+      "reason": "The separate modules inside the tank are not drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "karmen",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

@@ -1,0 +1,49 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cogent-c4-design-2013"
+    ],
+    "text": "The C-4 shield as designed: the four water walls, as wide as any part of it, with the sizes used in the design simulation. A plastic slab under the walls adds to the height."
+  },
+  "detector_id": "detector:c-4",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water walls"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "water-walls",
+      "name": "Water walls of the neutron shield",
+      "role": "shielding",
+      "shape": "box",
+      "what": "Water round the sides that slows neutrons before they reach the germanium crystals."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Plastic slab below the walls, and the one between their tops",
+      "reason": "This outline shows the water walls only; the height of the whole shield is not printed as one number."
+    },
+    {
+      "name": "Veto panels, lead, copper and the four germanium detectors",
+      "reason": "They are inside; this outline shows the water walls only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "c-4",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

@@ -61,7 +61,11 @@ DIR_TO_TYPE: dict[str, str] = {v: k for k, v in ENTITY_DIRS.items()}
 ENTITY_TYPES: tuple[str, ...] = tuple(ENTITY_DIRS)
 # Directories that hold non-entity files (keyed by collaboration / workstream).
 # `glossary/` holds lists of plain-language term definitions (see GLOSSARY_*).
-AUXILIARY_DIRS: tuple[str, ...] = ('memberships', 'coverage', 'glossary', 'limits')
+# `models/` (A32: detector layer models) and `plots/` + `measurements/` (A33: physics
+# plots and the points each paper contributes) are built into lazy bundles of their
+# own; none of them is an entity and nothing in them enters atlas.json.
+AUXILIARY_DIRS: tuple[str, ...] = ('memberships', 'coverage', 'glossary', 'limits',
+                                   'models', 'plots', 'measurements')
 
 # The glossary the panels' popovers read (docs/HEP_ATLAS_BUNDLES.md `glossary.json`).
 # Each term is a sourced definition: a short plain-language `definition`, the
@@ -185,6 +189,14 @@ STATE_PRECEDENCE: tuple[str, ...] = (
     'commissioning', 'construction', 'approved', 'proposed', 'planned',
 )
 STATE_RANK: dict[str, int] = {status: len(STATE_PRECEDENCE) - i for i, status in enumerate(STATE_PRECEDENCE)}
+# A site's history is the union of what stands in it, which is not a tie inside one record:
+# a hall with one experiment running is in use, whatever the others have done. Highest first.
+SITE_STATE_PRECEDENCE: tuple[str, ...] = (
+    'active', 'commissioning', 'upgrade', 'construction', 'shutdown', 'completed',
+    'decommissioned', 'cancelled', 'approved', 'proposed', 'planned',
+)
+SITE_STATE_RANK: dict[str, int] = {
+    status: len(SITE_STATE_PRECEDENCE) - i for i, status in enumerate(SITE_STATE_PRECEDENCE)}
 # A3: the hull covers the selection but no interval does.
 UNRECORDED = 'unrecorded'
 
@@ -216,6 +228,7 @@ EXPERIMENT_KINDS: tuple[str, ...] = (
     # A26: the coverage wave (all of HEP, ground-based).
     'cmb', 'dark_energy_survey', 'nucleon_decay', 'hadron_structure',
     'electroweak_precision', 'antimatter', 'neutron_precision',
+    'gravitational_wave',  # A39: multimessenger partners
 )
 # A21: kinds for which a far site is expected and the 50 km warning is muted.
 LONG_BASELINE_KINDS: frozenset[str] = frozenset({
@@ -248,7 +261,7 @@ TECHNOLOGY_CLASSES: tuple[str, ...] = (
     # CEvNS records needed and had to file under `other`.
     'helioscope', 'light_shining_through_wall', 'lumped_element_resonator',
     'cryogenic_phonon_detector', 'skipper_ccd', 'spherical_proportional_counter',
-    'radiochemical', 'magnetic_spectrometer', 'other',
+    'radiochemical', 'magnetic_spectrometer', 'laser_interferometer', 'other',
 )
 # A9: `noble_liquid_tpc` is preferred; these stay accepted aliases.
 TECHNOLOGY_CLASS_ALIASES: dict[str, str] = {
@@ -361,6 +374,102 @@ LIMIT_KINDS: tuple[str, ...] = ('limit_curve', 'limit_marker')
 # A thinned curve says so; above this many points a curve must be thinned (A29).
 LIMIT_MAX_POINTS = 300
 
+# A32: detector layer models (`data/atlas/models/<detector-slug>.json`,
+# hepgraph/atlas/models.py).  A template is a researcher's checklist and a default
+# camera, not a separate drawing path.
+MODEL_TEMPLATES: tuple[str, ...] = (
+    'collider-barrel', 'forward-spectrometer', 'water-tank', 'scintillator-sphere', 'lar-box',
+    'xenon-cylinder', 'plane-stack', 'string-array', 'surface-array', 'long-spectrometer',
+)
+MODEL_LEVELS: tuple[str, ...] = ('layered', 'shell')
+# What a model draws (`draws`, optional): models.DRAWS_WORDS says each in words.
+MODEL_DRAWS: tuple[str, ...] = ('whole', 'outer_structure', 'main_volume', 'part')
+# In legend order.  The words and colours are model3d/palette.js's.
+MODEL_ROLES: tuple[str, ...] = (
+    'beam_pipe', 'tracker', 'particle_id', 'em_calorimeter', 'hadron_calorimeter', 'magnet',
+    'muon_system', 'target_volume', 'photodetectors',
+    'detector_units', 'veto', 'shielding', 'cryostat', 'support', 'cavern',
+)
+_MODEL_ROUND: tuple[str, ...] = (
+    'r_in', 'd_in', 'r_out', 'd_out', 'thickness', 'length', 'half_length', 'z_from', 'z_to', 'depth',
+    'phi_from', 'phi_to',
+)
+_MODEL_HALVES: tuple[str, ...] = ('half_length', 'half_width', 'half_height')
+# shape -> the keys its `dims` may hold.  (`form`, `at`, `axis`, `gap_axis`, `face`, `hole`,
+# `rests_on`, `repeat` and `faces` are fields of the layer, not dimensions.)
+MODEL_SHAPES: dict[str, tuple[str, ...]] = {
+    'tube': _MODEL_ROUND,
+    'disk': _MODEL_ROUND,
+    'box': ('width', 'height', 'length', 'z_from', 'z_to', 'depth', 'wall') + _MODEL_HALVES,
+    'sphere': ('r_in', 'd_in', 'r_out', 'd_out', 'thickness', 'phi_from', 'phi_to'),
+    'vessel': _MODEL_ROUND + ('wall',),
+    'cone': ('r_from', 'r_to', 'z_from', 'z_to', 'wall', 'phi_from', 'phi_to'),
+    'plane_stack': ('width', 'height', 'count', 'pitch', 'length', 'z_from', 'thickness') + _MODEL_HALVES,
+    'toroid': ('count', 'd_in', 'd_out', 'length', 'half_length'),
+    'dipole': ('width', 'height', 'length', 'gap', 'z_from') + _MODEL_HALVES,
+    'string_array': ('strings', 'depth_top', 'depth_bottom', 'floor_depth', 'height_first', 'height_last',
+                     'spacing', 'units_per_string', 'unit_spacing', 'unit_d'),
+    'surface_array': ('units', 'stations', 'spacing', 'unit_d', 'unit_height', 'area'),
+    'surface_units': ('on', 'count', 'unit_d', 'ring_radius'),
+}
+# Every dimension is a length, except these (and a `from_spec` must name a spec of
+# the same dimension).  `on` is not a quantity: it is the id of a layer.
+MODEL_COUNT_DIMS: tuple[str, ...] = ('count', 'strings', 'units', 'stations', 'units_per_string')
+MODEL_AREA_DIMS: tuple[str, ...] = ('area',)
+MODEL_ANGLE_DIMS: tuple[str, ...] = ('phi_from', 'phi_to')
+MODEL_REFERENCE_DIMS: tuple[str, ...] = ('on',)
+# Positions may be zero or negative, as may every entry of a layer's `at`; other
+# lengths are sizes and stay positive.
+MODEL_POSITION_DIMS: tuple[str, ...] = ('z_from', 'z_to')
+# Length units a model quantity may print, and metres per unit (the resolver converts).
+MODEL_LENGTH_UNITS: dict[str, float] = {'mm': 0.001, 'cm': 0.01, 'm': 1.0, 'km': 1000.0, 'inch': 0.0254, 'ft': 0.3048}
+MODEL_AXES: tuple[str, ...] = ('x', 'y', 'z')
+MODEL_GAP_AXES: tuple[str, ...] = ('x', 'y')                       # dipole; default 'y'
+MODEL_SURFACE_FACES: tuple[str, ...] = ('inner', 'outer', 'ends', 'top')  # surface_units; default 'inner'
+# What a cylindrical vessel's `length` is when the paper does not give an inside length.
+MODEL_VESSEL_LENGTHS: tuple[str, ...] = ('outside', 'unstated')
+MODEL_HOLE_KEYS: tuple[str, ...] = ('width', 'height')             # a box's sourced beam hole
+MODEL_RESTS_ON: tuple[str, ...] = ('floor',)
+MODEL_GRIDS: tuple[str, ...] = ('triangular', 'square')             # surface_array; default triangular
+# What the units of a surface array with `stations` are called.
+MODEL_UNIT_WORD_RE = re.compile(r'[a-z][a-z -]{1,28}s')  # `unit_word`: plural, lower case
+MODEL_FIELD_KINDS: tuple[str, ...] = ('solenoid', 'dipole', 'toroid', 'other')
+MODEL_WHAT_MAX_WORDS = 35
+MODEL_CONFIGURATION_MAX_WORDS = 40
+MODEL_GHOST_REASON_MAX_WORDS = 25
+MODEL_NAME_MAX_CHARS = 40
+MODEL_MAX_COUNT = 1_000_000  # of one part; no detector has more, so more is a mistake
+
+# A33: physics plots (`data/atlas/plots/<plot>.json`) and measurement files
+# (`data/atlas/measurements/<slug>.json`), hepgraph/atlas/plots.py.
+PLOT_STATUSES: tuple[str, ...] = ('draft', 'published')   # the build writes only published plots
+PLOT_KINDS_HISTORY: tuple[str, ...] = ('value', 'interval', 'limit')
+PLOT_KINDS_PLANE: tuple[str, ...] = ('curve', 'bound', 'best_fit', 'line')
+PLOT_ROLES: tuple[str, ...] = ('data', 'average', 'prediction')
+PLOT_TABLE_KINDS: tuple[str, ...] = ('hepdata', 'arxiv_ancillary', 'paper_table', 'collaboration_file')
+PLOT_UNCERTAINTY_TYPES: tuple[str, ...] = ('total', 'stat', 'syst', 'theory', 'other')
+PLOT_CONVERSIONS: tuple[str, ...] = (
+    'scale', 'sin2-from-tan2', 'sin2-from-sin2-2theta-low', 'sin2-from-degrees', 'ksvz-multiple',
+    'mass-from-frequency', 'model-line',
+)
+# A new unit is one entry here and one in the plot view's UNIT_TEXT.
+PLOT_UNITS: tuple[str, ...] = (
+    '', '10^-3 eV^2', '10^-5 eV^2', 'yr', 'eV', 'MeV', 'GeV', 'GeV^-1', 'eV^2', 'cm^2', 'GeV/c^2',
+    '10^-11', 'ppm', '10^-10', '10^-9', 's',
+    '10^6 cm^-2 s^-1', 'SNU',
+    'fm',
+    'e cm',
+    '%',
+)
+PLOT_LEDE_MAX_WORDS = 35
+PLOT_READ_MAX_WORDS = 60
+PLOT_MIN_POINTS = 5            # drawn points on a published panel
+PLOT_MAX_STYLES = 7            # series styles 0..6
+PLOT_MAX_CURVE_POINTS = LIMIT_MAX_POINTS
+# Raw size caps of `plots/<plot>.json` and `plots/index.json`; the build fails over them.
+PLOT_BUNDLE_MAX_BYTES = 120_000
+PLOT_INDEX_MAX_BYTES = 40_000
+
 DOC_TYPES: tuple[str, ...] = (
     'conceptual_design_report', 'technical_design_report', 'technical_proposal',
     'letter_of_intent', 'detector_paper', 'performance_paper', 'physics_paper', 'run_plan',
@@ -381,6 +490,8 @@ SOURCE_TYPES: tuple[str, ...] = (
     # (A17 needs rank <= VERIFIED_MAX_RANK = 10).  That is the whole point of
     # the rank: OSM is excellent geodata and is nobody's official record.
     'openstreetmap',
+    # A30: a paper's record in OpenAlex (CC0), cited for the affiliations printed on the paper.
+    'openalex_record',
 )
 LEGACY_SOURCE_TYPES: dict[str, str] = {'inspire_record': 'inspire_literature_record'}
 # A18 derived rank mapping.  Never authored; the build and the validator
@@ -402,6 +513,7 @@ SOURCE_RANKS: dict[str, int] = {
     'journal_article': 10,
     'arxiv': 10,
     'inspire_literature_record': 10,
+    'openalex_record': 10,   # A30
     'openstreetmap': 11,     # A25
     'wikipedia': 12,
     'wikidata': 12,
@@ -418,9 +530,9 @@ EVIDENCE_SOURCE_TYPES: dict[str, frozenset[str]] = {
     'official_roster': frozenset({'official_experiment_site', 'official_facility_site', 'experiment_registry'}),
     'official_institution_list': frozenset({'official_experiment_site', 'official_facility_site', 'experiment_registry'}),
     'publication_affiliation_current': frozenset({
-        'journal_article', 'arxiv', 'inspire_literature_record', 'detector_paper', 'design_report'}),
+        'journal_article', 'arxiv', 'inspire_literature_record', 'openalex_record', 'detector_paper', 'design_report'}),
     'publication_affiliation_historical': frozenset({
-        'journal_article', 'arxiv', 'inspire_literature_record', 'detector_paper', 'design_report'}),
+        'journal_article', 'arxiv', 'inspire_literature_record', 'openalex_record', 'detector_paper', 'design_report'}),
     'institutional_page': frozenset({'institution_page'}),
 }
 
@@ -524,8 +636,7 @@ MIN_YEAR, MAX_YEAR = 1900, 2100
 # §8: the build fails above these. The uncompressed ceiling rose from 1.5 MB to
 # 3 MB for the all-of-HEP coverage wave (A26); what a reader downloads is the
 # gzip-compressed file (Vercel compresses it), so that size is the real budget.
-# Next saving, when needed: load plain summaries, links and coverage notes lazily
-# (as technical summaries already are), about 0.4 MB of the uncompressed file.
+# What the first screen does not read travels in details.json (DETAIL_FIELDS below).
 ATLAS_JSON_MAX_BYTES = 3_000_000
 ATLAS_JSON_MAX_GZIP_BYTES = 500_000
 ATLAS_JSON_BUDGET_BYTES = 400_000  # pilot budget; over it the build prints a note
@@ -546,16 +657,17 @@ UNITS: dict[str, tuple[str, ...]] = {
     'mass_energy': ('eV/c^2', 'keV/c^2', 'MeV/c^2', 'GeV/c^2', 'TeV/c^2'),
     'power': ('W', 'kW', 'MW', 'GW'),
     'luminosity': ('cm^-2 s^-1', 'nb^-1 s^-1', 'Hz/nb'),
-    'integrated_luminosity': ('pb^-1', 'fb^-1', 'ab^-1'),
+    'integrated_luminosity': ('nb^-1', 'pb^-1', 'fb^-1', 'ab^-1'),
     'cross_section': ('cm^2', 'b', 'mb', 'µb', 'nb', 'pb', 'fb', 'zb'),
     'magnetic_field': ('T', 'mT', 'G'),
     'electric_field': ('V/cm', 'kV/cm', 'kV/m'),
     'depth_mwe': ('m.w.e.',),
-    'muon_flux': ('cm^-2 s^-1', 'm^-2 s^-1', 'm^-2 d^-1'),            # A27
+    'muon_flux': ('cm^-2 s^-1', 'm^-2 s^-1', 'm^-2 d^-1', 'cm^-2 min^-1'),  # A27
     'volume': ('m^3', 'km^3', 'L'),
     'exposure': ('kg d', 'kg yr', 't yr', 'kt yr'),
     'fraction': ('%', ''),
     'count': ('',),
+    'mass_squared': ('eV^2',),  # A58
     'current': ('A', 'mA'),
     'time': ('s', 'ms', 'ns', 'min', 'h', 'd', 'yr'),
     'rate': ('Hz', 'kHz', 'MHz', '/yr'),
@@ -580,19 +692,21 @@ UNIT_SCALE: dict[str, dict[str, float]] = {
     'power': {'W': 1.0, 'kW': 1e3, 'MW': 1e6, 'GW': 1e9},
     # Base cm^-2 s^-1; 1 nb^-1 s^-1 = 1e33 cm^-2 s^-1 (1 nb = 1e-33 cm^2).
     'luminosity': {'cm^-2 s^-1': 1.0, 'nb^-1 s^-1': 1e33, 'Hz/nb': 1e33},
-    'integrated_luminosity': {'pb^-1': 1.0, 'fb^-1': 1e3, 'ab^-1': 1e6},
+    'integrated_luminosity': {'nb^-1': 1e-3, 'pb^-1': 1.0, 'fb^-1': 1e3, 'ab^-1': 1e6},
     'cross_section': {'cm^2': 1.0, 'b': 1e-24, 'mb': 1e-27, 'µb': 1e-30,
                       'nb': 1e-33, 'pb': 1e-36, 'fb': 1e-39, 'zb': 1e-45},
     'magnetic_field': {'T': 1.0, 'mT': 1e-3, 'G': 1e-4},
     'electric_field': {'V/cm': 1.0, 'kV/cm': 1e3, 'kV/m': 10.0},
     'depth_mwe': {'m.w.e.': 1.0},
     # A27: base cm^-2 s^-1; 1 m^-2 = 1e-4 cm^-2; 1 d = 86400 s.
-    'muon_flux': {'cm^-2 s^-1': 1.0, 'm^-2 s^-1': 1e-4, 'm^-2 d^-1': 1e-4 / 86400.0},
+    'muon_flux': {'cm^-2 s^-1': 1.0, 'm^-2 s^-1': 1e-4, 'm^-2 d^-1': 1e-4 / 86400.0,
+                  'cm^-2 min^-1': 1.0 / 60.0},
     'volume': {'m^3': 1.0, 'km^3': 1e9, 'L': 1e-3},
     # Base kg d.
     'exposure': {'kg d': 1.0, 'kg yr': 365.25, 't yr': 365.25e3, 'kt yr': 365.25e6},
     'fraction': {'%': 0.01, '': 1.0},
     'count': {'': 1.0},
+    'mass_squared': {'eV^2': 1.0},
     'current': {'A': 1.0, 'mA': 1e-3},
     'time': {'s': 1.0, 'ms': 1e-3, 'ns': 1e-9, 'min': 60.0, 'h': 3600.0,
              'd': 86400.0, 'yr': _YEAR_SECONDS},
@@ -655,6 +769,8 @@ _NUMBER_RE = re.compile(
 _SCI_NOTATION_RE = re.compile(
     r'(?P<mantissa>[-+]?\d(?:\d|[' + _GROUP_CHARS + r'](?=\d))*(?:\.\d+)?)'
     r'\s*[x×]\s*10\^(?P<exponent>-?\d+)')
+# A21: "(mantissa ± uncertainty) x 10^exponent": the number compared is the mantissa with its power of ten.
+_BRACKETED_MANTISSA_RE = re.compile(r'\(\s*(?P<mantissa>[-+]?\d+(?:\.\d+)?)[^()]*\)(?=\s*[x×]\s*10\^)')
 # A21: superscript digits/sign a source uses for "10³⁴" or a unit exponent
 # ("cm⁻²"); only the ones following "10" are turned into an ASCII exponent
 # (`_normalise_exponents`) — the rest are left alone, since unit detection
@@ -712,7 +828,11 @@ def display_magnitude(quantity: dict) -> float | None:
     scale = unit_scale(dimension, quantity.get('unit'))
     if scale is None:
         return None
-    normalised = _normalise_exponents(display)
+    # "(90% CL)" after a limit is its confidence level, never the unit of the figure.
+    normalised = _normalise_exponents(re.sub(r'\(\s*\d+(?:\.\d+)?\s*%\s*C\.?L\.?[^)]*\)', '', display))
+    # With no unit the value may be recorded in units of the power of ten itself (a branching ratio).
+    if quantity.get('unit'):
+        normalised = _BRACKETED_MANTISSA_RE.sub(r'\g<mantissa>', normalised)
     sci = _SCI_NOTATION_RE.search(normalised)
     try:
         if sci is not None:
@@ -796,6 +916,13 @@ SPEC_KEY_DIMENSIONS: dict[str, tuple[str, ...]] = {
     'cryostat_length': ('length',),
     'main_spectrometer_length': ('length',),
     'main_spectrometer_diameter': ('length',),
+    # A33: outer sizes the layer models and Compare share (`note` names the volume)
+    'active_length': ('length',),
+    'active_width': ('length',),
+    'active_height': ('length',),
+    'tpc_diameter': ('length',),
+    'tpc_height': ('length',),
+    'station_spacing': ('length',),
     # xenon / argon tpc
     'threshold': ('energy',),
     'shielding': (),
@@ -1694,7 +1821,9 @@ ENTITY_FIELDS: dict[str, dict[str, FieldSpec]] = {
         'kind': _f('enum', True, enum=EXPERIMENT_KINDS),
         'secondary_kinds': _f('enums', enum=EXPERIMENT_KINDS),
         'collaboration_ids': _f('ids', True, ref_type='collaboration'),
+        'team': _f('sourced'),                                  # who did the work, where no collaboration is named
         'facility_roles': _f('facility_roles', True),          # A2 canonical
+        'in_orbit': _f('sourced'),                             # A38
         'site_ids': _f('ids', ref_type='site', derived=True),
         'detector_ids': _f('ids', ref_type='detector', derived=True),
         'beamline_ids': _f('ids', ref_type='beamline'),
@@ -1715,6 +1844,7 @@ ENTITY_FIELDS: dict[str, dict[str, FieldSpec]] = {
         **COMMON_FIELDS,
         'experiment_ids': _f('ids', True, ref_type='experiment'),
         'placements': _f('placements', True),                  # A2 canonical
+        'in_orbit': _f('sourced'),                             # A38
         'parent_detector_id': _f('id', ref_type='detector'),   # A2
         'technology': _f('sourced'),
         'technology_class': _f('enum', enum=TECHNOLOGY_CLASSES),
@@ -1950,7 +2080,7 @@ INTERVAL_KEYS: tuple[str, ...] = ('label', 'status', 'start', 'end', 'kind', 'sp
                                   'verified_at', 'confidence', 'note', 'quote', 'locator')
 COORDINATE_KEYS: tuple[str, ...] = ('lat', 'lon', 'precision_m', 'kind', 'sources', 'verified_at',
                                     'confidence', 'note', 'quote', 'locator')
-QUANTITY_KEYS: tuple[str, ...] = ('value', 'min', 'max', 'unit', 'dimension', 'approx', 'display',
+QUANTITY_KEYS: tuple[str, ...] = ('label', 'value', 'min', 'max', 'unit', 'dimension', 'approx', 'display',
                                   'sources', 'verified_at', 'confidence', 'note', 'quote', 'locator')
 PLACEMENT_KEYS: tuple[str, ...] = ('site_id', 'role', 'start', 'end', 'sources', 'verified_at',
                                    'confidence', 'note', 'quote', 'locator')
@@ -1976,6 +2106,16 @@ LONG_TEXT_FIELDS: dict[str, tuple[str, ...]] = {
     'result': ('summary.technical', 'notes', 'why_it_matters', 'claim'),
     'topic': ('overview',),
 }
+
+# Fields of the records in atlas.json that nothing on the first screen reads: the plain summary,
+# the numbers and words of a record's own panel, its outside links. They travel in details.json,
+# which the page fetches with the first record, view, map or search and writes back onto the
+# records (static/atlas/js/loader.js, getDetails). A field the globe, the timeline, the filters
+# or a list reads must not be listed here: tests/browser_atlas_first_load.cjs says so.
+DETAIL_FIELDS: tuple[str, ...] = (
+    'energy_regime', 'external', 'key_specs', 'links', 'observables', 'operator_text',
+    'specs', 'subsystems', 'summary', 'technology',
+)
 
 
 def required_fields(entity_type: str) -> list[str]:
@@ -2121,3 +2261,28 @@ def months_between(earlier: Any, later: Any) -> int | None:
     """Whole months from `earlier` to `later` (negative when reversed)."""
     a, b = month_index(earlier), month_index(later)
     return None if a is None or b is None else b - a
+
+
+#: Ontology §3.7: how a source hedges one of a collaboration's counts, and the words
+#: (or a "+" beside the number) by which its quote says so. A card prints the key.
+COUNT_QUALIFIERS: dict[str, tuple[str, ...]] = {
+    'over': ('over', 'more than', 'upwards of', 'in excess of'),
+    'about': ('about', 'around', 'approximately', 'approx.', 'roughly', 'circa', '~', '≈', 'some'),
+    'almost': ('almost', 'nearly', 'close to'),
+}
+COUNT_KEYS = ('member_count', 'institution_count', 'country_count')
+
+
+def quoted_qualifier(value: int, quote: str) -> str | None:
+    """The qualifier `quote` puts on the number `value`, or None."""
+    number = f'(?:{value}|{value:,})'
+    hits: set[str] = set()
+    for qualifier, words in COUNT_QUALIFIERS.items():
+        lead = '|'.join(re.escape(word) for word in words)
+        # One word may stand between: "over some 500".
+        if re.search(rf'(?:(?<![a-z])(?:{lead}))\s*(?:[a-z]+\s)?(?<![\d,.]){number}(?![\d]|[,.]\d)', quote, re.I):
+            hits.add(qualifier)
+    # "1500+", or as NEXT's home page writes it, "+20 institutions".
+    if re.search(rf'(?<![\d,.]){number}\s*\+|(?<![\w+])\+\s*{number}(?![\d]|[,.]\d)', quote):
+        hits.add('over')
+    return next((q for q in COUNT_QUALIFIERS if q in hits), None)

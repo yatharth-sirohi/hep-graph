@@ -1,0 +1,55 @@
+{
+  "date": "2015-09-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1509.04044, submission history",
+  "date_quote": "Submitted on 14 Sep 2015 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS combination, 7 and 8 TeV (2015)",
+  "paper": {
+    "arxiv": "1509.04044",
+    "doi": "10.1103/PhysRevD.93.072004",
+    "journal": null,
+    "title": "Measurement of the top quark mass using proton-proton data at sqrt(s) = 7 and 8 TeV"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "172.44",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1509.04044, abstract",
+      "panel": "main",
+      "quote": "they provide a top quark mass measurement of 172.44 +/- 0.13 (stat) +/- 0.47 (syst) GeV",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "0.13",
+          "minus": 0.13,
+          "plus": 0.13,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.47",
+          "minus": 0.47,
+          "plus": 0.47,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 172.44,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2015",
+  "slug": "cms-2015-top-mass",
+  "sources": [
+    "src:plots-cms-2015"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

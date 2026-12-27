@@ -51,6 +51,36 @@
     "src:trident-natastron-2023-design"
   ],
   "specs": {
+    "depth_max": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3400 m",
+      "locator": "arXiv:2207.04519, section \"Design of TRIDENT\"",
+      "note": "Depth of the bottom of the instrumented strings, below sea level. Proposed.",
+      "quote": "detector contains 1211 strings, each containing 20 hDOMs separated vertically by 30 m, ranging from approximately 2800 m to 3400 m below sea level.",
+      "sources": [
+        "src:trident-natastron-2023-design"
+      ],
+      "unit": "m",
+      "value": 3400,
+      "verified_at": "2026-12-22"
+    },
+    "depth_min": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2800 m",
+      "locator": "arXiv:2207.04519, section \"Design of TRIDENT\"",
+      "note": "Depth of the top of the instrumented strings, below sea level. Proposed.",
+      "quote": "detector contains 1211 strings, each containing 20 hDOMs separated vertically by 30 m, ranging from approximately 2800 m to 3400 m below sea level.",
+      "sources": [
+        "src:trident-natastron-2023-design"
+      ],
+      "unit": "m",
+      "value": 2800,
+      "verified_at": "2026-12-22"
+    },
     "instrumented_volume": {
       "approx": true,
       "confidence": "verified",
@@ -80,6 +110,21 @@
       "unit": "",
       "value": 1211,
       "verified_at": "2026-10-26"
+    },
+    "string_spacing": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "110 m",
+      "locator": "arXiv:2207.04519, section \"Design of TRIDENT\"",
+      "note": "The paper gives two distances between strings, 70 m and 110 m, in a Penrose tiling. The value is the larger.",
+      "quote": "pattern follows a Penrose tiling distribution with inter-string distances of 70 m and 110 m",
+      "sources": [
+        "src:trident-natastron-2023-design"
+      ],
+      "unit": "m",
+      "value": 110,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "proposed",

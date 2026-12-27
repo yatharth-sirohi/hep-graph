@@ -1,0 +1,55 @@
+{
+  "date": "2023-02-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2302.12898, submission history",
+  "date_quote": "Submitted on 24 Feb 2023",
+  "experiment_id": "experiment:belle-ii",
+  "experiment_name": null,
+  "label": "Belle II, 2019 to 2021 data (2023)",
+  "paper": {
+    "arxiv": "2302.12898",
+    "doi": "10.1103/PhysRevD.107.L091102",
+    "journal": null,
+    "title": "Measurement of decay-time-dependent $\\textit{CP}$ violation in $B^0 \\to J/\\psi K^0_S$ decays using 2019-2021 Belle II data"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.720",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:2302.12898, abstract",
+      "panel": "main",
+      "quote": "We measure ${S_{\\text{CP}} = 0.720\\pm0.062\\pm0.016}$",
+      "series": "belle-ii",
+      "uncertainties": [
+        {
+          "as_written": "0.062",
+          "minus": 0.062,
+          "plus": 0.062,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.016",
+          "minus": 0.016,
+          "plus": 0.016,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.72,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Belle II 2023",
+  "slug": "belle-ii-2023-beta",
+  "sources": [
+    "src:plots-belle-ii-2023"
+  ],
+  "superseded_by": "belle-ii-2024-beta",
+  "type": "measurement"
+}

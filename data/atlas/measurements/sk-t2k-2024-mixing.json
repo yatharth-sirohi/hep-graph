@@ -1,0 +1,81 @@
+{
+  "date": "2024-05-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2405.12488, submission history",
+  "date_quote": "Submitted on 21 May 2024 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Super-Kamiokande and T2K",
+  "experiment_page_ids": [
+    "experiment:super-kamiokande",
+    "experiment:t2k"
+  ],
+  "label": "Super-Kamiokande and T2K joint analysis (2024)",
+  "paper": {
+    "arxiv": "2405.12488",
+    "doi": null,
+    "journal": null,
+    "title": "First joint oscillation analysis of Super-Kamiokande atmospheric and T2K accelerator neutrino data"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.520",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering; Super-Kamiokande atmospheric and T2K beam data",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:2405.12488, frequentist results",
+      "panel": "dm2-32",
+      "quote": "∆m232 (|∆m231 |) = 2.520+0.048 −0.058 −3 (2.480+0.052 eV2 for normal (inverted) ordering.",
+      "series": "other",
+      "uncertainties": [
+        {
+          "as_written": "+0.048 −0.058",
+          "minus": 0.058,
+          "plus": 0.048,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.52,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.468",
+      "confidence": "verified",
+      "definition": "sin²θ₂₃, Super-Kamiokande and T2K joint fit",
+      "key": "theta23",
+      "kind": "value",
+      "level": {
+        "display": "68.3% CL",
+        "method": "frequentist",
+        "value": 0.683
+      },
+      "locator": "arXiv:2405.12488, frequentist results",
+      "panel": "theta23",
+      "quote": "sin2 θ23 = 0.468+0.106 , where MO was treated as a nui−0.025",
+      "series": "other",
+      "uncertainties": [
+        {
+          "as_written": "+0.106 , where MO was treated as a nui−0.025",
+          "minus": 0.025,
+          "plus": 0.106,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.468,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SK + T2K 2024",
+  "slug": "sk-t2k-2024-mixing",
+  "sources": [
+    "src:plots-sk-t2k-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

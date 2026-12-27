@@ -1,0 +1,55 @@
+{
+  "date": "2024-09-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2409.05560, submission history",
+  "date_quote": "Submitted on 9 Sep 2024",
+  "experiment_id": "experiment:ucntau",
+  "experiment_name": null,
+  "label": "UCNτ, all data (2024)",
+  "paper": {
+    "arxiv": "2409.05560",
+    "doi": null,
+    "journal": null,
+    "title": "Measurement of the Free Neutron Lifetime in a Magneto-Gravitational Trap with In Situ Detection"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "877.82",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "arXiv:2409.05560, abstract",
+      "panel": "main",
+      "quote": "when all the data from UCNtau are averaged we report an updated value for the lifetime of 877.82+/-0.22 (statistical)+0.20-0.17 (systematic) s.",
+      "series": "bottle-magnetic",
+      "uncertainties": [
+        {
+          "as_written": "0.22",
+          "minus": 0.22,
+          "plus": 0.22,
+          "type": "stat"
+        },
+        {
+          "as_written": "+0.20-0.17",
+          "minus": 0.17,
+          "plus": 0.2,
+          "type": "syst"
+        }
+      ],
+      "unit": "s",
+      "value": 877.82,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:ucntau-lifetime-final-2024",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "UCNτ 2024",
+  "slug": "ucntau-2024-neutron-lifetime",
+  "sources": [
+    "src:precision-2-ucntau-prc-arxiv-2409-05560"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

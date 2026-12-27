@@ -41,7 +41,7 @@
       "end": "1995-12",
       "label": "TRISTAN data taking",
       "locator": "KEK history page; end from the 1995 Dec entry (\"TRISTAN experiments finished\")",
-      "note": "The detector's own start and end dates are not given in the sources fetched; the dates are those of the TRISTAN experimental programme (May 1987 to December 1995). Kondo writes that data taking ran 1987-1995.",
+      "note": "The detector's own start and end dates are not given in the sources consulted; the dates are those of the TRISTAN experimental programme (May 1987 to December 1995). Kondo writes that data taking ran 1987-1995.",
       "quote": "1987 May：TRISTAN experiments began.",
       "sources": [
         "src:kek-history-page"
@@ -65,7 +65,44 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Magnetic field",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "1.0 T",
+        "locator": "detector description",
+        "note": "The field the detector took data in. A 1985 survey, printed before it ran, lists the magnet as 1.2 T.",
+        "quote": "Charged tracks were measured in a 1.0 Tesla magnetic field with the time-projection-chamber (TPC)",
+        "sources": [
+          "src:topaz-jet-width-plb-1999"
+        ],
+        "unit": "T",
+        "value": 1.0,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Magnet length",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "5.1 m",
+        "locator": "section 'TOPAZ'",
+        "note": "From a 1985 survey, printed before the detector took data.",
+        "quote": "ID = 2.88 m, L = 5.1 m",
+        "sources": [
+          "src:argus-lbl-major-detectors-1985"
+        ],
+        "unit": "m",
+        "value": 5.1,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {
@@ -73,7 +110,7 @@
   },
   "name": "TOPAZ",
   "notes": [
-    "No TOPAZ website was found; no URL recorded. Approval and construction dates are not given in the sources fetched."
+    "No TOPAZ website was found; no URL recorded. Approval and construction dates are not given in the sources consulted."
   ],
   "physics_goals": [
     {
@@ -93,7 +130,9 @@
   "sources": [
     "src:colliders2-kondo-tristan-and-kekb-colliders",
     "src:kek-history-page",
-    "src:colliders2-topaz-total-hadronic-cross-section-plb-1990"
+    "src:colliders2-topaz-total-hadronic-cross-section-plb-1990",
+    "src:argus-lbl-major-detectors-1985",
+    "src:topaz-jet-width-plb-1999"
   ],
   "status": "completed",
   "summary": {

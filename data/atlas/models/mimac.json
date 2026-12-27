@@ -1,0 +1,86 @@
+{
+  "configuration": {
+    "sources": [
+      "src:mimac-bichamber-modane-2013",
+      "src:mimac-radon-progeny-tracks-2015"
+    ],
+    "text": "The MIMAC two-chamber prototype installed at Modane in 2012: the drift volumes of both chambers, drawn as one box."
+  },
+  "detector_id": "detector:mimac",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the shared cathode"
+  },
+  "layers": [
+    {
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "25 cm",
+          "locator": "arXiv:1311.0616, section 2",
+          "note": "Drift space of one chamber. The two chambers share one cathode, so this is half the module.",
+          "quote": "the primary electrons are collected to the grid in the drift space (25 cm)",
+          "sources": [
+            "src:mimac-bichamber-modane-2013"
+          ],
+          "unit": "cm",
+          "value": 25,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10.8 cm",
+          "locator": "arXiv:1311.0616, section 2",
+          "note": "Active area of one chamber's Micromegas readout.",
+          "quote": "a bulk micromegas was developped [8] with a 10.8 cm by 10.8 cm active area",
+          "sources": [
+            "src:mimac-bichamber-modane-2013"
+          ],
+          "unit": "cm",
+          "value": 10.8,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10.8 cm",
+          "locator": "arXiv:1311.0616, section 2",
+          "note": "Active area of one chamber's Micromegas readout.",
+          "quote": "a bulk micromegas was developped [8] with a 10.8 cm by 10.8 cm active area",
+          "sources": [
+            "src:mimac-bichamber-modane-2013"
+          ],
+          "unit": "cm",
+          "value": 10.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "active-volume",
+      "name": "Gas volume of the two chambers",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "Low-pressure gas in two chambers sharing a cathode. A struck nucleus leaves a short track that the readout plates record in three dimensions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cathode, grids and readout plates",
+      "reason": "This outline shows the gas volume only."
+    },
+    {
+      "name": "Gas vessel and circulation system",
+      "reason": "This outline shows the gas volume only; their sizes are not sourced here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "mimac",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

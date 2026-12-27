@@ -9,7 +9,7 @@
   "distinct_from": [],
   "formation": {
     "confidence": "verified",
-    "locator": "INSPIRE experiment record 1109310, field date_approved",
+    "locator": "INSPIRE experiment record 1109310, approval date field",
     "note": "",
     "quote": "\"date_approved\":\"1982-11-18\"",
     "sources": [
@@ -19,15 +19,15 @@
     "verified_at": "2026-09-17"
   },
   "host_facility_id": "facility:cern",
-  "host_site_id": null,
+  "host_site_id": "site:cern-lep-point-6-opal",
   "id": "collaboration:opal",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "2000-11-02",
       "label": "collaboration",
       "locator": "INSPIRE experiment record 1109310",
-      "note": "Spans CERN LEPC approval to OPAL's own quoted stop date. Operating interval; the terminal event is its end.",
+      "note": "Spans CERN LEPC approval to OPAL's own quoted stop date. Operating interval; the terminal event is its end. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:opal-inspire-experiment-record"
       ],
@@ -36,11 +36,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "completed",
       "locator": "INSPIRE experiment record 1109310",
-      "note": "Spans CERN LEPC approval to OPAL's own quoted stop date. Terminal event: the end of the operating interval above.",
+      "note": "Spans CERN LEPC approval to OPAL's own quoted stop date. Terminal event: the end of the operating interval above. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:opal-inspire-experiment-record"
       ],
@@ -66,7 +66,7 @@
     "country_count": {
       "confidence": "approximate",
       "locator": "OPAL collaboration welcome page",
-      "note": "Eight countries named: Canada, Germany, Hungary, Italy, Israel, Japan, the United Kingdom and the United States. The source gives no date for this figure; as_of (2026-09) is when it was read, not when it was true.",
+      "note": "Eight countries named: Canada, Germany, Hungary, Italy, Israel, Japan, the United Kingdom and the United States. The source gives no date for this figure; the date given (2026-09) is when it was read, not when it was true.",
       "sources": [
         "src:opal-collaboration-site"
       ],
@@ -77,7 +77,7 @@
     "institution_count": {
       "confidence": "approximate",
       "locator": "OPAL collaboration welcome page",
-      "note": "'34 institutes' per OPAL's own welcome page. The source gives no date for this figure; as_of (2026-09) is when it was read, not when it was true.",
+      "note": "'34 institutes' per OPAL's own welcome page. The source gives no date for this figure; the date given (2026-09) is when it was read, not when it was true.",
       "quote": "Currently the collaboration consists of about 200 physicists from 34 institutes in Canada, Germany, Hungary, Italy, Israel, Japan, the United Kingdom and the United States.",
       "sources": [
         "src:opal-collaboration-site"
@@ -88,7 +88,9 @@
     "member_count": {
       "confidence": "approximate",
       "locator": "OPAL collaboration welcome page",
-      "note": "'about 200 physicists' per the same source; described as approximate. The source gives no date for this figure; as_of (2026-09) is when it was read, not when it was true.",
+      "note": "'about 200 physicists' per the same source; described as approximate. The source gives no date for this figure; the date given (2026-09) is when it was read, not when it was true.",
+      "qualifier": "about",
+      "quote": "Currently the collaboration consists of about 200 physicists from 34 institutes in Canada, Germany, Hungary, Italy, Israel, Japan, the United Kingdom and the United States.",
       "sources": [
         "src:opal-collaboration-site"
       ],
@@ -109,7 +111,7 @@
   ],
   "status": "completed",
   "summary": {
-    "plain": "The international team of about 200 physicists from 34 institutes who built and ran the OPAL detector at CERN's LEP collider.",
+    "plain": "The team of about 200 physicists behind OPAL, a house-sized detector at CERN's LEP collider built to catch every kind of particle from collisions.",
     "technical": "Approved by the CERN LEPC on 18 November 1982; about 200 physicists from 34 institutes in Canada, Germany, Hungary, Italy, Israel, Japan, the United Kingdom and the United States (OPAL's own welcome page)."
   },
   "superseded_by": null,

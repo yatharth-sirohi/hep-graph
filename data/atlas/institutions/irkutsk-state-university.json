@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "ISU"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 52.29566,
+    "locator": "ROR organization record https://ror.org/01j99nc54, locations[0]",
+    "lon": 104.29076,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-01j99nc54"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "RU"
+  ],
+  "country": "RU",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/01j99nc54"
+  },
+  "facility_id": null,
+  "id": "institution:irkutsk-state-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-01j99nc54"
+      ],
+      "value": "https://isu.ru/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Irkutsk State University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Irkutsk",
+    "country": "RU",
+    "region": "Irkutsk Oblast"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-01j99nc54"
+  ],
+  "summary": {
+    "plain": "A university in Irkutsk, Russia.",
+    "technical": "University (ROR https://ror.org/01j99nc54); established 1918."
+  },
+  "type": "institution"
+}

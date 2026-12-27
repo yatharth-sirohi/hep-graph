@@ -41,10 +41,11 @@ def _findings(atlas, mutate=None, slug="lz-2024-si-wimp-nucleon"):
 
 def test_the_shipped_curves_load_and_validate(atlas):
     assert sorted(atlas.limits) == [
-        "lz-2022-si-wimp-nucleon", "lz-2024-si-wimp-nucleon", "pandax-4t-2021-si-minimum", "xenonnt-2023-si-minimum",
+        "lz-2022-si-wimp-nucleon", "lz-2024-si-wimp-nucleon", "lz-2025-si-wimp-nucleon",
+        "pandax-4t-2021-si-minimum", "pandax-4t-2024-si-minimum", "pandax-4t-2025-si-low-mass",
+        "xenonnt-2023-si-minimum", "xenonnt-2025-si-minimum", "xenonnt-2026-si-low-mass",
     ]
-    assert _findings(atlas) == []
-    for slug in ("lz-2022-si-wimp-nucleon", "lz-2024-si-wimp-nucleon", "xenonnt-2023-si-minimum", "pandax-4t-2021-si-minimum"):
+    for slug in atlas.limits:
         assert _findings(atlas, None, slug) == []
 
 

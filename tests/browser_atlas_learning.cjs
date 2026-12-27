@@ -1,6 +1,7 @@
 /* Connected learning regression against real generated Atlas data.
    HEP_URL=http://127.0.0.1:8876 HEP_BROWSER=chromium|webkit node tests/browser_atlas_learning.cjs
    Output includes 360px screenshots; no network or data mocks. */
+const {openStartMore}=require('./browser_support/atlas_shell.cjs');
 const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -44,9 +45,9 @@ const questions = [
    for(const [question,view,tour,step] of questions){
     await page.goto(`${base}/atlas`);
     await page.waitForFunction(()=>document.getElementById('tours-mode-btn')?.hidden===false);
-    if(!await page.locator('#start-card').isVisible()) await page.locator('#start-here-link').click();
+    await openStartMore(page);
     await page.getByRole('link',{name:question,exact:false}).click();
-    await page.waitForURL(u=>u.hash===`#/tour/${tour}`&&u.searchParams.get('step')===String(step));
+    await page.waitForURL(u=>u.pathname===`/atlas/tour/${tour}`&&u.searchParams.get('step')===String(step));
     await page.locator('#view-title').waitFor({state:'visible'});
     await page.waitForFunction(v=>document.querySelector('#view-body')?.querySelector(v),view==='beam-section'?'.bs-svg':'svg');
     if(mobile) {
@@ -66,7 +67,7 @@ const questions = [
      assert.equal(await page.locator('.rs-card').evaluate(n=>n.hidden),false, 'the card must stay open after the strip scrolls to the mark');
      await page.locator('.rs-card').getByRole('link',{name:'Open the result',exact:true}).click();
      await page.locator('.result-evidence').waitFor();
-     assert.match(page.url(), /#\/result\/atlas-higgs-observation-2012$/);
+     assert.match(new URL(page.url()).pathname, /^\/atlas\/result\/atlas-higgs-observation-2012$/);
     }
    }
    // Open the beam question again, then operate the actual control with a keyboard.
@@ -87,15 +88,15 @@ const questions = [
    assert.match(await page.locator('.osc-method').innerText(),/1.267/);
    assert.match(await page.locator('.osc-method').innerText(),/eV²/);
    await page.locator('#osc-baseline').selectOption('j-parc-neutrino');
-   await page.waitForURL(/#\/view\/beam-section\/j-parc-neutrino$/);
+   await page.waitForURL((u) => u.pathname === "/atlas/view/beam-section/j-parc-neutrino");
    await page.waitForFunction(()=>document.querySelector('#osc-baseline')?.value==='j-parc-neutrino');
    assert.match(await page.locator('.osc-maximum').innerText(),/0.596 GeV at 295.3352 km/);
    await page.goBack();
-   await page.waitForURL(/#\/tour\/neutrino-beams-through-the-earth$/);
+   await page.waitForURL((u) => u.pathname === "/atlas/tour/neutrino-beams-through-the-earth");
    await page.waitForFunction(()=>document.querySelector('#osc-baseline')?.value==='lbnf');
    assert.equal(await page.locator('#osc-energy').inputValue(),'2.51');
    await page.locator('#osc-baseline').selectOption('lbnf');
-   await page.waitForURL(/#\/view\/beam-section\/lbnf$/);
+   await page.waitForURL((u) => u.pathname === "/atlas/view/beam-section/lbnf");
    await page.waitForFunction(()=>document.querySelector('#osc-baseline')?.value==='lbnf');
    await page.locator('#osc-energy-number').fill('2.5');
    await page.locator('#osc-energy-number').press('Tab');
@@ -125,9 +126,9 @@ const questions = [
    await page.locator('.osc-method summary').focus(); await page.keyboard.press('Enter');
    assert.equal(await page.locator('.osc-method').evaluate(n=>n.open),true);
    await page.goto(`${base}/atlas?m=results&rt=higgs-physics`);
-   await page.locator('#mode-panel a[href="#/result/atlas-higgs-observation-2012"]').first().click();
+   await page.locator('#mode-panel a[href^="/atlas/result/atlas-higgs-observation-2012"]').first().click();
    await page.locator('.result-evidence').waitFor();
-   await page.waitForURL(/#\/result\/atlas-higgs-observation-2012$/);
+   await page.waitForURL((u) => u.pathname === "/atlas/result/atlas-higgs-observation-2012");
    if(!mobile) assert((await page.locator('.result-where').boundingBox()).y < 880, 'evidence must preserve the first-screen place and companion context');
    assert.match(await page.locator('.evidence-significance').innerText(),/Observed.*5.9σ.*Expected.*4.9σ/s);
    const primary=page.locator('.evidence-items .evidence-source').first();
@@ -141,7 +142,7 @@ const questions = [
    assert.match(response.headers()['content-type'],/pdf/);
    const body=await response.body(); assert.equal(body.subarray(0,4).toString(),'%PDF');
    await page.getByRole('link',{name:'Read CMS’s evidence trail'}).click();
-   await page.waitForURL(/#\/result\/cms-higgs-boson-observation-2012$/);
+   await page.waitForURL((u) => u.pathname === "/atlas/result/cms-higgs-boson-observation-2012");
    await page.waitForFunction(()=>document.querySelector('.evidence-significance')?.textContent.includes('5.8σ'));
    assert.match(await page.locator('.evidence-significance').innerText(),/Observed.*5.0σ.*Expected.*5.8σ/s);
    const cmsURL=await page.locator('.evidence-items .evidence-source').first().getAttribute('href');
@@ -153,19 +154,20 @@ const questions = [
    await page.locator('.result-evidence').scrollIntoViewIfNeeded();
    await page.screenshot({path:path.join(out,`${engineName}-${mobile?'360':'desktop'}-evidence.png`)});
    await page.goBack();
-   await page.waitForURL(/#\/result\/atlas-higgs-observation-2012$/);
+   await page.waitForURL((u) => u.pathname === "/atlas/result/atlas-higgs-observation-2012");
    await page.goBack();
    await page.waitForURL(/m=results/);
    // Copy/paste and actual in-app navigation/Back preserve the lab state.
    await page.goto(shared);
    await page.waitForFunction(()=>document.querySelector('#osc-energy')?.value==='2.59');
-   await page.locator('#start-here-link').click();
+   await openStartMore(page);
    await page.locator('[data-start-action=results]').click();
    await page.goBack();
    await page.waitForFunction(()=>document.querySelector('#osc-energy')?.value==='2.59');
    await noOverflow();
    await page.goto(`${base}/atlas?e=NaN#/view/beam-section/lbnf`);
-   await page.waitForFunction(()=>document.querySelector('#osc-energy')?.value==='0.6');
+   // No usable energy: the lab opens at this baseline's first maximum.
+   await page.waitForFunction(()=>document.querySelector('#osc-energy')?.value==='2.59');
    assert.equal(await page.locator('#osc-readout').innerText().then(t=>t.includes('NaN')),false);
    await page.goto(`${base}/atlas?e=0.2051#/view/beam-section/lbnf`);
    await page.waitForFunction(()=>document.querySelector('#osc-energy')?.value==='0.21');

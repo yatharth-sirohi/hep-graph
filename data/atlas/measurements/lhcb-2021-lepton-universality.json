@@ -1,0 +1,56 @@
+{
+  "date": "2021-03-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2103.11769, submission history",
+  "date_quote": "Submitted on 22 Mar 2021 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, all data to 2018 (2021)",
+  "paper": {
+    "arxiv": "2103.11769",
+    "doi": "10.1038/s41567-021-01478-8",
+    "journal": null,
+    "title": "Test of lepton universality in beauty-quark decays"
+  },
+  "plot": "lepton-universality",
+  "points": [
+    {
+      "as_written": "0.846",
+      "confidence": "verified",
+      "definition": "B⁺ → K⁺, q² from 1.1 to 6.0 GeV²/c⁴",
+      "key": "rk",
+      "kind": "value",
+      "locator": "arXiv:2103.11769, main text above Fig. 2 (HTML rendering of version 1)",
+      "panel": "rk",
+      "quote": "0.846\\,^{+\\,0.042}_{-\\,0.039}\\,{}^{+\\,0.013}_{-\\,0.012}\\,, where the first uncertainty is statistical and the second systematic.",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "^{+\\,0.042}_{-\\,0.039}",
+          "minus": 0.039,
+          "plus": 0.042,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+\\,0.013}_{-\\,0.012}",
+          "minus": 0.012,
+          "plus": 0.013,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.846,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2021",
+  "slug": "lhcb-2021-lepton-universality",
+  "sources": [
+    "src:plots-lhcb-2021-universality"
+  ],
+  "superseded_by": "lhcb-2022-lepton-universality",
+  "type": "measurement"
+}

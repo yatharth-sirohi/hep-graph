@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2610.02855, title",
+    "quote": "First measurement of the low-momentum negative-muon beam for the muon-to-electron conversion experiment at J-PARC",
+    "sources": [
+      "src:comet-phase-alpha-muon-beam-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:comet"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2610.02855, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 2 Oct 2026",
+    "sources": [
+      "src:comet-phase-alpha-muon-beam-2026"
+    ],
+    "value": "2026-10-02",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:comet"
+  ],
+  "experiment_ids": [
+    "experiment:comet"
+  ],
+  "facility_ids": [
+    "facility:j-parc"
+  ],
+  "hepdata": null,
+  "id": "result:comet-phase-alpha-muon-beam-2026",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2610.02855, abstract",
+    "note": "",
+    "quote": "The observation of the stopped-muon component demonstrates that slow negative muons were transported through the TS to the experimental area.",
+    "sources": [
+      "src:comet-phase-alpha-muon-beam-2026"
+    ],
+    "value": "Slow negative muons were transported through the curved Transport Solenoid to the experimental area in the 2023 Phase-alpha run.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:comet-phase-alpha-muon-beam-2026"
+      ],
+      "value": "https://arxiv.org/abs/2610.02855",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "First measurement of the low-momentum negative-muon beam for the muon-to-electron conversion experiment at J-PARC",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:comet-phase-alpha-muon-beam-2026"
+    ],
+    "value": "https://arxiv.org/abs/2610.02855",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2610.02855",
+    "url": "https://arxiv.org/abs/2610.02855"
+  },
+  "publication_source_id": "src:comet-phase-alpha-muon-beam-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:comet-phase-alpha-muon-beam-2026"
+  ],
+  "summary": {
+    "plain": "The COMET team showed in a first 2023 beam run that its curved magnets deliver slow muons, heavy cousins of the electron. It measured that beam for the first time.",
+    "technical": "COMET Phase-alpha (February-March 2023): bunched slow-extracted 8 GeV proton beam; muons transported through the Transport Solenoid and identified with a Range Counter detecting delayed decay electrons after stopping in copper. Stopped-muon yield, momentum spectrum (concentrated at low momentum) and transverse profile reconstructed; a Geant4 simulation reproduces the trends, with measured yields roughly 30% higher."
+  },
+  "title": "First measurement of the low-momentum negative-muon beam for the muon-to-electron conversion experiment at J-PARC",
+  "topic_ids": [
+    "topic:lepton-flavor-violation",
+    "topic:muon-precision-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The collaboration calls this the first experimental benchmark of low-momentum negative-muon transport in COMET, the basis for future beam characterisation and production studies."
+}

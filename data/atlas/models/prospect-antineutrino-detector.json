@@ -1,0 +1,49 @@
+{
+  "configuration": {
+    "sources": [
+      "src:prospect-nim-2019-detector"
+    ],
+    "text": "The detector as built and described in the 2018 instrument paper. The outline is the inside of the aluminium tank that holds it."
+  },
+  "detector_id": "detector:prospect-antineutrino-detector",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the aluminium tank"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "tank",
+      "name": "Aluminium containment tank",
+      "role": "support",
+      "shape": "box",
+      "what": "The sealed tank that holds the segmented liquid-scintillator target, which records antineutrinos from the nearby reactor."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Segmented scintillator target and its light sensors",
+      "reason": "This outline shows the tank only."
+    },
+    {
+      "name": "Lead and polyethylene shielding and water bricks",
+      "reason": "Around the tank; this outline leaves them out."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "prospect-antineutrino-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

@@ -10,7 +10,9 @@
 // This module owns no globe/DOM rendering of markers — only the filter
 // *panel* UI (checkboxes, chips, clear-all) and the pure matching logic.
 
-import { statusForTimeline, statusEra, titleCase, kindLabel } from './model.js';
+import {
+  statusForTimeline, statusEra, timelineAbsenceReason, titleCase, kindLabel,
+} from './model.js';
 
 // ---------------------------------------------------------------- regions
 // Not exhaustive of all ISO-3166 alpha-2 codes, but covers every country
@@ -200,13 +202,81 @@ export function isEmptyFilterState(filters) {
 }
 
 // ----------------------------------------------------------- predicates
+// What "finished" looks like in a record's last segment; any other last state of a
+// record whose segments have all passed counts as completed.
+const FINISHED = new Set(['completed', 'decommissioned', 'cancelled', 'shutdown']);
+
+/** The status a record is filtered and counted by at the selected year or range: the one
+ * it shows then, or, when everything recorded about it lies before the selection, that it
+ * has finished (`ended`). Null when it had not yet begun. */
+export function statusForFilter(segments, timelineState) {
+  const now = statusForTimeline(segments, timelineState);
+  if (now) return now;
+  if (!segments || !segments.length || !timelineState) return null;
+  if (timelineAbsenceReason(segments, timelineState) !== 'ended') return null;
+  const [, , status, certainty] = segments[segments.length - 1];
+  return { status: FINISHED.has(status) ? status : 'completed', certainty, ended: true };
+}
+
 function statusPasses(segments, filters, timelineState) {
   if ((!filters.status || !filters.status.length) && (!filters.era || !filters.era.length)) return true;
-  const resolved = statusForTimeline(segments, timelineState);
+  const resolved = statusForFilter(segments, timelineState);
   if (!resolved) return false; // filtered out: it does not exist at this year at all
   if (filters.status && filters.status.length && !filters.status.includes(resolved.status)) return false;
   if (filters.era && filters.era.length && !filters.era.includes(eraOfStatus(resolved.status))) return false;
   return true;
+}
+
+/** True when a status or running/finished filter is asking for records, so one that has
+ * ended by the selected year is drawn (dimmed) rather than left off the globe. */
+export function asksForEnded(segments, filters, timelineState) {
+  if (!(filters.status && filters.status.length) && !(filters.era && filters.era.length)) return false;
+  const resolved = statusForFilter(segments, timelineState);
+  return !!(resolved && resolved.ended) && statusPasses(segments, filters, timelineState);
+}
+
+/** A beam is drawn when its own status passes, its source laboratory passes the region and
+ * kind-of-place filters, and, under a topic or kind-of-experiment filter, at least one of
+ * its experiments matches. */
+export function beamlineMatches(beamline, filters, timelineState, atlas, topicIndex) {
+  if (isEmptyFilterState(filters)) return true;
+  if ((filters.status && filters.status.length) || (filters.era && filters.era.length)) {
+    const segments = beamline.state_segments && beamline.state_segments.length ? beamline.state_segments : null;
+    if (segments) {
+      if (!statusPasses(segments, filters, timelineState)) return false;
+    } else {
+      const status = beamline.status || 'active';
+      if (filters.status && filters.status.length && !filters.status.includes(status)) return false;
+      if (filters.era && filters.era.length && !filters.era.includes(eraOfStatus(status))) return false;
+    }
+  }
+  const facility = atlas.facilities && atlas.facilities[beamline.facility_id];
+  if (filters.facilityKind && filters.facilityKind.length
+    && !(facility && filters.facilityKind.includes(facility.kind))) return false;
+  if (filters.region && filters.region.length
+    && !regionsOf(facility).some((r) => filters.region.includes(r))) return false;
+  if ((filters.topic && filters.topic.length) || (filters.experimentKind && filters.experimentKind.length)) {
+    const about = { ...filters, status: [], era: [] };
+    return (beamline.experiment_ids || []).some((id) => atlas.experiments[id]
+      && experimentMatches(atlas.experiments[id], about, timelineState, topicIndex));
+  }
+  return true;
+}
+
+/** How many laboratories (facilities) and sites a filtered globe has to draw at the
+ * selected year: what "No places match" is judged by. */
+export function shownPlaceCounts(atlas, filters, timelineState, siteExperimentIndex, topicIndex) {
+  const there = (record) => !record.state_segments || !record.state_segments.length || !timelineState
+    || !!statusForTimeline(record.state_segments, timelineState)
+    || asksForEnded(record.state_segments, filters, timelineState);
+  return {
+    facilities: Object.values(atlas.facilities || {}).filter(
+      (f) => there(f) && facilityMatchesWithTopics(f, filters, timelineState, topicIndex),
+    ).length,
+    sites: Object.values(atlas.sites || {}).filter(
+      (site) => there(site) && siteMatches(site, filters, timelineState, siteExperimentIndex, topicIndex),
+    ).length,
+  };
 }
 
 export function facilityMatches(facility, filters, timelineState) {
@@ -294,35 +364,60 @@ export function institutionMatches(member, filters, collaborationExperiments, to
 
 // ------------------------------------------------------------ option counts
 /** Independent per-option counts ("if only this one option were selected in
- * its own facet, how many facilities/experiments match, at the current
- * year?"). Deliberately not combined with the *other* currently-active
- * facets — that would need a combinatorial re-scan on every toggle — but it
- * does reflect the selected year/range (A3), per the spec's "counts per
- * option that reflect the current year". */
+ * its own facet, how many match, at the current year?"). Deliberately not
+ * combined with the *other* currently-active facets — that would need a
+ * combinatorial re-scan on every toggle — but it does reflect the selected
+ * year/range (A3). Places (facilities) and experiments are never added together:
+ * region and kind of place count places, topic and kind of experiment count
+ * experiments, and the two status facets count each separately. A topic counts its
+ * sub-topics, as the filter does. */
 export function computeOptionCounts(atlas, timelineState) {
   const counts = {
     status: {}, era: {}, topic: {}, facilityKind: {}, experimentKind: {}, region: {},
   };
   const bump = (facet, key) => { counts[facet][key] = (counts[facet][key] || 0) + 1; };
+  const bumpStatus = (facet, key, unit) => {
+    counts[facet][key] = counts[facet][key] || { places: 0, experiments: 0 };
+    counts[facet][key][unit] += 1;
+  };
+  const status = (record, unit) => {
+    const resolved = statusForFilter(record.state_segments, timelineState);
+    if (resolved) {
+      bumpStatus('status', resolved.status, unit);
+      bumpStatus('era', eraOfStatus(resolved.status), unit);
+    }
+  };
   for (const f of Object.values(atlas.facilities || {})) {
     bump('facilityKind', f.kind);
     for (const r of regionsOf(f)) bump('region', r);
-    const resolved = statusForTimeline(f.state_segments, timelineState);
-    if (resolved) {
-      bump('status', resolved.status);
-      bump('era', eraOfStatus(resolved.status));
-    }
+    status(f, 'places');
   }
-  for (const e of Object.values(atlas.experiments || {})) {
+  const topicIndex = buildTopicIndex(atlas.topics);
+  const experiments = Object.values(atlas.experiments || {});
+  for (const e of experiments) {
     for (const kind of [e.kind, ...(e.secondary_kinds || [])]) bump('experimentKind', kind);
-    for (const t of e.topic_ids || []) bump('topic', t);
-    const resolved = statusForTimeline(e.state_segments, timelineState);
-    if (resolved) {
-      bump('status', resolved.status);
-      bump('era', eraOfStatus(resolved.status));
-    }
+    status(e, 'experiments');
+  }
+  for (const id of Object.keys(atlas.topics || {})) {
+    counts.topic[id] = experiments.filter((e) => matchesTopics(e.topic_ids, [id], topicIndex)).length;
   }
   return counts;
+}
+
+const UNIT = { places: ['place', 'places'], experiments: ['experiment', 'experiments'] };
+
+/** The words in brackets after a choice. Always a number, zero included. */
+export function countLabel(facet, count) {
+  if (facet === 'status' || facet === 'era') {
+    return ['places', 'experiments']
+      .map((unit) => {
+        const n = (count && count[unit]) || 0;
+        return `${n} ${UNIT[unit][n === 1 ? 0 : 1]}`;
+      }).join(', ');
+  }
+  const n = count || 0;
+  if (facet === 'topic' || facet === 'experimentKind') return `${n} ${UNIT.experiments[n === 1 ? 0 : 1]}`;
+  return String(n);
 }
 
 // -------------------------------------------------------------------- UI
@@ -405,7 +500,7 @@ export function createFilterPanel(container, { atlas, topicIndex, onChange }) {
   const outerLabel = outerSummary ? outerSummary.textContent.trim() : '';
 
   function countFor(facet, value) {
-    return counts[facet] && counts[facet][value] != null ? counts[facet][value] : null;
+    return counts[facet] ? countLabel(facet, counts[facet][value]) : null;
   }
 
   function toggle(facet, value, checked) {

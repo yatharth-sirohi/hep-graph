@@ -19,7 +19,7 @@
       "confidence": "approximate",
       "end": "1989-08",
       "label": "construction",
-      "locator": "INSPIRE experiment record 1109310, fields date_approved and date_started (construction interval bounded by these, not independently sourced)",
+      "locator": "INSPIRE experiment record 1109310, approval date and start date fields (construction interval bounded by these, not independently sourced)",
       "note": "Bounded by the CERN LEPC approval date and OPAL's data-taking start; no separate detector-construction date sourced.",
       "sources": [
         "src:opal-inspire-experiment-record"
@@ -59,15 +59,31 @@
   ],
   "links": {},
   "name": "OPAL detector",
-  "notes": [
-    "No site placement is recorded (see experiment:opal notes): no fetched source states which LEP interaction point hosted OPAL."
-  ],
+  "notes": [],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "verified",
+      "end": "2000-11-02",
+      "locator": "arXiv:hep-ex/0410026, footnote on the interaction points",
+      "note": "Dates are the data-taking period.",
+      "quote": "The four experimental interaction points were IP2 (L3), IP4 (ALEPH), IP6 (OPAL) and IP8 (DELPHI).",
+      "role": "main",
+      "site_id": "site:cern-lep-point-6-opal",
+      "sources": [
+        "src:lep-energy-working-group-2004",
+        "src:opal-collaboration-site"
+      ],
+      "start": "1989-08",
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:opal-cern-experiment-page",
-    "src:opal-detector-tour-page"
+    "src:opal-detector-tour-page",
+    "src:lep-energy-working-group-2004",
+    "src:opal-collaboration-site"
   ],
   "specs": {
     "calorimeters": {
@@ -80,6 +96,36 @@
       ],
       "value": "Calorimeters as a middle layer of the concentric detector",
       "verified_at": "2026-09-17"
+    },
+    "height": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 12 m",
+      "locator": "OPAL detector tour page",
+      "note": "Whole detector.",
+      "quote": "Overall, the detector was about 12m long, 12m high and 12m wide.",
+      "sources": [
+        "src:opal-detector-tour-page"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 12 m",
+      "locator": "OPAL detector tour page",
+      "note": "Whole detector.",
+      "quote": "Overall, the detector was about 12m long, 12m high and 12m wide.",
+      "sources": [
+        "src:opal-detector-tour-page"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
     },
     "muon_system": {
       "confidence": "verified",
@@ -102,6 +148,21 @@
       ],
       "value": "Tracking detectors nearest the beam pipe, part of the concentric 'onion' layout",
       "verified_at": "2026-09-17"
+    },
+    "width": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 12 m",
+      "locator": "OPAL detector tour page",
+      "note": "Whole detector.",
+      "quote": "Overall, the detector was about 12m long, 12m high and 12m wide.",
+      "sources": [
+        "src:opal-detector-tour-page"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
@@ -122,7 +183,7 @@
     }
   ],
   "summary": {
-    "plain": "A roughly 12-metre cube built in layers like an onion, so that every kind of particle from a LEP collision was caught by the right layer: tracking near the beam, then calorimeters, then muon detectors on the outside.",
+    "plain": "A roughly 12-metre cube built in layers like an onion, so that every kind of particle from a collision at CERN's former LEP collider was caught by the right layer.",
     "technical": "General-purpose LEP detector, about 12 m × 12 m × 12 m, arranged as concentric layers of tracking detectors, calorimeters and muon detectors around the beam pipe."
   },
   "superseded_by": null,

@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:trident-natastron-2023-design"
+    ],
+    "text": "The proposed TRIDENT telescope, as its design paper lays it out. It has not been built."
+  },
+  "detector_id": "detector:trident-detector",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The sea surface above the middle of the strings"
+  },
+  "layers": [
+    {
+      "dims": {
+        "depth_bottom": {
+          "from_spec": "depth_max"
+        },
+        "depth_top": {
+          "from_spec": "depth_min"
+        },
+        "spacing": {
+          "from_spec": "string_spacing"
+        },
+        "strings": {
+          "from_spec": "string_count"
+        },
+        "units_per_string": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "20 hDOMs per string",
+          "locator": "arXiv:2207.04519, section \"Design of TRIDENT\"",
+          "note": "Proposed.",
+          "quote": "detector contains 1211 strings, each containing 20 hDOMs separated vertically by 30 m, ranging from approximately 2800 m to 3400 m below sea level.",
+          "sources": [
+            "src:trident-natastron-2023-design"
+          ],
+          "unit": "",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "strings",
+      "name": "Sensor strings (proposed)",
+      "role": "photodetectors",
+      "shape": "string_array",
+      "what": "Light sensors on strings anchored to the sea floor would see the blue flashes made when neutrinos interact in the water."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Penrose tiling pattern and robot pathways",
+      "reason": "Only the number of strings and one of the two string distances are used."
+    },
+    {
+      "name": "Acoustic calibration detectors",
+      "reason": "No sizes are entered for them."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "trident-detector",
+  "template": "string-array",
+  "type": "detector_model"
+}

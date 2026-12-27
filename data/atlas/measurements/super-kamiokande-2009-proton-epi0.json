@@ -1,0 +1,68 @@
+{
+  "date": "2009-03-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0903.0676, submission history",
+  "date_quote": "Submitted on 4 Mar 2009 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande (2009)",
+  "paper": {
+    "arxiv": "0903.0676",
+    "doi": "10.1103/PhysRevLett.102.141801",
+    "journal": "Phys.Rev.Lett.102:141801,2009",
+    "title": "Search for Proton Decay via p -> e^+ pi^0 and p -> mu^+ pi^0 in a Large Water Cherenkov Detector"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "8.2$\\times10^{33}",
+      "confidence": "verified",
+      "definition": "p → e⁺π⁰; SK-I and SK-II data",
+      "key": "e-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:0903.0676, abstract",
+      "panel": "e-pi0",
+      "quote": "we set lower limits on the partial lifetime of 8.2$\\times10^{33}$ and 6.6$\\times10^{33}$ years at 90% confidence level for p -> e^+ pi^0 and p -> mu^+ pi^0 modes, respectively.",
+      "series": "sk",
+      "side": "lower",
+      "unit": "yr",
+      "value": 8.2e+33,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "6.6$\\times10^{33}",
+      "confidence": "verified",
+      "definition": "p → μ⁺π⁰; SK-I and SK-II data",
+      "key": "mu-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:0903.0676, abstract",
+      "panel": "mu-pi0",
+      "quote": "we set lower limits on the partial lifetime of 8.2$\\times10^{33}$ and 6.6$\\times10^{33}$ years at 90% confidence level for p -> e^+ pi^0 and p -> mu^+ pi^0 modes, respectively.",
+      "series": "sk",
+      "side": "lower",
+      "unit": "yr",
+      "value": 6.6e+33,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K 2009",
+  "slug": "super-kamiokande-2009-proton-epi0",
+  "sources": [
+    "src:plots-super-kamiokande-2009"
+  ],
+  "superseded_by": "super-kamiokande-2016-proton-epi0",
+  "type": "measurement"
+}

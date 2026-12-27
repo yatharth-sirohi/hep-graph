@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:warp-first-results-2008"
+    ],
+    "text": "The 2.3-litre test chamber run at Gran Sasso, as described in the first-results paper."
+  },
+  "detector_id": "detector:warp-2-3-litre",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the vessel"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "height"
+        }
+      },
+      "id": "vessel",
+      "name": "Chamber vessel",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "A sealed stainless-steel vessel holding the argon drift chamber and its light sensors; a liquid-argon bath outside keeps it cold."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Liquid-argon cooling bath",
+      "reason": "No size is given."
+    },
+    {
+      "name": "Lead and polyethylene shields",
+      "reason": "This outline shows the chamber vessel only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "warp-2-3-litre",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

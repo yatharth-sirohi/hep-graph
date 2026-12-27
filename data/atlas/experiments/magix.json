@@ -67,7 +67,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Planned electron beam energy",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "105 MeV",
+        "locator": "section 'The MESA accelerator'",
+        "note": "A plan: the beam of the energy recovery mode, in which MAGIX will run.",
+        "quote": "In ERM, the accelerator will provide a beam current of up to 1 mA at 105 MeV for the MAGIX internal target experiment",
+        "sources": [
+          "src:magix-mesa-light-dark-matter-arxiv-2018"
+        ],
+        "unit": "MeV",
+        "value": 105,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "hadron_structure",
   "lineage": [],
   "links": {
@@ -108,11 +127,12 @@
   ],
   "sources": [
     "src:hadron2-magix-website",
-    "src:hadron2-mainz-mesa-page"
+    "src:hadron2-mainz-mesa-page",
+    "src:magix-mesa-light-dark-matter-arxiv-2018"
   ],
   "status": "construction",
   "summary": {
-    "plain": "MAGIX (Mainz Gas Injection Target Experiment) will scatter MESA's intense electron beam off a thin gas jet and detect the electrons in two high-resolution spectrometers, to study few-body systems and hadron structure, and to search for a dark photon and other dark-sector particles.",
+    "plain": "MAGIX will fire an intense electron beam at a thin gas jet to study small nuclei and protons and search for a dark photon. It is the Mainz Gas Injection Target Experiment on the MESA accelerator, with two high-resolution spectrometers.",
     "technical": "MAGIX at MESA: internal gas-jet target, two high-resolution magnetic spectrometers with time projection chambers and a trigger/veto system, silicon-strip recoil detectors; electron scattering for dark-sector searches (A' to e+e-), few-body systems, hadron structure (proton radius, form factors) and nuclear astrophysics; the beam-dump experiment DarkMESA is part of the same collaboration."
   },
   "superseded_by": null,

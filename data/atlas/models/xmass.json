@@ -1,0 +1,48 @@
+{
+  "configuration": {
+    "sources": [
+      "src:xmass-detector-paper-2013"
+    ],
+    "text": "XMASS-I at the Kamioka mine: the water tank around the liquid-xenon inner detector, as described in the 2013 detector paper."
+  },
+  "detector_id": "detector:xmass",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "form": "cylinder",
+      "id": "tank",
+      "name": "Water tank (outer detector)",
+      "role": "shielding",
+      "shape": "vessel",
+      "what": "Water that shields the liquid xenon from outside radiation; its light sensors flag cosmic muons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Liquid-xenon inner detector",
+      "reason": "This outline shows the water tank only."
+    },
+    {
+      "name": "Outer-detector light sensors",
+      "reason": "This outline shows the water tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "xmass",
+  "template": "water-tank",
+  "type": "detector_model"
+}

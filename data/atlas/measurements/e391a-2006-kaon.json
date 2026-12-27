@@ -1,0 +1,48 @@
+{
+  "date": "2006-07-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0607016, submission history",
+  "date_quote": "Submitted on 12 Jul 2006 (v1)",
+  "experiment_id": "experiment:e391a",
+  "experiment_name": null,
+  "label": "E391a, first data (2006)",
+  "paper": {
+    "arxiv": "hep-ex/0607016",
+    "doi": "10.1103/PhysRevD.74.051105",
+    "journal": "Phys.Rev.D74:051105,2006; Erratum-ibid.D74:079901,2006",
+    "title": "New limit on the $K^0_L \\to \\pi^0 \\nu \\bar{\\nu}$ decay rate"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "2.1 \\times 10^{-7}",
+      "confidence": "verified",
+      "key": "bkl",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0607016, abstract",
+      "note": "The paper has an erratum: doi:10.1103/PhysRevD.74.079901.",
+      "panel": "neutral",
+      "quote": "A new upper limit of $2.1 \\times 10^{-7}$ at the 90% confidence level",
+      "series": "e391a",
+      "side": "upper",
+      "unit": "",
+      "value": 2.1e-07,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "E391a 2006",
+  "slug": "e391a-2006-kaon",
+  "sources": [
+    "src:plots-e391a-2006"
+  ],
+  "superseded_by": "e391a-2007-kaon",
+  "type": "measurement"
+}

@@ -69,7 +69,7 @@
       "confidence": "approximate",
       "end": null,
       "locator": "overview page",
-      "note": "MLF building centroid (campus-grade); the experiment is in the H2 area of the MLF H line, whose own position is not given in a fetched source.",
+      "note": "MLF building centroid (campus-grade); the experiment is in the H2 area of the MLF H line, whose own position is not given in a source consulted.",
       "quote": "the completion of surface muon beamline construction and its first beam delivery in 2022",
       "role": "main",
       "site_id": "site:j-parc-mlf",
@@ -84,7 +84,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:precision-2-e34-overview-page",
-    "src:precision-2-jparc-muon-acceleration-press-2026"
+    "src:precision-2-jparc-muon-acceleration-press-2026",
+    "src:precision-2-e34-new-approach-arxiv-1901-03047"
   ],
   "specs": {},
   "status": "construction",

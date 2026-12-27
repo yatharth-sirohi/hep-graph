@@ -41,7 +41,17 @@
   "hepdata": null,
   "id": "result:cdms-i-exclusion-limits-2000",
   "key_value": null,
-  "key_value_text": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:astro-ph/0002471, abstract",
+    "note": "",
+    "quote": "CDMS data give limits on the spin-independent WIMP-nucleon elastic-scattering cross-section that exclude unexplored parameter space above 10 GeV c^{-2} WIMP mass and, at > 84% CL, the entire 3$\\sigma$ allowed region for the WIMP signal reported by the DAMA experiment.",
+    "sources": [
+      "src:cdms-i-exclusion-limits-2000"
+    ],
+    "value": "Excludes the DAMA 3σ region at more than 84% C.L.; new ground above a WIMP mass of 10 GeV/c²",
+    "verified_at": "2026-12-22"
+  },
   "links": {
     "website": {
       "confidence": "verified",
@@ -88,7 +98,7 @@
     "src:cdms-i-exclusion-limits-2000"
   ],
   "summary": {
-    "plain": "CDMS I looked for dark matter particles with germanium and silicon crystals and saw none it could attribute to them, ruling out at more than 84% confidence the whole region where DAMA had reported a signal.",
+    "plain": "CDMS I found no dark matter and ruled out, at more than 84% confidence, the whole region where DAMA had reported a signal. It used germanium and silicon crystals.",
     "technical": "96 live days with three 165 g Ge BLIP detectors (10.6 kg d final exposure after cuts) plus a 33-live-day 100 g Si ZIP run, at 17 m.w.e. beneath Stanford; the Si nuclear recoils are used to measure the unvetoed neutron background."
   },
   "title": "Exclusion Limits on the WIMP-Nucleon Cross-Section from the Cryogenic Dark Matter Search",

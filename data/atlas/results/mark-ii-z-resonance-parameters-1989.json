@@ -1,0 +1,102 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Phys. Rev. Lett. 63, 2173 (1989), abstract",
+    "quote": "We have measured the mass of the Z boson to be 91.14±0.12 GeV/c^2",
+    "sources": [
+      "src:mark-ii-z-resonance-parameters-1989-quote"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:mark-ii"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1103/PhysRevLett.63.2173, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:mark-ii-z-resonance-parameters-1989"
+    ],
+    "value": "1989-11-13",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:mark-ii"
+  ],
+  "experiment_ids": [
+    "experiment:mark-ii"
+  ],
+  "facility_ids": [
+    "facility:slac"
+  ],
+  "hepdata": null,
+  "id": "result:mark-ii-z-resonance-parameters-1989",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "mass_energy",
+    "display": "91.14 ± 0.12 GeV/c²",
+    "locator": "abstract",
+    "note": "Z boson mass",
+    "quote": "We have measured the mass of the Z boson to be 91.14±0.12 GeV/c^2",
+    "sources": [
+      "src:mark-ii-z-resonance-parameters-1989-quote"
+    ],
+    "unit": "GeV/c^2",
+    "value": 91.14,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:mark-ii-z-resonance-parameters-1989"
+      ],
+      "value": "https://doi.org/10.1103/PhysRevLett.63.2173",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Measurements of Z-boson resonance parameters in e+e− annihilation",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:mark-ii-z-resonance-parameters-1989"
+    ],
+    "value": "https://doi.org/10.1103/PhysRevLett.63.2173",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1103/PhysRevLett.63.2173",
+    "url": "https://doi.org/10.1103/PhysRevLett.63.2173"
+  },
+  "publication_source_id": "src:mark-ii-z-resonance-parameters-1989",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:mark-ii-z-resonance-parameters-1989",
+    "src:mark-ii-z-resonance-parameters-1989-quote"
+  ],
+  "summary": {
+    "plain": "At the Stanford Linear Collider, Mark II measured the mass and width of the Z boson, a carrier of the weak force. From the width it inferred about three kinds of light neutrinos, fewer than four.",
+    "technical": "Z mass 91.14 ± 0.12 GeV/c², width 2.42 (+0.45, −0.35) GeV. With the visible width fixed to the Standard Model, invisible width 0.46 ± 0.10 GeV, i.e. 2.8 ± 0.6 neutrino species, below 3.9 at 95% CL."
+  },
+  "title": "Measurements of Z-boson resonance parameters in e+e− annihilation",
+  "topic_ids": [
+    "topic:collider-physics",
+    "topic:electroweak-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It limited the number of neutrino species to fewer than four at 95% confidence using Z production in electron-positron annihilation."
+}

@@ -1,0 +1,48 @@
+{
+  "date": "2006-02-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0602020, submission history",
+  "date_quote": "Submitted on 9 Feb 2006 (v1)",
+  "experiment_id": "experiment:sussex-ral-ill-nedm",
+  "experiment_name": null,
+  "label": "Sussex–RAL–ILL neutron EDM (2006)",
+  "paper": {
+    "arxiv": "hep-ex/0602020",
+    "doi": "10.1103/PhysRevLett.97.131801",
+    "journal": "Phys.Rev.Lett.97:131801,2006",
+    "title": "An Improved Experimental Limit on the Electric Dipole Moment of the Neutron"
+  },
+  "plot": "electric-dipole-moment",
+  "points": [
+    {
+      "as_written": "2.9 x 10^{-26}",
+      "confidence": "verified",
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0602020, abstract",
+      "panel": "neutron",
+      "quote": "upper limit on the absolute value of the neutron EDM of |d_n| < 2.9 x 10^{-26} e cm (90% CL)",
+      "run": "data of 1998 to 2002",
+      "series": "ill",
+      "side": "upper",
+      "unit": "e cm",
+      "value": 2.9e-26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:sussex-ral-ill-nedm-limit-2006",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Baker et al. 2006",
+  "slug": "sussex-ral-ill-2006-edm",
+  "sources": [
+    "src:precision-2-sussex-ral-ill-nedm-prl-arxiv-hep-ex-0602020"
+  ],
+  "superseded_by": "sussex-ral-ill-2015-edm",
+  "type": "measurement"
+}

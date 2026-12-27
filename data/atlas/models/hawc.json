@@ -1,0 +1,68 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hawc-primary-detector-arxiv-2023"
+    ],
+    "text": "One part of HAWC, not the whole detector: a single water tank of the 300. The distance between tank centres is not sourced here."
+  },
+  "detector_id": "detector:hawc",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of one tank, on the ground"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 7.3 m",
+          "locator": "arXiv:2304.00730, section 2, overview of the primary detector",
+          "note": "Diameter of one tank.",
+          "quote": "The WCDs (see Figure 2 center) are cylindrical steel structures (∼ 7.3 m in diameter and ∼ 5.4 m in height",
+          "sources": [
+            "src:hawc-primary-detector-arxiv-2023"
+          ],
+          "unit": "m",
+          "value": 7.3,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 5.4 m",
+          "locator": "arXiv:2304.00730, section 2, overview of the primary detector",
+          "note": "Height of one tank.",
+          "quote": "The WCDs (see Figure 2 center) are cylindrical steel structures (∼ 7.3 m in diameter and ∼ 5.4 m in height",
+          "sources": [
+            "src:hawc-primary-detector-arxiv-2023"
+          ],
+          "unit": "m",
+          "value": 5.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tank",
+      "name": "One water tank (of 300)",
+      "rests_on": "floor",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A steel tank of water with light sensors at the bottom, which see particles of a shower pass through."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other 299 tanks and the outrigger tanks",
+      "reason": "Their positions need a sourced spacing or position table."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "hawc",
+  "template": "surface-array",
+  "type": "detector_model"
+}

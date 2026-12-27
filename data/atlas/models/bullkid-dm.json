@@ -1,0 +1,72 @@
+{
+  "configuration": {
+    "sources": [
+      "src:bullkid-dm-projected-sensitivity-2026-arxiv",
+      "src:bullkid-dm-cryogenic-veto-2026-arxiv"
+    ],
+    "text": "One part, not the whole detector: one of the 16 silicon wafers of the planned stack. The spacing of the wafers is not sourced."
+  },
+  "detector_id": "detector:bullkid-dm",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the wafer"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "100 mm",
+          "locator": "arXiv:2601.13766, section 2",
+          "note": "Diameter of one wafer of the planned stack.",
+          "quote": "The design of the BULLKID-DM experiment consists on stacking 16 BULLKID-like detectors of 100 mm diameter and dice of equal dimensions",
+          "sources": [
+            "src:bullkid-dm-projected-sensitivity-2026-arxiv"
+          ],
+          "unit": "mm",
+          "value": 100,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 mm",
+          "locator": "arXiv:2611.17089, section on the detector",
+          "note": "Thickness of one wafer, with its common base.",
+          "quote": "The total thickness of 5 mm includes the 0.5 mm",
+          "sources": [
+            "src:bullkid-dm-cryogenic-veto-2026-arxiv"
+          ],
+          "unit": "mm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "wafer",
+      "name": "One silicon wafer",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A silicon disc cut into small blocks; a sensor notices the heat left when a particle hits a block."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other 15 wafers",
+      "reason": "The height of the stack and the spacing of the wafers are not sourced."
+    },
+    {
+      "name": "Cryostat, veto and shield",
+      "reason": "This outline shows one wafer only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "bullkid-dm",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

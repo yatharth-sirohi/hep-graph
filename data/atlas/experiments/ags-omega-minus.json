@@ -54,7 +54,7 @@
       "end": null,
       "label": "completed",
       "locator": "CERN Courier, \"Nineteen sixty-four\", timeline",
-      "note": "A bound, not an end-of-run date: the discovery analysis was complete when the paper was submitted. The 80-inch chamber ran a much longer programme that is outside this record.",
+      "note": "A bound, not an end-of-run date: the discovery analysis was complete when the paper was submitted. The 80-inch chamber ran a much longer programme that is outside this page.",
       "quote": "11 February A Brookhaven National Laboratory team submits “Observation of a hyperon with strangeness minus three” to Physical Review Letters",
       "sources": [
         "src:disc-cern-courier-nineteen-sixty-four"
@@ -93,7 +93,7 @@
   "notes": [
     "No collaboration record: a 33-author Brookhaven team with Syracuse and Rochester members on the author list; the Atlas has no sourced collaboration name. No detector record for the 80-inch chamber (not assigned to this stream).",
     "BNL's Omega group takes its name from this discovery (BNL Physics Division, Omega group page).",
-    "The beam used for the exposure was not stated in any source fetched, so no beam spec is recorded."
+    "The beam used for the exposure was not stated in any source consulted, so no beam spec is recorded."
   ],
   "physics_goals": [
     {
@@ -120,6 +120,17 @@
   "summary": {
     "plain": "A Brookhaven team led by Nicholas Samios searched the first run of the lab's new 80-inch bubble chamber for a particle predicted by Murray Gell-Mann. On 31 January 1964 they found one photograph that showed it, the omega-minus, and the pattern it completed held up.",
     "technical": "Bubble-chamber exposure at the AGS in the initial run of the 80-inch chamber; a single event, found on 31 January 1964 and submitted to PRL on 11 February 1964, established the strangeness -3 hyperon predicted by SU(3) flavour symmetry."
+  },
+  "team": {
+    "confidence": "approximate",
+    "locator": "article text; author list in Phys. Rev. Lett. 12, 204",
+    "note": "The quote names Samios as the Brookhaven experimenter; that he led the team is the Atlas's reading of the article.",
+    "quote": "Brookhaven experimenter Nick Samios was eagerly seeking evidence of this very strange particle in the initial run of the 80 inch bubble chamber",
+    "sources": [
+      "src:disc-cern-courier-nineteen-sixty-four"
+    ],
+    "value": "A Brookhaven team led by Nicholas Samios.",
+    "verified_at": "2026-12-22"
   },
   "topic_ids": [
     "topic:flavor-physics",

@@ -15,7 +15,7 @@
       "confidence": "approximate",
       "end": null,
       "label": "BabyIAXO under construction",
-      "note": "No fetched source gives an exact construction-start date for BabyIAXO hardware; 2025 is the year the 2025-04 European Strategy input paper confirmed construction is already under way (a conservative lower bound, not a claimed start date).",
+      "note": "No source consulted gives an exact construction-start date for BabyIAXO hardware; 2025 is the year the 2025-04 European Strategy input paper confirmed construction is already under way (a conservative lower bound, not a claimed start date).",
       "quote": "the detailed studies for BabyIAXO, which is currently under construction",
       "sources": [
         "src:axions-iaxo-strategy-2025"
@@ -30,21 +30,68 @@
   },
   "name": "IAXO / BabyIAXO detector",
   "notes": [
-    "No placement is recorded: no sourced site has been assigned to this detector in the Atlas."
+    "The placement is the planned host campus (BabyIAXO), not an installed instrument."
   ],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "locator": "arXiv:2504.00079, section V",
+      "note": "Planned host: BabyIAXO is under construction and is to be hosted at DESY; the position on the campus is not fixed.",
+      "quote": "The experiment will be hosted at DESY and could begin solar axion searches as early as 2029.",
+      "role": "main",
+      "site_id": "site:desy-hamburg-campus",
+      "sources": [
+        "src:axions-iaxo-strategy-2025"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:axions-iaxo-official-site",
-    "src:axions-iaxo-strategy-2025"
+    "src:axions-iaxo-strategy-2025",
+    "src:iaxo-conceptual-design-2014"
   ],
-  "specs": {},
+  "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5.2 m",
+      "locator": "arXiv:1401.3233, section on the magnet",
+      "note": "Magnet system of the full IAXO as designed in 2014, not of BabyIAXO.",
+      "quote": "The innovative magnet system is sized 5.2 m in diameter and 25 m in length.",
+      "sources": [
+        "src:iaxo-conceptual-design-2014"
+      ],
+      "unit": "m",
+      "value": 5.2,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "25 m",
+      "locator": "arXiv:1401.3233, section on the magnet",
+      "note": "Magnet system of the full IAXO as designed in 2014, not of BabyIAXO.",
+      "quote": "The innovative magnet system is sized 5.2 m in diameter and 25 m in length.",
+      "sources": [
+        "src:iaxo-conceptual-design-2014"
+      ],
+      "unit": "m",
+      "value": 25,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "construction",
   "subsystems": [],
   "summary": {
-    "plain": "The IAXO detector design uses a large magnet aimed at the Sun to catch faint signals from hypothetical axion particles. A smaller version, BabyIAXO, is being built at DESY as a stepping stone to the full-scale instrument.",
-    "technical": "Purpose-built axion helioscope hardware (double-bore toroidal magnet for full IAXO; a smaller toroidal magnet for the BabyIAXO prototype) with X-ray optics and detectors, currently under construction (BabyIAXO stage) at DESY."
+    "plain": "A design that aims a large magnet at the Sun to catch faint signals from hypothetical particles called axions; a smaller version is being built.",
+    "technical": "Purpose-built axion helioscope hardware (toroidal magnet with eight bores for full IAXO; a smaller magnet with two bores for the BabyIAXO prototype) with X-ray optics and detectors, currently under construction (BabyIAXO stage) at DESY."
   },
   "technology": {
     "confidence": "verified",
@@ -53,7 +100,7 @@
       "src:axions-iaxo-official-site",
       "src:axions-iaxo-strategy-2025"
     ],
-    "value": "Axion helioscope: a purpose-built double-bore (IAXO) / toroidal (BabyIAXO) superconducting magnet tracking the Sun, coupled to X-ray focusing optics and low-background X-ray detectors, scaling up the CAST technique.",
+    "value": "Axion helioscope: a purpose-built superconducting magnet tracking the Sun (a toroid with eight bores for IAXO, two bores for BabyIAXO), coupled to X-ray focusing optics and low-background X-ray detectors, scaling up the CAST technique.",
     "verified_at": "2026-09-17"
   },
   "technology_class": "helioscope",

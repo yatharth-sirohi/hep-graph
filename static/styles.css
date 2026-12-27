@@ -94,6 +94,12 @@ body {
   font: inherit;
   cursor: pointer;
 }
+/* The Atlas is a link among buttons, which centre their own words. */
+a.tab {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
 .tab:hover,
 .tab:focus-visible {
   color: #fff;
@@ -116,6 +122,8 @@ main {
   padding: 24px 28px 50px;
 }
 .view {
+  /* The tab addresses share these ids: a jump to one stays at the page top. */
+  scroll-margin-top: 100vh;
   display: none;
 }
 .view.is-active {
@@ -1620,6 +1628,12 @@ footer {
 }
 .query-actions {
   justify-content: flex-end;
+}
+.section-intro .example-try {
+  margin-top: 8px;
+}
+.example-try a {
+  color: #0f6f6a;
 }
 
 /* The full notice belongs to the home view; elsewhere one line links to it. */

@@ -1,0 +1,43 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-spd-tdr-arxiv-2024"
+    ],
+    "text": "The 2024 technical design of a detector not yet built. Its eight-sided outline is drawn as a round cylinder."
+  },
+  "detector_id": "detector:spd-nica",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the whole detector"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "range-system",
+      "name": "Range System (muon system and yoke)",
+      "role": "muon_system",
+      "shape": "tube",
+      "what": "Steel plates with detector layers between them. They stop hadrons, pick out muons and return the magnetic field."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Detectors inside the Range System",
+      "reason": "Only the outline is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "spd-nica",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

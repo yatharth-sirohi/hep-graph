@@ -1,0 +1,68 @@
+{
+  "configuration": {
+    "sources": [
+      "src:astro-neutrino-rno-g-first-seven-stations-2024",
+      "src:plans-nutel-rno-g-system-design-arxiv-2610-39740"
+    ],
+    "text": "The first seven stations, at their published places. Twelve stations had been built when the 2026 system design paper was written; 35 are planned."
+  },
+  "detector_id": "detector:rno-g",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The ice surface in the middle of the seven stations"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "7 stations",
+          "locator": "arXiv:2411.12922, introduction",
+          "note": "",
+          "quote": "This article reports on the design and performance of the first seven stations of RNO-G",
+          "sources": [
+            "src:astro-neutrino-rno-g-first-seven-stations-2024"
+          ],
+          "unit": "",
+          "value": 7,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "stations",
+      "name": "Radio antenna stations",
+      "positions_from": [
+        "geometry:rnog-station-11",
+        "geometry:rnog-station-12",
+        "geometry:rnog-station-13",
+        "geometry:rnog-station-21",
+        "geometry:rnog-station-22",
+        "geometry:rnog-station-23",
+        "geometry:rnog-station-24"
+      ],
+      "role": "detector_units",
+      "shape": "surface_array",
+      "what": "Each station listens with radio antennas, down boreholes in the ice and near the surface, for pulses made by neutrinos."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Stations after the first seven",
+      "reason": "Their places are not in the Atlas."
+    },
+    {
+      "name": "Borehole strings and surface antennas",
+      "reason": "This outline shows only where the stations stand."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "rno-g",
+  "template": "surface-array",
+  "type": "detector_model"
+}

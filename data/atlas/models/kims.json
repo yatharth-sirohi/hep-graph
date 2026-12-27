@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:kims-csi-new-limits-2012"
+    ],
+    "text": "One part of KIMS, not the whole detector: a single cesium iodide crystal of the twelve in the array. The array is at Yangyang."
+  },
+  "detector_id": "detector:kims",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8 cm",
+          "locator": "arXiv:1204.2646, section on the experimental setup",
+          "note": "One of the twelve crystals of the array, not the whole set-up.",
+          "quote": "Each detection module consists of a low-background CsI(Tℓ) crystal (8 × 8 × 30 cm3 )",
+          "sources": [
+            "src:kims-csi-new-limits-2012"
+          ],
+          "unit": "cm",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 cm",
+          "locator": "arXiv:1204.2646, section on the experimental setup",
+          "note": "One of the twelve crystals of the array, not the whole set-up.",
+          "quote": "Each detection module consists of a low-background CsI(Tℓ) crystal (8 × 8 × 30 cm3 )",
+          "sources": [
+            "src:kims-csi-new-limits-2012"
+          ],
+          "unit": "cm",
+          "value": 30,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8 cm",
+          "locator": "arXiv:1204.2646, section on the experimental setup",
+          "note": "One of the twelve crystals of the array, not the whole set-up.",
+          "quote": "Each detection module consists of a low-background CsI(Tℓ) crystal (8 × 8 × 30 cm3 )",
+          "sources": [
+            "src:kims-csi-new-limits-2012"
+          ],
+          "unit": "cm",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystal",
+      "name": "One CsI(Tl) crystal",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "A cesium iodide crystal. A particle that hits a nucleus inside it makes a faint flash, seen by light sensors at both ends."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other eleven crystals",
+      "reason": "Where each crystal sits in the array is not given here."
+    },
+    {
+      "name": "Light sensors and shield layers",
+      "reason": "This model shows one crystal only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "kims",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

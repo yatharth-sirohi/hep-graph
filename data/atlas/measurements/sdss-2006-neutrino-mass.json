@@ -1,0 +1,48 @@
+{
+  "date": "2006-04-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:astro-ph/0604335, submission history",
+  "date_quote": "Submitted on 14 Apr 2006 (v1)",
+  "experiment_id": "experiment:sdss",
+  "experiment_name": null,
+  "label": "SDSS Lyman-alpha forest, updated (2006)",
+  "paper": {
+    "arxiv": "astro-ph/0604335",
+    "doi": "10.1088/1475-7516/2006/10/014",
+    "journal": "JCAP0610:014,2006",
+    "title": "Cosmological parameters from combining the Lyman-alpha forest with CMB, galaxy clustering and SN constraints"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.17",
+      "confidence": "verified",
+      "definition": "Microwave, galaxy, supernova and Lyman-alpha forest data",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:astro-ph/0604335, abstract",
+      "panel": "cosmology",
+      "quote": "The limits on the sum of neutrino masses are significantly improved: mν < 0.17eV at 95%",
+      "series": "surveys",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.17,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SDSS forest 2006",
+  "slug": "sdss-2006-neutrino-mass",
+  "sources": [
+    "src:plots-sdss-2006"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

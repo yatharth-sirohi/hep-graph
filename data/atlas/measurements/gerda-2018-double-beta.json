@@ -1,0 +1,48 @@
+{
+  "date": "2018-03-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1803.11100, submission history",
+  "date_quote": "Submitted on 29 Mar 2018",
+  "experiment_id": "experiment:gerda",
+  "experiment_name": null,
+  "label": "GERDA Phase II, improved (2018)",
+  "paper": {
+    "arxiv": "1803.11100",
+    "doi": "10.1103/PhysRevLett.120.132503",
+    "journal": "Phys. Rev. Lett. 120( 2018) 132503",
+    "title": "Improved limit on neutrinoless double beta decay of $^{76}$Ge from GERDA Phase II"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "8.0\\cdot10^{25}",
+      "confidence": "verified",
+      "definition": "Combined with GERDA's previous data",
+      "key": "ge76",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1803.11100, abstract",
+      "panel": "main",
+      "quote": "a new 90 \\% C.L. lower limit for the half-life of $8.0\\cdot10^{25}$ yr is placed when combining with our previous data",
+      "series": "ge76",
+      "side": "lower",
+      "unit": "yr",
+      "value": 8e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "GERDA 2018",
+  "slug": "gerda-2018-double-beta",
+  "sources": [
+    "src:plots-gerda-2018"
+  ],
+  "superseded_by": "gerda-2019-double-beta",
+  "type": "measurement"
+}

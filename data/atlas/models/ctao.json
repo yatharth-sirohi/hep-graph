@@ -1,0 +1,72 @@
+{
+  "configuration": {
+    "sources": [
+      "src:ctao-lst-report-2016",
+      "src:cosmic-gamma-ctao-official-technology-page"
+    ],
+    "text": "One part, not the whole detector: one Large-Sized Telescope, the largest of the three kinds planned for the arrays."
+  },
+  "detector_id": "detector:ctao",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the telescope, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "23 m",
+          "locator": "arXiv:1610.04403, abstract",
+          "note": "Diameter of the mirror dish.",
+          "quote": "Each LST is equipped with a primary tessellated mirror dish of 23 m diameter",
+          "sources": [
+            "src:ctao-lst-report-2016"
+          ],
+          "unit": "m",
+          "value": 23,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "1 telescope",
+          "locator": "arXiv:1610.04403, status of the production",
+          "note": "One telescope is drawn: LST-1, the first Large-Sized Telescope.",
+          "quote": "The civil works for LST-1 started in La Palma in July 2016.",
+          "sources": [
+            "src:ctao-lst-report-2016"
+          ],
+          "unit": "",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "telescope",
+      "name": "One Large-Sized Telescope",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "unit_word": "telescopes",
+      "what": "A large mirror that gathers the faint flashes of light made by particle showers from gamma rays in the air."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other telescopes and the two arrays",
+      "reason": "No spacing between telescopes is sourced here."
+    },
+    {
+      "name": "Mount, camera and rail",
+      "reason": "The telescope is drawn only as a drum as wide as its mirror. No height of the telescope is sourced here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "ctao",
+  "template": "surface-array",
+  "type": "detector_model"
+}

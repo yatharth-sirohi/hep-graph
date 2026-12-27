@@ -1,0 +1,57 @@
+{
+  "date": "2013-07-08",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1307.1985, submission history",
+  "date_quote": "Submitted on 8 Jul 2013 (v1)",
+  "experiment_id": "experiment:cast",
+  "experiment_name": null,
+  "label": "CAST with helium-3 gas, last range (2013)",
+  "paper": {
+    "arxiv": "1307.1985",
+    "doi": "10.1103/PhysRevLett.112.091302",
+    "journal": "Phys. Rev. Lett. 112, 091302 (2014)",
+    "title": "CAST solar axion search with 3^He buffer gas: Closing the hot dark matter gap"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "0.64",
+        "1.17"
+      ],
+      "as_written_y": "3.3 x 10^{-10}",
+      "channel": "helium-3 high",
+      "confidence": "verified",
+      "definition": "Typical value; it varies with the gas pressure",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1307.1985, abstract",
+      "panel": "main",
+      "quote": "covering the search range 0.64 eV < m_a <1.17 eV ... From the absence of excess X-rays when the magnet was pointing to the Sun we set a typical upper limit on the axion-photon coupling of g_ag < 3.3 x 10^{-10} GeV^{-1} at 95% CL",
+      "series": "solar",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        0.64,
+        1.17
+      ],
+      "y": 3.3e-10
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAST He-3 2013",
+  "slug": "cast-2013-axion",
+  "sources": [
+    "src:plots-cast-2013"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

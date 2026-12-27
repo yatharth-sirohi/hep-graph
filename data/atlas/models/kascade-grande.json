@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-cr-kg-knee",
+      "src:kascade-grande-spectrum-2012"
+    ],
+    "text": "The 37 stations of the Grande array. The older KASCADE detectors that ran with it are not drawn."
+  },
+  "detector_id": "detector:kascade-grande",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the array, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "units": {
+          "from_spec": "station_count"
+        }
+      },
+      "id": "stations",
+      "name": "Grande stations",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "what": "Scintillation detectors sample the charged particles of an air shower reaching the ground and time their arrival."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "KASCADE array and central detectors",
+      "reason": "This outline shows the Grande stations only."
+    },
+    {
+      "name": "Piccolo trigger array",
+      "reason": "No size is entered for it."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "kascade-grande",
+  "template": "surface-array",
+  "type": "detector_model"
+}

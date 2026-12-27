@@ -1,0 +1,93 @@
+{
+  "configuration": {
+    "sources": [
+      "src:desi-instrument-design-2016"
+    ],
+    "text": "One part, not the whole detector: one of the ten spectrographs, as designed in the 2016 instrument design report."
+  },
+  "detector_id": "detector:desi-instrument",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the spectrograph"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.6 m",
+          "locator": "arXiv:1611.00037, caption of Fig. 5.17",
+          "note": "Height of one spectrograph.",
+          "quote": "The spectrograph is 1.8 m wide × 1.4 m deep × 0.6 m high.",
+          "sources": [
+            "src:desi-instrument-design-2016"
+          ],
+          "unit": "m",
+          "value": 0.6,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.4 m",
+          "locator": "arXiv:1611.00037, caption of Fig. 5.17",
+          "note": "Depth of one spectrograph.",
+          "quote": "The spectrograph is 1.8 m wide × 1.4 m deep × 0.6 m high.",
+          "sources": [
+            "src:desi-instrument-design-2016"
+          ],
+          "unit": "m",
+          "value": 1.4,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.8 m",
+          "locator": "arXiv:1611.00037, caption of Fig. 5.17",
+          "note": "Width of one spectrograph.",
+          "quote": "The spectrograph is 1.8 m wide × 1.4 m deep × 0.6 m high.",
+          "sources": [
+            "src:desi-instrument-design-2016"
+          ],
+          "unit": "m",
+          "value": 1.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "spectrograph",
+      "name": "One spectrograph",
+      "role": "detector_units",
+      "shape": "box",
+      "what": "Splits light from 500 fibres into colour channels and records the spectra on cameras."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other nine spectrographs",
+      "reason": "The same as this one."
+    },
+    {
+      "name": "Corrector barrel and cage",
+      "reason": "No overall length is printed."
+    },
+    {
+      "name": "Focal plane",
+      "reason": "Only its diameter is printed."
+    },
+    {
+      "name": "Fibre cables",
+      "reason": "This outline shows one spectrograph only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "desi-instrument",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

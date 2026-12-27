@@ -1,0 +1,101 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2108.04961, abstract",
+    "quote": "After two years of continuous operation, measurements from STRAW show an optical attenuation length of about 28 metres at 450 nm.",
+    "sources": [
+      "src:astro-neutrino-p-one-straw-site-characterization-2021"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:p-one"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2108.04961, submission history",
+    "note": "arXiv v1 submission date. Published as Eur. Phys. J. C 81, 1071 (2021).",
+    "quote": "Submitted on 10 Aug 2021 (v1)",
+    "sources": [
+      "src:astro-neutrino-p-one-straw-site-characterization-2021"
+    ],
+    "value": "2021-08-10",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:p-one"
+  ],
+  "experiment_ids": [
+    "experiment:p-one"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:p-one-straw-optical-site-characterization-2021",
+  "key_value": {
+    "approx": true,
+    "confidence": "verified",
+    "dimension": "length",
+    "display": "about 28 m",
+    "locator": "arXiv:2108.04961, abstract",
+    "note": "optical attenuation length of the water at 450 nm",
+    "quote": "an optical attenuation length of about 28 metres at 450 nm",
+    "sources": [
+      "src:astro-neutrino-p-one-straw-site-characterization-2021"
+    ],
+    "unit": "m",
+    "value": 28,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:astro-neutrino-p-one-straw-site-characterization-2021"
+      ],
+      "value": "https://arxiv.org/abs/2108.04961",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Two-Year Optical Site Characterization for the Pacific Ocean Neutrino Experiment P-ONE in the Cascadia Basin",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:astro-neutrino-p-one-straw-site-characterization-2021"
+    ],
+    "value": "https://arxiv.org/abs/2108.04961",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2108.04961",
+    "doi": "10.1140/epjc/s10052-021-09872-5",
+    "url": "https://arxiv.org/abs/2108.04961"
+  },
+  "publication_source_id": "src:astro-neutrino-p-one-straw-site-characterization-2021",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:astro-neutrino-p-one-straw-site-characterization-2021"
+  ],
+  "summary": {
+    "plain": "Two test cables with light sources and sensors sat on the deep Pacific floor for two years to check how clear and how dark the water is. The results show the site is suitable for the planned P-ONE neutrino telescope.",
+    "technical": "STRAW, two 150 m mooring lines with optical emitters and detectors in the Cascadia Basin: attenuation length about 28 m at 450 nm after two years of operation, plus a study of the ambient background. The optical environment is comparable to other deep-water neutrino telescopes."
+  },
+  "title": "Two-Year Optical Site Characterization for the Pacific Ocean Neutrino Experiment P-ONE in the Cascadia Basin",
+  "topic_ids": [
+    "topic:high-energy-astrophysical-neutrinos",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper states that the measurements qualify the site for deployment of P-ONE."
+}

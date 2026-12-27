@@ -1,0 +1,64 @@
+{
+  "date": "2023-10-02",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2310.00904, submission history",
+  "date_quote": "Submitted on 2 Oct 2023",
+  "experiment_id": "experiment:organ",
+  "experiment_name": null,
+  "label": "ORGAN phase 1b (2023)",
+  "paper": {
+    "arxiv": "2310.00904",
+    "doi": "10.1103/PhysRevLett.132.031601",
+    "journal": "Phys. Rev. Lett. vol. 132, 03160, 2024",
+    "title": "Exclusion of ALP Cogenesis Dark Matter in a Mass Window Above 100 $\\mu$eV"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "107.42",
+        "111.93"
+      ],
+      "as_written_y": "4 × 10−12",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2310.00904, abstract",
+      "panel": "main",
+      "quote": "haloscope searching for dark matter axions in the 107.42 − 111.93 µeV mass range. The search excludes axions with two-photon coupling gaγγ ≥ 4 × 10−12 GeV−1 with 95% confidence interval",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        0.00010742,
+        0.00011193
+      ],
+      "y": 4e-12
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ORGAN 2023",
+  "slug": "organ-2023-axion",
+  "sources": [
+    "src:plots-organ-2023"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,55 @@
+{
+  "date": "1990-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(90)92027-G, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1990,1]]",
+  "experiment_id": "experiment:sussex-ral-ill-nedm",
+  "experiment_name": null,
+  "label": "Sussex–RAL–ILL neutron EDM (1990)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(90)92027-G",
+    "journal": "Physics Letters B 234 191-196 (1990)",
+    "title": "A search for the electric dipole moment of the neutron"
+  },
+  "plot": "electric-dipole-moment",
+  "points": [
+    {
+      "as_written": "< 1.2",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-25
+        },
+        "note": "The listing’s column is in 10⁻²⁵ e cm.",
+        "rule": "scale"
+      },
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG listing (2025 update), electric dipole moment, the row of this paper (doi:10.1016/0370-2693(90)92027-G)",
+      "note": "Read from the Particle Data Group listing, whose column is in units of 10⁻²⁵ e cm.",
+      "panel": "neutron",
+      "quote": "VALUE (10−25 e cm) ... < 1.2 95 SMITH 90",
+      "series": "ill",
+      "side": "upper",
+      "unit": "e cm",
+      "value": 1.2e-25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Smith et al. 1990",
+  "slug": "sussex-ral-ill-1990-edm",
+  "sources": [
+    "src:plots-pdg-2025-n-listing"
+  ],
+  "superseded_by": "sussex-ral-ill-1999-edm",
+  "type": "measurement"
+}

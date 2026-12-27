@@ -1,0 +1,56 @@
+{
+  "date": "2011-12-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1112.6353, submission history",
+  "date_quote": "Submitted on 29 Dec 2011 (v1)",
+  "experiment_id": "experiment:double-chooz",
+  "experiment_name": null,
+  "label": "Double Chooz, first indication (2011)",
+  "paper": {
+    "arxiv": "1112.6353",
+    "doi": "10.1103/PhysRevLett.108.131801",
+    "journal": null,
+    "title": "Indication for the disappearance of reactor electron antineutrinos in the Double Chooz experiment"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.086",
+      "confidence": "verified",
+      "definition": "Rate and spectrum, one far detector, 101 days",
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:1112.6353, abstract",
+      "panel": "theta13",
+      "quote": "find sin2 2θ13 = 0.086 ± 0.041 (stat) ±0.030 (syst)",
+      "series": "double-chooz",
+      "uncertainties": [
+        {
+          "as_written": "0.041",
+          "minus": 0.041,
+          "plus": 0.041,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.030",
+          "minus": 0.03,
+          "plus": 0.03,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.086,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Double Chooz 2011",
+  "slug": "double-chooz-2011-mixing",
+  "sources": [
+    "src:plots-double-chooz-2011"
+  ],
+  "superseded_by": "double-chooz-2012-mixing",
+  "type": "measurement"
+}

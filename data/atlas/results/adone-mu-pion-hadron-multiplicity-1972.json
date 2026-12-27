@@ -1,0 +1,91 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Phys. Lett. B 42, 501 (1972), title",
+    "quote": "Multiplicity in hadron production by e+e− colliding beams",
+    "sources": [
+      "src:adone-mu-pion-hadron-multiplicity-1972"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:adone-mu-pion"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1016/0370-2693(72)90116-5, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:adone-mu-pion-hadron-multiplicity-1972"
+    ],
+    "value": "1972-12",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:adone-mu-pion"
+  ],
+  "experiment_ids": [
+    "experiment:adone-mu-pion"
+  ],
+  "facility_ids": [
+    "facility:infn-lnf-frascati"
+  ],
+  "hepdata": null,
+  "id": "result:adone-mu-pion-hadron-multiplicity-1972",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:adone-mu-pion-hadron-multiplicity-1972"
+      ],
+      "value": "https://doi.org/10.1016/0370-2693(72)90116-5",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Multiplicity in hadron production by e+e− colliding beams",
+  "notes": [
+    "Attribution to the mu-pi group: reference lists of arXiv:hep-ph/0110176 and arXiv:2502.09671; the latter also gives the multihadron / coloured-quark remark.",
+    "Only the title and bibliographic record of the paper were consulted; no numerical values are quoted."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:adone-mu-pion-hadron-multiplicity-1972"
+    ],
+    "value": "https://doi.org/10.1016/0370-2693(72)90116-5",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1016/0370-2693(72)90116-5",
+    "url": "https://doi.org/10.1016/0370-2693(72)90116-5"
+  },
+  "publication_source_id": "src:adone-mu-pion-hadron-multiplicity-1972",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:adone-mu-pion-hadron-multiplicity-1972"
+  ],
+  "summary": {
+    "plain": "The Mu-Pion group at the Frascati collider studied how many particles come out when an electron and a positron annihilate into strongly interacting particles.",
+    "technical": "Study of multiplicity in hadron production by e+e− colliding beams at ADONE (Ceradini et al., Phys. Lett. B 42, 501)."
+  },
+  "title": "Multiplicity in hadron production by e+e− colliding beams",
+  "topic_ids": [
+    "topic:collider-physics",
+    "topic:qcd",
+    "topic:hadron-structure"
+  ],
+  "type": "result",
+  "why_it_matters": "A later review of ADONE results counts this group among those that showed abundant multihadron production, pointing to the coloured quark model."
+}

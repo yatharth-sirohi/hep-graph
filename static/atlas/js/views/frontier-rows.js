@@ -3,7 +3,7 @@
 // DOM, no fetch), so panels.js and the search can use it without loading the view, and a unit
 // check can run it under Node.
 //
-//   #/view/energy-frontier       energy (log) against the start of operation, one point per accelerator
+//   /atlas/view/energy-frontier       energy (log) against the start of operation, one point per accelerator
 //
 // THE RULES (the view's "Inputs and method" states them again, in words):
 //   * Energy field: a collider is drawn at √s (`specs.cms_energy`), every other machine (a fixed-target
@@ -25,6 +25,7 @@
 //     date is not a start.
 
 import { quantityText } from '../model.js';
+import { routeHref } from '../address.js';
 
 export const VIEW_NAME = 'energy-frontier';
 // The owner names features; this is the working title, and the only place it is written.
@@ -108,17 +109,19 @@ export function shortName(record) {
 const FIELD_OF = (accelerator) => (accelerator.is_collider ? 'cms_energy' : 'beam_energy');
 
 const STATUS_WORD = {
-  construction: 'construction', commissioning: 'commissioning', approved: 'approved', proposed: 'proposed',
-  planned: 'planned', shutdown: 'shutdown', upgrade: 'upgrade', completed: 'completed', decommissioned: 'decommissioned',
+  construction: 'under construction', commissioning: 'being commissioned', approved: 'approved', proposed: 'proposed',
+  planned: 'planned', shutdown: 'shut down', upgrade: 'being upgraded', completed: 'completed', decommissioned: 'decommissioned',
 };
 
-function statusSummary(intervals) {
+/** Why a machine with no active interval has no point, in words: "Not built yet (approved; under construction)". */
+function notYet(intervals) {
   const seen = [];
   for (const interval of intervals) {
     const word = STATUS_WORD[interval.status] || interval.status;
     if (word && !seen.includes(word)) seen.push(word);
   }
-  return seen.join(', ');
+  const built = intervals.some((interval) => ['commissioning', 'completed', 'decommissioned'].includes(interval.status));
+  return `${built ? 'Not running yet' : 'Not built yet'}${seen.length ? ` (${seen.join('; ')})` : ''}.`;
 }
 
 /** The footnote on a point whose energy no era dates: the Atlas holds the machine's energy today, not the one it started with. */
@@ -142,7 +145,7 @@ export function frontierEntry(accelerator) {
     const hasActive = intervals.some((interval) => interval.status === 'active');
     reasons.push(hasActive
       ? 'No dated start of operation: its operating interval has no start date, or only a planned one.'
-      : `Not yet operating: its recorded intervals are ${statusSummary(intervals) || 'absent'}, none of them active, so it has no start of operation.`);
+      : notYet(intervals));
   }
 
   // ---- the eras that carry an energy of their own, in order
@@ -237,8 +240,8 @@ export function startedBy(point, timelineState) {
   return true;
 }
 
-export function viewHash() {
-  return `#/view/${VIEW_NAME}`;
+export function viewHref() {
+  return routeHref({ type: 'view', slug: VIEW_NAME });
 }
 
 // ---- search -------------------------------------------------------------------------
@@ -254,6 +257,8 @@ export function frontierSearchEntries(atlas) {
       // The title without its article, so "energy frontier" matches exactly (and, with `view` first in the
       // search's type order, leads here and not to the topic of the same name).
       'energy frontier',
+      'highest collision energy',
+      'highest energy',
       'Livingston chart',
       'Livingston plot',
       'accelerator energy against year',
@@ -263,5 +268,13 @@ export function frontierSearchEntries(atlas) {
       'accelerator energy history',
     ],
     subtitle: `Chart · energy against year, ${rows.length} accelerators`,
+  }, {
+    // The lesson has a name of its own: "collision lab" finds it, not two underground halls.
+    type: 'view',
+    id: `view:${VIEW_NAME}/collision`,
+    name: 'Collision lab: head-on or fixed target',
+    aliases: ['collision lab', 'collision lesson', 'collision energies', 'compare collision energies', 'fixed target', 'protons collide',
+      'head-on collision', 'collider', 'why colliders reach higher collision energies'],
+    subtitle: 'Why colliders reach higher collision energies',
   }];
 }

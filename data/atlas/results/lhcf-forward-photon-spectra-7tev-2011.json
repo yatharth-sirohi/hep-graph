@@ -1,0 +1,100 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1104.5294, abstract",
+    "quote": "the single photon spectra at sqrt(s)=7TeV and pseudo-rapidity (eta) ranges from 8.81 to 8.99 and from 10.94 to infinity were obtained for the first time",
+    "sources": [
+      "src:lhcf-forward-photon-spectra-7tev-2011"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:lhcf"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1104.5294, submission history",
+    "note": "arXiv v1 submission date. Report number CERN-PH-EP-2011-061.",
+    "quote": "Submitted on 28 Apr 2011 (v1)",
+    "sources": [
+      "src:lhcf-forward-photon-spectra-7tev-2011"
+    ],
+    "value": "2011-04-28",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:lhcf"
+  ],
+  "experiment_ids": [
+    "experiment:lhcf"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:lhcf-forward-photon-spectra-7tev-2011",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1104.5294, abstract",
+    "note": "",
+    "quote": "Despite conservative estimates for the systematic errors, none of the models agree perfectly with the measurements.",
+    "sources": [
+      "src:lhcf-forward-photon-spectra-7tev-2011"
+    ],
+    "value": "None of the tested hadronic interaction models agrees perfectly with the measured forward photon spectra",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:lhcf-forward-photon-spectra-7tev-2011"
+      ],
+      "value": "https://arxiv.org/abs/1104.5294",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Measurement of zero degree single photon energy spectra for sqrt(s) = 7TeV proton-proton collisions at LHC",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lhcf-forward-photon-spectra-7tev-2011"
+    ],
+    "value": "https://arxiv.org/abs/1104.5294",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1104.5294",
+    "doi": "10.1016/j.physletb.2011.07.077",
+    "url": "https://arxiv.org/abs/1104.5294"
+  },
+  "publication_source_id": "src:lhcf-forward-photon-spectra-7tev-2011",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lhcf-forward-photon-spectra-7tev-2011"
+  ],
+  "summary": {
+    "plain": "LHCf measured the energies of photons flying almost straight along the beam after proton collisions. None of the computer models used to simulate cosmic-ray air showers matched the data perfectly.",
+    "technical": "Single-photon energy spectra in pp at √s = 7 TeV for 8.81 < η < 8.99 and η > 10.94, from a limited low-background, low-pile-up sample; the two independent detectors agree. No hadronic interaction model agrees perfectly: DPMJET 3.04 and PYTHIA 8.145 overpredict above 2 TeV, QGSJET II-03 predicts lower yields."
+  },
+  "title": "Measurement of zero degree single photon energy spectra for sqrt(s) = 7TeV proton-proton collisions at LHC",
+  "topic_ids": [
+    "topic:cosmic-rays",
+    "topic:qcd",
+    "topic:astroparticle-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The models tested are used extensively to simulate ultra-high-energy cosmic-ray showers, so forward data constrain them."
+}

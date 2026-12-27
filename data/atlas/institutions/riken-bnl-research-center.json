@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "RBRC"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 40.86954,
+    "locator": "ROR organization record https://ror.org/05db1vq90, locations[0]",
+    "lon": -72.88677,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05db1vq90"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05db1vq90"
+  },
+  "facility_id": null,
+  "id": "institution:riken-bnl-research-center",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05db1vq90"
+      ],
+      "value": "https://www.bnl.gov/riken/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "RIKEN BNL Research Center",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Upton",
+    "country": "US",
+    "region": "New York"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05db1vq90"
+  ],
+  "summary": {
+    "plain": "A research institute in Upton, United States.",
+    "technical": "Research institute (ROR https://ror.org/05db1vq90); established 1997."
+  },
+  "type": "institution"
+}

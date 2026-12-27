@@ -1,0 +1,41 @@
+{
+  "date": "2009-10-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0910.5914, submission history",
+  "date_quote": "Submitted on 30 Oct 2009",
+  "experiment_id": "experiment:admx",
+  "experiment_name": null,
+  "label": "ADMX with a SQUID amplifier (2009)",
+  "paper": {
+    "arxiv": "0910.5914",
+    "doi": "10.1103/PhysRevLett.104.041301",
+    "journal": "Phys.Rev.Lett.104:041301,2010",
+    "title": "A SQUID-based microwave cavity search for dark-matter axions"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "g",
+      "kind": "bound",
+      "locator": "arXiv:0910.5914, summary",
+      "panel": "main",
+      "quote": "We exclude at 90% confidence realistic axion models of dark matter, with a local density of 0.45 GeV/cm3 for axion masses ranging 3.3 µeV to 3.53 µeV",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "why_not": "Excludes \"realistic axion models\" from 3.3 to 3.53 µeV without naming a model or printing a coupling."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ADMX 2009",
+  "slug": "admx-2009-axion",
+  "sources": [
+    "src:plots-admx-2009"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

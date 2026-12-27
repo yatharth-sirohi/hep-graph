@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2406.16840, abstract",
+    "quote": "The new data improve the axion-photon coupling limit to 5.8$\\times 10^{-11}\\,$GeV$^{-1}$ at 95% C.L.",
+    "sources": [
+      "src:cast-solar-axion-photon-limit-2024"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:cast"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2406.16840, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 133, 221005, 2024.",
+    "quote": "Submitted on 24 Jun 2024 (v1)",
+    "sources": [
+      "src:cast-solar-axion-photon-limit-2024"
+    ],
+    "value": "2024-06-24",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:cast"
+  ],
+  "experiment_ids": [
+    "experiment:cast"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:cast-solar-axion-photon-limit-2024",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2406.16840, abstract",
+    "note": "",
+    "quote": "The new data improve the axion-photon coupling limit to 5.8$\\times 10^{-11}\\,$GeV$^{-1}$ at 95% C.L.",
+    "sources": [
+      "src:cast-solar-axion-photon-limit-2024"
+    ],
+    "value": "g_aγ < 5.8 × 10⁻¹¹ GeV⁻¹ at 95% C.L. for axion masses below about 0.02 eV",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:cast-solar-axion-photon-limit-2024"
+      ],
+      "value": "https://arxiv.org/abs/2406.16840",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "A new upper limit on the axion-photon coupling with an extended CAST run with a Xe-based Micromegas detector",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:cast-solar-axion-photon-limit-2024"
+    ],
+    "value": "https://arxiv.org/abs/2406.16840",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2406.16840",
+    "doi": "10.1103/PhysRevLett.133.221005",
+    "url": "https://arxiv.org/abs/2406.16840"
+  },
+  "publication_source_id": "src:cast-solar-axion-photon-limit-2024",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:cast-solar-axion-photon-limit-2024"
+  ],
+  "summary": {
+    "plain": "CERN's axion telescope pointed a large magnet at the Sun and watched for X-rays made by solar axions, hypothetical particles. An extended run saw no events in the signal region, giving the tightest experimental limit of its time on how strongly axions couple to light.",
+    "technical": "Extended CAST run with the IAXO pathfinder Micromegas detector (xenon-based gas for part of the run), doubling its previous exposure time; 314.6 h of solar tracking in this campaign. No counts in the 95% signal-encircling region (0.75 expected). g_aγ < 5.8 × 10⁻¹¹ GeV⁻¹ at 95% C.L. for m_a ≲ 0.02 eV."
+  },
+  "title": "A new upper limit on the axion-photon coupling with an extended CAST run with a Xe-based Micromegas detector",
+  "topic_ids": [
+    "topic:axions-alps"
+  ],
+  "type": "result",
+  "why_it_matters": "At the time, the paper called it the most restrictive experimental limit to date; the run also gave technical insights for detectors of the next-generation IAXO helioscope."
+}

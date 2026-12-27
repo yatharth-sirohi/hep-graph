@@ -1,0 +1,65 @@
+{
+  "aliases": [
+    "JLab",
+    "Jefferson Lab",
+    "Office of Science Thomas Jefferson National Accelerator Facility",
+    "TJNAF",
+    "U.S. Department of Energy Office of Science Thomas Jefferson National Accelerator Facility",
+    "United States Department of Energy Office of Science Thomas Jefferson National Accelerator Facility"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 36.98038,
+    "locator": "ROR organization record https://ror.org/02vwzrd76, locations[0]",
+    "lon": -76.42975,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:facilities-verify-jlab-ror"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02vwzrd76"
+  },
+  "facility_id": "facility:jefferson-lab",
+  "id": "institution:thomas-jefferson-national-accelerator-facility",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:facilities-verify-jlab-ror"
+      ],
+      "value": "https://www.jlab.org",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Thomas Jefferson National Accelerator Facility",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Newport News",
+    "country": "US",
+    "region": "Virginia"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:facilities-verify-jlab-ror"
+  ],
+  "summary": {
+    "plain": "A research institute in Newport News, United States.",
+    "technical": "Research institute (ROR https://ror.org/02vwzrd76); established 1984."
+  },
+  "type": "institution"
+}

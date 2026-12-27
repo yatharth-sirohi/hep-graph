@@ -15,7 +15,7 @@
       "confidence": "verified",
       "end": "2010-06-30",
       "label": "data taking",
-      "locator": "INSPIRE experiment record KEK-BF-BELLE (date_started, date_completed); belle.kek.jp",
+      "locator": "INSPIRE experiment record KEK-BF-BELLE (start date, end date); belle.kek.jp",
       "note": "Mirrors the experiment's data-taking interval.",
       "sources": [
         "src:belle-inspire-experiment",
@@ -29,7 +29,7 @@
       "confidence": "verified",
       "end": "2010-06-30",
       "label": "completed",
-      "note": "Terminal event. The fate of the individual subdetectors after 2010 is not recorded here: no fetched source describes the dismantling.",
+      "note": "Terminal event. The fate of the individual subdetectors after 2010 is not recorded here: no source consulted describes the dismantling.",
       "quote": "KEKB/Belle operation successfully ended on 30-June-2010.",
       "sources": [
         "src:belle-legacy-site"
@@ -52,15 +52,15 @@
   },
   "name": "Belle detector",
   "notes": [
-    "Subsystem list and dimensions are EMPTY on purpose: the Belle detector paper (NIM A 479 (2002) 117) is paywalled at Elsevier and blocked to automated fetching, and only its title, abstract fragment, DOI and journal reference could be read (via the INSPIRE literature record). Subdetector names (SVD, CDC, ACC, TOF, ECL, KLM) and geometry must be added from the paper itself.",
-    "The 1.5 T solenoid field is the only spec taken from a fetched source."
+    "Subsystem list and dimensions are EMPTY on purpose: the Belle detector paper (NIM A 479 (2002) 117) is paywalled at Elsevier and blocked to automated reading, and only its title, abstract fragment, DOI and journal reference could be read (via the INSPIRE literature record). Subdetector names (SVD, CDC, ACC, TOF, ECL, KLM) and geometry must be added from the paper itself.",
+    "The 1.5 T solenoid field is the only spec taken from a source consulted."
   ],
   "parent_detector_id": null,
   "placements": [
     {
       "confidence": "verified",
       "end": "2010-06-30",
-      "note": "Start and end follow the Belle data-taking interval (INSPIRE date_started May 1999; belle.kek.jp end 30 June 2010). The detector paper gives the location as the Tsukuba interaction region.",
+      "note": "Start and end follow the Belle data-taking interval (INSPIRE start date May 1999; belle.kek.jp end 30 June 2010). The detector paper gives the location as the Tsukuba interaction region.",
       "quote": "The Belle detector is configured around a 1.5 T superconducting solenoid and iron structure surrounding the KEK-B beams at the Tsukuba interaction region",
       "role": "main",
       "site_id": "site:kek-tsukuba-belle-ii",
@@ -75,28 +75,60 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:belle-detector-nima-2002",
-    "src:belle-legacy-site"
+    "src:belle-legacy-site",
+    "src:belle2-tdr-2010"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.7 m",
+      "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke, rows \"Height\" and \"Width\"",
+      "note": "Width across the octagonal barrel iron yoke, not of the whole detector (height and width are both 7.7 m).",
+      "quote": "7.7 m\n7.7 m\n4.4 m",
+      "sources": [
+        "src:belle2-tdr-2010"
+      ],
+      "unit": "m",
+      "value": 7.7,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.4 m",
+      "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke, row \"Length\"",
+      "note": "Length of the barrel iron yoke. The end yokes are not included.",
+      "quote": "7.7 m\n7.7 m\n4.4 m",
+      "sources": [
+        "src:belle2-tdr-2010"
+      ],
+      "unit": "m",
+      "value": 4.4,
+      "verified_at": "2026-12-22"
+    },
     "solenoid_field": {
       "approx": false,
       "confidence": "verified",
       "dimension": "magnetic_field",
       "display": "1.5 T",
+      "locator": "arXiv:1011.0352, chapter 3, IR design",
       "note": "",
-      "quote": "configured around a 1.5 T superconducting solenoid",
+      "quote": "compensate for the 1.5 T field created by the Belle solenoid",
       "sources": [
-        "src:belle-detector-nima-2002"
+        "src:belle2-tdr-2010"
       ],
       "unit": "T",
       "value": 1.5,
-      "verified_at": "2026-09-16"
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "The large barrel-shaped particle detector that surrounded the collision point of the KEKB machine from 1999 to 2010. A powerful magnet bent the tracks of the particles produced so that their momenta could be measured.",
+    "plain": "The large barrel-shaped detector around the collision point of Japan's KEKB machine from 1999 to 2010, with a magnet that bent particle tracks so their momenta could be measured.",
     "technical": "General-purpose 4π spectrometer at the KEKB Tsukuba interaction region, built around a 1.5 T superconducting solenoid with an instrumented iron flux return, optimised for time-dependent CP-violation measurements in B decays."
   },
   "technology": {

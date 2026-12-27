@@ -1,0 +1,100 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1804.05750, abstract",
+    "quote": "The search excludes the range of axion-photon couplings predicted by plausible models of the invisible axion.",
+    "sources": [
+      "src:admx-dfsz-axion-search-2018"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:admx"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1804.05750, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 120, 151301 (2018).",
+    "quote": "Submitted on 16 Apr 2018 (v1)",
+    "sources": [
+      "src:admx-dfsz-axion-search-2018"
+    ],
+    "value": "2018-04-16",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:admx"
+  ],
+  "experiment_ids": [
+    "experiment:admx"
+  ],
+  "facility_ids": [
+    "facility:university-of-washington-cenpa"
+  ],
+  "hepdata": null,
+  "id": "result:admx-dfsz-axion-search-2018",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1804.05750, abstract",
+    "note": "",
+    "quote": "This Letter reports results from a haloscope search for dark matter axions with masses between 2.66 and 2.81",
+    "sources": [
+      "src:admx-dfsz-axion-search-2018"
+    ],
+    "value": "Search of axion dark matter masses 2.66-2.81 µeV excluding couplings predicted by plausible invisible-axion models (90% confidence)",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:admx-dfsz-axion-search-2018"
+      ],
+      "value": "https://arxiv.org/abs/1804.05750",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "A Search for Invisible Axion Dark Matter with the Axion Dark Matter Experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:admx-dfsz-axion-search-2018"
+    ],
+    "value": "https://arxiv.org/abs/1804.05750",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1804.05750",
+    "doi": "10.1103/PhysRevLett.120.151301",
+    "url": "https://arxiv.org/abs/1804.05750"
+  },
+  "publication_source_id": "src:admx-dfsz-axion-search-2018",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:admx-dfsz-axion-search-2018"
+  ],
+  "summary": {
+    "plain": "A tunable, very cold metal cavity inside a strong magnet searched for dark-matter axions turning into microwaves. No signal appeared between 2.66 and 2.81 millionths of an electronvolt. Assuming axions make up the dark matter, this ruled out even a weakly coupled type that theory predicts, over most of that range.",
+    "technical": "Generation 2 ADMX haloscope with a 136 litre copper-plated cavity, sub-kelvin operation and SQUID amplifier readout; 90% confidence limits over 2.66-2.81 µeV. DFSZ couplings are excluded between 645 and 676 MHz, assuming axions form all the dark matter (isothermal halo, 0.45 GeV/cm³) or an N-body inspired lineshape and density."
+  },
+  "title": "A Search for Invisible Axion Dark Matter with the Axion Dark Matter Experiment",
+  "topic_ids": [
+    "topic:axions-alps",
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper reports this as the first time an axion haloscope was able to exclude axions with the more weakly coupled DFSZ couplings."
+}

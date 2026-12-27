@@ -1,0 +1,49 @@
+{
+  "date": "2007-02-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ph/0702079, submission history",
+  "date_quote": "Submitted on 7 Feb 2007 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Brambilla et al.",
+  "label": "Brambilla et al., Υ(1S) decays (2007)",
+  "paper": {
+    "arxiv": "hep-ph/0702079",
+    "doi": "10.1103/PhysRevD.75.074014",
+    "journal": null,
+    "title": "Extraction of alpha_s from radiative Upsilon(1S) decays"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.119",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:hep-ph/0702079, abstract",
+      "panel": "main",
+      "quote": "which corresponds to alpha_s(M_Z)=0.119+0.006-0.005.",
+      "series": "quarkonia",
+      "uncertainties": [
+        {
+          "as_written": "+0.006-0.005",
+          "minus": 0.005,
+          "plus": 0.006,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.119,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Upsilon decays 2007",
+  "slug": "brambilla-2007-strong-coupling",
+  "sources": [
+    "src:plots-brambilla-2007"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

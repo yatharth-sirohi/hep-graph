@@ -36,7 +36,11 @@ async function probe(base) {
     // If-None-Match — manifest.json is never served stale, it just avoids
     // re-downloading identical bytes when nothing changed.
     const response = await fetch(`${base}manifest.json`);
-    return response.ok;
+    if (!response.ok) return false;
+    // Kept for getManifest(), so the manifest travels once; a body that is not JSON
+    // counts as a failed probe.
+    cache.set(`${base}manifest.json`, Promise.resolve(await response.json()));
+    return true;
   } catch (error) {
     return false;
   }
@@ -145,6 +149,36 @@ export async function getAtlas() {
   return flattenSiteCoordinates(await fetchJSON('atlas.json'));
 }
 
+/** Writes the fields of details.json back onto the records of `atlas`, in place: every holder of
+ * a record (the index, the globe, a view) then has the whole of it. */
+export function mergeDetails(atlas, details) {
+  for (const table of Object.values(atlas)) {
+    if (!table || typeof table !== 'object') continue;
+    for (const [id, record] of Object.entries(table)) {
+      if (Object.hasOwn(details, id)) Object.assign(record, details[id]);
+    }
+  }
+  return atlas;
+}
+
+/** The parts of the records that the first screen does not read (`schema.DETAIL_FIELDS`: the plain
+ * summary, specifications, technology, links and so on). atlas.json does not carry them; this
+ * fetches them once and completes the records. What draws a record, a view or a local map waits
+ * for it first: before then those fields are absent, which must not be read as "not recorded".
+ * The fixtures keep the whole records in atlas.json, and there is nothing to fetch. */
+let detailsMerged = null;
+export function getDetails() {
+  if (!detailsMerged) {
+    detailsMerged = (async () => {
+      if (!(await isBundleListed('details.json'))) return;
+      const [atlas, details] = await Promise.all([getAtlas(), fetchJSON('details.json')]);
+      mergeDetails(atlas, details);
+    })();
+    detailsMerged.catch(() => { detailsMerged = null; }); // the next reader asks again
+  }
+  return detailsMerged;
+}
+
 export async function getInstitutions() {
   const raw = await fetchJSON('institutions.json');
   return raw.institutions || raw;
@@ -242,6 +276,31 @@ export async function getLimits(plot) {
   return fetchJSON(bundlePath);
 }
 
+// ---- physics plots (A33) ------------------------------------------------
+/** One plot's bundle (`plots/<plot>.json`) with the points of one panel. A plot with several
+ * panels keeps each panel's points in a file of its own, fetched only when that panel is
+ * asked for (`panelId`, else the default panel). A plot the build did not write is an
+ * error marked `unknown`. */
+export async function getPlot(slug, panelId = null) {
+  const bundlePath = `plots/${slug}.json`;
+  if (!/^[a-z0-9-]+$/.test(slug) || slug === 'index' || !(await isBundleListed(bundlePath))) {
+    throw Object.assign(new Error(`The Atlas has no plot called \u201c${slug}\u201d.`), { unknown: true });
+  }
+  const bundle = await fetchJSON(bundlePath);
+  const wanted = panelId || bundle.default_panel;
+  const row = bundle.panels.find((panel) => panel.id === wanted);
+  if (!row || !row.bundle) return bundle;
+  const part = await fetchJSON(row.bundle);
+  return { ...bundle, panels: bundle.panels.map((panel) => (panel === row ? part.panel : panel)), papers: part.papers };
+}
+
+/** Which plots there are and which records appear on them (`plots/index.json`); empty
+ * when the data has none. */
+export async function getPlotIndex() {
+  if (!(await isBundleListed('plots/index.json'))) return { plots: [], experiments: {}, results: {} };
+  return fetchJSON('plots/index.json');
+}
+
 export async function getSearchEntries() {
   const raw = await fetchJSON('search.json');
   const entries = Array.isArray(raw) ? raw : (raw.entries || []);
@@ -289,10 +348,9 @@ export async function getCoverage() {
 
 /** Whether the build wrote the bundle at `relativePath`.
  *
- * manifest.json lists every bundle in the data tree, and 119 of the 122
- * collaborations have no membership roster, so asking the server for
- * `memberships/<slug>.json` unconditionally is a 404 (and a console error) for
- * almost every collaboration panel. The manifest is already loaded and cached;
+ * manifest.json lists every bundle in the data tree, and some collaborations
+ * have no membership roster, so asking the server for `memberships/<slug>.json`
+ * unconditionally would be a 404 (and a console error) for those. The manifest is already loaded and cached;
  * a path it does not list does not exist. A manifest with no `bundles` table
  * cannot answer, and then the only honest move is to try the request.
  */
@@ -339,4 +397,230 @@ export async function getLandOutline() {
   const promise = fetch(key, { cache: 'force-cache' }).then((r) => r.json());
   cache.set(key, promise);
   return promise;
+}
+
+// ---- walk-in detector models (A32): lazy, one bundle per detector ------------
+// ---- ride the beam (views/ride.js): the sourced constants it computes with.
+export async function getRideFacts() {
+  return fetchJSON('models/ride-facts.json');
+}
+
+/** `models/index.json`: `{ models: { slug: { name, template, level, size_text, … } } }`. */
+export async function getModelIndex() {
+  if (!(await isBundleListed('models/index.json'))) throw new Error('this Atlas data has no detector models');
+  return fetchJSON('models/index.json');
+}
+
+/** One built model, `models/<slug>.json`. A detector with none is an error with a sentence
+ * a reader can act on, never an empty model. */
+export async function getModel(slug) {
+  const bundlePath = `models/${slug}.json`;
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || [
+    'index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'bend', 'decay-check',
+    'supernova-1987a', 'one-second', 'error-budget', 'find-particle', 'set-limit', 'agree',
+    'frontier', 'discovery-z', 'discovery-w', 'discovery-top', 'discovery-oscillation',
+    'seminar-kits', 'baseline-map',
+    'near-far', 'z-peak', 'half-life-to-mass', 'muon-wiggle', 'tritium-endpoint',
+    'double-beta-reach', 'recoils', 'count-to-rate', 'flavour-reach', 'g-2-inputs',
+    'cp-counts', 'sterile-consistency', 'neutron-edm', 'time-of-flight', 'solar-neutrinos-three',
+    'combine', 'cosmic-ray-count',
+  ].includes(slug)
+      || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
+    throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
+  }
+  return fetchJSON(bundlePath);
+}
+
+/** What one detector records of a fired particle, `models/fire-<slug>.json`. */
+export async function getFireResponse(slug) {
+  const bundlePath = `models/fire-${slug}.json`;
+  if (!(await isBundleListed(bundlePath))) throw new Error(`the Atlas has no particles to fire at \u201c${slug}\u201d`);
+  return fetchJSON(bundlePath);
+}
+
+/** The shaft ride's sourced sea-level and Daya Bay points, `models/shaft-ride.json`. */
+export async function getShaftRide() {
+  if (!(await isBundleListed('models/shaft-ride.json'))) throw new Error('this Atlas data has no shaft ride points');
+  return fetchJSON('models/shaft-ride.json');
+}
+
+// ---- the tritium endpoint (views/tritium-endpoint.js, A58): KATRIN's published figures
+export async function getTritium() {
+  if (!(await isBundleListed('models/tritium-endpoint.json'))) throw new Error('this Atlas data has no tritium endpoint figures');
+  return fetchJSON('models/tritium-endpoint.json');
+}
+
+// ---- watch a discovery grow (views/discovery.js): the toy's inputs and the reported significances
+export async function getDiscovery(key) {
+  const path = `models/discovery-${key}.json`;
+  if (!(await isBundleListed(path))) throw new Error('this Atlas data has no discovery figures');
+  return fetchJSON(path);
+}
+
+// ---- bend a track (views/bend.js, A43): fields, radii, hit resolutions and published figures
+export async function getBend() {
+  if (!(await isBundleListed('models/bend.json'))) throw new Error('this Atlas data has no trackers to bend a track through');
+  return fetchJSON('models/bend.json');
+}
+
+// ---- the decay checker (views/decay-check.js): particle masses, lifetimes and published decays
+export async function getDecayFacts() {
+  if (!(await isBundleListed('models/decay-check.json'))) throw new Error('this Atlas data has no particle figures');
+  return fetchJSON('models/decay-check.json');
+}
+
+// ---- the 1987 supernova (views/supernova-1987a.js): the events and the sourced constants
+export async function getSupernova() {
+  if (!(await isBundleListed('models/supernova-1987a.json'))) throw new Error('this Atlas data has no supernova events');
+  return fetchJSON('models/supernova-1987a.json');
+}
+
+// ---- one second at the LHC (views/one-second.js): the machine's and the triggers' numbers
+export async function getOneSecond() {
+  if (!(await isBundleListed('models/one-second.json'))) throw new Error('this Atlas data has no figures for the LHC\u2019s second');
+  return fetchJSON('models/one-second.json');
+}
+
+// ---- what the plus-or-minus is made of (views/error-budget.js, A45) ------------
+export async function getErrorBudget() {
+  if (!(await isBundleListed('models/error-budget.json'))) throw new Error('this Atlas data has no error budgets');
+  return fetchJSON('models/error-budget.json');
+}
+
+// ---- find a particle (views/find-particle.js): published masses and what the events file is
+export async function getFindParticle() {
+  if (!(await isBundleListed('models/find-particle.json'))) throw new Error('this Atlas data has no dimuon events');
+  return fetchJSON('models/find-particle.json');
+}
+
+// ---- set a proton-lifetime limit (A40, views/set-limit.js): the searches' inputs and published limits
+export async function getSetLimit() {
+  if (!(await isBundleListed('models/set-limit.json'))) throw new Error('this Atlas data has no proton-decay search figures');
+  return fetchJSON('models/set-limit.json');
+}
+
+// ---- do these measurements agree (A41, views/agree.js): the rules and the published combinations
+export async function getAgree() {
+  if (!(await isBundleListed('models/agree.json'))) throw new Error('this Atlas data has no combining rules');
+  return fetchJSON('models/agree.json');
+}
+
+// ---- today's best and the next goals (views/frontier.js, A46)
+export async function getFrontier() {
+  if (!(await isBundleListed('models/frontier.json'))) throw new Error('this Atlas data has no list of goals');
+  return fetchJSON('models/frontier.json');
+}
+
+// ---- the seminar kit (views/kit.js): the ready-made kits, lists of addresses
+export async function getKits() {
+  if (!(await isBundleListed('models/seminar-kits.json'))) return { kits: [] };
+  return fetchJSON('models/seminar-kits.json');
+}
+
+// ---- where neutrino experiments sit (views/baseline.js): sourced distances and energies.
+export async function getBaselineMap() {
+  if (!(await isBundleListed('models/baseline-map.json'))) throw new Error('this Atlas data has no neutrino distances');
+  return fetchJSON('models/baseline-map.json');
+}
+
+// ---- near and far (views/near-far.js, A57): Daya Bay's 2012 numbers for theta-13
+export async function getNearFar() {
+  if (!(await isBundleListed('models/near-far.json'))) throw new Error('this Atlas data has no near and far detector counts');
+  return fetchJSON('models/near-far.json');
+}
+
+// ---- count the neutrino families (views/z-peak.js, A53): the Z peak's published figures
+export async function getZPeak() {
+  if (!(await isBundleListed('models/z-peak.json'))) throw new Error('this Atlas data has no Z peak to count from');
+  return fetchJSON('models/z-peak.json');
+}
+
+// ---- half-life to neutrino mass (views/half-life-to-mass.js, A52): matrix elements and published cases
+export async function getHalfLife() {
+  if (!(await isBundleListed('models/half-life-to-mass.json'))) throw new Error('this Atlas data has no half-life figures');
+  return fetchJSON('models/half-life-to-mass.json');
+}
+
+// ---- the muon g-2 storage ring (views/muon-wiggle.js, A54): fields, counts and published figures
+export async function getWiggle() {
+  if (!(await isBundleListed('models/muon-wiggle.json'))) throw new Error('this Atlas data has no muon storage ring figures');
+  return fetchJSON('models/muon-wiggle.json');
+}
+
+// ---- how big and how clean (views/double-beta-reach.js, A51): constants, isotopes, published cases
+export async function getDoubleBetaReach() {
+  if (!(await isBundleListed('models/double-beta-reach.json'))) throw new Error('this Atlas data has no double-beta figures');
+  return fetchJSON('models/double-beta-reach.json');
+}
+
+// ---- would a detector have seen it (views/recoils.js, A56): constants, controls and LZ's curve
+export async function getRecoils() {
+  if (!(await isBundleListed('models/recoils.json'))) throw new Error('this Atlas data has no dark-matter detector figures');
+  return fetchJSON('models/recoils.json');
+}
+
+// ---- from events to a branching ratio (views/count-to-rate.js, A59): counts, sensitivities, papers
+export async function getCountToRate() {
+  if (!(await isBundleListed('models/count-to-rate.json'))) throw new Error('this Atlas data has no event counts to work from');
+  return fetchJSON('models/count-to-rate.json');
+}
+
+// ---- three muon searches (views/flavour-reach.js, A60): constants, limits, aims, published scales
+export async function getFlavourReach() {
+  if (!(await isBundleListed('models/flavour-reach.json'))) throw new Error('this Atlas data has no muon searches to compare');
+  return fetchJSON('models/flavour-reach.json');
+}
+
+// ---- muon g-2: choose the theory input (views/g-2-inputs.js, A55): every term and measurement
+export async function getG2Inputs() {
+  if (!(await isBundleListed('models/g-2-inputs.json'))) throw new Error('this Atlas data has no muon g-2 inputs');
+  return fetchJSON('models/g-2-inputs.json');
+}
+
+// ---- CP violation or mass ordering (views/cp-counts.js, A61): what T2K and NOvA published
+export async function getCpCounts() {
+  if (!(await isBundleListed('models/cp-counts.json'))) throw new Error('this Atlas data has no T2K and NOvA event counts');
+  return fetchJSON('models/cp-counts.json');
+}
+
+// ---- one sterile neutrino (views/sterile-consistency.js, A62): fits, p-values and formulae
+export async function getSterile() {
+  if (!(await isBundleListed('models/sterile-consistency.json'))) throw new Error('this Atlas data has no sterile-neutrino figures');
+  return fetchJSON('models/sterile-consistency.json');
+}
+
+// ---- the neutron electric-dipole knobs (views/neutron-edm.js, A65): constants and published numbers
+export async function getNeutronEdm() {
+  if (!(await isBundleListed('models/neutron-edm.json'))) throw new Error('this Atlas data has no neutron electric-dipole figures');
+  return fetchJSON('models/neutron-edm.json');
+}
+
+// ---- kaon or pion by timing (views/time-of-flight.js, A66): masses, lifetimes, timing layers
+export async function getTimeOfFlight() {
+  if (!(await isBundleListed('models/time-of-flight.json'))) throw new Error('this Atlas data has no timing figures');
+  return fetchJSON('models/time-of-flight.json');
+}
+
+// ---- solar neutrinos from three reactions (views/solar-neutrinos-three.js, A67)
+export async function getSolar() {
+  if (!(await isBundleListed('models/solar-neutrinos-three.json'))) throw new Error('this Atlas data has no solar neutrino measurements');
+  return fetchJSON('models/solar-neutrinos-three.json');
+}
+
+// ---- combine the W mass (A63, views/combine.js): the study's values, errors and correlations
+export async function getCombine() {
+  if (!(await isBundleListed('models/combine.json'))) throw new Error('this Atlas data has no W mass inputs to combine');
+  return fetchJSON('models/combine.json');
+}
+
+// ---- how much ground for cosmic rays (views/cosmic-ray-count.js, A64): spectrum, exposure, arrays
+export async function getCosmicRayCount() {
+  if (!(await isBundleListed('models/cosmic-ray-count.json'))) throw new Error('this Atlas data has no cosmic-ray figures');
+  return fetchJSON('models/cosmic-ray-count.json');
+}
+
+// ---- powers of ten (A34): the lengths views/powers.js zooms through ------------
+export async function getScaleStops() {
+  if (!(await isBundleListed('models/powers-of-ten.json'))) throw new Error('this Atlas data has no lengths to zoom through');
+  return fetchJSON('models/powers-of-ten.json');
 }

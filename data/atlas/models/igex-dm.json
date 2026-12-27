@@ -1,0 +1,103 @@
+{
+  "configuration": {
+    "sources": [
+      "src:igex-dm-improved-constraints-2002"
+    ],
+    "text": "The lead shield around one IGEX germanium detector, from the 2002 dark matter paper. A muon veto and a neutron shield stood outside the lead."
+  },
+  "detector_id": "detector:igex-dm",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the lead shield"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "60 cm",
+          "locator": "arXiv:hep-ex/0110061, description of the shielding",
+          "note": "",
+          "quote": "of 238 U, and < 0.3 mBq/kg of 232 Th) forming a cubic block of 60 cm side.",
+          "sources": [
+            "src:igex-dm-improved-constraints-2002"
+          ],
+          "unit": "cm",
+          "value": 60,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "60 cm",
+          "locator": "arXiv:hep-ex/0110061, description of the shielding",
+          "note": "",
+          "quote": "of 238 U, and < 0.3 mBq/kg of 232 Th) forming a cubic block of 60 cm side.",
+          "sources": [
+            "src:igex-dm-improved-constraints-2002"
+          ],
+          "unit": "cm",
+          "value": 60,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "60 cm",
+          "locator": "arXiv:hep-ex/0110061, description of the shielding",
+          "note": "",
+          "quote": "of 238 U, and < 0.3 mBq/kg of 232 Th) forming a cubic block of 60 cm side.",
+          "sources": [
+            "src:igex-dm-improved-constraints-2002"
+          ],
+          "unit": "cm",
+          "value": 60,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "inner-lead",
+      "name": "Ancient-lead inner block",
+      "role": "shielding",
+      "shape": "box",
+      "what": "A block of 2000-year-old lead, very low in radioactivity, with a chamber cut in it for the germanium detector."
+    },
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "lead-shield",
+      "name": "Lead shield",
+      "role": "shielding",
+      "shape": "box",
+      "what": "All the lead around the detector, which stops radiation from outside reaching the germanium crystal."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Germanium crystal",
+      "reason": "The paper read here prints its mass, not its size."
+    },
+    {
+      "name": "Cadmium sheet, muon veto and neutron moderator",
+      "reason": "They stand outside the lead; no overall size of them is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "igex-dm",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

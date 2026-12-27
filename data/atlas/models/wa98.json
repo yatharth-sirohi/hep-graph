@@ -1,0 +1,86 @@
+{
+  "configuration": {
+    "sources": [
+      "src:wa98-schlagheck-thesis-1998"
+    ],
+    "text": "One part, not the whole detector: the upper half of WA98's lead-glass photon wall. It is drawn as a plain block; the real lower edge has steps around the beam opening."
+  },
+  "detector_id": "detector:wa98",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the upper half of the wall"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.8 m",
+          "locator": "H. Schlagheck, thesis (Münster, 1998), Figure 2.2, page 16",
+          "note": "Label on the drawing: height of the upper half of the wall, from its lowest step to its top.",
+          "sources": [
+            "src:wa98-schlagheck-thesis-1998"
+          ],
+          "unit": "m",
+          "value": 1.8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.4 m",
+          "locator": "H. Schlagheck, thesis (Münster, 1998), Figure 2.2, page 16",
+          "note": "Label on the drawing: length of the lead-glass blocks, taken as the depth of the wall. Readout behind them is not included.",
+          "sources": [
+            "src:wa98-schlagheck-thesis-1998"
+          ],
+          "unit": "m",
+          "value": 0.4,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.9 m",
+          "locator": "H. Schlagheck, thesis (Münster, 1998), Figure 2.2, page 16",
+          "note": "Label on the drawing: width of the wall.",
+          "sources": [
+            "src:wa98-schlagheck-thesis-1998"
+          ],
+          "unit": "m",
+          "value": 5.9,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outline",
+      "name": "Lead-glass wall, upper half",
+      "role": "em_calorimeter",
+      "shape": "box",
+      "what": "Part of a wall of 10,080 lead-glass modules in all, which measured photons from collisions of lead nuclei."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Lower half of the lead-glass wall",
+      "reason": "It stands below the beam opening and is labelled 1.6 m high."
+    },
+    {
+      "name": "Goliath magnet and tracking arms",
+      "reason": "No overall sizes were found in the papers read."
+    },
+    {
+      "name": "Target detectors and other calorimeters",
+      "reason": "This outline shows half of the photon wall only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "wa98",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

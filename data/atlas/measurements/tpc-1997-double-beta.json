@@ -1,0 +1,57 @@
+{
+  "date": "1997-11-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/physrevc.56.2451, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1997,11,1]]",
+  "experiment_id": null,
+  "experiment_name": "Irvine TPC",
+  "label": "TPC, neodymium-150 (1997)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/physrevc.56.2451",
+    "journal": "Physical Review C 56 2451-2467 (1997)",
+    "title": "Double β decays of      100     Mo  and      150     Nd"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.2",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+21
+        },
+        "note": "Quoted from the Particle Data Group listing; the paper itself was not read. The listing gives half-lives in units of 10^21 years.",
+        "rule": "scale"
+      },
+      "definition": "Neodymium-150",
+      "key": "nd150",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2004 double-β decay listing, DESILVA 97; the paper is doi:10.1103/physrevc.56.2451",
+      "note": "Quoted from the Particle Data Group listing; the paper itself was not read. The listing gives half-lives in units of 10^21 years.",
+      "panel": "main",
+      "quote": "> 1.2 90 150 Nd 0ν TPC 97",
+      "run": "150Nd",
+      "series": "other",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.2e+21,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "TPC ¹⁵⁰Nd 1997",
+  "slug": "tpc-1997-double-beta",
+  "sources": [
+    "src:plots-pdg-2004-double-beta-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

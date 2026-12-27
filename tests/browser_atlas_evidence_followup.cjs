@@ -1,4 +1,5 @@
 /* Results → existing Higgs mass question: real data, native links and tour player. */
+const {clickMenu,openSection}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -29,13 +30,13 @@ fs.mkdirSync(out,{recursive:true});
     const href=await exercise.getAttribute('href');
     const linked=new URL(href,page.url());
     assert.equal(linked.searchParams.get('step'),'7');
-    assert.equal(linked.hash,'#/tour/higgs-hunt');
+    assert.equal(linked.pathname,'/atlas/tour/higgs-hunt');
     assert.equal(linked.searchParams.get('data'),'generated');
     assert.equal(linked.searchParams.get('embed'),'1');
     assert.equal(linked.searchParams.get('theme'),'projector');
     assert.equal(await page.locator('.result-evidence').evaluate(node=>node.scrollWidth<=node.clientWidth+1),true);
     await exercise.focus();await page.keyboard.press('Enter');
-    await page.waitForURL(url=>url.hash==='#/tour/higgs-hunt'&&url.searchParams.get('step')==='7');
+    await page.waitForURL(url=>url.pathname==='/atlas/tour/higgs-hunt'&&url.searchParams.get('step')==='7');
     await page.locator('.tour-question').waitFor();
     assert.match(await page.locator('.tour-q-prompt').innerText(),/126.0.*125.3/s);
     assert.equal(await page.locator('.tour-answer').isVisible(),false);
@@ -45,7 +46,7 @@ fs.mkdirSync(out,{recursive:true});
     assert.equal(await page.locator('.tour-question').evaluate(node=>node.scrollWidth<=node.clientWidth+1),true);
     const deep=linked.href; // The copied href, independently of callback navigation.
     await page.screenshot({path:path.join(out,`${engine}-${mobile?'360':'desktop'}-${result}-mass-question.png`)});
-    await page.goBack();await page.waitForURL(url=>url.hash===`#/result/${result}`);
+    await page.goBack();await page.waitForURL(url=>url.pathname===`/atlas/result/${result}`);
     await exercise.waitFor();
     await visit(deep);
     await page.locator('.tour-question').waitFor();
@@ -58,6 +59,7 @@ fs.mkdirSync(out,{recursive:true});
     // Existing topic links use the same helper and must name their own step,
     // even when the page being left has an unrelated step in its query.
     await visit(`${base}/atlas?data=generated&embed=1&theme=projector&step=99#/topic/higgs-physics`);
+    await openSection(page,'Guided tours');
     const topicTour=page.locator('.tour-links a').first();await topicTour.waitFor();
     const target=new URL(await topicTour.getAttribute('href'),page.url());
     assert(Number(target.searchParams.get('step'))>=1);
@@ -70,8 +72,9 @@ fs.mkdirSync(out,{recursive:true});
     assert.equal(new URL(page.url()).searchParams.get('step'),target.searchParams.get('step'));
     for(const [route,selector] of [['result/atlas-higgs-observation-2012','.evidence-next-question a'],['topic/higgs-physics','.tour-links a']]) {
      await visit(`${base}/atlas?data=generated&theme=projector#/${route}`);
-     const lesson=page.locator(selector).first();await lesson.waitFor();
-     await page.locator('#theme-btn').click();
+     if(selector==='.tour-links a') await openSection(page,'Guided tours');
+      const lesson=page.locator(selector).first();await lesson.waitFor();
+     await clickMenu(page,'#theme-btn');
      await page.waitForURL(url=>url.searchParams.get('theme')==='standard');
      const changed=new URL(await lesson.getAttribute('href'),page.url());
      assert.equal(changed.searchParams.get('theme'),'standard','rendered links follow a later theme change');

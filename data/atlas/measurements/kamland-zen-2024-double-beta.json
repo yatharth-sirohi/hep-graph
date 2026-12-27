@@ -1,0 +1,48 @@
+{
+  "date": "2024-06-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2406.11438, submission history",
+  "date_quote": "Submitted on 17 Jun 2024 (v1)",
+  "experiment_id": "experiment:kamland-zen",
+  "experiment_name": null,
+  "label": "KamLAND-Zen, complete dataset (2024)",
+  "paper": {
+    "arxiv": "2406.11438",
+    "doi": "10.1103/jkf6-48j8",
+    "journal": "Phys. Rev. Lett. 135, 262501 (2025)",
+    "title": "Search for Majorana Neutrinos with the Complete KamLAND-Zen Dataset"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "3.8 \\times 10^{26}",
+      "confidence": "verified",
+      "key": "xe136",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2406.11438, abstract (version 2)",
+      "panel": "main",
+      "priority": 2,
+      "quote": "we obtain a lower limit for the $0\\nu\\beta\\beta$ decay half-life of $T_{1/2}^{0\\nu} > 3.8 \\times 10^{26}$\\,yr at 90\\% C.L.",
+      "series": "xe136",
+      "side": "lower",
+      "unit": "yr",
+      "value": 3.8e+26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:kamland-zen-800-complete-dataset-2024",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND-Zen 2024",
+  "slug": "kamland-zen-2024-double-beta",
+  "sources": [
+    "src:kamland-zen-arxiv-2406-complete-dataset"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

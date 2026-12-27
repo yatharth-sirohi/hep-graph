@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "ILL",
+    "Institut Max von Laue-Paul Langevin"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 45.17869,
+    "locator": "ROR organization record https://ror.org/01xtjs520, locations[0]",
+    "lon": 5.71479,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-01xtjs520"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "FR"
+  ],
+  "country": "FR",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/01xtjs520"
+  },
+  "facility_id": "facility:ill-grenoble",
+  "id": "institution:institut-laue-langevin",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-01xtjs520"
+      ],
+      "value": "https://www.ill.eu/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Institut Laue-Langevin",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Grenoble",
+    "country": "FR",
+    "region": "Rhône-Alpes"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-01xtjs520"
+  ],
+  "summary": {
+    "plain": "A research institute in Grenoble, France.",
+    "technical": "Research institute (ROR https://ror.org/01xtjs520); established 1967."
+  },
+  "type": "institution"
+}

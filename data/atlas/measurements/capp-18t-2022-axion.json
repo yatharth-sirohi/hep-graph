@@ -1,0 +1,160 @@
+{
+  "date": "2022-06-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2206.08845, submission history",
+  "date_quote": "Submitted on 17 Jun 2022",
+  "experiment_id": "experiment:capp",
+  "experiment_name": null,
+  "label": "CAPP 18 T magnet haloscope (2022)",
+  "paper": {
+    "arxiv": "2206.08845",
+    "doi": "10.1103/PhysRevLett.128.241805",
+    "journal": "Phys. Rev. Lett. 128, 241805 (published 17 June 2022)",
+    "title": "Searching for Invisible Axion Dark Matter with an 18T Magnet Haloscope"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "19.764",
+        "19.771"
+      ],
+      "as_written_y": "1.5",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 1.9771e-05
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "low",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2206.08845, abstract",
+      "note": "The paper gives 1.5 times the KSVZ coupling. Drawn at the model line for 19.771 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "mass ranges of 19.764 to 19.771\\,$\\mu$eV (19.863 to 19.890\\,$\\mu$eV) at 1.5$\\times|g_{a\\gamma\\gamma}^{\\text{KSVZ}}|$ (1.7$\\times|g_{a\\gamma\\gamma}^{\\text{KSVZ}}|$), and 19.772 to 19.863\\,$\\mu$eV at 2.7 $\\times|g_{a\\gamma\\gamma}^{\\text{KSVZ}}|$ with 90\\% confidence level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        1.9764e-05,
+        1.9771e-05
+      ],
+      "y": 1.1566035e-14
+    },
+    {
+      "as_written_x": [
+        "19.772",
+        "19.863"
+      ],
+      "as_written_y": "2.7",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 1.9863e-05
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "mid",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2206.08845, abstract",
+      "note": "The paper gives 2.7 times the KSVZ coupling. Drawn at the model line for 19.863 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "mass ranges of 19.764 to 19.771\\,$\\mu$eV (19.863 to 19.890\\,$\\mu$eV) at 1.5$\\times|g_{a\\gamma\\gamma}^{\\text{KSVZ}}|$ (1.7$\\times|g_{a\\gamma\\gamma}^{\\text{KSVZ}}|$), and 19.772 to 19.863\\,$\\mu$eV at 2.7 $\\times|g_{a\\gamma\\gamma}^{\\text{KSVZ}}|$ with 90\\% confidence level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        1.9772e-05,
+        1.9863e-05
+      ],
+      "y": 2.0915739e-14
+    },
+    {
+      "as_written_x": [
+        "19.863",
+        "19.890"
+      ],
+      "as_written_y": "1.7",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 1.989e-05
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "high",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2206.08845, abstract",
+      "note": "The paper gives 1.7 times the KSVZ coupling. Drawn at the model line for 19.890 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "mass ranges of 19.764 to 19.771\\,$\\mu$eV (19.863 to 19.890\\,$\\mu$eV) at 1.5$\\times|g_{a\\gamma\\gamma}^{\\text{KSVZ}}|$ (1.7$\\times|g_{a\\gamma\\gamma}^{\\text{KSVZ}}|$), and 19.772 to 19.863\\,$\\mu$eV at 2.7 $\\times|g_{a\\gamma\\gamma}^{\\text{KSVZ}}|$ with 90\\% confidence level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        1.9863e-05,
+        1.989e-05
+      ],
+      "y": 1.318707e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAPP 18T 2022",
+  "slug": "capp-18t-2022-axion",
+  "sources": [
+    "src:plots-capp-18t-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -75,7 +75,15 @@
   ],
   "kind": "synchrotron",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:jparc-rcs-page"
+      ],
+      "value": "https://j-parc.jp/c/en/facilities/accelerators/rcs.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "J-PARC 3 GeV Rapid Cycling Synchrotron",
   "notes": [],
@@ -154,7 +162,7 @@
   },
   "status": "active",
   "summary": {
-    "plain": "A fast-cycling ring that takes protons from the linac up to 3 billion electronvolts 25 times a second, feeding both a neutron source and the main ring.",
+    "plain": "A fast ring in Japan that takes protons to 3 billion electronvolts 25 times a second, feeding a neutron source and a larger ring.",
     "technical": "3 GeV rapid-cycling synchrotron, about 350 m circumference, 25 Hz repetition, ~1 MW beam power to the Materials and Life Science Experimental Facility; injects into the main ring."
   },
   "type": "accelerator"

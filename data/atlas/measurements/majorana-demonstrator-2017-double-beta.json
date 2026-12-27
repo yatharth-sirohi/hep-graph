@@ -1,0 +1,48 @@
+{
+  "date": "2017-10-31",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1710.11608, submission history",
+  "date_quote": "Submitted on 31 Oct 2017 (v1)",
+  "experiment_id": "experiment:majorana-demonstrator",
+  "experiment_name": null,
+  "label": "Majorana Demonstrator, first result (2017)",
+  "paper": {
+    "arxiv": "1710.11608",
+    "doi": "10.1103/PhysRevLett.120.132502",
+    "journal": "Phys. Rev. Lett. 120, 132502 (2018)",
+    "title": "Search for Zero-Neutrino Double Beta Decay in 76Ge with the Majorana Demonstrator"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.9\\times10^{25}",
+      "confidence": "verified",
+      "definition": "First 10 kg yr of enriched exposure",
+      "key": "ge76",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1710.11608, abstract",
+      "panel": "main",
+      "quote": "with no observed candidate events in 10 kg yr of enriched Ge exposure, resulting in a lower limit on the half-life of $1.9\\times10^{25}$ yr (90\\% CL)",
+      "series": "ge76",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.9e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Majorana 2017",
+  "slug": "majorana-demonstrator-2017-double-beta",
+  "sources": [
+    "src:plots-majorana-demonstrator-2017"
+  ],
+  "superseded_by": "majorana-demonstrator-2019-double-beta",
+  "type": "measurement"
+}

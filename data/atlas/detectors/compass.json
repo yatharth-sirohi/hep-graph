@@ -79,9 +79,26 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:hadron2-compass-detector-nim-arxiv-2007"
+    "src:hadron2-compass-detector-nim-arxiv-2007",
+    "src:compass-spectrometer-status-2004"
   ],
-  "specs": {},
+  "specs": {
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 60 m",
+      "locator": "section 2 (the spectrometer lay-out)",
+      "note": "Whole spectrometer as of 2002. The 2007 detector paper (arXiv:hep-ex/0703049) gives 50 m for the parts downstream of the target.",
+      "quote": "The spectrometer extends over a total length of ∼60 m",
+      "sources": [
+        "src:compass-spectrometer-status-2004"
+      ],
+      "unit": "m",
+      "value": 60,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {

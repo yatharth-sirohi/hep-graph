@@ -1,0 +1,76 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "none: searched the sources cited for the experiment",
+    "note": "No source consulted states when the collaboration formed.",
+    "sources": [
+      "src:lm-e731-status-ssi-1990"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:fermilab",
+  "host_site_id": null,
+  "id": "collaboration:e731",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1988",
+      "label": "collaboration",
+      "locator": "Barker, SSI 1990",
+      "note": "A short test run (E731A) was taken in 1985.",
+      "quote": "During the 1987-88 run",
+      "sources": [
+        "src:lm-e731-status-ssi-1990"
+      ],
+      "start": "1987",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "Barker, SSI 1990",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "During the 1987-88 run",
+      "sources": [
+        "src:lm-e731-status-ssi-1990"
+      ],
+      "start": "1988",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": null,
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "Fermilab E731 Collaboration",
+  "notes": [
+    "Member institutions and leadership are not recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-e731-status-ssi-1990"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who ran the Fermilab E731 experiment.",
+    "technical": "Collaboration of the Fermilab E731 experiment; no roster has been researched."
+  },
+  "type": "collaboration"
+}

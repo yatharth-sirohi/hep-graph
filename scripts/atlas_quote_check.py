@@ -35,7 +35,9 @@ import http.cookiejar
 import json
 import math
 import re
+import shutil
 import subprocess
+import sys
 import threading
 import time
 import unicodedata
@@ -46,15 +48,20 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from hepgraph.atlas.linkcheck import GuardedRedirect, never_contact  # noqa: E402
+
 ATLAS = ROOT / "data" / "atlas"
 REPORT = ROOT / "docs" / "atlas-worklog" / "RELEASE_QUOTE_CHECK.md"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
-PDFTOTEXT = "/opt/homebrew/bin/pdftotext"
+PDFTOTEXT = shutil.which("pdftotext") or "/opt/homebrew/bin/pdftotext"
 TIMEOUT, WORKERS, MAX_BYTES = 30, 4, 200 * 1024 * 1024
 HOST_GAP = {"arxiv.org": 1.5, "web.archive.org": 3.0}  # seconds between requests to one host (default 1)
 HOST_UA = {"web.archive.org": "HEP-Atlas-quote-check/1.0 (research script)"}  # archive.org rate-limits browser UAs
 NEAR_THRESHOLD, SEGMENT_MIN = 0.85, 12
+NOT_CACHED = "not cached (offline)"
 CLASS_ORDER = ["verbatim", "segments", "near", "missing", "unfetchable", "skipped"]
 
 
@@ -140,7 +147,8 @@ class Fetcher:
         self.guard = threading.Lock()
         self.host_lock: dict[str, threading.Lock] = collections.defaultdict(threading.Lock)
         self.host_last: dict[str, float] = {}
-        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        self.opener = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()), GuardedRedirect())
 
     def _paths(self, url):
         h = hashlib.sha1(url.encode()).hexdigest()
@@ -155,10 +163,14 @@ class Fetcher:
             retry = self.retry_failed or err.startswith("response too large") or (self.retry_429 and err == "HTTP 429")
             if meta.get("error") and retry and not self.offline:
                 meta_p.unlink()
+            elif txt_p.exists() and raw_p.exists() and "json" in str(meta.get("content_type")).lower():
+                return extract_text(raw_p.read_bytes(), meta["content_type"], raw_p), meta  # text stored before keys were kept
             else:
                 return (txt_p.read_text() if txt_p.exists() else None), meta
         if self.offline:
-            return None, {"url": url, "error": "not cached (offline)"}
+            return None, {"url": url, "error": NOT_CACHED}
+        if never_contact(url):  # (an archive_url could be one; skip_reason covers a record's own url)
+            return None, {"url": url, "error": "never contacted"}
         meta = self._download(url, raw_p)
         text = None
         if not meta.get("error"):
@@ -252,6 +264,19 @@ def extract_text(body: bytes, content_type: str, raw_path: Path) -> str:
         s = body.decode(enc, "replace")
     except LookupError:
         s = body.decode("utf-8", "replace")
+    if "json" in content_type.lower():  # an API record: its strings, one a line, then the record as sent (keys too)
+        strings: list[str] = []
+
+        def collect(node):
+            if isinstance(node, str):
+                strings.append(node)
+            for one in node.values() if isinstance(node, dict) else node if isinstance(node, list) else ():
+                collect(one)
+        try:
+            collect(json.loads(s))
+            return "\n".join(strings) + "\n" + s
+        except ValueError:
+            pass
     parser = _TextExtractor()
     parser.feed(s)
     return html.unescape("".join(parser.parts))
@@ -361,6 +386,12 @@ SCALES = {"thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12}
 NUM = r"\d+(?:\.\d+)?"
 
 
+def power_of_ten(exponent: str) -> float | None:
+    """10 to that power, or None outside what a float holds ("94 E799" names experiment E799)."""
+    e = int(exponent)
+    return 10.0 ** e if -300 <= e <= 300 else None
+
+
 def numbers_in(text: str) -> list[float]:
     t = unicodedata.normalize("NFKC", text).translate(_MAP).casefold()
     t = re.sub(r"\\times|\\cdot", "×", t).replace("$", "").replace("{", "").replace("}", "")  # LaTeX
@@ -369,17 +400,20 @@ def numbers_in(text: str) -> list[float]:
     t = re.sub(r"(?<!\.\d)(?<=\d)[\u2009 ](?=\d{3}(?!\d|\.\d))", "", t)
     out = []
     for m in re.finditer(rf"({NUM})\s*(?:x|\*|×|·|⋅)\s*10\s*\^?\s*\(?\s*([+-]?\d+)\s*\)?", t):
-        out.append(float(m.group(1)) * 10 ** int(m.group(2)))
+        if (p := power_of_ten(m.group(2))) is not None:
+            out.append(float(m.group(1)) * p)
     for m in re.finditer(rf"(?<![\d.])10\s*\^\s*\(?\s*([+-]?\d+)\s*\)?", t):
-        out.append(10.0 ** int(m.group(1)))
+        if (p := power_of_ten(m.group(1))) is not None:
+            out.append(p)
     for m in re.finditer(rf"({NUM})\s*e\s*([+-]?\d+)\b", t):
-        out.append(float(m.group(1)) * 10 ** int(m.group(2)))
+        if (p := power_of_ten(m.group(2))) is not None:
+            out.append(float(m.group(1)) * p)
     for m in re.finditer(rf"({NUM})(?:\s*(thousand|million|billion|trillion))?", t):
         v = float(m.group(1))
         out.append(v * SCALES[m.group(2)] if m.group(2) else v)
     # "(2.2 +/- 0.7) x 10^-39": a plain number and a power of ten that share a parenthesis or error bar
-    exps = [int(m.group(1)) for m in re.finditer(r"(?<![\d.])10\s*\^\s*\(?\s*([+-]?\d+)", t)]
-    out += [q * 10.0 ** e for e in exps for q in [float(x) for x in re.findall(NUM, t)] if abs(q) > 0]
+    powers = [power_of_ten(m.group(1)) for m in re.finditer(r"(?<![\d.])10\s*\^\s*\(?\s*([+-]?\d+)", t)]
+    out += [q * p for p in powers if p is not None for q in [float(x) for x in re.findall(NUM, t)] if abs(q) > 0]
     for m in re.finditer(r"\b([a-z]+)(?:[ -]+(thousand|million|billion|trillion))?\b", t):
         if m.group(1) in WORDS:
             out.append(WORDS[m.group(1)] * (SCALES[m.group(2)] if m.group(2) else 1))
@@ -448,6 +482,8 @@ def check_source(sid: str, src: dict, quotes: list[dict], fetcher: Fetcher) -> d
     attempt(primary)
     if fallback and len(errors) == len(primary):  # primary entirely unfetchable
         attempt(fallback)
+    if any(e.endswith(NOT_CACHED) for e in errors):  # a page nobody has read yet: no verdict on what the others lack
+        best.clear()
     for i in range(len(quotes)):
         if i not in results:
             results[i] = best.get(i) or {"class": "unfetchable", "note": "; ".join(errors)}

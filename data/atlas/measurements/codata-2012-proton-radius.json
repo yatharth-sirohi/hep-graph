@@ -1,0 +1,50 @@
+{
+  "date": "2012-03-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1203.5425, submission history",
+  "date_quote": "Submitted on 24 Mar 2012",
+  "experiment_id": null,
+  "experiment_name": "CODATA",
+  "label": "CODATA 2010 recommended value",
+  "paper": {
+    "arxiv": "1203.5425",
+    "doi": "10.1103/RevModPhys.84.1527",
+    "journal": "Rev. Mod. Phys. 84, 1527-1605 (2012)",
+    "title": "CODATA Recommended Values of the Fundamental Physical Constants: 2010"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.8775",
+      "confidence": "verified",
+      "definition": "combination",
+      "key": "radius",
+      "kind": "value",
+      "locator": "arXiv:1203.5425, section on proton radius",
+      "panel": "main",
+      "quote": "the 2010 recommended value of 0.8775(51) fm",
+      "series": "codata",
+      "uncertainties": [
+        {
+          "as_written": "(51)",
+          "minus": 0.0051,
+          "plus": 0.0051,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.8775,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CODATA 2010",
+  "slug": "codata-2012-proton-radius",
+  "sources": [
+    "src:plots-codata-2012"
+  ],
+  "superseded_by": "codata-2015-proton-radius",
+  "type": "measurement"
+}

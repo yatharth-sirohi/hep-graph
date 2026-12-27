@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "WIAS"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 30.29365,
+    "locator": "ROR organization record https://ror.org/05hfa4n20, locations[0]",
+    "lon": 120.16142,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05hfa4n20"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CN"
+  ],
+  "country": "CN",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05hfa4n20"
+  },
+  "facility_id": null,
+  "id": "institution:westlake-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05hfa4n20"
+      ],
+      "value": "https://westlake.edu.cn",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Westlake University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Hangzhou",
+    "country": "CN",
+    "region": "Zhejiang"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05hfa4n20"
+  ],
+  "summary": {
+    "plain": "A university in Hangzhou, China.",
+    "technical": "University (ROR https://ror.org/05hfa4n20); established 2018."
+  },
+  "type": "institution"
+}

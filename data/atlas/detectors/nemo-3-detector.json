@@ -78,9 +78,40 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:nemo-3-1506-05825"
+    "src:nemo-3-1506-05825",
+    "src:nemo-3-detector-technical-design-2004"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5320 mm",
+      "locator": "arXiv:physics/0402115, section 2.6.2 (The magnetic coil)",
+      "note": "Magnet coil, which surrounds the whole detector; the iron and neutron shields outside it are not included.",
+      "quote": "The finished coil is cylindrical, 5320 mm in diameter,\n2713 mm in height",
+      "sources": [
+        "src:nemo-3-detector-technical-design-2004"
+      ],
+      "unit": "mm",
+      "value": 5320,
+      "verified_at": "2026-12-22"
+    },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2713 mm",
+      "locator": "arXiv:physics/0402115, section 2.6.2 (The magnetic coil)",
+      "note": "Magnet coil, which surrounds the whole detector; the iron and neutron shields outside it are not included.",
+      "quote": "The finished coil is cylindrical, 5320 mm in diameter,\n2713 mm in height",
+      "sources": [
+        "src:nemo-3-detector-technical-design-2004"
+      ],
+      "unit": "mm",
+      "value": 2713,
+      "verified_at": "2026-12-22"
+    },
     "isotope": {
       "confidence": "verified",
       "locator": "§II",
@@ -126,7 +157,7 @@
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "A drum of thin foils holding the decaying atoms, ringed by thousands of gas-filled tracking cells and blocks of plastic scintillator. It sees each electron's path and energy, so it can tell a real decay from background.",
+    "plain": "A drum of thin foils holding decaying atoms, ringed by trackers that record each electron's path and energy to tell a real rare decay from background.",
     "technical": "Cylinder with 20 sectors of source foils (100Mo 6.914 kg, 96.5 % enriched) between two Geiger-mode tracking volumes (6180 open drift cells) and plastic-scintillator walls read by PMTs; 25 G solenoid; 19 cm iron shield and borated-water neutron shield."
   },
   "technology": {

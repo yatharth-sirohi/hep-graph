@@ -1,0 +1,55 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cosmic-gamma-ta-arxiv-2026-recent-findings"
+    ],
+    "text": "The original surface array of 507 scintillation counters at their published places. The newer TAx4 counters and the telescopes are not drawn."
+  },
+  "detector_id": "detector:telescope-array",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The ground in the middle of the array"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "units": {
+          "from_spec": "station_count"
+        }
+      },
+      "id": "counters",
+      "name": "Scintillation counters",
+      "positions_from": [
+        "geometry:ta-sd-stations-strip-01",
+        "geometry:ta-sd-stations-strip-02",
+        "geometry:ta-sd-stations-strip-03",
+        "geometry:ta-sd-stations-strip-04",
+        "geometry:ta-sd-stations-strip-05",
+        "geometry:ta-sd-stations-strip-06",
+        "geometry:ta-sd-stations-strip-07"
+      ],
+      "role": "detector_units",
+      "shape": "surface_array",
+      "what": "Plastic sheets that flash when particles from a cosmic-ray shower cross them, recording where and when the shower lands."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "38 fluorescence telescopes at 3 sites",
+      "reason": "This outline shows only the counters on the ground."
+    },
+    {
+      "name": "TAx4 and low-energy extensions",
+      "reason": "This outline shows only the original array."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "telescope-array",
+  "template": "surface-array",
+  "type": "detector_model"
+}

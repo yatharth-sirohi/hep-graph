@@ -102,7 +102,7 @@
       "end": null,
       "label": "CLEO running ended; CESR continues as a light source",
       "locator": "CLASSE CLEO page, \"CESR and CLEO Timelines\"",
-      "note": "Particle-physics running ended; CESR still operates as the source for CHESS and for accelerator-physics studies (CLASSE about page). This record covers the collider period only.",
+      "note": "Particle-physics running ended; CESR still operates as the source for CHESS and for accelerator-physics studies (CLASSE about page). This page covers the collider period only.",
       "quote": "2008: Running ends on March 3rd",
       "sources": [
         "src:colliders2-classe-cleo-page"
@@ -115,11 +115,19 @@
   "is_collider": true,
   "kind": "collider",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-cesr"
+      ],
+      "value": "https://www.classe.cornell.edu/Research/CESR/WebHome.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Cornell Electron Storage Ring",
   "notes": [
-    "CESR continues to operate after 2008 as a synchrotron-light and accelerator-physics facility; photon science is outside the Atlas scope (A26), so this record covers the collider period."
+    "CESR continues to operate after 2008 as a synchrotron-light and accelerator-physics facility; photon science is outside the Atlas scope (A26), so this page covers the collider period."
   ],
   "particles": [
     "electron",
@@ -129,7 +137,8 @@
   "site_id": "site:cornell-wilson-lab",
   "sources": [
     "src:colliders2-berkelman-cesr-cleo-history",
-    "src:colliders2-classe-cleo-page"
+    "src:colliders2-classe-cleo-page",
+    "src:site-cesr"
   ],
   "specs": {
     "beam_energy": {
@@ -165,7 +174,7 @@
   },
   "status": "completed",
   "summary": {
-    "plain": "Cornell University's electron-positron storage ring, which first collided beams in 1979 at energies chosen to make the new bottom-quark Upsilon states. Its experiments CLEO and CUSB studied beauty and charm particles until 2008; the ring still feeds Cornell's X-ray source.",
+    "plain": "Cornell University's ring of electrons and their antimatter partners, whose experiments studied particles containing heavy beauty and charm quarks until 2008.",
     "technical": "CESR e⁺e⁻ storage ring at the Wilson Synchrotron Laboratory, Cornell: proposal 1975, NSF funding 1977, first electrons April 1979, first colliding-beam luminosity 14 August 1979; Υ region (design 8 GeV beams, 10³² cm⁻² s⁻¹); CLEO at the south and CUSB at the north interaction point; CESR-c (charm threshold) from 2003; CLEO running ended 3 March 2008; ring now used for CHESS and accelerator physics."
   },
   "type": "accelerator"

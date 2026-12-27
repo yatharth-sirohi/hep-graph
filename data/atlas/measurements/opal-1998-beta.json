@@ -1,0 +1,55 @@
+{
+  "date": "1998-01-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9801022, submission history",
+  "date_quote": "Submitted on 23 Jan 1998",
+  "experiment_id": "experiment:opal",
+  "experiment_name": null,
+  "label": "OPAL (1998)",
+  "paper": {
+    "arxiv": "hep-ex/9801022",
+    "doi": "10.1007/s100520050284",
+    "journal": null,
+    "title": "Investigation of CP violation in B^0 -> J/psi K^0_S decays at LEP"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "3.2",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9801022, abstract",
+      "panel": "first",
+      "quote": "The result is sin(2beta) = 3.2_{-2.0}^{+1.8} +/- 0.5",
+      "series": "lep",
+      "uncertainties": [
+        {
+          "as_written": "_{-2.0}^{+1.8}",
+          "minus": 2.0,
+          "plus": 1.8,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.5",
+          "minus": 0.5,
+          "plus": 0.5,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 3.2,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "OPAL 1998",
+  "slug": "opal-1998-beta",
+  "sources": [
+    "src:plots-opal-1998"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,52 @@
+{
+  "configuration": {
+    "sources": [
+      "src:dmtpc-10l-surface-run-limit-2010",
+      "src:dmtpc-directional-sensitivity-overview-2010"
+    ],
+    "text": "One part, not the whole detector: one of the two back-to-back drift regions of the 10-liter detector described in 2010."
+  },
+  "detector_id": "detector:dmtpc",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the drift region"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tpc_diameter"
+        },
+        "length": {
+          "from_spec": "tpc_height"
+        }
+      },
+      "id": "drift-region",
+      "name": "One of the two drift regions",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Low-pressure gas between two meshes, where a recoiling nucleus leaves a short track whose electrons drift to be imaged by a camera."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Second time projection chamber",
+      "reason": "The detector has two, back to back; one is drawn."
+    },
+    {
+      "name": "Stainless steel vacuum vessel",
+      "reason": "Its size is not given in these papers."
+    },
+    {
+      "name": "CCD cameras and lenses",
+      "reason": "This outline shows the drift region only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "dmtpc",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

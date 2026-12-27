@@ -53,7 +53,7 @@
       "confidence": "approximate",
       "end": "2021-07-06",
       "label": "start of operation / commissioning",
-      "note": "The official site says operation started in 2020; INSPIRE's experiment record gives date_started 2021-07-06, used here as the end of commissioning and the start of the science-operations interval below.",
+      "note": "The official site says operation started in 2020; INSPIRE's experiment record gives start date 2021-07-06, used here as the end of commissioning and the start of the science-operations interval below.",
       "quote": "XENONnT started its operation with about 8.6 tonnes of xenon in 2020.",
       "sources": [
         "src:dm-noble-liquid-xenon-official-history",
@@ -71,8 +71,8 @@
         "display": "before the summer-2025 upgrade"
       },
       "label": "science operations",
-      "locator": "start: INSPIRE experiment record, field date_started; end: ATHEXIS 2026 and LIDINE 2026 talk abstracts",
-      "note": "Start = the date_started field of INSPIRE's experiment record (6 July 2021). The Nikhef slides of May 2026 list science runs SR0, SR1 and SR2 before the upgrade. The date of the last science-run data is not given by any source consulted, and the end is year precision: it is set to the 2025 detector upgrade, which the collaboration says was 'carried out in summer 2025' (LIDINE 2026 abstract), after which 'the experiment began its new commissioning phase in 2026' (ATHEXIS 2026 abstract). The last science data may predate the upgrade.",
+      "locator": "start: INSPIRE experiment record, start date field; end: ATHEXIS 2026 and LIDINE 2026 talk abstracts",
+      "note": "Start = the start date field of INSPIRE's experiment record (6 July 2021). The Nikhef slides of May 2026 list science runs SR0, SR1 and SR2 before the upgrade. The date of the last science-run data is not given by any source consulted, and the end is year precision: it is set to the 2025 detector upgrade, which the collaboration says was 'carried out in summer 2025' (LIDINE 2026 abstract), after which 'the experiment began its new commissioning phase in 2026' (ATHEXIS 2026 abstract). The last science data may predate the upgrade.",
       "sources": [
         "src:dm-noble-liquid-xenonnt-inspire-experiment",
         "src:currency-xenonnt-athexis-2026-abstract",

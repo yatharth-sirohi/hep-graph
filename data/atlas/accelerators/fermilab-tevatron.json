@@ -221,7 +221,15 @@
   "is_collider": true,
   "kind": "collider",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "A history page, as linked by Fermilab's news article; the page itself refused automated reading (HTTP 403).",
+      "sources": [
+        "src:currency2-fnal-news-70-years-neutrino-2026-07"
+      ],
+      "value": "https://www.fnal.gov/pub/tevatron/tevatron-accelerator.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Tevatron",
   "notes": [
@@ -238,7 +246,8 @@
     "src:fermilab-tevatron-qcd-dpf2015",
     "src:fermilab-tevatron-shiltsev-2011",
     "src:fu2-fnal-ferminews-1985-10-23",
-    "src:fu2-fnal-tevatron-milestones-timeline"
+    "src:fu2-fnal-tevatron-milestones-timeline",
+    "src:currency2-fnal-news-70-years-neutrino-2026-07"
   ],
   "specs": {
     "beam_energy": {
@@ -289,7 +298,7 @@
   },
   "status": "decommissioned",
   "summary": {
-    "plain": "The proton-antiproton collider that was the most powerful in the world until the LHC. It ran at Fermilab until 2011 and was where the top quark was found.",
+    "plain": "The collider at Fermilab that smashed protons into antiprotons, the most powerful in the world until the Large Hadron Collider, where the top quark was found.",
     "technical": "Superconducting proton-antiproton collider, 980 GeV per beam (1.96 TeV centre of mass in Run II, 2002-2011); collider operation from December 1985 to the September 2011 shutdown. Host of CDF and DZero."
   },
   "type": "accelerator"

@@ -1,0 +1,97 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2103.04024, abstract",
+    "quote": "we show evidence from muon pair production measurements that these distributions are significantly different, with more abundant down antimatter quarks than up antimatter quarks over a wide range of momentum.",
+    "sources": [
+      "src:seaquest-antimatter-asymmetry-2021"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:seaquest"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1038/s41586-021-03282-z, published-online date",
+    "note": "Online publication in Nature 590, 561-565, which preceded the arXiv submission of 6 Mar 2021.",
+    "sources": [
+      "src:seaquest-antimatter-asymmetry-2021"
+    ],
+    "value": "2021-02-24",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:seaquest"
+  ],
+  "experiment_ids": [
+    "experiment:seaquest"
+  ],
+  "facility_ids": [
+    "facility:fermilab"
+  ],
+  "hepdata": null,
+  "id": "result:seaquest-antimatter-asymmetry-2021",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2103.04024, abstract",
+    "note": "",
+    "quote": "with more abundant down antimatter quarks than up antimatter quarks over a wide range of momentum",
+    "sources": [
+      "src:seaquest-antimatter-asymmetry-2021"
+    ],
+    "value": "More down than up antiquarks in the proton over a wide range of momentum.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:seaquest-antimatter-asymmetry-2021"
+      ],
+      "value": "https://arxiv.org/abs/2103.04024",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "The Asymmetry of Antimatter in the Proton",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:seaquest-antimatter-asymmetry-2021"
+    ],
+    "value": "https://arxiv.org/abs/2103.04024",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2103.04024",
+    "doi": "10.1038/s41586-021-03282-z",
+    "url": "https://arxiv.org/abs/2103.04024"
+  },
+  "publication_source_id": "src:seaquest-antimatter-asymmetry-2021",
+  "published": null,
+  "result_type": "evidence",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:seaquest-antimatter-asymmetry-2021"
+  ],
+  "summary": {
+    "plain": "SeaQuest found evidence that inside the proton, fleeting down antiquarks are more common than up antiquarks over a wide range of momentum. It fired protons at hydrogen and heavy hydrogen and recorded pairs of muons.",
+    "technical": "Drell-Yan muon-pair production with the SeaQuest spectrometer at Fermilab, comparing 120 GeV proton interactions on liquid hydrogen and deuterium targets to determine the d-bar/u-bar ratio in the proton; the paper shows evidence that down antiquarks are more abundant than up antiquarks over a wide range of momentum."
+  },
+  "title": "The Asymmetry of Antimatter in the Proton",
+  "topic_ids": [
+    "topic:qcd"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says the results revive interest in mechanisms for the proton's antimatter asymmetry that previous results had disfavoured."
+}

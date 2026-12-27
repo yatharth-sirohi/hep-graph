@@ -1,0 +1,49 @@
+{
+  "date": "2017-10-06",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1126/science.aah6677, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2017,10,6]]",
+  "experiment_id": null,
+  "experiment_name": "Hydrogen 2S-4P at MPQ Garching",
+  "label": "Hydrogen 2S-4P, Garching (2017)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1126/science.aah6677",
+    "journal": "Science 358 79-85 (2017)",
+    "title": "The Rydberg constant and proton size from atomic hydrogen"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.8335",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "PDG 2025 proton listing, charge radius, entry BEYER 17; A. Beyer et al., doi:10.1126/science.aah6677",
+      "panel": "main",
+      "quote": "0.8335 ± 0.0095\n17 LASR 2S-4P transition in H",
+      "series": "hydrogen",
+      "uncertainties": [
+        {
+          "as_written": "0.0095",
+          "minus": 0.0095,
+          "plus": 0.0095,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.8335,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Garching 2S-4P",
+  "slug": "mpq-2017-proton-radius",
+  "sources": [
+    "src:plots-pdg-proton-radius"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

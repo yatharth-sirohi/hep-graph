@@ -15,7 +15,7 @@
       "confidence": "verified",
       "end": "2017-04-11",
       "label": "assembly and integration",
-      "note": "Start taken as the Technical Design Report (1 November 2010); the precise start of physical construction is not given by any fetched source.",
+      "note": "Start taken as the Technical Design Report (1 November 2010); the precise start of physical construction is not given by any source consulted.",
       "quote": "On 11 April, the Belle II detector was successfully “rolled-in” to the collision point",
       "sources": [
         "src:belle2-tdr-2010",
@@ -99,8 +99,8 @@
   },
   "name": "Belle II detector",
   "notes": [
-    "Overall dimensions other than the 8 m height quoted at the 2017 roll-in are not recorded: only the abstract page of the Belle II Technical Design Report (arXiv:1011.0352) was consulted, so no TDR geometry table is cited. Height: 'the entire 8 m-tall, 1400 tonne Belle II detector system' (belle2.jp, roll-in article); it is quoted here rather than recorded as a spec.",
-    "Per-subsystem quantities (channel counts, radii, crystal counts) are unresolved for the same reason."
+    "Overall dimensions other than the 8 m height quoted at the 2017 roll-in are not recorded as specs here; the walk-in model takes the size of the iron yoke and of each part from the Belle II Technical Design Report (arXiv:1011.0352) and later papers. Height: 'the entire 8 m-tall, 1400 tonne Belle II detector system' (belle2.jp, roll-in article); it is quoted here rather than recorded as a spec.",
+    "Channel and crystal counts of the parts are not recorded."
   ],
   "parent_detector_id": null,
   "placements": [
@@ -126,6 +126,36 @@
     "src:belle2-collaboration-site"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.7 m",
+      "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke, rows \"Height\" and \"Width\"",
+      "note": "Width across the octagonal barrel iron yoke, not of the whole detector (height and width are both 7.7 m).",
+      "quote": "7.7 m\n7.7 m\n4.4 m",
+      "sources": [
+        "src:belle2-tdr-2010"
+      ],
+      "unit": "m",
+      "value": 7.7,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.4 m",
+      "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke, row \"Length\"",
+      "note": "Length of the barrel iron yoke. The end yokes are not included.",
+      "quote": "7.7 m\n7.7 m\n4.4 m",
+      "sources": [
+        "src:belle2-tdr-2010"
+      ],
+      "unit": "m",
+      "value": 4.4,
+      "verified_at": "2026-12-22"
+    },
     "solenoid_field": {
       "approx": false,
       "confidence": "verified",
@@ -251,7 +281,7 @@
     }
   ],
   "summary": {
-    "plain": "The detector that records what comes out of the SuperKEKB collisions. Seven layers of instruments, wrapped in a strong magnet, track and identify the particles produced when electrons and positrons annihilate.",
+    "plain": "Seven layers of instruments in a strong magnet that track and identify the particles made when electrons and their antimatter partners annihilate in Japan's SuperKEKB collider.",
     "technical": "General-purpose 4π spectrometer at the SuperKEKB interaction point: PXD, SVD, CDC, TOP and ARICH, ECL inside a 1.5 T solenoid, and the KLM in the instrumented flux return; about 1400 t, rolled in on 11 April 2017."
   },
   "technology": {

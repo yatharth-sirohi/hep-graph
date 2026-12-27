@@ -1,6 +1,6 @@
 // An interaction in the existing beam view, using its sourced baseline row.
 import { allBeamRows } from './beam-rows.js';
-import { ENERGY, MIXING, MODEL, doublingExperiment, firstMaximumEnergy, flavorProbabilities, matchBaselineEnergy, mixingAmplitude, normaliseEnergy, normaliseMixing, oscillationProbability } from './oscillation-model.js';
+import { ENERGY, MIXING, MODEL, doublingExperiment, firstMaximumEnergy, flavorProbabilities, matchBaselineEnergy, mixingAmplitude, normaliseEnergy, normaliseMixing, oscillationProbability, curveEnergies, readEnergy, startEnergy } from './oscillation-model.js';
 import { patchQuietly } from '../state.js';
 import { createTourStepLink, createResultEvidenceLink } from '../tour-link.js';
 
@@ -27,7 +27,7 @@ export function createOscillationLab(ctx, row) {
     const blank = document.getElementById('tour-blank');
     if ((!blank || blank.hidden) && ['Enter', ' '].includes(event.key) && event.target.closest('button,a,summary')) event.stopPropagation();
   });
-  let energy = normaliseEnergy(ctx.energyGeV);
+  let energy = readEnergy(ctx.energyGeV) ?? startEnergy(row.sourcedKm);
   let thetaDeg = normaliseMixing(ctx.mixingDeg);
   const baseline = row.sourcedKm;
   const maximum = firstMaximumEnergy(baseline);
@@ -186,8 +186,7 @@ export function createOscillationLab(ctx, row) {
     for (const tick of [ENERGY.min, 2, 4, 6, 8]) svg.append(svgEl('text', { x:x(tick), y:bottom+21*scale, 'text-anchor':'middle' }, String(tick)));
     svg.append(svgEl('text', { x:left, y:18*scale }, 'Conversion probability'),
       svgEl('text', { x:(left+right)/2, y:height-2*scale, 'text-anchor':'middle' }, 'Neutrino energy (GeV)'));
-    const points = Array.from({ length:1201 }, (_,i) => {
-      const e = ENERGY.min+(ENERGY.max-ENERGY.min)*i/1200;
+    const points = curveEnergies().map((e, i) => {
       return `${i?'L':'M'}${x(e).toFixed(2)},${y(oscillationProbability(baseline,e,{ thetaDeg })).toFixed(2)}`;
     }).join(' ');
     svg.append(svgEl('path', { d:points, class:'osc-curve' }));
@@ -255,7 +254,7 @@ export function createOscillationLab(ctx, row) {
     const baselineSource = row.arg === 'j-parc-neutrino'
       ? 'T2K experiment paper §3.6.1 (surveyed baseline): https://arxiv.org/pdf/1106.1238v2#page=10'
       : row.arg === 'lbnf' ? 'DUNE ProtoDUNE-SP performance paper §1 (baseline): https://arxiv.org/pdf/2007.06722v4#page=12'
-        : `Baseline record and citations: ${location.origin}/atlas#/beamline/${row.beamline.id.split(':')[1]}`;
+        : `Baseline record and citations: ${location.origin}/atlas/beamline/${row.beamline.id.split(':')[1]}`;
     return {
       figures:[chart,balance], layout:'column',
       notes:[
@@ -349,12 +348,13 @@ export function createOscillationLab(ctx, row) {
   });
   const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(draw);
   observer?.observe(plot);
+  root.append(el('p', {}, el('a', { href: '/atlas/view/baseline' }, 'Why each neutrino experiment sits where it does, on one chart.')));
   render();
   return { element:root, exportFigure,
     update(next) {
       keepRatio.checked = Boolean(next.keepRatio);
       clearBaselineError();
-      const restored = normaliseEnergy(next.energyGeV);
+      const restored = readEnergy(next.energyGeV) ?? startEnergy(baseline);
       const restoredMixing = normaliseMixing(next.mixingDeg);
       if (restored !== energy || restoredMixing !== thetaDeg) {
         clearPredictions();

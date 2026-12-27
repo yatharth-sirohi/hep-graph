@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2408.00664, abstract",
+    "quote": "The lowest 90% confidence level exclusion on the spin-independent cross section is 1.6 × 10−47 cm2 at a dark matter mass of 40 GeV/c2.",
+    "sources": [
+      "src:pandax-4t-wimp-search-run0-run1-2024"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:pandax-4t"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2408.00664, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 134, 011805 (2025).",
+    "quote": "Submitted on 1 Aug 2024 (v1)",
+    "sources": [
+      "src:pandax-4t-wimp-search-run0-run1-2024"
+    ],
+    "value": "2024-08-01",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:pandax-4t"
+  ],
+  "experiment_ids": [
+    "experiment:pandax-4t"
+  ],
+  "facility_ids": [
+    "facility:cjpl"
+  ],
+  "hepdata": null,
+  "id": "result:pandax-4t-wimp-search-run0-run1-2024",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "cross_section",
+    "display": "< 1.6 × 10⁻⁴⁷ cm² (90% CL, at 40 GeV/c²)",
+    "locator": "arXiv:2408.00664, abstract",
+    "note": "90% CL spin-independent WIMP-nucleon limit at 40 GeV/c².",
+    "quote": "The lowest 90% confidence level exclusion on the spin-independent cross section is 1.6 × 10−47 cm2 at a dark matter mass of 40 GeV/c2.",
+    "sources": [
+      "src:pandax-4t-wimp-search-run0-run1-2024"
+    ],
+    "unit": "cm^2",
+    "value": 1.6e-47,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:pandax-4t-wimp-search-run0-run1-2024"
+      ],
+      "value": "https://arxiv.org/abs/2408.00664",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Dark Matter Search Results from 1.54 Tonne$\\cdot$Year Exposure of PandaX-4T",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:pandax-4t-wimp-search-run0-run1-2024"
+    ],
+    "value": "https://arxiv.org/abs/2408.00664",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2408.00664",
+    "doi": "10.1103/PhysRevLett.134.011805",
+    "url": "https://arxiv.org/abs/2408.00664"
+  },
+  "publication_source_id": "src:pandax-4t-wimp-search-run0-run1-2024",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:pandax-4t-wimp-search-run0-run1-2024"
+  ],
+  "summary": {
+    "plain": "PandaX-4T, a xenon dark matter detector, combined its first two data runs. It found no significant excess of nuclear recoils and set limits on how often dark matter particles can collide with nuclei.",
+    "technical": "Blind analysis of the commissioning run (Run0) and first science run (Run1), total exposure 1.54 tonne-year, with unified low-level reconstruction up to 120 keV. No significant excess of nuclear-recoil events; lowest 90% CL spin-independent exclusion 1.6e-47 cm^2 at 40 GeV/c^2."
+  },
+  "title": "Dark Matter Search Results from 1.54 Tonne$\\cdot$Year Exposure of PandaX-4T",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper states that the results are the most stringent constraint for a dark matter mass above 100 GeV/c^2."
+}

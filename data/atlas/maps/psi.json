@@ -35,7 +35,7 @@
   },
   "name": "PSI — Villigen and Wurenlingen campus",
   "notes": [
-    "The campus is drawn with its experimental hall WEHA (a hall whose OSM footprint, 134.0 m x 52.4 m, matches PSI's own 'dimensions experimental hall: 130x50x20 m3'), the Injector 2 hall WIHA, the SINQ building, the UCN hall WNAB and 109 other buildings, all from OpenStreetMap elements fetched through the OSM API on 2026-10-25.",
+    "The campus is drawn with its experimental hall WEHA (a hall whose OSM footprint, 134.0 m x 52.4 m, matches PSI's own 'dimensions experimental hall: 130x50x20 m3'), the Injector 2 hall WIHA, the SINQ building, the UCN hall WNAB and 109 other buildings, all from OpenStreetMap elements retrieved through the OSM API on 2026-10-25.",
     "The identity of each named building rests on PSI's own 2015 site-map legend (PSI four-letter codes) matched to the OSM name tag of the same code; the OSM names themselves are third-party.",
     "geometry:psi-campus-boundary (entity site:psi-villigen) accounts for the site and, through it, the placements of detector:meg, detector:meg-ii and detector:mu3e; no source was found that says in which hall MEG II or Mu3e stands, so none is attributed to a hall."
   ],
@@ -53,7 +53,7 @@
   ],
   "summary": {
     "plain": "The Paul Scherrer Institute's two-bank campus beside the River Aare in Aargau, Switzerland, drawn to scale from OpenStreetMap: the campus boundary, the 134 m by 52 m experimental hall of the proton accelerator, the Injector 2 hall, the SINQ neutron source and the ultracold-neutron hall, and the other buildings. The Ring Cyclotron itself could not be placed because PSI's own site map does not say which building holds it.",
-    "technical": "Local map for facility:psi: campus boundary (OSM ways 28028409, 26680824, 26680821), the WEHA experimental hall as a 'hall' feature verified by identity (PSI Arealplan legend 'WEHA Experimentierhalle') and by perimeter/area checks against PSI's 130 m x 50 m (Seidel 2009; measured 370 m / 6916 m2), WIHA (Injektorhalle 2), SINQ and the UCN hall WNAB as approximate context buildings, and 109 further OSM buildings as one MultiPolygon. accelerator:psi-hipa is unlocated: no fetched source names the building of the 590 MeV Ring Cyclotron (ø15 m)."
+    "technical": "Local map for Paul Scherrer Institute: campus boundary (OSM ways 28028409, 26680824, 26680821), the WEHA experimental hall as a 'hall' feature verified by identity (PSI Arealplan legend 'WEHA Experimentierhalle') and by perimeter/area checks against PSI's 130 m x 50 m (Seidel 2009; measured 370 m / 6916 m2), WIHA (Injektorhalle 2), SINQ and the UCN hall WNAB as approximate context buildings, and 109 further OSM buildings as one MultiPolygon. The High Intensity Proton Accelerator is unlocated: no source consulted names the building of the 590 MeV Ring Cyclotron (ø15 m)."
   },
   "type": "map",
   "unlocated": [

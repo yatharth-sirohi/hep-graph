@@ -3,7 +3,7 @@
 //
 // The tray's list lives in this module (and, so a reload does not lose it, in
 // sessionStorage when the browser allows it). It is not a second source of truth about
-// the comparison: once the Compare view is open, the URL (#/view/compare/a,b,c) is, and
+// the comparison: once the Compare view is open, the URL (/atlas/view/compare/a,b,c) is, and
 // the view writes what it shows back here.
 //
 //   mountTray({ main, atlas, navigate })    once, at start: the tray on the stage
@@ -11,6 +11,7 @@
 //   list() / has(slug) / add(slug) / remove(slug) / set(slugs) / clear() / subscribe(fn)
 
 import { MAX_EXPERIMENTS, MIN_EXPERIMENTS, compareRoute } from '../views/compare-route.js';
+import { routeHref } from '../address.js';
 
 const STORAGE_KEY = 'hep-atlas.compare';
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
@@ -110,7 +111,7 @@ function chipName(atlas, slug) {
 export function mountTray({ main, atlas, navigate }) {
   const title = h('span', { class: 'compare-tray-title', id: 'compare-tray-title' }, 'Compare');
   const chips = h('ul', { class: 'compare-tray-chips' });
-  const open = h('a', { class: 'primary-btn compare-tray-open', href: '#/view/compare/' }, 'Open comparison');
+  const open = h('a', { class: 'primary-btn compare-tray-open', href: routeHref({ type: 'view', slug: 'compare/' }) }, 'Open comparison');
   const clearBtn = h('button', { type: 'button', class: 'text-btn compare-tray-clear' }, 'Clear');
   const hint = h('p', { class: 'compare-tray-hint' });
   const live = h('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
@@ -148,7 +149,7 @@ export function mountTray({ main, atlas, navigate }) {
       return h('li', { class: 'compare-chip' }, [h('span', { class: 'compare-chip-name' }, name), remover]);
     }));
     const enough = current.length >= MIN_EXPERIMENTS;
-    open.setAttribute('href', `#/view/compare/${current.join(',')}`);
+    open.setAttribute('href', routeHref({ type: 'view', slug: `compare/${current.join(',')}` }));
     open.setAttribute('aria-disabled', enough ? 'false' : 'true');
     open.classList.toggle('is-disabled', !enough);
     hint.classList.toggle('is-needed', !enough);
@@ -168,7 +169,7 @@ export function mountTray({ main, atlas, navigate }) {
 export function compareControl(experiment, navigate) {
   const slug = experiment.id.split(':')[1];
   const button = h('button', { type: 'button', class: 'text-btn compare-add' });
-  const link = h('a', { class: 'compare-open-link', href: '#/view/compare/' });
+  const link = h('a', { class: 'compare-open-link', href: routeHref({ type: 'view', slug: 'compare/' }) });
   const status = h('span', { class: 'compare-add-status', role: 'status', 'aria-live': 'polite' });
   const wrap = h('div', { class: 'compare-control' }, [button, link, status]);
 
@@ -182,7 +183,7 @@ export function compareControl(experiment, navigate) {
     const current = list();
     link.hidden = !(inTray && current.length >= MIN_EXPERIMENTS);
     link.textContent = `Open comparison (${current.length})`;
-    link.setAttribute('href', `#/view/compare/${current.join(',')}`);
+    link.setAttribute('href', routeHref({ type: 'view', slug: `compare/${current.join(',')}` }));
     if (full) status.textContent = `The comparison holds ${MAX_EXPERIMENTS}; remove one to add this.`;
   }
   button.addEventListener('click', () => {

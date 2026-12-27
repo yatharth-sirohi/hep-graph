@@ -1,0 +1,114 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2012.03981, abstract",
+    "quote": "The combined significance of these results is larger than 5$\\sigma$ and is interpreted as the first observation of the exchange of a colorless, $C$-odd gluonic compound.",
+    "sources": [
+      "src:totem-d0-odderon-observation-2020"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:d0",
+    "collaboration:totem"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2012.03981, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 127, 062003 (2021).",
+    "quote": "Submitted on 7 Dec 2020 (v1)",
+    "sources": [
+      "src:totem-d0-odderon-observation-2020"
+    ],
+    "value": "2020-12-07",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:d0",
+    "detector:totem"
+  ],
+  "experiment_ids": [
+    "experiment:totem",
+    "experiment:d0"
+  ],
+  "facility_ids": [
+    "facility:cern",
+    "facility:fermilab"
+  ],
+  "hepdata": null,
+  "id": "result:totem-d0-odderon-observation-2020",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2012.03981, abstract",
+    "note": "",
+    "quote": "The combined significance of these results is larger than 5$\\sigma$",
+    "sources": [
+      "src:totem-d0-odderon-observation-2020"
+    ],
+    "value": "Combined significance larger than 5σ",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:totem-d0-odderon-observation-2020"
+      ],
+      "value": "https://arxiv.org/abs/2012.03981",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Comparison of $pp$ and $p \\bar{p}$ differential elastic cross sections and observation of the exchange of a colorless $C$-odd gluonic compound",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:totem-d0-odderon-observation-2020"
+    ],
+    "value": "https://arxiv.org/abs/2012.03981",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2012.03981",
+    "doi": "10.1103/PhysRevLett.127.062003",
+    "url": "https://arxiv.org/abs/2012.03981"
+  },
+  "publication_source_id": "src:totem-d0-odderon-observation-2020",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "locator": "arXiv:2012.03981, abstract",
+    "note": "",
+    "quote": "The combined significance of these results is larger than 5$\\sigma$",
+    "sources": [
+      "src:totem-d0-odderon-observation-2020"
+    ],
+    "value": "larger than 5σ (combined with TOTEM total cross section and ρ analysis)",
+    "verified_at": "2026-12-22"
+  },
+  "sources": [
+    "src:totem-d0-odderon-observation-2020"
+  ],
+  "summary": {
+    "plain": "TOTEM and D0 compared how protons bounce off protons with how protons bounce off antiprotons. The difference, combined with other TOTEM measurements, showed the exchange of a long-predicted bundle of gluons called the odderon.",
+    "technical": "Model-independent comparison of D0 pp̄ elastic data at 1.96 TeV with TOTEM pp data at 2.76, 7, 8 and 13 TeV extrapolated to 1.96 TeV: the two differ at 3.4σ in the diffractive minimum and second maximum region. Combined with TOTEM's total cross section and forward real-to-imaginary ratio analysis, the significance exceeds 5σ."
+  },
+  "title": "Comparison of $pp$ and $p \\bar{p}$ differential elastic cross sections and observation of the exchange of a colorless $C$-odd gluonic compound",
+  "topic_ids": [
+    "topic:qcd",
+    "topic:hadron-structure",
+    "topic:collider-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "At the time, the two collaborations reported it as the first observation of the exchange of a colourless, C-odd gluonic compound, the odderon."
+}

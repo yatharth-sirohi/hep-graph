@@ -1,0 +1,105 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:cplear"
+  ],
+  "id": "detector:cplear",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1996",
+      "label": "operating",
+      "locator": "CERN Courier, \"The ratchet of time\"",
+      "note": "The source is not a primary record of the run.",
+      "quote": "from 1990 until LEAR was closed in 1996",
+      "sources": [
+        "src:lm-courier-ratchet-of-time"
+      ],
+      "start": "1990",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "CERN Courier, \"The ratchet of time\"",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "from 1990 until LEAR was closed in 1996",
+      "sources": [
+        "src:lm-courier-ratchet-of-time"
+      ],
+      "start": "1996",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "CPLEAR detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "note": "Placed at the CERN Meyrin site; the Atlas has no separate site for the LEAR hall.",
+      "role": "main",
+      "site_id": "site:cern-meyrin",
+      "sources": [
+        "src:lm-cplear-t-violation-1998"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-courier-ratchet-of-time",
+    "src:lm-cplear-t-violation-1998"
+  ],
+  "specs": {
+    "magnetic_field": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "magnetic_field",
+      "display": "0.44 T",
+      "locator": "detector description",
+      "note": "",
+      "quote": "field of 0.44 T",
+      "sources": [
+        "src:lm-cplear-t-violation-1998"
+      ],
+      "unit": "T",
+      "value": 0.44,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A barrel of particle trackers inside a magnet, wrapped around a small hydrogen target where antiprotons stopped.",
+    "technical": "Cylindrical tracking and particle-identification detector in a 0.44 T solenoid around a gaseous hydrogen target."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "detector description",
+    "note": "",
+    "quote": "The CPLEAR detector had a cylindrical geometry and was mounted inside a solenoid magnet",
+    "sources": [
+      "src:lm-cplear-t-violation-1998"
+    ],
+    "value": "Cylindrical spectrometer inside a solenoid magnet, with wire and drift chambers for tracking, around a hydrogen target",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "magnetic_spectrometer",
+  "technology_classes": [
+    "magnetic_spectrometer"
+  ],
+  "type": "detector"
+}

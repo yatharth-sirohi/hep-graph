@@ -1,0 +1,115 @@
+{
+  "configuration": {
+    "sources": [
+      "src:nutev-prl-2002-weak-mixing-angle"
+    ],
+    "text": "The target calorimeter of the NuTeV detector. The muon spectrometer that followed it is not drawn."
+  },
+  "detector_id": "detector:nutev-detector",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the target calorimeter"
+  },
+  "layers": [
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "168 steel plates",
+          "locator": "arXiv:hep-ex/0110059, description of the detector",
+          "note": "Steel plates, not counters or chambers.",
+          "quote": "The target calorimeter was composed of 168 (3m × 3m × 5.1cm) steel plates interspersed with liquid scintillation counters",
+          "sources": [
+            "src:nutev-prl-2002-weak-mixing-angle"
+          ],
+          "unit": "",
+          "value": 168,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 m",
+          "locator": "arXiv:hep-ex/0110059, description of the detector",
+          "note": "",
+          "quote": "The target calorimeter was composed of 168 (3m × 3m × 5.1cm) steel plates interspersed with liquid scintillation counters",
+          "sources": [
+            "src:nutev-prl-2002-weak-mixing-angle"
+          ],
+          "unit": "m",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "18 m",
+          "locator": "arXiv:hep-ex/0110059, description of the detector",
+          "note": "Length of the steel-scintillator target.",
+          "quote": "The detector consisted of an 18 m long, 690 ton steelscintillator target, followed by an iron-toroid spectrometer.",
+          "sources": [
+            "src:nutev-prl-2002-weak-mixing-angle"
+          ],
+          "unit": "m",
+          "value": 18,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.1 cm",
+          "locator": "arXiv:hep-ex/0110059, description of the detector",
+          "note": "One steel plate.",
+          "quote": "The target calorimeter was composed of 168 (3m × 3m × 5.1cm) steel plates interspersed with liquid scintillation counters",
+          "sources": [
+            "src:nutev-prl-2002-weak-mixing-angle"
+          ],
+          "unit": "cm",
+          "value": 5.1,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 m",
+          "locator": "arXiv:hep-ex/0110059, description of the detector",
+          "note": "",
+          "quote": "The target calorimeter was composed of 168 (3m × 3m × 5.1cm) steel plates interspersed with liquid scintillation counters",
+          "sources": [
+            "src:nutev-prl-2002-weak-mixing-angle"
+          ],
+          "unit": "m",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "planes",
+      "name": "Steel-scintillator target calorimeter",
+      "role": "target_volume",
+      "shape": "plane_stack",
+      "what": "Neutrinos strike the steel plates, and scintillation counters and drift chambers between them record the particles that come out."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Iron-toroid muon spectrometer",
+      "reason": "No size of it is entered; this outline shows the calorimeter."
+    },
+    {
+      "name": "Scintillation counters and drift chambers",
+      "reason": "They sit between the steel plates, which alone are drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "nutev-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

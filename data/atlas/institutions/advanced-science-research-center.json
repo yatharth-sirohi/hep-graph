@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "ASRC"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 36.05,
+    "locator": "ROR organization record https://ror.org/05xrbcc66, locations[0]",
+    "lon": 140.16667,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05xrbcc66"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "JP"
+  ],
+  "country": "JP",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05xrbcc66"
+  },
+  "facility_id": null,
+  "id": "institution:advanced-science-research-center",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05xrbcc66"
+      ],
+      "value": "https://asrc.jaea.go.jp/asr_eng/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Advanced Science Research Center",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Naka",
+    "country": "JP",
+    "region": "Ibaraki"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05xrbcc66"
+  ],
+  "summary": {
+    "plain": "A research institute in Naka, Japan.",
+    "technical": "Research institute (ROR https://ror.org/05xrbcc66); established 1993."
+  },
+  "type": "institution"
+}

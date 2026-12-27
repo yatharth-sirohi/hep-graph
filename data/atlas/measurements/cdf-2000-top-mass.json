@@ -1,0 +1,50 @@
+{
+  "date": "2000-06-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0006028, submission history",
+  "date_quote": "Submitted on 23 Jun 2000",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF, first run combined (2000)",
+  "paper": {
+    "arxiv": "hep-ex/0006028",
+    "doi": "10.1103/PhysRevD.63.032003",
+    "journal": null,
+    "title": "Measurement of the Top Quark Mass with the Collider Detector at Fermilab"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "176.1",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0006028, abstract",
+      "panel": "main",
+      "quote": "yields a top mass of $176.1\\pm 6.6 \\gevcc$",
+      "run": "Run I",
+      "series": "cdf",
+      "uncertainties": [
+        {
+          "as_written": "6.6",
+          "minus": 6.6,
+          "plus": 6.6,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 176.1,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 2000",
+  "slug": "cdf-2000-top-mass",
+  "sources": [
+    "src:plots-cdf-2000-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

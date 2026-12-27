@@ -1,0 +1,52 @@
+{
+  "date": "2021-11-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2111.09849, submission history",
+  "date_quote": "Submitted on 18 Nov 2021 (v1)",
+  "experiment_id": null,
+  "experiment_name": "FLAG",
+  "label": "FLAG lattice average (2021)",
+  "paper": {
+    "arxiv": "2111.09849",
+    "doi": "10.1140/epjc/s10052-022-10536-1",
+    "journal": null,
+    "title": "FLAG Review 2021"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1184",
+      "confidence": "verified",
+      "definition": "combination: the FLAG review’s average of lattice results",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:2111.09849, equation 396",
+      "panel": "main",
+      "quote": "Our final range is then given by (5) αMS (MZ ) = 0.1184(8)",
+      "series": "lattice",
+      "superseded_by": "flag-2024-strong-coupling",
+      "tag": "average",
+      "uncertainties": [
+        {
+          "as_written": "(8)",
+          "minus": 0.0008,
+          "plus": 0.0008,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1184,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "FLAG 2021",
+  "slug": "flag-2021-strong-coupling",
+  "sources": [
+    "src:plots-flag-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

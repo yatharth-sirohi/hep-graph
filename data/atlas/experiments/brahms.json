@@ -81,7 +81,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Top RHIC gold beam energy per nucleon",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "100 GeV",
+        "locator": "spectrometer acceptance section",
+        "note": "The source calls it the collision energy; it is the energy per nucleon in each beam.",
+        "quote": "at the maximum RHIC collision energy of 100 GeV/u Au+Au",
+        "sources": [
+          "src:brahms-experiment-nim-2003"
+        ],
+        "unit": "GeV",
+        "value": 100,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "heavy_ion",
   "lineage": [],
   "links": {
@@ -90,7 +109,7 @@
   "name": "BRAHMS",
   "notes": [
     "Interaction point: the 2 o'clock position of the RHIC ring (arXiv:nucl-ex/0503018); the hall building identity is inferred, see site:bnl-rhic-ip2-brahms.",
-    "No collaboration website was reachable; links.website is null. The expansion of the acronym BRAHMS (Broad RAnge Hadron Magnetic Spectrometers) is not stated in a fetched source and is not asserted as a sourced fact beyond the alias.",
+    "No collaboration website was reachable; links.website is null. The expansion of the acronym BRAHMS (Broad RAnge Hadron Magnetic Spectrometers) is not stated in a source consulted and is not asserted as a sourced fact beyond the alias.",
     "The 2003 detector paper (Nucl. Instrum. Meth. A499, 437) could not be read in full, so no detector specs are recorded.",
     "INSPIRE experiment id not looked up: inspirehep.net is off-limits to coverage streams (STREAM_RULES); external.inspire_experiment left null for the integrator."
   ],
@@ -112,7 +131,8 @@
   "sources": [
     "src:hadron2-phobos-brahms-bnl-detectors-page",
     "src:hadron2-brahms-white-paper-arxiv-2004",
-    "src:heavy-ions-rhic-final-collisions-2026"
+    "src:heavy-ions-rhic-final-collisions-2026",
+    "src:brahms-experiment-nim-2003"
   ],
   "status": "completed",
   "summary": {

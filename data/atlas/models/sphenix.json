@@ -1,0 +1,59 @@
+{
+  "configuration": {
+    "sources": [
+      "src:sphenix-technical-design-report-2019"
+    ],
+    "text": "The designed outer hadronic calorimeter of sPHENIX (2019 design report), the outer barrel of the detector. Its supports and electronics are not shown."
+  },
+  "detector_id": "detector:sphenix",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the calorimeter"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "from_spec": "length"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2,700 mm",
+          "locator": "sPHENIX Technical Design Report (2019), Table 4.3",
+          "note": "Envelope of the outer hadronic calorimeter.",
+          "quote": "Inner radius (envelope) Outer radius (envelope) Length (envelope) ... 1820 2700 6316",
+          "sources": [
+            "src:sphenix-technical-design-report-2019"
+          ],
+          "unit": "mm",
+          "value": 2700,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outer-hcal",
+      "name": "Outer hadronic calorimeter",
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Steel plates and scintillating tiles that measure the energy of hadrons. The steel also returns the magnetic field of the solenoid."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Solenoid, inner calorimeters and trackers",
+      "reason": "They sit inside this barrel."
+    },
+    {
+      "name": "Supports, electronics and forward parts",
+      "reason": "This outline shows only the calorimeter envelope."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "sphenix",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

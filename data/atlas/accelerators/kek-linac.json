@@ -104,11 +104,19 @@
   "is_collider": false,
   "kind": "linac",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-keklinac"
+      ],
+      "value": "https://www-linac.kek.jp/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "KEK electron-positron injector linac",
   "notes": [
-    "No site is linked: the KEK Tsukuba campus has only the Belle II interaction-region site in the Atlas; the linac building footprint is drawn on the KEK map and linked to this record.",
+    "No site is linked: the KEK Tsukuba campus has only the Belle II interaction-region site in the Atlas; the linac building footprint is drawn on the KEK map and linked to this page.",
     "Not recorded: the 1.1 GeV positron damping ring (DR) added for SuperKEKB, the Photon Factory rings (PF and PF-AR) that the linac also injects, and the 12 GeV KEK-PS injector chain (a separate 40 MeV linac and 500 MeV booster).",
     "The linac was originally the Photon Factory electron linac (2.5 GeV); a positron generator for TRISTAN was added and \"operated until 1995\" (Akai et al.)."
   ],
@@ -120,7 +128,8 @@
   "site_id": null,
   "sources": [
     "src:superkekb-collider-nima-2018",
-    "src:kekb-ring-kek"
+    "src:kekb-ring-kek",
+    "src:site-keklinac"
   ],
   "specs": {
     "beam_energy": {
@@ -156,7 +165,7 @@
   },
   "status": "active",
   "summary": {
-    "plain": "The 600-metre linear accelerator at KEK that makes the electrons and positrons for the KEKB and SuperKEKB colliders. It has run since 1982 and today delivers 7 billion-electronvolt electrons and 4 billion-electronvolt positrons.",
+    "plain": "A 600-metre straight accelerator in Japan that makes the electrons and their antimatter partners for that laboratory's colliders, running since 1982.",
     "technical": "600 m electron/positron linac of 60 accelerating units (photocathode RF gun, flux-concentrator positron source, 1.1 GeV damping ring) injecting 7 GeV e- and 4 GeV e+ into SuperKEKB; earlier the 2.5 GeV Photon Factory linac and the 8 GeV / 3.5 GeV KEKB injector."
   },
   "type": "accelerator"

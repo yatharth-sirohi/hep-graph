@@ -1,0 +1,252 @@
+{
+  "configuration": {
+    "sources": [
+      "src:borexino-detector-paper-2008"
+    ],
+    "text": "Borexino as described in the 2008 detector paper. The domed water tank is drawn as a flat cylinder of its greatest height, with the steel sphere in the middle."
+  },
+  "detector_id": "detector:borexino",
+  "envelope": {
+    "axis": "y",
+    "dims": {
+      "d_out": {
+        "from_spec": "tank_diameter"
+      },
+      "length": {
+        "from_spec": "tank_height"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [],
+  "frame": {
+    "origin": "The centre of the steel sphere, drawn in the middle of the water tank"
+  },
+  "layers": [
+    {
+      "dims": {
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.25 m",
+          "locator": "arXiv:0806.2400, section 2 (General description)",
+          "note": "",
+          "quote": "Within this sphere, two nylon vessels separate the scintillator volume in three shells of radii 4.25 m, 5.50 m and 6.85 m, the latter being the radius of the SSS itself.",
+          "sources": [
+            "src:borexino-detector-paper-2008"
+          ],
+          "unit": "m",
+          "value": 4.25,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "scintillator",
+      "name": "Liquid scintillator",
+      "role": "target_volume",
+      "shape": "sphere",
+      "what": "Neutrinos that hit an electron here make a flash of light. A nylon balloon 0.125 mm thick holds the liquid."
+    },
+    {
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.25 m",
+          "locator": "arXiv:0806.2400, section 2 (General description)",
+          "note": "",
+          "quote": "Within this sphere, two nylon vessels separate the scintillator volume in three shells of radii 4.25 m, 5.50 m and 6.85 m, the latter being the radius of the SSS itself.",
+          "sources": [
+            "src:borexino-detector-paper-2008"
+          ],
+          "unit": "m",
+          "value": 4.25,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.50 m",
+          "locator": "arXiv:0806.2400, section 2 (General description)",
+          "note": "",
+          "quote": "Within this sphere, two nylon vessels separate the scintillator volume in three shells of radii 4.25 m, 5.50 m and 6.85 m, the latter being the radius of the SSS itself.",
+          "sources": [
+            "src:borexino-detector-paper-2008"
+          ],
+          "unit": "m",
+          "value": 5.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "inner-buffer",
+      "name": "Inner buffer liquid",
+      "role": "shielding",
+      "shape": "sphere",
+      "what": "Liquid that barely scintillates. It keeps radiation from the sensors and the steel away from the central liquid. A second nylon balloon bounds it."
+    },
+    {
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.50 m",
+          "locator": "arXiv:0806.2400, section 2 (General description)",
+          "note": "",
+          "quote": "Within this sphere, two nylon vessels separate the scintillator volume in three shells of radii 4.25 m, 5.50 m and 6.85 m, the latter being the radius of the SSS itself.",
+          "sources": [
+            "src:borexino-detector-paper-2008"
+          ],
+          "unit": "m",
+          "value": 5.5,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.85 m",
+          "locator": "arXiv:0806.2400, section 2 (General description)",
+          "note": "",
+          "quote": "Within this sphere, two nylon vessels separate the scintillator volume in three shells of radii 4.25 m, 5.50 m and 6.85 m, the latter being the radius of the SSS itself.",
+          "sources": [
+            "src:borexino-detector-paper-2008"
+          ],
+          "unit": "m",
+          "value": 6.85,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outer-buffer",
+      "name": "Outer buffer liquid",
+      "role": "shielding",
+      "shape": "sphere",
+      "what": "More of the same quiet liquid, between the outer balloon and the steel sphere."
+    },
+    {
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13.7 m",
+          "locator": "arXiv:0806.2400, section 5.1.2",
+          "note": "",
+          "quote": "mounted in the detector through equally spaced holes located on the 13.7 m diameter stainless steel sphere",
+          "sources": [
+            "src:borexino-detector-paper-2008"
+          ],
+          "unit": "m",
+          "value": 13.7,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "sphere",
+      "id": "steel-sphere",
+      "material": {
+        "locator": "arXiv:0806.2400, section 2 (General description)",
+        "quote": "The inner part is an unsegmented stainless steel sphere (SSS)",
+        "sources": [
+          "src:borexino-detector-paper-2008"
+        ],
+        "value": "stainless steel"
+      },
+      "name": "Stainless steel sphere",
+      "role": "support",
+      "shape": "vessel",
+      "what": "It holds the liquids and carries the light sensors on its inside."
+    },
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "2212",
+          "locator": "arXiv:0806.2400, section 2 (General description)",
+          "note": "",
+          "quote": "The scintillation light is collected by 2212 photomutipliers (PMTs) that are uniformly attached to the inner surface of the SSS",
+          "sources": [
+            "src:borexino-detector-paper-2008"
+          ],
+          "unit": "",
+          "value": 2212,
+          "verified_at": "2026-12-22"
+        },
+        "on": "steel-sphere",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8 inch",
+          "locator": "arXiv:0806.2400, section 6 (The Outer detector)",
+          "note": "",
+          "quote": "those used for the Inner Detector (8” encapsulated E.T.L. 9351)",
+          "sources": [
+            "src:borexino-detector-paper-2008"
+          ],
+          "unit": "inch",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "inner",
+      "id": "sensors",
+      "name": "Light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "They record the faint flashes. Their places on the sphere are spread evenly here."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "form": "cylinder",
+      "id": "water-tank",
+      "length_is": "unstated",
+      "material": {
+        "locator": "arXiv:0806.2400, section 2 (General description)",
+        "quote": "enclosed within a large tank that is filled with ultra-pure water",
+        "sources": [
+          "src:borexino-detector-paper-2008"
+        ],
+        "value": "ultra-pure water"
+      },
+      "name": "Water tank",
+      "role": "veto",
+      "shape": "vessel",
+      "what": "Ultra-pure water screens out radiation from outside. Passing muons flash in it, and 208 more sensors record them."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "208 muon light sensors",
+      "reason": "They sit partly on the outside of the steel sphere and partly on the tank floor; the split is not printed as a count."
+    },
+    {
+      "name": "Nylon balloons as layers",
+      "reason": "Too thin to draw at this scale; they are the boundaries between the liquids."
+    },
+    {
+      "name": "The domed top of the water tank",
+      "reason": "Drawn flat: no size of the dome alone is printed."
+    },
+    {
+      "name": "Steel legs and the steel plates under the tank",
+      "reason": "Their sizes and places are not printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "borexino",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

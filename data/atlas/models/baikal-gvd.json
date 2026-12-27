@@ -1,0 +1,103 @@
+{
+  "configuration": {
+    "sources": [
+      "src:baikal-gvd-present-nearest-future-2021",
+      "src:geo-arrays-baikal-positioning-2021",
+      "src:astro-neutrino-baikal-gvd-status-2023-paper"
+    ],
+    "text": "As it stood in April 2021: 8 clusters, 64 strings, at their published places. The array has grown since (96 strings after winter 2023); the newer clusters are not drawn."
+  },
+  "detector_id": "detector:baikal-gvd",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The lake surface above the middle of the eight clusters"
+  },
+  "layers": [
+    {
+      "dims": {
+        "depth_bottom": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1,275 m",
+          "locator": "arXiv:2108.00212, section 1 (Introduction)",
+          "note": "",
+          "quote": "installed on flexible cables at the depths between 750 and 1275 meters.",
+          "sources": [
+            "src:geo-arrays-baikal-positioning-2021"
+          ],
+          "unit": "m",
+          "value": 1275,
+          "verified_at": "2026-12-22"
+        },
+        "depth_top": {
+          "from_spec": "depth_min"
+        },
+        "spacing": {
+          "from_spec": "string_spacing"
+        },
+        "strings": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "64 strings",
+          "locator": "arXiv:2109.14344, abstract",
+          "note": "The count in April 2021.",
+          "quote": "It currently includes 2304 optical modules arranged on 64 strings,",
+          "sources": [
+            "src:baikal-gvd-present-nearest-future-2021"
+          ],
+          "unit": "",
+          "value": 64,
+          "verified_at": "2026-12-22"
+        },
+        "units_per_string": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "36",
+          "locator": "arXiv:2109.14344, section 2",
+          "note": "",
+          "quote": "Each string holds 36 optical modules.",
+          "sources": [
+            "src:baikal-gvd-present-nearest-future-2021"
+          ],
+          "unit": "",
+          "value": 36,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "strings",
+      "name": "Strings of light sensors",
+      "positions_from": [
+        "geometry:baikal-gvd-cluster-01",
+        "geometry:baikal-gvd-cluster-02",
+        "geometry:baikal-gvd-cluster-03",
+        "geometry:baikal-gvd-cluster-04",
+        "geometry:baikal-gvd-cluster-05",
+        "geometry:baikal-gvd-cluster-06",
+        "geometry:baikal-gvd-cluster-07",
+        "geometry:baikal-gvd-cluster-08"
+      ],
+      "role": "photodetectors",
+      "shape": "string_array",
+      "what": "Glass balls with light sensors, hung on cables anchored to the lake bed, watch for the faint light of particles made by neutrinos."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Clusters added after April 2021",
+      "reason": "This drawing shows the 2021 array; a later count of 96 strings has no published positions for all of them here."
+    },
+    {
+      "name": "Cables to shore, buoys, anchors and laser strings",
+      "reason": "This outline shows only the strings and their sensors."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "baikal-gvd",
+  "template": "string-array",
+  "type": "detector_model"
+}

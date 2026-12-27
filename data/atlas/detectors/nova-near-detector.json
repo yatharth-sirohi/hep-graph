@@ -31,7 +31,7 @@
       "label": "operating",
       "locator": "NOvA PRD 106, 032004, data-set description",
       "note": "Mirrors experiment:nova: NuMI has had no beam since July 2024 (\"The MI has not operated since July 2024\", Fermilab PAC, April 2026 meeting).",
-      "quote": "13.6\u00d710\u00b2\u2070 POT from 555.3 s of integrated beam-pulse time recorded between February 6, 2014, to March 20, 2020",
+      "quote": "13.6×10²⁰ POT from 555.3 s of integrated beam-pulse time recorded between February 6, 2014, to March 20, 2020",
       "sources": [
         "src:nova-prd-2022-oscillation-parameters",
         "src:currency-fnal-pac-report-2026-04"
@@ -42,18 +42,25 @@
     },
     {
       "confidence": "derived",
-      "end": null,
-      "label": "last reported: no NuMI beam",
-      "note": "Last reported beam condition; restart is not confirmed in the Atlas source audit on 2026-11-19. The open end retains the last reported condition as an assumption, not a new observation that the shutdown persisted. The April 2026 PAC report says MI had not operated since July 2024; the Fall 2026 report (PDF pages 4-5) still describes stable beam on 1 October as planned and the restart as upcoming. The proposed NuMI run remains a separate planned interval. A later report of operation should close this interval; passing a scheduled date must not do so. Here shutdown means no NuMI beam data-taking, not that the detectors are powered down. Fermilab's July 2026 feature describes NOvA as taking data without identifying its type; that broader statement does not resolve the more specific beam-operation reports.",
+      "end": {
+        "approx": true,
+        "date": "2026-10",
+        "display": "late 2026 (September to December); exact date not sourced",
+        "earliest": "2026-09",
+        "latest": "2026-12"
+      },
+      "label": "no NuMI beam",
+      "note": "No beam from July 2024 (Fermilab PAC, April 2026 meeting) until the restart reported for 2026 by Fermilab on 13 December 2026. The end date is bounded (September to December 2026), not sourced to a day. Here shutdown means no NuMI beam data-taking, not that the detectors were powered down.",
       "quote": "The MI has not operated since July 2024",
       "sources": [
         "src:currency-fnal-pac-report-2026-04",
         "src:currency2-fnal-pac-report-2026-09",
-        "src:currency2-fnal-news-70-years-neutrino-2026-07"
+        "src:currency2-fnal-news-70-years-neutrino-2026-07",
+        "src:plans-numi-fnal-year-2026"
       ],
       "start": "2024-07",
       "status": "shutdown",
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "derived",
@@ -61,21 +68,24 @@
         "date": "2027-02",
         "planned": true
       },
-      "kind": "run",
-      "label": "NuMI beam run (planned; detector beam-data schedule)",
-      "locator": "Fall 2026 PAC report, PDF page 4, accelerator-complex findings (FY27 run and planned stable beam); April 2026 report, PDF page 3, stretch schedule",
-      "note": "Derived beam-data schedule from the NuMI source plan, not an independent detector-operation or restart report. The Fall 2026 PAC report plans 12 weeks of FY27 operation, with a 20-week stretch goal. The February 2027 end retains the April report stretch schedule; it is not an observed end.",
-      "quote": "stable beam is planned for October 1",
+      "label": "NuMI beam data-taking resumed (inferred from the beam)",
+      "locator": "Fermilab article of 13 December 2026, accelerator paragraph; accelerator status page read 2026-12-22; Timberjay, 10 December 2026",
+      "note": "Inferred from the beam restart, not an independent report about this detector. The start is bounded, not dated: the Fall 2026 PAC report (meeting of 1-4 September 2026) still describes the restart as upcoming, and Fermilab's article of 13 December 2026 reports it as done. The plan had been stable beam from 1 October 2026 (Fermilab Fall 2026 PAC report); no report of the exact day beam returned was found as of 2026-12-22. The planned end, February 2027, is the announced permanent switch-off of the NuMI beam (Timberjay, 10 December 2026) and is a schedule, not an event.",
+      "quote": "the Fermilab Accelerator Complex resumed operations of the Main Injector particle accelerator in 2026, sending 120 giga-electron-volt proton beams to the Neutrinos from the Main Injector, or NuMI, facility",
       "sources": [
-        "src:currency2-fnal-pac-report-2026-09",
-        "src:currency-fnal-pac-report-2026-04"
+        "src:plans-numi-fnal-year-2026",
+        "src:plans-numi-fnal-ad-status-2026-12-22",
+        "src:plans-numi-timberjay-detectors-2026-12"
       ],
       "start": {
+        "approx": true,
         "date": "2026-10",
-        "planned": true
+        "display": "late 2026 (September to December); exact date not sourced",
+        "earliest": "2026-09",
+        "latest": "2026-12"
       },
-      "status": "planned",
-      "verified_at": "2026-11-19"
+      "status": "active",
+      "verified_at": "2026-12-22"
     }
   ],
   "links": {
@@ -173,10 +183,10 @@
       "verified_at": "2026-09-16"
     }
   },
-  "status": "shutdown",
+  "status": "active",
   "subsystems": [],
   "summary": {
-    "plain": "A small copy of the NOvA far detector, about 300 tonnes, sitting underground at Fermilab a kilometre from where the neutrino beam is made. It measures the beam before the neutrinos have had time to change type.",
+    "plain": "A roughly 300-tonne small copy of the NOvA far detector, underground at Fermilab, that measures the neutrino beam before the neutrinos have had time to change type.",
     "technical": "Functionally identical 0.3 kt PVC-cell liquid-scintillator tracking calorimeter 1 km downstream of the NuMI target and 100 m underground at Fermilab, on the same 14.6 mrad off-axis line as the far detector."
   },
   "technology": {

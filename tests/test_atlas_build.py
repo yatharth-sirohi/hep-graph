@@ -12,12 +12,15 @@ edges carry intervals (§7 / A9).
 from __future__ import annotations
 
 import datetime as dt
+import gzip
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
 
-from hepgraph.atlas import schema
+import hepgraph.atlas.build as build_module
+from hepgraph.atlas import load, schema
 from hepgraph.atlas.build import BuildResult, build
 
 FIXTURE = Path(__file__).parent / "fixtures" / "atlas_minimal"
@@ -72,15 +75,17 @@ def test_every_bundle_is_canonical_json(built: BuildResult) -> None:
         assert text == dump_json(payload, indent=None), f"{path} is not canonical JSON (A11)"
 
 
-def test_manifest_lists_every_bundle_with_a_hash(built: BuildResult) -> None:
+def test_manifest_lists_every_bundle_with_its_size(built: BuildResult) -> None:
     manifest = _json(built, "manifest.json")
     assert manifest["version"] == built.version
     assert manifest["build_date"] == BUILD_DATE.isoformat()
+    assert set(manifest["bundles"]) == set(built.files) - {"manifest.json"}
     for path, text in built.files.items():
         if path == "manifest.json":
             continue
-        entry = manifest["bundles"][path]
-        assert entry["bytes"] == len(text.encode("utf-8"))
+        # The size and nothing else: the manifest travels with the first screen, and a
+        # per-file hash was most of its bytes (`version` is the hash of all the content).
+        assert manifest["bundles"][path] == {"bytes": len(text.encode("utf-8"))}
     assert manifest["counts"]["experiments"] == 1
     assert manifest["counts"]["people"] == 2
 
@@ -116,6 +121,36 @@ def test_atlas_json_carries_no_provenance_keys(built: BuildResult) -> None:
         walk(atlas_bundle[entity_type])
 
 
+def test_details_json_and_atlas_json_are_the_whole_records(built: BuildResult) -> None:
+    """What the first screen does not read moves to `details.json`, all of it and nothing else;
+    the page's own merge (loader.js) gives the whole records back."""
+    ctx = build_module._Context(load.load_atlas(FIXTURE), BUILD_DATE)
+    whole = build_module.build_atlas_bundle(ctx, build_module.build_coverage_bundle(ctx)[1])
+    atlas, details = _json(built, "atlas.json"), _json(built, "details.json")
+    records = {entity_id: record for name, table in atlas.items() if name != "maps" and isinstance(table, dict)
+               for entity_id, record in table.items()}
+    assert not [(entity_id, field) for entity_id, record in records.items()
+                for field in schema.DETAIL_FIELDS if field in record]
+    assert set(details) - {"schema"} <= set(records)
+    assert details["experiment:demo"]["key_specs"] and details["experiment:demo"]["summary"]["plain"]
+    script = ("import { mergeDetails } from './static/atlas/js/loader.js'; import fs from 'node:fs';"
+              "const { atlas, details } = JSON.parse(fs.readFileSync(0, 'utf8'));"
+              "process.stdout.write(JSON.stringify(mergeDetails(atlas, details)));")
+    merged = json.loads(subprocess.run(
+        ["node", "--input-type=module", "-e", script], input=json.dumps({"atlas": atlas, "details": details}),
+        capture_output=True, text=True, check=True, cwd=Path(__file__).resolve().parent.parent).stdout)
+    assert merged.pop("version") == built.version
+    assert merged == json.loads(json.dumps(whole))
+
+
+def test_atlas_json_has_room_under_its_limits() -> None:
+    """The real data, as built: one byte over a limit fails everyone's build, so this speaks up a
+    tenth earlier. The next saving is another field in `schema.DETAIL_FIELDS`."""
+    data = (load.GENERATED_DIR / "atlas.json").read_bytes()
+    assert len(data) < 0.9 * schema.ATLAS_JSON_MAX_BYTES
+    assert len(gzip.compress(data, mtime=0)) < 0.9 * schema.ATLAS_JSON_MAX_GZIP_BYTES
+
+
 def test_provenance_json_holds_sourced_fields_by_pointer(built: BuildResult) -> None:
     provenance = _json(built, "provenance.json")
     experiment = provenance["experiment:demo"]
@@ -126,9 +161,12 @@ def test_provenance_json_holds_sourced_fields_by_pointer(built: BuildResult) -> 
     baseline = experiment["/key_specs/0/quantity"]
     assert baseline["sources"] == ["src:demo-tdr"]
     assert baseline["confidence"] == "verified"
-    # Every provenance record carries the full A14/A15 key set.
+    # A record carries A14/A15 keys only, and every one the author gave: what is empty is left out.
+    keys = {"sources", "verified_at", "confidence", "note", "quote", "locator"}
+    authored = json.loads((FIXTURE / "experiments" / "demo.json").read_text(encoding="utf-8"))["key_specs"][0]["quantity"]
+    assert baseline == {key: authored[key] for key in keys if authored.get(key) not in (None, "")}
     for entry in experiment.values():
-        assert set(entry) == {"sources", "verified_at", "confidence", "note", "quote", "locator"}
+        assert set(entry) <= keys and None not in entry.values() and "" not in entry.values()
 
 
 def test_provenance_json_covers_membership_rows_under_the_collaboration_id(built: BuildResult) -> None:
@@ -907,3 +945,14 @@ def test_a_sourced_experiment_row_reaches_the_bundle_as_a_plain_id(tmp_path) -> 
     assert bundled["experiment_ids"] == ["experiment:demo"]
     provenance = _json(result, "provenance.json")["result:test-sourced-experiment-row"]
     assert provenance["/experiment_ids/0"]["sources"] == ["src:demo-result-paper"]
+
+
+def test_a_detectors_experiments_are_ids_in_the_atlas_bundle():
+    """Backlog 1.13: the KamLAND detector page dropped KamLAND-Zen, entered with a note."""
+    data = Path(__file__).resolve().parent.parent / "data" / "atlas"
+    files = build(data, data.parent.parent / "static" / "atlas" / "generated", check=True).files
+    atlas, provenance = json.loads(files["atlas.json"]), json.loads(files["provenance.json"])
+    assert atlas["detectors"]["detector:kamland"]["experiment_ids"] == [
+        "experiment:kamland", "experiment:kamland-zen"]
+    assert all(isinstance(x, str) for d in atlas["detectors"].values() for x in d.get("experiment_ids") or [])
+    assert "no separate detector record" in provenance["detector:kamland"]["/experiment_ids/1"]["note"]

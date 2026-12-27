@@ -1,0 +1,79 @@
+{
+  "configuration": {
+    "sources": [
+      "src:nab-neutron-decay-dalitz-plot-2025"
+    ],
+    "text": "One part, not the whole detector: one of the silicon detectors at the ends of the Nab spectrometer, as used in 2025."
+  },
+  "detector_id": "detector:nab",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the silicon wafer"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "11 cm",
+          "locator": "arXiv:2508.16045, section on the detectors",
+          "note": "Detectors used in the 2025 measurement. arXiv:2511.15912 says approximately 12 cm in diameter.",
+          "quote": "This measurement used 2 mm thick silicon detectors with 11 cm diameter",
+          "sources": [
+            "src:nab-neutron-decay-dalitz-plot-2025"
+          ],
+          "unit": "cm",
+          "value": 11,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 mm",
+          "locator": "arXiv:2508.16045, section on the detectors",
+          "note": "Thickness.",
+          "quote": "This measurement used 2 mm thick silicon detectors with 11 cm diameter",
+          "sources": [
+            "src:nab-neutron-decay-dalitz-plot-2025"
+          ],
+          "unit": "mm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "silicon-detector",
+      "name": "One silicon detector",
+      "role": "detector_units",
+      "shape": "tube",
+      "what": "A segmented slab of silicon that records the energy and arrival time of the electron or proton from a neutron decay."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Spectrometer magnet and electrodes",
+      "reason": "The paper read for the spectrometer gives its height only."
+    },
+    {
+      "name": "The second silicon detector",
+      "reason": "It sits at the other end of the spectrometer; this outline shows one."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "size_note": {
+    "locator": "arXiv:1812.08258, the Nab experiment overview",
+    "quote": "7 m tall magnetic spectrometer guides charged particles emitted in the neutron decay volume",
+    "sources": [
+      "src:nab-correlations-arxiv-1812-08258"
+    ],
+    "text": "The whole spectrometer these detectors sit in is 7 m tall."
+  },
+  "slug": "nab",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

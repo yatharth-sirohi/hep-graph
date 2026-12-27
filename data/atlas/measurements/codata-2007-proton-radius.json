@@ -1,0 +1,50 @@
+{
+  "date": "2007-12-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0801.0028, submission history",
+  "date_quote": "Submitted on 29 Dec 2007",
+  "experiment_id": null,
+  "experiment_name": "CODATA",
+  "label": "CODATA 2006 recommended value",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/RevModPhys.80.633",
+    "journal": "Reviews of Modern Physics 80 633-730 (2008)",
+    "title": "CODATA recommended values of the fundamental physical constants: 2006"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.8768",
+      "confidence": "verified",
+      "definition": "combination",
+      "key": "radius",
+      "kind": "value",
+      "locator": "PDG 2025 proton listing, charge radius, entry MOHR 08; arXiv:0801.0028",
+      "panel": "main",
+      "quote": "0.8768 ± 0.0069\nMOHR\n08 RVUE 2006 CODATA value",
+      "series": "codata",
+      "uncertainties": [
+        {
+          "as_written": "0.0069",
+          "minus": 0.0069,
+          "plus": 0.0069,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.8768,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CODATA 2006",
+  "slug": "codata-2007-proton-radius",
+  "sources": [
+    "src:plots-pdg-proton-radius"
+  ],
+  "superseded_by": "codata-2012-proton-radius",
+  "type": "measurement"
+}

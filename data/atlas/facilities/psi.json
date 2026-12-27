@@ -13,6 +13,21 @@
   "intervals": [
     {
       "confidence": "verified",
+      "end": "1988-01-01",
+      "label": "Predecessor: the Swiss Institute for Nuclear Research (SIN)",
+      "locator": "PSI news story \"Protons and other particles: The HIPA facility turns 50\"",
+      "note": "Start: the year its proton accelerator went into operation. End: the merger that formed PSI (next interval).",
+      "quote": "The facility that we know today as HIPA was called the SIN Facility when it went into operation in 1974, because it belonged to the Swiss Institute for Nuclear Research SIN.",
+      "sources": [
+        "src:facilities-verify-psi-hipa-turns-50",
+        "src:facilities-verify-psi-history-page"
+      ],
+      "start": "1974",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
       "end": null,
       "label": "institute created (EIR + SIN merger)",
       "locator": "PSI page \"The history of PSI\", entry for 1988",
@@ -62,12 +77,13 @@
     "src:facilities-verify-psi-history-page",
     "src:facilities-verify-psi-official-home",
     "src:dw-psi-in-brief",
-    "src:dw-ethrat-overview-eth-domain"
+    "src:dw-ethrat-overview-eth-domain",
+    "src:facilities-verify-psi-hipa-turns-50"
   ],
   "specs": {},
   "status": "active",
   "summary": {
-    "plain": "Switzerland's largest research institute for natural and engineering sciences, home to one of the world's most powerful proton accelerators. It produces intense beams of muons used in precision searches for new physics.",
+    "plain": "Switzerland's largest research institute for natural and engineering sciences runs one of the world's most powerful proton accelerators, making intense particle beams used to search for new physics.",
     "technical": "Swiss multidisciplinary research institute (Villigen/Wurenlingen, Aargau), part of the ETH Domain; formed in 1988 from the merger of EIR and SIN; operates the HIPA ring cyclotron feeding muon and spallation-neutron sources used by MEG/MEG-II and (planned) Mu3e."
   },
   "topic_ids": [

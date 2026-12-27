@@ -1,0 +1,102 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2504.03079, abstract",
+    "quote": "The calibrated detector exhibits good linearity within uncertainties, and its electron energy resolution meets EIC requirements.",
+    "sources": [
+      "src:epic-bic-prototype-beam-test-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:epic"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2504.03079, submission history",
+    "note": "arXiv v1 submission date. Published as JINST 20 (2025) 07, P07028.",
+    "quote": "Submitted on 3 Apr 2025 (v1)",
+    "sources": [
+      "src:epic-bic-prototype-beam-test-2025"
+    ],
+    "value": "2025-04-03",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:epic"
+  ],
+  "experiment_ids": [
+    "experiment:epic"
+  ],
+  "facility_ids": [
+    "facility:brookhaven-national-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:epic-bic-prototype-beam-test-2025",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2504.03079, abstract",
+    "note": "",
+    "quote": "The data further constrain the constant term in the energy resolution to below 1.9%",
+    "sources": [
+      "src:epic-bic-prototype-beam-test-2025"
+    ],
+    "value": "Electron energy resolution of a lead-scintillating-fiber prototype meets Electron-Ion Collider requirements, with a constant term below 1.9%",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:epic-bic-prototype-beam-test-2025"
+      ],
+      "value": "https://arxiv.org/abs/2504.03079",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Evaluation of the Response to Electrons and Pions in the Scintillating Fiber and Lead Calorimeter for the Future Electron-Ion Collider",
+  "notes": [
+    "Prototype beam test by members of the ePIC Barrel Imaging Calorimeter effort, not a measurement by the ePIC detector."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:epic-bic-prototype-beam-test-2025"
+    ],
+    "value": "https://arxiv.org/abs/2504.03079",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2504.03079",
+    "doi": "10.1088/1748-0221/20/07/P07028",
+    "url": "https://arxiv.org/abs/2504.03079"
+  },
+  "publication_source_id": "src:epic-bic-prototype-beam-test-2025",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:epic-bic-prototype-beam-test-2025"
+  ],
+  "summary": {
+    "plain": "Researchers preparing the ePIC experiment tested a small prototype made of lead and light-emitting fibres, standing in for part of its future energy-measuring detector, in a particle beam at Fermilab. It measured electron energies precisely enough for the planned Electron-Ion Collider. ePIC itself is not yet built.",
+    "technical": "Baby BCAL, a small-scale Pb/ScFi prototype of the GlueX barrel calorimeter, used as a benchmark for the Pb/ScFi part of the ePIC Barrel Imaging Calorimeter. Electrons and pions of 4-10 GeV at the Fermilab Test Beam Facility. Good linearity; electron energy resolution meets EIC requirements, with the constant term constrained below 1.9%."
+  },
+  "title": "Evaluation of the Response to Electrons and Pions in the Scintillating Fiber and Lead Calorimeter for the Future Electron-Ion Collider",
+  "topic_ids": [
+    "topic:detector-rd",
+    "topic:instrumentation",
+    "topic:nuclear-and-heavy-ion"
+  ],
+  "type": "result",
+  "why_it_matters": "The authors say the results provide benchmarks for the lead-fibre section of ePIC's barrel calorimeter, validating detector simulations and guiding how electrons are separated from pions."
+}

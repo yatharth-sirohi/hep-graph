@@ -51,11 +51,11 @@
   "id": "experiment:sld",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "proposed",
       "locator": "INSPIRE experiment record 1109249",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "date_proposed: 1983",
       "sources": [
         "src:colliders-historical-sld-inspire-experiment-record"
@@ -65,11 +65,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "approved",
       "locator": "INSPIRE experiment record 1109249",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "date_approved: 1984-05-04",
       "sources": [
         "src:colliders-historical-sld-inspire-experiment-record"
@@ -126,22 +126,23 @@
       "confidence": "verified",
       "end": "1998-06",
       "label": "SLC/SLD physics running",
-      "locator": "INSPIRE experiment record 1109249",
-      "note": "INSPIRE's date_started (1991-04) is slightly earlier than the 1992 first-Z-collection date on the official SLD intro page; both are recorded (see the \"final checkout\" and \"first data run\" intervals above) rather than reconciled to one number.",
-      "quote": "date_started: 1991-04 ... date_completed: 1998-06",
+      "locator": "arXiv:hep-ex/0004026, abstract",
+      "note": "Physics data are 1992 to 1998 (the collaboration's final result). The INSPIRE record gives April 1991 as the start date.",
+      "quote": "complete 1992-1998 dataset",
       "sources": [
-        "src:colliders-historical-sld-inspire-experiment-record"
+        "src:colliders-historical-sld-inspire-experiment-record",
+        "src:rf12-sld-alr-final-arxiv-hep-ex-0004026"
       ],
-      "start": "1991-04",
+      "start": "1992",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "end of data-taking",
       "locator": "INSPIRE experiment record 1109249",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "date_completed: 1998-06",
       "sources": [
         "src:colliders-historical-sld-inspire-experiment-record"
@@ -185,12 +186,13 @@
   "secondary_kinds": [],
   "sources": [
     "src:colliders-historical-sld-inspire-experiment-record",
-    "src:colliders-historical-sld-official-intro"
+    "src:colliders-historical-sld-official-intro",
+    "src:rf12-sld-alr-final-arxiv-hep-ex-0004026"
   ],
   "status": "completed",
   "summary": {
-    "plain": "A general-purpose particle detector at SLAC, near Stanford, California, that used a uniquely highly polarized electron beam to make some of the most precise measurements of how the Z boson decays. It ran from 1991 to 1998.",
-    "technical": "General-purpose detector at the SLAC Linear Collider (SLC) e⁺e⁻ Z factory; unique among the LEP/SLC-era Z-pole detectors for a highly polarized electron beam (>60% from 1993), used chiefly for a precision measurement of the left-right asymmetry A_LR and sin²θW_eff, plus heavy-flavor and QCD studies. First data 1991-1992, ran to June 1998."
+    "plain": "A general-purpose particle detector at SLAC, near Stanford, California, that used a uniquely highly polarized electron beam to make some of the most precise measurements of how the Z boson decays. It took data from 1992 to 1998.",
+    "technical": "General-purpose detector at the SLAC Linear Collider (SLC) e⁺e⁻ Z factory; unique among the LEP/SLC-era Z-pole detectors for a highly polarized electron beam (>60% from 1993), used chiefly for a precision measurement of the left-right asymmetry A_LR and sin²θW_eff, plus heavy-flavor and QCD studies. Physics data 1992 to 1998."
   },
   "topic_ids": [
     "topic:collider-physics",

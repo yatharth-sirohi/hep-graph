@@ -1,0 +1,58 @@
+{
+  "date": "2003-09-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:nucl-ex/0309004, submission history",
+  "date_quote": "Submitted on 6 Sep 2003",
+  "experiment_id": "experiment:sno",
+  "experiment_name": null,
+  "label": "SNO, first salt result (2003)",
+  "paper": {
+    "arxiv": "nucl-ex/0309004",
+    "doi": "10.1103/PhysRevLett.92.181301",
+    "journal": "Phys.Rev.Lett.92:181301,2004",
+    "title": "Measurement of the Total Active 8B Solar Neutrino Flux at the Sudbury Neutrino Observatory with Enhanced Neutral Current Sensitivity"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "5.21",
+      "confidence": "verified",
+      "key": "nc",
+      "kind": "value",
+      "locator": "arXiv:nucl-ex/0309004, abstract",
+      "panel": "boron",
+      "quote": "The flux is found to be 5.21 +/- 0.27 (stat) +/- 0.38 (syst) x10^6 cm^{-2}s^{-1}",
+      "run": "salt",
+      "series": "all",
+      "superseded_by": "sno-2005-solar-flux",
+      "tag": "all types",
+      "uncertainties": [
+        {
+          "as_written": "0.27",
+          "minus": 0.27,
+          "plus": 0.27,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.38",
+          "minus": 0.38,
+          "plus": 0.38,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 5.21,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO 2003",
+  "slug": "sno-2003-solar-flux",
+  "sources": [
+    "src:plots-sno-2003"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -36,34 +36,19 @@
     {
       "confidence": "approximate",
       "end": null,
-      "label": "BULLKID-DM experiment planned for LNGS",
-      "locator": "arXiv:2510.17682, Introduction",
-      "note": "Earliest document read that names LNGS as the host (arXiv 20 Oct 2025); BULLKID detector R&D is older (2022). No approval is stated in the sources read.",
-      "quote": "While the final experiment with the full-scale detector will be located at the Gran Sasso underground laboratory in Italy for a minimized background activity",
+      "label": "BULLKID-DM proposed for LNGS; under development",
+      "locator": "arXiv:2611.17089v2 (9 December 2026), abstract",
+      "note": "Start: earliest document read that names LNGS as host (arXiv:2510.17682, 20 Oct 2025). December 2026 papers call it proposed and \"currently under development for operation at\" LNGS (arXiv:2612.24765). The January 2026 roadmap planned to install a demonstrator at the LNGS cryo-platform by the end of 2026; no report of that installation was found as of 2026-12-22. The papers credit INFN, Sapienza and ERC grant DANAE (101087663) for support; no formal approval of BULLKID-DM was found.",
+      "quote": "The BULLKID-DM experiment has been proposed to search for WIMP-like dark matter particles",
       "sources": [
-        "src:bullkid-dm-readout-2025-arxiv"
+        "src:bullkid-dm-cryogenic-veto-2026-arxiv",
+        "src:bullkid-dm-surface-em-limits-2026-arxiv",
+        "src:bullkid-dm-readout-2025-arxiv",
+        "src:bullkid-dm-projected-sensitivity-2026-arxiv"
       ],
       "start": "2025-10",
       "status": "proposed",
-      "verified_at": "2026-10-26"
-    },
-    {
-      "confidence": "approximate",
-      "end": null,
-      "label": "planned installation of the 3-detector demonstrator at the LNGS cryo-platform",
-      "locator": "arXiv:2601.13766, Sec. 2",
-      "note": "A plan (January 2026), not a report that it happened.",
-      "quote": "Installation of the demonstrator at the cryo-platform of Laboratori Nazionali del Gran Sasso (LNGS), with a background rate around 104 DRU, by the end of 2026.",
-      "sources": [
-        "src:bullkid-dm-projected-sensitivity-2026-arxiv"
-      ],
-      "start": {
-        "date": "2026-12",
-        "display": "by the end of 2026",
-        "planned": true
-      },
-      "status": "planned",
-      "verified_at": "2026-10-26"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "approximate",
@@ -169,12 +154,14 @@
     "src:bullkid-dm-readout-2025-arxiv",
     "src:bullkid-concept-apl-2022-arxiv",
     "src:bullkid-surface-spectrum-2024-arxiv",
-    "src:bullkid-moderate-shield-2026-arxiv"
+    "src:bullkid-moderate-shield-2026-arxiv",
+    "src:bullkid-dm-cryogenic-veto-2026-arxiv",
+    "src:bullkid-dm-surface-em-limits-2026-arxiv"
   ],
   "status": "proposed",
   "summary": {
-    "plain": "BULLKID-DM is a planned dark matter experiment that would use about 800 grams of silicon, cut into over 2000 tiny blocks that are each read by a superconducting sensor, to look for dark matter near the proton mass or lighter. The final detector is planned for the Gran Sasso underground laboratory in Italy in 2027.",
-    "technical": "Planned phonon-mediated kinetic-inductance-detector (KID) array: ~800 g of silicon in ~2300 dice (16 wafers of 100 mm) acting as a fully active, fiducialisable target for dark matter of mass ~1 GeV or below and nucleon cross sections below 1e-40 cm^2; goals threshold <= 200 eV and background 1 down to 0.01 DRU. Roadmap: prototype (20 g, 160 eV, Sapienza, 2023), demonstrator (60 g, 180 sensors; mid-2026 at Sapienza, by end of 2026 at the LNGS cryo-platform), final experiment at the LNGS cryo-platform in 2027."
+    "plain": "BULLKID-DM is a planned search for light dark matter using about 800 grams of silicon cut into over 2000 tiny blocks, each read separately. The final detector is planned for the Gran Sasso underground laboratory in Italy in 2027.",
+    "technical": "Planned phonon-mediated kinetic-inductance-detector (KID) array: ~800 g of silicon in ~2300 dice (16 wafers of 100 mm) acting as a fully active, fiducialisable target for dark matter of mass ~1 GeV or below and nucleon cross sections below 1e-40 cm^2; goals threshold <= 200 eV and background 1 down to 0.01 DRU. Roadmap: prototype (20 g, 160 eV, Sapienza, 2023), demonstrator (60 g, 180 sensors; the January 2026 plan was mid-2026 at Sapienza and by end of 2026 at the LNGS cryo-platform, with no report of installation found as of 22 December 2026), final experiment at the LNGS cryo-platform in 2027."
   },
   "topic_ids": [
     "topic:dark-matter",

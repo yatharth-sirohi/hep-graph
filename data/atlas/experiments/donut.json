@@ -35,7 +35,7 @@
       "confidence": "verified",
       "facility_id": "facility:fermilab",
       "locator": "arXiv:hep-ex/0012035 (Phys. Lett. B 504 (2001) 218), introduction (first paragraph)",
-      "note": "The DONUT 2001 paper names the experiment as Fermilab E872; the beam_source role records the Tevatron beam.",
+      "note": "The DONUT 2001 paper names the experiment as Fermilab E872; the beam-source role records the Tevatron beam.",
       "quote": "The DONUT experiment (Fermilab E872) was designed to observe the charged current interactions",
       "role": "host",
       "sources": [
@@ -114,7 +114,7 @@
         "dimension": "count",
         "display": "4 candidate events",
         "locator": "abstract",
-        "note": "The collaboration's later final analysis (arXiv:0711.0728, Phys. Rev. D 78, 052002) reports 9 observed tau-neutrino CC interactions among 578 observed neutrino interactions; this key_spec records the number from the primary 2001 observation paper.",
+        "note": "The collaboration's later final analysis (arXiv:0711.0728, Phys. Rev. D 78, 052002) reports 9 observed tau-neutrino CC interactions among 578 observed neutrino interactions; this figure records the number from the primary 2001 observation paper.",
         "quote": "A decay search has found evidence of four tau neutrino interactions with an estimated background of 0.34 events.",
         "sources": [
           "src:donut-plb-2001-observation"
@@ -160,7 +160,7 @@
   ],
   "status": "completed",
   "summary": {
-    "plain": "A Fermilab experiment that ran for a few months in 1997, aiming a proton beam from the Tevatron at a target to make tau neutrinos and catching them directly for the first time in stacks of photographic emulsion, completing the direct detection of every particle the Standard Model predicts.",
+    "plain": "DONUT, a Fermilab experiment in 1997, caught tau neutrinos directly for the first time. It recorded them in stacks of photographic emulsion, completing the direct detection of every particle the Standard Model predicts.",
     "technical": "Fermilab fixed-target experiment (E872) using a Tevatron proton beam dump to produce tau neutrinos from charmed-meson decay, detected via nuclear-emulsion targets combined with electronic scintillator/drift-chamber tracking. Ran in 1997; its 2001 analysis of 203 neutrino interactions found four tau-neutrino candidate events (background 0.34 events), the first direct observation of tau-neutrino interactions."
   },
   "topic_ids": [

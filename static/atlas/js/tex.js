@@ -22,12 +22,14 @@ const SYMBOLS = {
   pm: '±', mp: '∓', times: '×', cdot: '·', div: '÷', ast: '∗', circ: '°', degree: '°',
   to: '→', rightarrow: '→', longrightarrow: '→', leftarrow: '←', leftrightarrow: '↔', Rightarrow: '⇒',
   le: '≤', leq: '≤', ge: '≥', geq: '≥', ll: '≪', gg: '≫', lesssim: '≲', gtrsim: '≳', sim: '∼',
-  approx: '≈', simeq: '≃', neq: '≠', ne: '≠', equiv: '≡', propto: '∝',
+  approx: '≈', sum: '∑', simeq: '≃', neq: '≠', ne: '≠', equiv: '≡', propto: '∝',
   cup: '∪', cap: '∩', in: '∈', infty: '∞', partial: '∂', nabla: '∇', hbar: 'ℏ', ell: 'ℓ',
   ldots: '…', dots: '…', cdots: '…', prime: '′', dagger: '†', star: '⋆',
   // functions that TeX sets upright
   sin: 'sin', cos: 'cos', tan: 'tan', log: 'log', ln: 'ln', exp: 'exp', min: 'min', max: 'max',
   // escaped characters and spacing
+  // an author's own macros that papers leave in their abstracts
+  Deltam: 'Δm', DeltaMSq: 'Δm² ', ssqthonethree: 'sin²θ₁₃ ',
   '%': '%', '&': '&', '#': '#', '_': '_', '$': '$', '{': '{', '}': '}',
   ',': ' ', ';': ' ', ':': ' ', ' ': ' ', '!': '', '\\': ' ', '|': '‖',
 };
@@ -40,7 +42,7 @@ const SWITCHES = new Set(['rm', 'it', 'bf', 'sf', 'tt', 'em', 'displaystyle', 't
   'big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'limits', 'nolimits', 'quad', 'qquad']);
 // Commands that take one argument and show it unchanged.
 const WRAPPERS = new Set(['mathrm', 'mathit', 'mathbf', 'mathsf', 'mathtt', 'mathcal', 'mathbb', 'text',
-  'textrm', 'textit', 'textbf', 'textsf', 'boldsymbol', 'bm', 'operatorname', 'rm', 'it', 'bf']);
+  'textrm', 'textit', 'textbf', 'textsf', 'boldsymbol', 'bm', 'operatorname', 'rm', 'it', 'bf', 'mbox']);
 const ACCENTS = { bar: '̄', overline: '̄', hat: '̂', widehat: '̂', tilde: '̃',
   widetilde: '̃', dot: '̇', ddot: '̈', vec: '⃗', underline: '̲' };
 
@@ -94,6 +96,8 @@ function parse(source, startInMath = false) {
       i += 1;
       if (/[A-Za-z]/.test(source[i] || '')) while (/[A-Za-z]/.test(source[i] || '')) i += 1;
       else i += 1;
+    } else if (/^(mu|nu)(?![A-Za-z])/.test(source.slice(i, i + 3))) {
+      i += 2; // "a_mu": the Greek name whole, not its first letter
     } else if (i < source.length) {
       i += 1;
     }
@@ -142,6 +146,20 @@ function parse(source, startInMath = false) {
         } else if (name === 'sqrt') {
           const arg = flat(readArgument());
           push(`√${arg.length > 1 && /[+\-−\s]/.test(arg) ? `(${arg})` : arg}`, pos);
+        } else if (name === 'substack') {
+          // An upper and a lower uncertainty set one over the other.
+          const [a, b] = readArgument().split('\\\\');
+          for (const [part, at] of [[a, 'sup'], [b, 'sub']]) {
+            for (const run of parse(String(part || '').trim(), true)) push(run.text, at);
+          }
+        } else if (name === 'unit' && source[i] === '[') {
+          // \unit[value]{unit}
+          const end = source.indexOf(']{', i);
+          const value = source.slice(i + 1, end < 0 ? source.length : end);
+          i = end < 0 ? source.length : end + 1;
+          for (const run of parse(value, true)) push(run.text, run.pos || pos);
+          push(' ', pos);
+          push(flat(readArgument()), pos);
         } else if (name === 'frac') {
           const a = flat(readArgument());
           const b = flat(readArgument());
@@ -164,9 +182,14 @@ function parse(source, startInMath = false) {
         }
       } else if (ch === '^' || ch === '_') {
         i += 1;
-        const arg = readArgument();
+        // "a_{mu^+}" and "m_{nu}": a Greek name whose backslash the copy lost.
+        const arg = readArgument().replace(/^(mu|nu)(?![A-Za-z])/, (name_) => SYMBOLS[name_]);
         const target = ch === '^' ? 'sup' : 'sub';
         for (const run of parse(arg, true)) push(run.text, target);
+      } else if (source.startsWith('&=&', i)) {
+        // the column marks of a displayed equation
+        push('=', pos);
+        i += 3;
       } else if (ch === '{') {
         i += 1;
         const group = readUntilClose();
@@ -224,10 +247,14 @@ function tidy(runs) {
  * (rendered as <sup>/<sub> by `readableNodes`).
  */
 export function readableRuns(text) {
-  const raw = tidy(parse(String(text == null ? '' : text)));
+  let source = String(text == null ? '' : text);
+  // TeX whose "\pm" and "\times" lost their backslash ("(pm 5 ppm)", "times 10^{-10}").
+  if (hasTex(source)) source = source.replace(/(?<![A-Za-z\\])pm(?= ?\d)/g, '±').replace(/(?<![A-Za-z\\])times(?= ?10\^)/g, '×');
+  const raw = tidy(parse(source));
   const folded = [];
   for (const run of raw) {
-    const text_ = run.pos ? toUnicodeScript(run.text, run.pos === 'sup' ? SUPERSCRIPTS : SUBSCRIPTS) : null;
+    // A word set low ("23_stat") stays a real subscript: letter by letter it reads as noise.
+    const text_ = run.pos && !/^[A-Za-z]{3,}$/.test(run.text) ? toUnicodeScript(run.text, run.pos === 'sup' ? SUPERSCRIPTS : SUBSCRIPTS) : null;
     const piece = text_ != null ? { text: text_, pos: '' } : run;
     const last = folded[folded.length - 1];
     if (last && last.pos === piece.pos) last.text += piece.text;
@@ -245,6 +272,12 @@ export function readableText(text) {
   return readableRuns(text).map((run) => (run.pos === 'sup' ? `^(${run.text})` : run.pos === 'sub' ? `_(${run.text})` : run.text)).join('');
 }
 
+/** A record's name for a list or a link: notation is typeset, never shown as its TeX source. */
+export function readableName(record) {
+  const raw = record.name || record.title || record.id || '';
+  return hasTex(raw) ? readableText(raw) : raw;
+}
+
 /** The readable form of `text` as DOM nodes (text, with <sup> / <sub> where Unicode has no form). */
 export function readableNodes(text) {
   return readableRuns(text).map((run) => {
@@ -253,6 +286,45 @@ export function readableNodes(text) {
     el.textContent = run.text;
     return el;
   });
+}
+
+// Text copied out of a PDF loses its raised figures: "10^34 cm^-2" arrives as "1034 cm−2",
+// which reads as another number. Only shapes that cannot be anything else are raised here.
+const FLATTENED = [
+  [/(centre|center)-of √ mass( energy of )(𝑠|s)(?![\w])/g, '$1-of-mass$2√$3'],
+  // "× 10−10", "x10-5": a power of ten with its minus sign.
+  [/([×x·]\s?)10([−–-])(\d{1,2})(?![\d.,]\d)(?!\d)/g, '$110^{−$3}'],
+  // "2.4 × 1032": one leading figure, then ten to a power.
+  [/(?<![\d.,])([1-9](?:\.\d+)?(?:\s?[×]\s?|\s[xX]\s))10([1-9]\d?)(?![\d^{]|[.,]\d)/g, '$110^{$2}'],
+  // "1034 cm−2": a luminosity or a fluence, without its "1 ×".
+  [/(?<![\d.,^{])10([1-4]\d)(?=\s?cm[−–-]\d)/g, '10^{$1}'],
+  [/\b(cm|m|sr|GeV|keV|eV)[−–]([1-4])(?!\d)/g, '$1^{−$2}'],
+  [/\b(cm)-([1-4])(?!\d)/g, '$1^{−$2}'],
+  [/(m\^\{−2\}[ ·]?)s(?:ec)?[−–-]1(?!\d)/g, '$1s^{−1}'],
+];
+
+const RAISED = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const raisedFigures = (_, power) => [...power].map((c) => RAISED[c] || '⁻').join('');
+
+/** `text` with powers flattened by copying raised again, in superscript characters. Nothing
+ * else of the text is touched. */
+export function raisePowers(text) {
+  return FLATTENED.reduce((out, [find, put]) => out.replace(find, put), String(text || ''))
+    .replace(/\^\{([−–-]?\d+)\}/g, raisedFigures);
+}
+
+/** The power of ten whose raised digits a copied text lost ("1.9 × 1029 years" is 10²⁹), or ''. */
+export function lostPower(quote) {
+  const found = /(?:[×x]\s*|LIMIT \()10([23]\d)(?![\d.,^])(?=\)?\s*(?:years?|yr)\b)/.exec(String(quote));
+  return found ? `10${toUnicodeScript(found[1], SUPERSCRIPTS)}` : '';
+}
+
+/** What is said after a quote whose readable text cannot show a lost power of ten raised, or ''.
+ * Where `raisePowers` has put the figure back in the text itself, there is nothing to add. */
+export function lostPowerNote(quote) {
+  const lost = lostPower(quote);
+  if (!lost || (!hasTex(quote) && raisePowers(quote).includes(lost))) return '';
+  return ` The paper prints ${lost}; the raised figure is lost in the copied text.`;
 }
 
 /**
@@ -268,12 +340,21 @@ export function quoteView(quote) {
   const text = document.createElement('span');
   text.className = 'quote-text';
   wrap.appendChild(text);
-  if (!hasTex(quote)) {
+  const tex = hasTex(quote);
+  const raised = tex ? quote : raisePowers(quote);
+  const said = lostPowerNote(quote);
+  const note = said ? document.createElement('span') : null;
+  if (note) {
+    note.className = 'quote-note';
+    note.textContent = said;
+  }
+  if (!tex && raised === quote) {
     text.textContent = `“${quote}”`;
+    if (note) wrap.appendChild(note);
     return wrap;
   }
   wrap.dataset.verbatim = quote;
-  const readable = readableNodes(quote);
+  const readable = tex ? readableNodes(quote) : [document.createTextNode(raised)];
   const show = (verbatim) => {
     text.replaceChildren(document.createTextNode('“'),
       ...(verbatim ? [document.createTextNode(quote)] : readable.map((node) => node.cloneNode(true))),
@@ -291,6 +372,7 @@ export function quoteView(quote) {
     toggle.textContent = verbatim ? 'Show readable' : 'Show verbatim';
   });
   wrap.append(' ', toggle);
+  if (note) wrap.appendChild(note);
   return wrap;
 }
 

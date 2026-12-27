@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "CSU",
+    "Université d'État de cleveland"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 41.4995,
+    "locator": "ROR organization record https://ror.org/002tx1f22, locations[0]",
+    "lon": -81.69541,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-002tx1f22"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/002tx1f22"
+  },
+  "facility_id": null,
+  "id": "institution:cleveland-state-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-002tx1f22"
+      ],
+      "value": "https://csuohio.edu",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Cleveland State University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Cleveland",
+    "country": "US",
+    "region": "Ohio"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-002tx1f22"
+  ],
+  "summary": {
+    "plain": "A university in Cleveland, United States.",
+    "technical": "University (ROR https://ror.org/002tx1f22); established 1923."
+  },
+  "type": "institution"
+}

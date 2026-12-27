@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1510.06068, abstract",
+    "quote": "Initial results demonstrated that it is possible to apply fields exceeding 100 kV/cm in a 1 cm gap between two electropolished stainless steel electrodes 12 cm in diameter for a wide range of pressures at 0.4 K.",
+    "sources": [
+      "src:nedm-sns-liquid-helium-high-field-2015"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:nedm-sns"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1510.06068, submission history",
+    "note": "arXiv v1 submission date. Los Alamos report LA-UR-15-27666; journal DOI 10.1063/1.4946896.",
+    "quote": "Submitted on 20 Oct 2015 (v1)",
+    "sources": [
+      "src:nedm-sns-liquid-helium-high-field-2015"
+    ],
+    "value": "2015-10-20",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:nedm-sns"
+  ],
+  "experiment_ids": [
+    "experiment:nedm-sns"
+  ],
+  "facility_ids": [
+    "facility:oak-ridge-national-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:nedm-sns-liquid-helium-high-field-2015",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1510.06068, abstract",
+    "note": "",
+    "quote": "it is possible to apply fields exceeding 100 kV/cm in a 1 cm gap",
+    "sources": [
+      "src:nedm-sns-liquid-helium-high-field-2015"
+    ],
+    "value": "Electric fields above 100 kV/cm held across a 1 cm gap in liquid helium at 0.4 K.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:nedm-sns-liquid-helium-high-field-2015"
+      ],
+      "value": "https://arxiv.org/abs/1510.06068",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "An apparatus for studying electrical breakdown in liquid helium at 0.4 K and testing electrode materials for the SNS nEDM experiment",
+  "notes": "Prototype test on smaller electrodes. arXiv:2601.14035 (January 2026) states that the nEDM@SNS project was subsequently discontinued; the status in the experiment record should be checked.",
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:nedm-sns-liquid-helium-high-field-2015"
+    ],
+    "value": "https://arxiv.org/abs/1510.06068",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1510.06068",
+    "doi": "10.1063/1.4946896",
+    "url": "https://arxiv.org/abs/1510.06068"
+  },
+  "publication_source_id": "src:nedm-sns-liquid-helium-high-field-2015",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:nedm-sns-liquid-helium-high-field-2015"
+  ],
+  "summary": {
+    "plain": "Developers of a planned neutron experiment showed that very strong electric fields can be held between small test electrodes in liquid helium colder than 1 kelvin, something the measurement depended on.",
+    "technical": "Dedicated breakdown apparatus for the SNS nEDM experiment: 12 cm electropolished stainless steel electrodes, 1-2 cm gap, up to +/-50 kV each; fields above 100 kV/cm in a 1 cm gap at 0.4 K over a wide pressure range. Current below 1 pA at 45 kV gives a liquid-helium volume resistivity above 5e18 ohm cm."
+  },
+  "title": "An apparatus for studying electrical breakdown in liquid helium at 0.4 K and testing electrode materials for the SNS nEDM experiment",
+  "topic_ids": [
+    "topic:neutron-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "At the time, the experiment's design goal was a field of 75 kV/cm in liquid helium, which these tests exceeded on small electrodes."
+}

@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "CIFAR",
+    "ICRA",
+    "Institut Canadien de Recherches Avancées"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 43.70643,
+    "locator": "ROR organization record https://ror.org/01sdtdd95, locations[0]",
+    "lon": -79.39864,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-01sdtdd95"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CA"
+  ],
+  "country": "CA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/01sdtdd95"
+  },
+  "facility_id": null,
+  "id": "institution:canadian-institute-for-advanced-research",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-01sdtdd95"
+      ],
+      "value": "https://cifar.ca",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Canadian Institute for Advanced Research",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Toronto",
+    "country": "CA",
+    "region": "Ontario"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-01sdtdd95"
+  ],
+  "summary": {
+    "plain": "A research institute in Toronto, Canada.",
+    "technical": "Research institute (ROR https://ror.org/01sdtdd95); established 1982."
+  },
+  "type": "institution"
+}

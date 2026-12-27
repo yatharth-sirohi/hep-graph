@@ -1,0 +1,55 @@
+{
+  "date": "2014-03-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1403.4427, submission history",
+  "date_quote": "Submitted on 18 Mar 2014",
+  "experiment_id": null,
+  "experiment_name": "Tevatron and LHC experiments",
+  "label": "Tevatron and LHC combined (2014)",
+  "paper": {
+    "arxiv": "1403.4427",
+    "doi": null,
+    "journal": null,
+    "title": "First combination of Tevatron and LHC measurements of the top-quark mass"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "173.34",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1403.4427, abstract",
+      "panel": "main",
+      "quote": "$173.34 \\pm 0.27 \\mbox{(stat)} \\pm 0.71 \\mbox{(syst)}$ GeV",
+      "series": "combination",
+      "uncertainties": [
+        {
+          "as_written": "0.27",
+          "minus": 0.27,
+          "plus": 0.27,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.71",
+          "minus": 0.71,
+          "plus": 0.71,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 173.34,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "World 2014",
+  "slug": "tevatron-lhc-2014-top-mass",
+  "sources": [
+    "src:plots-tevatron-lhc-2014"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

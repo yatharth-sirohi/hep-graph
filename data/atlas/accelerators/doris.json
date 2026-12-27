@@ -111,7 +111,7 @@
       "end": null,
       "label": "collider operation ended",
       "locator": "DORIS history page, 1993 entry",
-      "note": "Particle-physics running ended; DORIS then served only as a synchrotron-radiation source (until 2012 per Ziemann, \"German Beams\"). This record covers the collider only.",
+      "note": "Particle-physics running ended; DORIS then served only as a synchrotron-radiation source (until 2012 per Ziemann, \"German Beams\"). This page covers the collider only.",
       "quote": "DORIS is running as a dedicated source for synchrotron radiation.",
       "sources": [
         "src:colliders2-desy-doris-history"
@@ -124,7 +124,15 @@
   "is_collider": true,
   "kind": "collider",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "A history page: the machine is closed.",
+      "sources": [
+        "src:colliders2-desy-doris-history"
+      ],
+      "value": "https://doris.desy.de/history/index_eng.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Doppel-Ring-Speicher",
   "notes": [
@@ -159,7 +167,7 @@
   },
   "status": "completed",
   "summary": {
-    "plain": "DESY's first electron-positron collider, in Hamburg, running from 1974. It confirmed the charm quark's bound states, produced Upsilon mesons after its 1982 upgrade, and hosted ARGUS, which first saw B-meson mixing in 1987, and Crystal Ball.",
+    "plain": "The first collider of electrons and their antimatter partners at a Hamburg laboratory, running from 1974, where experiments studied particles containing heavy charm and beauty quarks.",
     "technical": "DORIS e⁺e⁻ storage ring, 288 m circumference; two rings up to 3 GeV per beam from 1974 (PLUTO, DASP), single-ring DORIS II from 1982 at up to 5.6 GeV per beam (ARGUS, Crystal Ball), DORIS III from 1991; high-energy-physics running ended 1993, after which it served only as a synchrotron-radiation source."
   },
   "type": "accelerator"

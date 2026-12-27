@@ -1,0 +1,43 @@
+{
+  "configuration": {
+    "sources": [
+      "src:precision-2-koto2-proposal-arxiv-2501-14827"
+    ],
+    "text": "The proposed KOTO II detector, as the reference cylinder of the 2025 proposal's beam-line drawing, not a final design. It has not been built."
+  },
+  "detector_id": "detector:koto-ii",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "spectrometer",
+      "name": "Proposed KOTO II detector",
+      "role": "support",
+      "shape": "tube",
+      "what": "A long cylinder in the neutral-kaon beam, to watch kaons decaying inside it and catch the photons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Calorimeter and veto counters",
+      "reason": "The outline shows only the overall cylinder."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "koto-ii",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

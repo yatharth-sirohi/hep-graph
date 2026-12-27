@@ -38,7 +38,17 @@
   "hepdata": null,
   "id": "result:cms-higgs-to-tau-tau-observation-2018",
   "key_value": null,
-  "key_value_text": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "abstract",
+    "note": "",
+    "quote": "an observed significance of 5.9 standard deviations, equal to the expected significance",
+    "sources": [
+      "src:cms-htautau-arxiv-2017"
+    ],
+    "value": "5.9 standard deviations observed, equal to the expected",
+    "verified_at": "2026-12-22"
+  },
   "links": {
     "website": null
   },
@@ -85,7 +95,7 @@
     "src:cms-htautau-arxiv-2017"
   ],
   "summary": {
-    "plain": "CMS reports the first observation of Higgs boson decays to tau leptons by a single experiment, from 13 TeV data combined with earlier 7 and 8 TeV data (observed significance 5.9 standard deviations). Tau leptons are heavy relatives of the electron.",
+    "plain": "CMS made the first single-experiment observation of the Higgs boson decaying into tau leptons, heavy cousins of the electron. The observed significance is 5.9 standard deviations.",
     "technical": "35.9 fb⁻¹ at 13 TeV: H → ττ signal established with a significance of 4.9 standard deviations (4.7 expected), best-fit signal strength 1.09 +0.27/−0.26 times the standard model expectation; combined with 7 and 8 TeV data, observed significance 5.9 standard deviations, equal to the expected significance."
   },
   "title": "Observation of the Higgs boson decay to a pair of tau leptons with the CMS detector",

@@ -1,0 +1,56 @@
+{
+  "date": "2008-03-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0803.4312, submission history",
+  "date_quote": "Submitted on 30 Mar 2008",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande, phase two (2008)",
+  "paper": {
+    "arxiv": "0803.4312",
+    "doi": "10.1103/PhysRevD.78.032002",
+    "journal": "Phys.Rev.D78:032002,2008",
+    "title": "Solar neutrino measurements in Super-Kamiokande-II"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "2.38",
+      "confidence": "verified",
+      "key": "es",
+      "kind": "value",
+      "locator": "arXiv:0803.4312, abstract",
+      "panel": "boron",
+      "quote": "The measured boron 8 total flux is 2.38 +/-0.05(stat.) +0.16-0.15(sys.) X 10^6 cm^-2 sec^-1",
+      "run": "SK-II",
+      "series": "scattering",
+      "uncertainties": [
+        {
+          "as_written": "0.05",
+          "minus": 0.05,
+          "plus": 0.05,
+          "type": "stat"
+        },
+        {
+          "as_written": "+0.16-0.15",
+          "minus": 0.15,
+          "plus": 0.16,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 2.38,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K II 2008",
+  "slug": "super-kamiokande-2008-solar-flux",
+  "sources": [
+    "src:plots-super-kamiokande-2008"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

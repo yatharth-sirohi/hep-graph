@@ -1,0 +1,69 @@
+{
+  "date": "1997-10-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9710007, submission history",
+  "date_quote": "Submitted on 9 Oct 1997 (v1)",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0, Run Ia (1997)",
+  "paper": {
+    "arxiv": "hep-ex/9710007",
+    "doi": "10.1103/PhysRevD.58.012002",
+    "journal": null,
+    "title": "Determination of the Mass of the W Boson Using the D0 Detector at the Tevatron"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.350",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "definition": "Run Ia data; the third uncertainty is the energy scale",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9710007, abstract",
+      "panel": "main",
+      "quote": "the W boson mass is measured to be M_W = 80.350+-0.140(stat)+-0.165(sys)+-0.160(scale) GeV/c^2.",
+      "run": "Run I",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "0.140",
+          "minus": 140.0,
+          "plus": 140.0,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.165",
+          "minus": 165.0,
+          "plus": 165.0,
+          "type": "syst"
+        },
+        {
+          "as_written": "0.160",
+          "minus": 160.0,
+          "plus": 160.0,
+          "type": "other"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80350.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 1997",
+  "slug": "d0-1997-w-mass",
+  "sources": [
+    "src:plots-d0-1997"
+  ],
+  "superseded_by": "d0-2002-w-mass",
+  "type": "measurement"
+}

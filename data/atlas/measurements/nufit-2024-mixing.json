@@ -1,0 +1,134 @@
+{
+  "date": "2024-10-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2410.05380, submission history",
+  "date_quote": "Submitted on 7 Oct 2024 (v1)",
+  "experiment_id": null,
+  "experiment_name": "NuFIT",
+  "label": "NuFIT 6.0, global fit (2024)",
+  "paper": {
+    "arxiv": "2410.05380",
+    "doi": "10.1007/JHEP12(2024)216",
+    "journal": null,
+    "title": "NuFit-6.0: Updated global analysis of three-flavor neutrino oscillations"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.308",
+      "confidence": "verified",
+      "definition": "NuFIT 6.0 global fit, normal ordering",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:2410.05380, Table 1, IC24 with SK atmospheric data, normal ordering",
+      "note": "1σ ranges; the variant that includes the Super-Kamiokande and IceCube atmospheric tables.",
+      "panel": "theta12",
+      "quote": "Normal Ordering (best fit) bfp ±1σ 3σ range Inverted Ordering (∆χ2 = 6.1) bfp ±1σ 3σ range 0.308+0.012 −0.011",
+      "series": "average",
+      "uncertainties": [
+        {
+          "as_written": "+0.012 −0.011",
+          "minus": 0.011,
+          "plus": 0.012,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.308,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.470",
+      "confidence": "verified",
+      "definition": "NuFIT 6.0 global fit, normal ordering",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:2410.05380, Table 1, IC24 with SK atmospheric data, normal ordering",
+      "note": "1σ ranges; the variant that includes the Super-Kamiokande and IceCube atmospheric tables.",
+      "panel": "theta23",
+      "quote": "Normal Ordering (best fit) ... 0.470+0.017 −0.013",
+      "series": "average",
+      "uncertainties": [
+        {
+          "as_written": "+0.017 −0.013",
+          "minus": 0.013,
+          "plus": 0.017,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.47,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "7.49",
+      "confidence": "verified",
+      "definition": "NuFIT 6.0 global fit, normal ordering",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:2410.05380, Table 1, IC24 with SK atmospheric data, normal ordering",
+      "note": "1σ ranges; the variant that includes the Super-Kamiokande and IceCube atmospheric tables.",
+      "panel": "dm2-21",
+      "quote": "Normal Ordering (best fit) ... 7.49+0.19 −0.19",
+      "series": "average",
+      "uncertainties": [
+        {
+          "as_written": "+0.19 −0.19",
+          "minus": 0.19,
+          "plus": 0.19,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 7.49,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "2.513",
+      "confidence": "verified",
+      "definition": "NuFIT 6.0 Δm²₃₁ (not Δm²₃₂, which is smaller by Δm²₂₁), normal ordering",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:2410.05380, Table 1, IC24 with SK atmospheric data, normal ordering",
+      "note": "1σ ranges; the variant that includes the Super-Kamiokande and IceCube atmospheric tables.",
+      "panel": "dm2-32",
+      "quantity": "Δm²₃₁",
+      "quote": "Normal Ordering (best fit) ... +2.513+0.021 −0.019",
+      "series": "average",
+      "uncertainties": [
+        {
+          "as_written": "+0.021 −0.019",
+          "minus": 0.019,
+          "plus": 0.021,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.513,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:2410.05380, caption of the figure on appearance data, rounded best fit",
+      "panel": "theta13",
+      "quote": "For the other oscillation parameters we have adopted sin2 θ13 = 0.0222",
+      "series": "average",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²θ₁₃, not the sin²2θ₁₃ of this axis, so it is listed here and not drawn."
+    }
+  ],
+  "result_id": null,
+  "role": "average",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NuFIT 6.0",
+  "slug": "nufit-2024-mixing",
+  "sources": [
+    "src:plots-nufit-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

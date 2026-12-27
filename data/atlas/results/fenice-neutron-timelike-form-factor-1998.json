@@ -1,0 +1,90 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Nucl. Phys. B 517, 3 (1998), title",
+    "quote": "The first measurement of the neutron electromagnetic form factors in the time-like region",
+    "sources": [
+      "src:fenice-neutron-timelike-form-factor-1998"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:fenice"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1016/S0550-3213(98)00083-2, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:fenice-neutron-timelike-form-factor-1998"
+    ],
+    "value": "1998-04",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:fenice"
+  ],
+  "experiment_ids": [
+    "experiment:fenice"
+  ],
+  "facility_ids": [
+    "facility:infn-lnf-frascati"
+  ],
+  "hepdata": null,
+  "id": "result:fenice-neutron-timelike-form-factor-1998",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:fenice-neutron-timelike-form-factor-1998"
+      ],
+      "value": "https://doi.org/10.1016/S0550-3213(98)00083-2",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "The first measurement of the neutron electromagnetic form factors in the time-like region",
+  "notes": [
+    "Analysis details (threshold to q^2 ~ 6 GeV^2, 74 events, 0.4 pb^-1) from the status report arXiv:hep-ex/0312012."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:fenice-neutron-timelike-form-factor-1998"
+    ],
+    "value": "https://doi.org/10.1016/S0550-3213(98)00083-2",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1016/S0550-3213(98)00083-2",
+    "url": "https://doi.org/10.1016/S0550-3213(98)00083-2"
+  },
+  "publication_source_id": "src:fenice-neutron-timelike-form-factor-1998",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:fenice-neutron-timelike-form-factor-1998"
+  ],
+  "summary": {
+    "plain": "FENICE first measured the neutron's electric and magnetic structure through collisions that create neutron-antineutron pairs. It collided electrons with positrons.",
+    "technical": "e+e− → n n̄ at ADONE from threshold to q² ≈ 6 GeV², antineutrons identified by their annihilation star; final sample 74 events, about 0.4 pb⁻¹ (per a later status report). The paper presents it as the first measurement, at the time, of the neutron time-like form factors."
+  },
+  "title": "The first measurement of the neutron electromagnetic form factors in the time-like region",
+  "topic_ids": [
+    "topic:collider-physics",
+    "topic:qcd",
+    "topic:hadron-structure"
+  ],
+  "type": "result",
+  "why_it_matters": "It provided neutron form-factor data for time-like momentum transfer, to set beside the data on the proton."
+}

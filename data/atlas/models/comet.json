@@ -1,0 +1,86 @@
+{
+  "configuration": {
+    "sources": [
+      "src:muons-arxiv-1812-09018"
+    ],
+    "text": "One part of COMET, not the whole detector: the cylindrical drift chamber of the Phase-I detector. As designed in the Phase-I technical design report."
+  },
+  "detector_id": "detector:comet",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the drift chamber"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1577.3 mm",
+          "locator": "arXiv:1812.09018, Table 4 (main parameters of the cylindrical drift chamber), outer wall length",
+          "note": "Length of the outer wall. The inner wall is 1495.5 mm long.",
+          "quote": "1577.3 mm",
+          "sources": [
+            "src:muons-arxiv-1812-09018"
+          ],
+          "unit": "mm",
+          "value": 1577.3,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "496.0 to 496.5 mm",
+          "locator": "arXiv:1812.09018, Table 4 (main parameters of the cylindrical drift chamber), inner wall radius",
+          "note": "Radius of the inner wall; the table gives a range of 496.0 to 496.5 mm.",
+          "quote": "496.0–496.5 mm",
+          "sources": [
+            "src:muons-arxiv-1812-09018"
+          ],
+          "unit": "mm",
+          "value": 496.0,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "835.0 to 840.0 mm",
+          "locator": "arXiv:1812.09018, Table 4 (main parameters of the cylindrical drift chamber), outer wall radius",
+          "note": "Radius of the outer wall; the table gives a range of 835.0 to 840.0 mm.",
+          "quote": "835.0–840.0 mm",
+          "sources": [
+            "src:muons-arxiv-1812-09018"
+          ],
+          "unit": "mm",
+          "value": 835.0,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "drift-chamber",
+      "name": "Cylindrical drift chamber (Phase-I)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A gas-filled chamber strung with wires around the muon stopping target, which measures the electron that a muon could turn into."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Muon beam solenoids and Detector Solenoid",
+      "reason": "Only the drift chamber is drawn."
+    },
+    {
+      "name": "Trigger hodoscope and StrECAL detector",
+      "reason": "Only the drift chamber is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "comet",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

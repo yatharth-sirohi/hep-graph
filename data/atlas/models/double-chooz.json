@@ -1,0 +1,59 @@
+{
+  "configuration": {
+    "sources": [
+      "src:rf04-double-chooz-detectors-2022"
+    ],
+    "text": "The near and far detectors, which share this design, as described in the 2022 detector paper. The outline is the inner-veto tank."
+  },
+  "detector_id": "detector:double-chooz",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the inner-veto tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "length": {
+          "from_spec": "tank_height"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3240 mm",
+          "locator": "arXiv:2201.13285, section 2.3 (Inner Veto)",
+          "note": "Radius of the inner-veto vessel.",
+          "quote": "The cylindrical IV vessel was 6810 mm high and had a radius of 3240 mm.",
+          "sources": [
+            "src:rf04-double-chooz-detectors-2022"
+          ],
+          "unit": "mm",
+          "value": 3240,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "veto-tank",
+      "name": "Inner veto tank",
+      "role": "veto",
+      "shape": "tube",
+      "what": "A steel tank of liquid scintillator around the inner detector. It flags cosmic muons and helps reject particles coming from outside."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Buffer, gamma-catcher and target vessels",
+      "reason": "This outline shows the outer tank only."
+    },
+    {
+      "name": "Outer veto and steel or water shield",
+      "reason": "This outline shows the inner-veto tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "double-chooz",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

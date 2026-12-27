@@ -1,0 +1,51 @@
+{
+  "configuration": {
+    "sources": [
+      "src:pandax-iii-2001-01356"
+    ],
+    "text": "The PandaX-III detector as designed in the 2020 paper. The model shows its steel pressure vessel as a plain cylinder: the main body's outer diameter and the paper's total height."
+  },
+  "detector_id": "detector:pandax-iii-detector",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the pressure vessel"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "height"
+        }
+      },
+      "id": "pressure-vessel",
+      "name": "Steel pressure vessel",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "Holds the high-pressure xenon gas and the chamber that records the tracks of particles in it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Rounded ends and top flange of the vessel",
+      "reason": "The vessel is drawn as a plain cylinder."
+    },
+    {
+      "name": "Lead and polyethylene shield",
+      "reason": "Its overall size is not given in the paper."
+    },
+    {
+      "name": "Chamber inside the vessel",
+      "reason": "This outline shows the vessel only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "pandax-iii-detector",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

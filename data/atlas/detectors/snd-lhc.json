@@ -11,15 +11,15 @@
   "id": "detector:snd-lhc",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": {
         "approx": true,
         "date": "2022",
         "note": "Year precision only; bounded above by the sourced 2022 data-taking interval below."
       },
       "label": "approved / construction",
-      "locator": "INSPIRE experiment record 2032474, field date_approved",
-      "note": "",
+      "locator": "INSPIRE experiment record 2032474, approval date field",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:colliders-lhc-snd-lhc-inspire-experiment-record"
       ],
@@ -124,7 +124,7 @@
   "status": "shutdown",
   "subsystems": [],
   "summary": {
-    "plain": "The SND@LHC detector sits in a disused CERN tunnel opposite FASER, built to catch neutrinos and rare particles from LHC collisions. It operated from 2022 until the LHC's current maintenance shutdown began in 2026.",
+    "plain": "A detector in a disused CERN tunnel built to catch neutrinos and rare particles from the collider's collisions, operating from 2022 until 2026.",
     "technical": "Compact stand-alone detector in the TI18 tunnel, 480 m downstream of the ATLAS interaction point: an 830 kg tungsten target interleaved with emulsion and electronic trackers (also acting as an electromagnetic calorimeter), followed by a hadronic calorimeter and a muon identification system. Operated 2022 - June 2026; off since CERN's Long Shutdown 3 began."
   },
   "technology": {

@@ -1,0 +1,55 @@
+{
+  "date": "2025-05-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2505.10440, submission history",
+  "date_quote": "Submitted on 15 May 2025 (v1)",
+  "experiment_id": "experiment:legend",
+  "experiment_name": null,
+  "label": "LEGEND-200, first result (2025)",
+  "paper": {
+    "arxiv": "2505.10440",
+    "doi": "10.1103/25tk-nctn",
+    "journal": null,
+    "title": "First Results on the Search for Lepton Number Violating Neutrinoless Double Beta Decay with the LEGEND-200 Experiment"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "0.5",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+26
+        },
+        "rule": "scale"
+      },
+      "definition": "LEGEND-200 data alone (61.0 kg yr)",
+      "key": "ge76",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2505.10440, analysis of the LEGEND-200 data",
+      "note": "The abstract’s headline, 1.9 × 10²⁶ yr, combines these data with GERDA’s and the Majorana Demonstrator’s.",
+      "panel": "main",
+      "quote": "resulting in a lower limit on the halflife of 0νββ decay of 0.5×1026 yr at 90% confidence level (C.L.).",
+      "series": "ge76",
+      "side": "lower",
+      "unit": "yr",
+      "value": 5e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:legend-200-first-0vbb-search-2025",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LEGEND-200 2025",
+  "slug": "legend-200-2025-double-beta",
+  "sources": [
+    "src:legend-200-first-0vbb-search-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

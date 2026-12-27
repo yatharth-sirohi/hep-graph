@@ -62,6 +62,36 @@
     "src:sbn-proposal-2015"
   ],
   "specs": {
+    "active_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.0 m",
+      "locator": "arXiv:1503.01520, description of the near detector (then called LAr1-ND)",
+      "note": "Designed active TPC volume of the near detector (LAr1-ND, now SBND), from the 2015 proposal.",
+      "quote": "volume is 4.0 m (width) × 4.0 m (height) × 5.0 m (length, beam direction), containing 112",
+      "sources": [
+        "src:sbn-proposal-2015"
+      ],
+      "unit": "m",
+      "value": 4.0,
+      "verified_at": "2026-12-22"
+    },
+    "active_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5.0 m",
+      "locator": "arXiv:1503.01520, description of the near detector (then called LAr1-ND)",
+      "note": "Designed active TPC volume of the near detector (LAr1-ND, now SBND), from the 2015 proposal.",
+      "quote": "volume is 4.0 m (width) × 4.0 m (height) × 5.0 m (length, beam direction), containing 112",
+      "sources": [
+        "src:sbn-proposal-2015"
+      ],
+      "unit": "m",
+      "value": 5.0,
+      "verified_at": "2026-12-22"
+    },
     "active_mass": {
       "approx": false,
       "confidence": "verified",
@@ -77,6 +107,21 @@
       "unit": "t",
       "value": 112,
       "verified_at": "2026-09-16"
+    },
+    "active_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.0 m",
+      "locator": "arXiv:1503.01520, description of the near detector (then called LAr1-ND)",
+      "note": "Designed active TPC volume of the near detector (LAr1-ND, now SBND), from the 2015 proposal.",
+      "quote": "volume is 4.0 m (width) × 4.0 m (height) × 5.0 m (length, beam direction), containing 112",
+      "sources": [
+        "src:sbn-proposal-2015"
+      ],
+      "unit": "m",
+      "value": 4.0,
+      "verified_at": "2026-12-22"
     },
     "baseline": {
       "approx": false,
@@ -109,7 +154,7 @@
   "status": "active",
   "subsystems": [],
   "summary": {
-    "plain": "A 112-tonne liquid argon camera only 110 metres from where Fermilab makes its Booster neutrino beam. Being so close, it sees about 7,000 neutrinos a day, more than any similar detector.",
+    "plain": "A 112-tonne tank of liquid argon just 110 metres from where Fermilab makes a neutrino beam, so close that it sees about 7,000 neutrinos a day.",
     "technical": "112 t active mass single-phase liquid argon TPC 110 m from the Booster Neutrino Beam target, the near detector of the Short-Baseline Neutrino programme; 4.0 × 4.0 × 5.0 m active volume in the SBN proposal design."
   },
   "technology": {

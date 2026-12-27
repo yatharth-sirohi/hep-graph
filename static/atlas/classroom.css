@@ -81,12 +81,24 @@
   --limit-3: #b5380a;
   --limit-4: #6b4fc8;
   --limit-5: #087060;
+  --limit-6: #546300;
   --rs-limit: #1f5fbf;
 
   /* ---- shadows are lighter on a light page */
   --elev-1: 0 1px 2px #00000033;
   --elev-2: 0 5px 20px #00000026;
   --elev-3: 0 16px 48px #00000040, 0 2px 8px #00000033;
+}
+
+/* A view's figures use the width of the room's screen (their text is enlarged in the scripts). */
+:root[data-theme='projector'] .view-page {
+  max-width: 1600px;
+}
+/* The whole-Earth column grows with its text (340 px of drawing, enlarged), or its words are cut. */
+@media (min-width: 1200px) {
+  :root[data-theme='projector'] .bs-fig-grid {
+    grid-template-columns: minmax(0, 1fr) 580px;
+  }
 }
 
 /* The timeline's slider and every checkbox take the theme's accent, not the browser's blue. */
@@ -117,8 +129,44 @@
 :root[data-theme='projector'] .panel-section,
 :root[data-theme='projector'] .start-card,
 :root[data-theme='projector'] .key-popover,
+:root[data-theme='projector'] .menu-popover,
 :root[data-theme='projector'] .mode-panel {
   border-color: var(--line-strong);
+}
+/* The Key: whatever stands for something on the globe (which stays dark) is drawn in the
+   globe's own colours on a dark chip, as the facility symbols are. #key-body moves to the
+   phone's sheet with these rules. */
+:root[data-theme='projector'] #key-body :is(.key-art, .dot) {
+  --amber: var(--globe-amber);
+  --teal: #54c6ba;
+  --institution: #a3b0ff;
+  --status-active: #34d3a0;
+  --status-upgrade: #b4e6ff;
+  --status-construction: #f0a81a;
+  --status-planned: #c47fd0;
+  --status-completed: #b3bec5;
+  --status-retired: #8a97a2;
+  --status-unrecorded: #6e7b86;
+}
+:root[data-theme='projector'] #key-body .key-art {
+  justify-content: center;
+  padding: 3px 0;
+  border-radius: 6px;
+  background: #0b1620;
+}
+:root[data-theme='projector'] #key-body .legend-item > .dot {
+  margin-right: 3px;
+  margin-left: 3px;
+  box-shadow: 0 0 0 3px #0b1620;
+}
+/* A hollow or dashed dot is seen through: to the dark chip, not to the white panel. */
+:root[data-theme='projector'] #key-body .legend-item > .dot:is(.hollow, .approximate, .possible) {
+  background: #0b1620;
+}
+/* The left column's dots stand on the first line of their words, as the status dots do. */
+#key-body .marker-legend .legend-item > .dot {
+  align-self: flex-start;
+  margin-top: calc(0.5lh - 6px);
 }
 /* A facility glyph's pale keyline (globeicons.js draws it as the first, pointer-less
    group): 4.2 on a 24-unit glyph instead of 2.7-4. */
@@ -166,7 +214,7 @@
 
 /* The local map: dark chips become light ones, and the legend's line samples sit on the
    dark chip the map draws them on (they are the map's own colours, made for tiles). */
-:root[data-theme='projector'] .map-canvas .leaflet-control-attribution,
+:root[data-theme='projector'] .map-canvas.leaflet-container .leaflet-control-attribution,
 :root[data-theme='projector'] .map-canvas .leaflet-control-scale-line,
 :root[data-theme='projector'] .map-north {
   background: #ffffffe6;
@@ -226,14 +274,17 @@
   }
 }
 
-/* A local map hides the header's Key and Filters (atlas.css); the theme button stays,
-   so a lecturer can switch modes without leaving the map. (Phone: the sheet has it.) */
+/* A local map or a view has no Key or Filters (they are the globe's); Start, Browse and the
+   Menu stay, so a lecturer can switch modes without leaving. (Phone: the sheet has them.) */
 @media (min-width: 901px) {
-  body.is-map-route .header-tools {
+  body.is-map-route .header-tools,
+  body.is-view-route .header-tools {
     display: flex;
   }
   body.is-map-route #key-btn,
-  body.is-map-route #filters-btn {
+  body.is-view-route #key-btn,
+  body.is-map-route #filters-btn,
+  body.is-view-route #filters-btn {
     display: none;
   }
 }
@@ -308,6 +359,9 @@ html.is-embed .search-wrap,
 html.is-embed #mode-buttons,
 html.is-embed #filters-btn,
 html.is-embed #help-btn,
+html.is-embed #start-here-link,
+html.is-embed #browse-btn,
+html.is-embed #menu-btn,
 html.is-embed #theme-btn,
 html.is-embed #phone-filters-btn,
 html.is-embed #phone-export-btn,

@@ -102,7 +102,7 @@
   },
   "name": "MATHUSLA",
   "notes": [
-    "No site is recorded: the official page states only that the surface location shields the detector from ATLAS/CMS backgrounds, without naming a specific interaction point (for example Point 5), so no placement is given rather than guessing which LHC point.",
+    "The official page does not name an interaction point; the 2025 Conceptual Design Report (arXiv:2503.20893) puts the detector at CERN Point 5, near CMS, and the detector record is placed there.",
     "The accelerator listed is the LHC, because MATHUSLA is explicitly tied to HL-LHC collisions as its particle source, not to the SPS fixed-target programme.",
     "No collaboration membership counts found on the official site."
   ],
@@ -122,11 +122,12 @@
   "sources": [
     "src:mathusla-official-site",
     "src:mathusla-inspire-experiment-record",
-    "src:fixed-target-verify-mathusla-loi-arxiv-1811-00927"
+    "src:fixed-target-verify-mathusla-loi-arxiv-1811-00927",
+    "src:mathusla-roster-2025-03-arxiv"
   ],
   "status": "proposed",
   "summary": {
-    "plain": "MATHUSLA is a proposed detector that would sit on the surface at CERN, far above the LHC's underground collisions, to catch new particles so weakly interacting and long-lived that they could fly through ordinary detectors unnoticed.",
+    "plain": "MATHUSLA is a proposed detector on the surface at CERN to catch long-lived new particles that could slip through ordinary detectors. It would sit far above the LHC's underground collisions.",
     "technical": "Proposed large-volume (40 m × 40 m × 11 m, under revision) surface detector near the LHC, designed to reconstruct displaced decay vertices of neutral long-lived particles produced in pp collisions, with a background-free environment enabled by its surface location and distance from the interaction point; proposed to come online with the HL-LHC upgrade (~2029)."
   },
   "topic_ids": [

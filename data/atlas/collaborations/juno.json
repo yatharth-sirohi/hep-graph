@@ -6,8 +6,8 @@
   },
   "formation": {
     "confidence": "uncertain",
-    "locator": "arXiv:1508.07166, submission metadata (28 Aug 2015); no formation date stated in the record fetched",
-    "note": "No fetched source states an explicit collaboration formation date. The 2015 Conceptual Design Report (arXiv:1508.07166) is the earliest dated collaboration document found; it is cited as a lower bound in `intervals` rather than substituted here as a formation date.",
+    "locator": "arXiv:1508.07166, submission metadata (28 Aug 2015); no formation date stated in the record consulted",
+    "note": "No source consulted states an explicit collaboration formation date. The 2015 Conceptual Design Report (arXiv:1508.07166) is the earliest dated collaboration document found; it is cited as a lower bound in `intervals` rather than substituted here as a formation date.",
     "sources": [
       "src:juno-cdr-arxiv-2015"
     ],
@@ -49,7 +49,7 @@
     "as_of": "2025-11",
     "country_count": {
       "confidence": "verified",
-      "note": "Same source-tier caveat as institution_count above.",
+      "note": "Same source-tier caveat as for the institution count above.",
       "quote": "17 countries and regions",
       "sources": [
         "src:juno-ihep-first-results-en"
@@ -70,7 +70,8 @@
     },
     "member_count": {
       "confidence": "verified",
-      "note": "Reported as 'more than 700'; recorded as 700 (a floor, not an exact count). Same source-tier caveat as institution_count above.",
+      "note": "Reported as 'more than 700'; recorded as 700 (a floor, not an exact count). Same source-tier caveat as for the institution count above.",
+      "qualifier": "over",
       "quote": "more than 700 scientists",
       "sources": [
         "src:juno-ihep-first-results-en"
@@ -85,7 +86,7 @@
   "name": "JUNO Collaboration",
   "notes": [
     "The counts recorded here come from IHEP's official press release (IHEP is JUNO's host institute and lead publisher) rather than a dedicated members/institutions page on juno.ihep.cas.cn, because no such page was found among the pages checked (2026-09-17). This is noted explicitly per field above rather than silently treated as the collaboration's own primary listing.",
-    "No institution-level member list or leadership list is recorded in the Atlas for this collaboration."
+    "No leadership list is recorded in the Atlas for this collaboration."
   ],
   "schema": "hep-atlas/0.2",
   "sources": [

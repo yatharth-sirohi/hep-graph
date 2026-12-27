@@ -50,7 +50,7 @@
       "confidence": "approximate",
       "end": null,
       "locator": "one-page summary, last paragraph",
-      "note": "SNS complex campus-grade site; the Fundamental Neutron Physics Beamline hall is not located in a fetched source.",
+      "note": "SNS complex campus-grade site; the Fundamental Neutron Physics Beamline hall is not located in a source consulted.",
       "quote": "The nEDM@SNS experiment is now being constructed at SNS’s Fundamental Neutron Physics Beam Line.",
       "role": "main",
       "site_id": "site:ornl-sns-complex",
@@ -63,12 +63,59 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
+    "src:nedm-sns-cryogenic-apparatus-arxiv-1908-09937",
     "src:precision-2-nedm-sns-one-page-summary",
     "src:precision-2-nedm-sns-plans-arxiv-nucl-ex-0702024",
     "src:precision-2-nedm-sns-site-home",
     "src:precision-2-worldwide-search-neutron-edm-arxiv-1810-03718"
   ],
-  "specs": {},
+  "specs": {
+    "height": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6.1 m",
+      "locator": "arXiv:1908.09937, section on the magnetically shielded enclosure",
+      "note": "Internal size. Which side is upright is taken from Figure 23, which shows the enclosure taller than wide.",
+      "quote": "The internal dimensions will be of order ∼ 4.1 × 4.1 × 6.1 m3 .",
+      "sources": [
+        "src:nedm-sns-cryogenic-apparatus-arxiv-1908-09937"
+      ],
+      "unit": "m",
+      "value": 6.1,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.1 m",
+      "locator": "arXiv:1908.09937, section on the magnetically shielded enclosure",
+      "note": "Internal size.",
+      "quote": "The internal dimensions will be of order ∼ 4.1 × 4.1 × 6.1 m3 .",
+      "sources": [
+        "src:nedm-sns-cryogenic-apparatus-arxiv-1908-09937"
+      ],
+      "unit": "m",
+      "value": 4.1,
+      "verified_at": "2026-12-22"
+    },
+    "width": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.1 m",
+      "locator": "arXiv:1908.09937, section on the magnetically shielded enclosure",
+      "note": "Internal size.",
+      "quote": "The internal dimensions will be of order ∼ 4.1 × 4.1 × 6.1 m3 .",
+      "sources": [
+        "src:nedm-sns-cryogenic-apparatus-arxiv-1908-09937"
+      ],
+      "unit": "m",
+      "value": 4.1,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "construction",
   "subsystems": [],
   "summary": {

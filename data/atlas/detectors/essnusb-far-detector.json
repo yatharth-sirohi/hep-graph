@@ -51,6 +51,66 @@
     "src:essnusb-cdr-2022"
   ],
   "specs": {
+    "inner_detector_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "74 m",
+      "locator": "arXiv:2206.01208, section 6.3.2",
+      "note": "Proposed: inner detector of one tank.",
+      "quote": "A free-standing cylindrical detector with inner dimensions dI = 74 m and hI = 74 m will be placed in the cavern",
+      "sources": [
+        "src:essnusb-cdr-2022"
+      ],
+      "unit": "m",
+      "value": 74,
+      "verified_at": "2026-12-22"
+    },
+    "inner_detector_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "74 m",
+      "locator": "arXiv:2206.01208, section 6.3.2",
+      "note": "Proposed: inner detector of one tank.",
+      "quote": "A free-standing cylindrical detector with inner dimensions dI = 74 m and hI = 74 m will be placed in the cavern",
+      "sources": [
+        "src:essnusb-cdr-2022"
+      ],
+      "unit": "m",
+      "value": 74,
+      "verified_at": "2026-12-22"
+    },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "78 m",
+      "locator": "arXiv:2206.01208, section 6.3.2",
+      "note": "Proposed: each of the two far-detector water tanks, outer veto water included. The paper's table calls this size the tank; its text calls it the cavern holding the water.",
+      "quote": "A single FD cavern will be a standing cylinder with base diameter dC = 78 m and height hC = 78 m",
+      "sources": [
+        "src:essnusb-cdr-2022"
+      ],
+      "unit": "m",
+      "value": 78,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "78 m",
+      "locator": "arXiv:2206.01208, section 6.3.2",
+      "note": "Proposed: each of the two far-detector water tanks, outer veto water included. The paper's table calls this size the tank; its text calls it the cavern holding the water.",
+      "quote": "A single FD cavern will be a standing cylinder with base diameter dC = 78 m and height hC = 78 m",
+      "sources": [
+        "src:essnusb-cdr-2022"
+      ],
+      "unit": "m",
+      "value": 78,
+      "verified_at": "2026-12-22"
+    },
     "total_mass": {
       "approx": false,
       "confidence": "verified",

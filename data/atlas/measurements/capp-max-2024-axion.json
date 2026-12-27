@@ -1,0 +1,41 @@
+{
+  "date": "2024-02-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2402.12892, submission history",
+  "date_quote": "Submitted on 20 Feb 2024",
+  "experiment_id": "experiment:capp",
+  "experiment_name": null,
+  "label": "CAPP's main axion experiment (2024)",
+  "paper": {
+    "arxiv": "2402.12892",
+    "doi": null,
+    "journal": null,
+    "title": "Extensive search for axion dark matter over 1\\,GHz with CAPP's Main Axion eXperiment"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "g",
+      "kind": "bound",
+      "locator": "arXiv:2402.12892, abstract",
+      "panel": "main",
+      "quote": "explored the frequency (mass) range of 1.025\\,GHz (4.24\\,$μ$eV) to 1.185\\,GHz (4.91\\,$μ$eV)",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "why_not": "Searches 4.24 to 4.91 µeV but states its coupling limit only in figures."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAPP-MAX 2024",
+  "slug": "capp-max-2024-axion",
+  "sources": [
+    "src:plots-capp-max-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

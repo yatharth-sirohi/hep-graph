@@ -9,7 +9,7 @@
   "distinct_from": [],
   "formation": {
     "confidence": "verified",
-    "locator": "INSPIRE experiment record 1109311, field date_approved",
+    "locator": "INSPIRE experiment record 1109311, approval date field",
     "note": "",
     "quote": "\"date_approved\":\"1982-11-18\"",
     "sources": [
@@ -23,11 +23,11 @@
   "id": "collaboration:aleph",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "2000-11",
       "label": "collaboration",
       "locator": "INSPIRE experiment record 1109311",
-      "note": "Spans CERN LEPC approval to ALEPH's completion date. Operating interval; the terminal event is its end.",
+      "note": "Spans CERN LEPC approval to ALEPH's completion date. Operating interval; the terminal event is its end. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:aleph-inspire-experiment-record"
       ],
@@ -36,11 +36,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "completed",
       "locator": "INSPIRE experiment record 1109311",
-      "note": "Spans CERN LEPC approval to ALEPH's completion date. Terminal event: the end of the operating interval above.",
+      "note": "Spans CERN LEPC approval to ALEPH's completion date. Terminal event: the end of the operating interval above. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:aleph-inspire-experiment-record"
       ],
@@ -66,7 +66,7 @@
     "country_count": {
       "confidence": "approximate",
       "locator": "CERN Courier ALEPH page",
-      "note": "'nine countries and three continents' per the same source. The source gives no date for this figure; as_of (2026-09) is when it was read, not when it was true.",
+      "note": "'nine countries and three continents' per the same source. The source gives no date for this figure; the date given (2026-09) is when it was read, not when it was true.",
       "sources": [
         "src:aleph-cern-courier-article"
       ],
@@ -77,7 +77,7 @@
     "institution_count": {
       "confidence": "approximate",
       "locator": "CERN Courier ALEPH page",
-      "note": "'25 research centres' per the CERN Courier ALEPH retrospective. The source gives no date for this figure; as_of (2026-09) is when it was read, not when it was true.",
+      "note": "'25 research centres' per the CERN Courier ALEPH retrospective. The source gives no date for this figure; the date given (2026-09) is when it was read, not when it was true.",
       "quote": "some 300 scientists from 25 research centres in nine countries and three continents",
       "sources": [
         "src:aleph-cern-courier-article"
@@ -88,7 +88,9 @@
     "member_count": {
       "confidence": "approximate",
       "locator": "CERN Courier ALEPH page",
-      "note": "'some 300 scientists' per the same source; described as approximate. The source gives no date for this figure; as_of (2026-09) is when it was read, not when it was true.",
+      "note": "'some 300 scientists' per the same source; described as approximate. The source gives no date for this figure; the date given (2026-09) is when it was read, not when it was true.",
+      "qualifier": "about",
+      "quote": "some 300 scientists from 25 research centres in nine countries and three continents",
       "sources": [
         "src:aleph-cern-courier-article"
       ],
@@ -109,7 +111,7 @@
   ],
   "status": "completed",
   "summary": {
-    "plain": "The international team of about 300 physicists who built and ran the ALEPH detector at CERN's LEP collider.",
+    "plain": "The team of about 300 physicists behind ALEPH at CERN's LEP collider, which helped prove there are exactly three kinds of light neutrino.",
     "technical": "Approved by the CERN LEPC on 18 November 1982; about 300 scientists from 25 research centres in nine countries across three continents (CERN Courier retrospective)."
   },
   "superseded_by": null,

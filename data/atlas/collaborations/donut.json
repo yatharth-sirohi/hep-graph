@@ -7,7 +7,7 @@
   "formation": {
     "confidence": "uncertain",
     "locator": "no collaboration formation date stated in the DONUT paper consulted",
-    "note": "No fetched source states a collaboration formation date, so the value is left null rather than inferred from the 1997 run year.",
+    "note": "No source consulted states a collaboration formation date, so the value is left null rather than inferred from the 1997 run year.",
     "sources": [
       "src:donut-plb-2001-observation"
     ],
@@ -23,7 +23,7 @@
       "end": null,
       "label": "collaboration",
       "locator": "arXiv:hep-ex/0012035 (Phys. Lett. B 504 (2001) 218), detector and beam description",
-      "note": "True formation date not sourced; start is a lower bound taken from the 1997 run year (the DONUT paper states the emulsion targets were exposed from April to September 1997). No fetched source states a dissolution date, so end is left null even though the experiment itself is 'completed'.",
+      "note": "True formation date not sourced; start is a lower bound taken from the 1997 run year (the DONUT paper states the emulsion targets were exposed from April to September 1997). No source consulted states a dissolution date, so end is left null even though the experiment itself is 'completed'.",
       "quote": "The emulsion targets were exposed from April to September 1997.",
       "sources": [
         "src:donut-plb-2001-observation"
@@ -39,7 +39,7 @@
   },
   "name": "DONUT Collaboration",
   "notes": [
-    "Membership counts are left unwritten: no fetched source states an official institution/member count for the collaboration.",
+    "Membership counts are left unwritten: no source consulted states an official institution/member count for the collaboration.",
     "No leadership list is recorded in the Atlas for this collaboration."
   ],
   "schema": "hep-atlas/0.2",
@@ -48,7 +48,7 @@
   ],
   "status": "completed",
   "summary": {
-    "plain": "The physicists who ran the DONUT experiment at Fermilab in 1997 and, in 2001, published the first direct observation of tau-neutrino interactions.",
+    "plain": "The physicists behind DONUT at Fermilab, who made the first direct observation of tau neutrinos interacting.",
     "technical": "DONUT (Fermilab E872) Collaboration; operated the tau-neutrino emulsion detector at Fermilab in 1997 and published the first direct observation of tau-neutrino interactions in 2001 (Phys. Lett. B 504, 218)."
   },
   "type": "collaboration"

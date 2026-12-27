@@ -1,6 +1,6 @@
 {
   "aliases": [
-    "JUNO detector"
+    "JUNO central detector"
   ],
   "coverage": {
     "researched": "partial",
@@ -69,7 +69,7 @@
   "links": {
     "website": null
   },
-  "name": "JUNO central detector",
+  "name": "JUNO detector",
   "notes": [],
   "parent_detector_id": null,
   "placements": [
@@ -133,6 +133,36 @@
       "unit": "",
       "value": 17596,
       "verified_at": "2026-09-18"
+    },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "43.5 m",
+      "locator": "arXiv:2511.14590, section 2.2 \"The JUNO Veto System\"",
+      "note": "Water pool (the cylinder of water round the central detector).",
+      "quote": "The water pool is a cylinder with 44 m height and 43.5 m diameter",
+      "sources": [
+        "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+      ],
+      "unit": "m",
+      "value": 43.5,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "44 m",
+      "locator": "arXiv:2511.14590, section 2.2 \"The JUNO Veto System\"",
+      "note": "Water pool (the cylinder of water round the central detector).",
+      "quote": "The water pool is a cylinder with 44 m height and 43.5 m diameter",
+      "sources": [
+        "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+      ],
+      "unit": "m",
+      "value": 44,
+      "verified_at": "2026-12-22"
     },
     "target_mass": {
       "approx": false,

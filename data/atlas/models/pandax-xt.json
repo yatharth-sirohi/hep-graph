@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:pandax-xt-proposal-2024"
+    ],
+    "text": "PandaX-xT as proposed in 2024: the existing PandaX-4T water tank that would hold the new detector."
+  },
+  "detector_id": "detector:pandax-xt",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "tank",
+      "name": "Water tank (shield and outer veto)",
+      "role": "veto",
+      "shape": "tube",
+      "what": "Water that stops radiation from the cavern; the plan is for light sensors in it to flag neutrons and some gamma rays."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Proposed cryostat, liquid-scintillator veto and time projection chamber",
+      "reason": "This outline shows the water tank only."
+    },
+    {
+      "name": "Light sensors and support structures",
+      "reason": "This outline shows the water tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "pandax-xt",
+  "template": "water-tank",
+  "type": "detector_model"
+}

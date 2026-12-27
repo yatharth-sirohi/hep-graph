@@ -1,0 +1,42 @@
+{
+  "date": "2025-05-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2505.03483, submission history",
+  "date_quote": "Submitted on 6 May 2025 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, high pair energies (2025)",
+  "paper": {
+    "arxiv": "2505.03483",
+    "doi": "10.1007/JHEP07(2025)198",
+    "journal": null,
+    "title": "Measurement of the branching fraction ratio $R_K$ at large dilepton invariant mass"
+  },
+  "plot": "lepton-universality",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "B⁺ → K⁺, q² above 14.3 GeV²/c⁴",
+      "draw": false,
+      "key": "rk-high",
+      "kind": "value",
+      "locator": "arXiv:2505.03483, abstract",
+      "panel": "rk",
+      "quote": "is measured to be $R_K = 1.08^{+0.11}_{-0.09}\\;(\\text{stat})\\;^{+0.04}_{-0.04}\\;(\\text{syst})$",
+      "series": "lhcb",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "Measured only for high lepton-pair energies (q² above 14.3 GeV²/c⁴), not the range this plot compares."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2025",
+  "slug": "lhcb-2025-lepton-universality",
+  "sources": [
+    "src:plots-lhcb-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

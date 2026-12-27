@@ -34,11 +34,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "data-taking ended",
       "locator": "INSPIRE experiment record 1109012",
-      "note": "No fetched source states whether/for how long the collaboration continued to publish after 2007.",
+      "note": "No source consulted states whether/for how long the collaboration continued to publish after 2007. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "date_completed: 2007-06-30",
       "sources": [
         "src:colliders-historical-zeus-inspire-experiment-record"
@@ -61,6 +61,7 @@
       "confidence": "approximate",
       "locator": "www-zeus.desy.de home page (last modified 2007-04-03)",
       "note": "\"about 450\"; page dated shortly before the June 2007 HERA shutdown, so this is close to the collaboration's peak/final size.",
+      "qualifier": "about",
       "quote": "We are a collaboration of about 450 physicists who are running a large particle detector at the electron-proton collider HERA at the DESY laboratory in Hamburg.",
       "sources": [
         "src:colliders-historical-zeus-official-site"
@@ -74,7 +75,7 @@
   },
   "name": "ZEUS Collaboration",
   "notes": [
-    "No institution-level member list or leadership list is recorded in the Atlas for this collaboration.",
+    "No leadership list is recorded in the Atlas for this collaboration.",
     "No institution or country count for ZEUS was found in the sources consulted (checked 2026-09-17); only the member headcount, from the collaboration's own site."
   ],
   "schema": "hep-atlas/0.2",

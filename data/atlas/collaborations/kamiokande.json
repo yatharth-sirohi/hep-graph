@@ -1,0 +1,82 @@
+{
+  "aliases": [
+    "Kamiokande-II Collaboration"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "A"
+  },
+  "distinct_from": [],
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "reference 26",
+    "note": "No source consulted states a formation date.",
+    "quote": null,
+    "sources": [
+      "src:soudan-2-hep-ex9910026"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:kamioka-observatory",
+  "id": "collaboration:kamiokande",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1995-02",
+      "label": "collaboration active",
+      "locator": "Super-Kamiokande history page, entry “Jul. 1983”",
+      "note": "The start is the start of the experiment and the end the last solar-neutrino data taken (Fukuda et al. 1996): a bound on the collaboration's life, not a formation date.",
+      "quote": "The Kamiokande experiment was launched to test the Grand Unified Theory of particle physics by searching for proton decay.",
+      "sources": [
+        "src:sk-history-page"
+      ],
+      "start": "1983-07",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "data taking ended",
+      "locator": "neutrino mixing listings, footnote on FUKUDA 96",
+      "note": "Start is the last data taking used in the final solar-neutrino paper.",
+      "quote": "Kamiokande II and III from January 1987 through February 1995",
+      "sources": [
+        "src:collab-kamiokande-pdg-mixing-2016"
+      ],
+      "start": "1995-02",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": "derived",
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "Kamiokande Collaboration",
+  "notes": [
+    "Cited in the literature as the Kamiokande or Kamiokande-II Collaboration; it is recorded separately from the later Super-Kamiokande Collaboration.",
+    "Membership counts and leadership are not recorded."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:soudan-2-hep-ex9910026",
+    "src:sno-nim-detector-paper-2000"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists behind Kamiokande, the water tank in a Japanese mine that caught neutrinos from a supernova in 1987.",
+    "technical": "Authors of the Kamiokande and Kamiokande-II proton-decay, solar-neutrino and SN 1987A results; cited as the Kamiokande (Kamiokande-II) Collaboration."
+  },
+  "superseded_by": null,
+  "type": "collaboration"
+}

@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:hep-ex/9905060, abstract",
+    "quote": "This result definitively establishes the existence of CP violation in a decay process.",
+    "sources": [
+      "src:ktev-direct-cp-violation-1999"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:ktev"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/9905060, submission history",
+    "note": "arXiv v1 submission date. Report numbers: EFI-99-25, FERMILAB-Pub-99/150-E.",
+    "quote": "Submitted on 29 May 1999 (v1)",
+    "sources": [
+      "src:ktev-direct-cp-violation-1999"
+    ],
+    "value": "1999-05-29",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:ktev"
+  ],
+  "experiment_ids": [
+    "experiment:ktev"
+  ],
+  "facility_ids": [
+    "facility:fermilab"
+  ],
+  "hepdata": null,
+  "id": "result:ktev-direct-cp-violation-1999",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/9905060, abstract",
+    "note": "",
+    "quote": "is equal to (28.0 \\pm 3.0 (stat) \\pm 2.8 (syst)) \\times 10^{-4}",
+    "sources": [
+      "src:ktev-direct-cp-violation-1999"
+    ],
+    "value": "Re(epsilon'/epsilon) = (28.0 +- 3.0 (stat) +- 2.8 (syst)) x 10^-4",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ktev-direct-cp-violation-1999"
+      ],
+      "value": "https://arxiv.org/abs/hep-ex/9905060",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Observation of Direct CP Violation in K_{S,L} to \\pi \\pi Decays",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:ktev-direct-cp-violation-1999"
+    ],
+    "value": "https://arxiv.org/abs/hep-ex/9905060",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "hep-ex/9905060",
+    "doi": "10.1103/PhysRevLett.83.22",
+    "url": "https://arxiv.org/abs/hep-ex/9905060"
+  },
+  "publication_source_id": "src:ktev-direct-cp-violation-1999",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:ktev-direct-cp-violation-1999"
+  ],
+  "summary": {
+    "plain": "KTeV compared how two kinds of neutral kaon decay into pairs of pions. The rates showed that the asymmetry between matter and antimatter acts in the decay itself, not only in the mixing of kaons with their antiparticles.",
+    "technical": "Using a subset (23% of the 1996-97 run) of E832 data at Fermilab, the double ratio of K_L and K_S decays to pi+pi- and pi0pi0 gave Re(epsilon'/epsilon) = (28.0 +- 3.0 (stat) +- 2.8 (syst)) x 10^-4, a non-zero value demonstrating direct CP violation."
+  },
+  "title": "Observation of Direct CP Violation in K_{S,L} to \\pi \\pi Decays",
+  "topic_ids": [
+    "topic:rare-kaon-physics",
+    "topic:cp-violation"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper states that the result definitively establishes CP violation (a matter-antimatter asymmetry) in a decay process, and shows that a proposed \"superweak\" interaction cannot be its sole source in kaons."
+}

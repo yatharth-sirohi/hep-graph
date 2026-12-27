@@ -96,7 +96,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Lead beam energy per nucleon",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "158 GeV",
+        "locator": "experiment section",
+        "note": "",
+        "quote": "The experiment took data with the 158·A GeV 208 Pb beams from the SPS in 1994, 1995, and 1996.",
+        "sources": [
+          "src:hadron2-wa98-pi0-mt-spectra-arxiv-2001"
+        ],
+        "unit": "GeV",
+        "value": 158,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "heavy_ion",
   "lineage": [],
   "links": {

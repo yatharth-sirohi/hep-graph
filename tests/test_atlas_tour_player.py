@@ -1,6 +1,6 @@
 """Unit checks for the guided-tour player (static/atlas/js/tour-data.js, state.js, tours.js).
 
-The player itself needs a browser (tests/browser_atlas.cjs plays all six tours). What does
+The player itself needs a browser (tests/browser_atlas.cjs plays all the tours). What does
 not is checked here, under Node on the real tours the build writes:
 
   * every step's `href` reads back as the year, selection, map or view its own fields name,
@@ -8,7 +8,7 @@ not is checked here, under Node on the real tours the build writes:
   * a step's sentence, a question's prompt and its answer are cut at the phrases their
     claims cover and join back to the text exactly;
   * `?step=` clamps; `#/tour/<slug>?step=N`, `?step=N#/tour/<slug>` and `#/view/tour/<slug>`
-    all read as the same route, and the address is written back as `?step=N#/tour/<slug>`;
+    all read as the same route, and the address is written back as `/atlas/tour/<slug>?step=N`;
   * a topic lists the tours with a step about it, a referenced field has a reader's name, a
     worked answer shows its own value (never the carrying field's text);
   * the wiring: one stylesheet in the right place, the card and the Tours button in the page,
@@ -26,6 +26,8 @@ from pathlib import Path
 
 import pytest
 
+from atlas_records import whole_atlas
+
 ROOT = Path(__file__).resolve().parent.parent
 JS = ROOT / "static" / "atlas" / "js"
 DATA = ROOT / "data" / "atlas"
@@ -38,7 +40,8 @@ def built() -> dict:
     from hepgraph.atlas.build import build
 
     result = build(DATA, ROOT / "static" / "atlas" / "generated", check=True)
-    return {name: json.loads(result.files[name]) for name in ("tours.json", "atlas.json", "search.json", "results.json")}
+    return {"atlas.json": whole_atlas(result.files)} | {
+        name: json.loads(result.files[name]) for name in ("tours.json", "search.json", "results.json")}
 
 
 NODE_SCRIPT = r"""
@@ -123,7 +126,7 @@ for (const [search, hash] of [['?step=3&present=1', '#/tour/higgs-hunt'], ['', '
   const written = pageAt('/atlas/', '?step=2', '#/view/tour/higgs-hunt');
   state.init();
   state.navigate({ year: 2026 }, { replace: true });
-  out.aliasKept = written[0][1];
+  out.aliasKept = written.at(-1)[1];
 }
 console.log(JSON.stringify(out));
 """
@@ -194,16 +197,17 @@ def test_the_step_parameter_clamps_and_the_tour_route_reads_every_way_it_is_writ
 
 
 def test_the_address_is_written_as_step_then_tour_and_forgets_both_on_leaving(result: dict) -> None:
-    urls = [url for _, url in result["written"]]
-    assert urls[0] == "/atlas/?step=3#/tour/higgs-hunt"
-    assert urls[1] == "/atlas/?step=3&present=1#/tour/higgs-hunt"
-    assert urls[2] == "/atlas/#/experiment/lz"          # neither is stranded in another route's address
-    assert urls[3] == "/atlas/#/tour/w-and-z-at-cern"   # another tour starts again (the player writes step 1)
+    assert result["written"][0] == ["replace", "/atlas/tour/higgs-hunt?step=2"]   # an old-style link becomes the page's address
+    urls = [url for _, url in result["written"][1:]]
+    assert urls[0] == "/atlas/tour/higgs-hunt?step=3"
+    assert urls[1] == "/atlas/tour/higgs-hunt?step=3&present=1"
+    assert urls[2] == "/atlas/experiment/lz"          # neither is stranded in another route's address
+    assert urls[3] == "/atlas/tour/w-and-z-at-cern"   # another tour starts again (the player writes step 1)
     assert result["stepAfterLeaving"] is None
 
 
 def test_the_view_style_route_keeps_its_step_when_the_timeline_rewrites_the_address(result: dict) -> None:
-    assert result["aliasKept"] == "/atlas/?y=2026&step=2#/view/tour/higgs-hunt"
+    assert result["aliasKept"] == "/atlas/view/tour/higgs-hunt?y=2026&step=2"
 
 
 def test_a_topic_lists_the_tours_with_a_step_about_it(result: dict) -> None:
@@ -247,4 +251,5 @@ def test_search_finds_every_tour_and_tours_json_is_only_fetched_lazily(built: di
     app = (JS / "app.js").read_text(encoding="utf-8")
     assert "getTours" not in app
     callers = {p.name for p in JS.rglob("*.js") if "getTours" in p.read_text(encoding="utf-8")}
-    assert callers == {"loader.js", "modes.js", "panels.js", "tours.js"}
+    # (kit-gather.js: for a tour the reader has put in the seminar kit, when the kit is downloaded)
+    assert callers == {"loader.js", "modes.js", "panels.js", "tours.js", "kit-gather.js"}

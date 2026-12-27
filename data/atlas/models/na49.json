@@ -1,0 +1,81 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-na61-shine-facility-jinst-arxiv-2014"
+    ],
+    "text": "One part of NA49, not the whole detector: one of its two Main TPCs, which stand side by side behind the magnets."
+  },
+  "detector_id": "detector:na49",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the chamber"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 1.1 m",
+          "locator": "arXiv:1401.4699, section 4.1",
+          "note": "One Main TPC, built for NA49 and later reused by NA61/SHINE. Height of the field cage.",
+          "quote": "Each Main TPC has a readout surface at the top of 3.9×3.9 m2 and a height of the field cage of about 1.1 m",
+          "sources": [
+            "src:hadron2-na61-shine-facility-jinst-arxiv-2014"
+          ],
+          "unit": "m",
+          "value": 1.1,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.9 m",
+          "locator": "arXiv:1401.4699, section 4.1",
+          "note": "One Main TPC, built for NA49 and later reused by NA61/SHINE.",
+          "quote": "Each Main TPC has a readout surface at the top of 3.9×3.9 m2 and a height of the field cage of about 1.1 m",
+          "sources": [
+            "src:hadron2-na61-shine-facility-jinst-arxiv-2014"
+          ],
+          "unit": "m",
+          "value": 3.9,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.9 m",
+          "locator": "arXiv:1401.4699, section 4.1",
+          "note": "One Main TPC, built for NA49 and later reused by NA61/SHINE.",
+          "quote": "Each Main TPC has a readout surface at the top of 3.9×3.9 m2 and a height of the field cage of about 1.1 m",
+          "sources": [
+            "src:hadron2-na61-shine-facility-jinst-arxiv-2014"
+          ],
+          "unit": "m",
+          "value": 3.9,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "main-tpc",
+      "name": "One main tracking chamber",
+      "role": "tracker",
+      "shape": "box",
+      "what": "A box of gas in which charged particles leave trails of ionisation, read out from above to rebuild their paths."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Second Main TPC, Vertex TPCs, magnets and calorimeters",
+      "reason": "Only one chamber is drawn: the whole set-up has no printed width or height."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "na49",
+  "template": "forward-spectrometer",
+  "type": "detector_model"
+}

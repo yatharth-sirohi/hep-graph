@@ -230,7 +230,15 @@
     }
   ],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "Address as linked by Fermilab's news article.",
+      "sources": [
+        "src:currency2-fnal-news-70-years-neutrino-2026-07"
+      ],
+      "value": "https://icarus.fnal.gov/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "ICARUS",
   "notes": [
@@ -281,11 +289,12 @@
     "src:icarus-lngs-cryogenics-2015",
     "src:sbn-proposal-2015",
     "src:icarus-prl-2025-hidden-sector-scalar",
-    "src:icarus-publications-page"
+    "src:icarus-publications-page",
+    "src:currency2-fnal-news-70-years-neutrino-2026-07"
   ],
   "status": "active",
   "summary": {
-    "plain": "The first big liquid-argon neutrino detector ever built. It ran under an Italian mountain from 2010-2013, was rebuilt at CERN, and now sits at Fermilab as the far detector in a hunt for a possible fourth kind of neutrino.",
+    "plain": "ICARUS was the first big neutrino detector filled with liquid argon, and now hunts at Fermilab for a possible fourth kind of neutrino. It ran under an Italian mountain from 2010 to 2013 and was rebuilt at CERN.",
     "technical": "760 t (476 t active) liquid argon TPC, led by Carlo Rubbia's collaboration: operated at LNGS on the CNGS beam 2010-2013, refurbished at CERN 2014-2017, shipped to Fermilab in 2017, cryogenically commissioned from February 2020, and taking physics data since 5 November 2021 as the SBN programme's far detector, 600 m from the BNB target."
   },
   "topic_ids": [

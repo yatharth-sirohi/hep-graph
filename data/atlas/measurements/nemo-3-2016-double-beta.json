@@ -1,0 +1,47 @@
+{
+  "date": "2016-04-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1604.01710, submission history",
+  "date_quote": "Submitted on 6 Apr 2016 (v1)",
+  "experiment_id": "experiment:nemo-3",
+  "experiment_name": null,
+  "label": "NEMO-3, 48Ca (2016)",
+  "paper": {
+    "arxiv": "1604.01710",
+    "doi": "10.1103/PhysRevD.93.112008",
+    "journal": "Phys. Rev. D 93, 112008 (2016)",
+    "title": "Measurement of the double-beta decay half-life and search for the neutrinoless double-beta decay of $^{48}{\\rm Ca}$ with the NEMO-3 detector"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "2.0 \\times 10^{22}",
+      "confidence": "verified",
+      "key": "ca48",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": "frequentist",
+        "value": 0.9
+      },
+      "locator": "arXiv:1604.01710, abstract (version 3)",
+      "panel": "main",
+      "quote": "lower limit on the half-life is found to be $T^{0\\nu}_{1/2} > 2.0 \\times 10^{22}\\,{\\rm yr}$ at $90\\%$ confidence level",
+      "series": "ca48",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2e+22,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NEMO-3 Ca 2016",
+  "slug": "nemo-3-2016-double-beta",
+  "sources": [
+    "src:plots-nemo-3-2016"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

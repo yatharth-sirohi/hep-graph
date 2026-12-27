@@ -1,0 +1,52 @@
+{
+  "date": "2017-09-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1709.03944, submission history",
+  "date_quote": "Submitted on 12 Sep 2017 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, Run 1 combined (2017)",
+  "paper": {
+    "arxiv": "1709.03944",
+    "doi": "10.1007/JHEP11(2017)170",
+    "journal": null,
+    "title": "Measurement of $CP$ violation in $B^0\\rightarrow J/\\psi K^0_\\mathrm{S}$ and $B^0\\rightarrow\\psi(2S) K^0_\\mathrm{S}$ decays"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.760",
+      "confidence": "verified",
+      "definition": "average of the three LHCb Run 1 decay channels",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:1709.03944, the paper, summary",
+      "note": "The paper says the uncertainty includes statistical and systematic contributions.",
+      "panel": "main",
+      "quote": "S(B 0 → [cc]KS0 ) = 0.760 ± 0.034",
+      "run": "1",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "0.034",
+          "minus": 0.034,
+          "plus": 0.034,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.76,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2017",
+  "slug": "lhcb-2017-beta",
+  "sources": [
+    "src:plots-lhcb-2017-beta"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

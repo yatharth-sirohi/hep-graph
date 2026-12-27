@@ -16,7 +16,7 @@
   },
   "energy_regime": {
     "confidence": "derived",
-    "note": "The numerical √s value is not quoted in the fetched Belle sources; 10.58 GeV is the Υ(4S) mass and is marked derived.",
+    "note": "The numerical √s value is not quoted in the Belle sources consulted; 10.58 GeV is the Υ(4S) mass and is marked derived.",
     "quote": "using an asymmetric e + e − collider operating at the ϒ(4S) resonance",
     "sources": [
       "src:belle-detector-nima-2002"
@@ -46,11 +46,11 @@
   "id": "experiment:belle",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "1994-03",
       "label": "proposal",
-      "locator": "INSPIRE experiment record KEK-BF-BELLE, date_proposed / date_approved",
-      "note": "INSPIRE records the proposal in 1994 and approval in March 1994.",
+      "locator": "INSPIRE experiment record KEK-BF-BELLE, proposal date / approval date",
+      "note": "INSPIRE records the proposal in 1994 and approval in March 1994. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:belle-inspire-experiment"
       ],
@@ -59,11 +59,11 @@
       "verified_at": "2026-09-16"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "1999-05",
       "label": "approved and under construction",
-      "locator": "INSPIRE experiment record KEK-BF-BELLE, date_approved 'March 1994', date_started 'May 1999'",
-      "note": "No separate construction interval is recorded: no fetched source dates the start of Belle detector construction.",
+      "locator": "INSPIRE experiment record KEK-BF-BELLE, approval date 'March 1994', start date 'May 1999'",
+      "note": "No separate construction interval is recorded: no source consulted dates the start of Belle detector construction. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:belle-inspire-experiment"
       ],
@@ -75,8 +75,8 @@
       "confidence": "verified",
       "end": "2010-06-30",
       "label": "data taking",
-      "locator": "INSPIRE experiment record KEK-BF-BELLE, date_started 'May 1999'; belle.kek.jp for the end date",
-      "note": "INSPIRE gives date_started May 1999 and notes 'Data taking began in FY 1998/99'. Secondary accounts date the first B-meson events to 1 June 1999; that was not confirmed on a source consulted (checked 2026-09-16), so the INSPIRE month is used.",
+      "locator": "INSPIRE experiment record KEK-BF-BELLE, start date 'May 1999'; belle.kek.jp for the end date",
+      "note": "INSPIRE gives start date May 1999 and notes 'Data taking began in FY 1998/99'. Secondary accounts date the first B-meson events to 1 June 1999; that was not confirmed on a source consulted (checked 2026-09-16), so the INSPIRE month is used.",
       "sources": [
         "src:belle-inspire-experiment",
         "src:belle-legacy-site"

@@ -41,16 +41,16 @@
     "approx": false,
     "confidence": "verified",
     "dimension": "cross_section",
-    "display": "0.81 x 10^-39 cm^2",
-    "locator": "arXiv:0712.1645, Table I (page 3 of the PDF), spin-independent row, 5 GeV column (198-241 eV bin)",
-    "note": "Spin-independent WIMP-nucleon limit at a WIMP mass of 5 GeV, 90% CL. The sigma_chiN row of Table I is in units of 10^-39 cm^2 and its first column is the 198-241 eV bin sampled at m_chi = 5 GeV; the appendix repeats the 0.81 at 5 GeV. The same table gives 2.40 x 10^-34 cm^2 for the spin-dependent WIMP-neutron limit at 5 GeV. The 0.338 kg-day live time used here until 2026-10-29 is in `summary.technical`.",
-    "quote": "Limit at 90% Confidence Level < 0.81",
+    "display": "< 0.81 x 10^-39 cm^2 (90% CL, at 5 GeV/c²)",
+    "locator": "arXiv:0712.1645, Table I (page 3 of the PDF), spin-independent row, 5 GeV column (198-241 eV bin); the quote is from Appendix II, 'Constructing Exclusion Plots' (page 11 of the PDF)",
+    "note": "Spin-independent WIMP-nucleon limit at a WIMP mass of 5 GeV, 90% CL. The sigma_chiN row of Table I is in units of 10^-39 cm^2 and its first column is the 198-241 eV bin sampled at mχ = 5 GeV; the appendix repeats the 0.81 at 5 GeV. The same table gives 2.40 x 10^-34 cm^2 for the spin-dependent WIMP-neutron limit at 5 GeV. The 0.338 kg-day live time used here until 2026-10-29 is in `summary.technical`.",
+    "quote": "limit at mχ = 5 GeV would increase (become less constraining) from 0.81 to 1.20",
     "sources": [
       "src:texono-ulege-220ev-wimp-limits-2008"
     ],
     "unit": "cm^2",
     "value": 8.1e-40,
-    "verified_at": "2026-10-29"
+    "verified_at": "2026-12-22"
   },
   "key_value_text": null,
   "links": {

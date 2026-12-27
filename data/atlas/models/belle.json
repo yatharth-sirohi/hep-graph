@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:belle2-tdr-2010"
+    ],
+    "text": "Belle's barrel iron yoke, as tabulated in the Belle II design report, which calls it the Belle iron structure."
+  },
+  "detector_id": "detector:belle",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the barrel yoke"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "barrel-yoke",
+      "name": "Barrel iron yoke (octagonal)",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "The eight-sided iron shell that returns the solenoid's magnetic flux, holds muon and K-long detectors and supports the rest."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "End-cap yokes",
+      "reason": "The table gives their size but not where they sit along the beam."
+    },
+    {
+      "name": "Detectors inside the yoke",
+      "reason": "This outline shows only the barrel yoke."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "belle",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

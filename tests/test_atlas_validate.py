@@ -198,6 +198,7 @@ def _future_date_without_planned(root: Path) -> None:
 
 
 MUTATION_CASES: tuple[tuple[str, Callable[[Path], None], str, str], ...] = (
+    ("record id in a summary", lambda root: _mutate(root, "institutions/demo-lab.json", lambda r: r["summary"].__setitem__("plain", "Operates facility:demo-lab.")), "summary-record-id", v.ERROR),
     ("missing sources", _missing_sources, "sourced-value-without-sources", v.ERROR),
     ("confidence without a note", _confidence_without_note, "confidence-note-required", v.ERROR),
     ("dangling reference", _dangling_reference, "dangling-reference", v.ERROR),

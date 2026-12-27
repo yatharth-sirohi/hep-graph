@@ -74,7 +74,7 @@
       "end": "1980-03",
       "label": "PLUTO data taking (DORIS and PETRA)",
       "locator": "Ziemann (DORIS start); Bethke & Wagner (2022), section 2 (replacement by CELLO in March 1980)",
-      "note": "Union of the two phases. PLUTO is recorded as ending in March 1980 when CELLO replaced it at PETRA; whether PLUTO took data elsewhere later (for example back at DORIS) is not stated in the sources fetched.",
+      "note": "Union of the two phases. PLUTO is recorded as ending in March 1980 when CELLO replaced it at PETRA; whether PLUTO took data elsewhere later (for example back at DORIS) is not stated in the sources consulted.",
       "quote": "Towards the end of 1974, the two detectors PLUTO and DASP were placed in their respective collision points.",
       "sources": [
         "src:colliders2-ziemann-german-beams",
@@ -99,7 +99,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Collision energy at the Υ resonance",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "9.46 GeV",
+        "locator": "title",
+        "note": "",
+        "quote": "Observation of a narrow resonance formed in e+e− annihilation at 9.46 GeV",
+        "sources": [
+          "src:colliders2-pluto-upsilon-plb-1978"
+        ],
+        "unit": "GeV",
+        "value": 9.46,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {
@@ -108,7 +127,7 @@
   "name": "PLUTO",
   "notes": [
     "No PLUTO website was found; no URL is recorded.",
-    "Two interval phases (DORIS, PETRA) are recorded with an umbrella interval; the later fate of the PLUTO detector after March 1980 is not covered by the sources fetched."
+    "Two interval phases (DORIS, PETRA) are recorded with an umbrella interval; the later fate of the PLUTO detector after March 1980 is not covered by the sources consulted."
   ],
   "physics_goals": [],
   "schema": "hep-atlas/0.2",
@@ -117,7 +136,8 @@
     "src:colliders2-jade-history-bethke-wagner",
     "src:colliders2-ziemann-german-beams",
     "src:colliders2-desy-gluon-40-years",
-    "src:colliders2-cerncourier-25-years-of-gluons"
+    "src:colliders2-cerncourier-25-years-of-gluons",
+    "src:colliders2-pluto-upsilon-plb-1978"
   ],
   "status": "completed",
   "summary": {

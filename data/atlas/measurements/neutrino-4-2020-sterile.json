@@ -1,0 +1,53 @@
+{
+  "date": "2020-05-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2005.05301, submission history",
+  "date_quote": "Submitted on 9 May 2020 (v1)",
+  "experiment_id": "experiment:neutrino-4",
+  "experiment_name": null,
+  "label": "Neutrino-4 at the SM-3 reactor (2020)",
+  "paper": {
+    "arxiv": "2005.05301",
+    "doi": "10.1103/PhysRevD.104.032003",
+    "journal": "Phys. Rev. D 104, 032003 (2021)",
+    "title": "Experiment Neutrino-4 search for sterile neutrino and results of measurements"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Claimed signal at 2.9σ; the mixing error is statistical only",
+      "key": "electron",
+      "kind": "best_fit",
+      "locator": "arXiv:2005.05301, abstract",
+      "panel": "electron",
+      "priority": 2,
+      "quote": "we observe the oscillations at the $2.9σ$ level with parameters $Δm_{14}^2=(7.3\\pm0.13_{st}\\pm1.16_{sys})\\text{eV}^2 = (7.3\\pm1.17)\\text{eV}^2$ and $\\sin^22θ_{14}= 0.36\\pm0.12_{stat}(2.9σ)$",
+      "series": "hints",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": {
+        "as_written": "0.36",
+        "minus": 0.12,
+        "plus": 0.12,
+        "value": 0.36
+      },
+      "y": {
+        "as_written": "7.3",
+        "minus": 1.17,
+        "plus": 1.17,
+        "value": 7.3
+      }
+    }
+  ],
+  "result_id": "result:neutrino-4-results-2021",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Neutrino-4 2020",
+  "slug": "neutrino-4-2020-sterile",
+  "sources": [
+    "src:neutrino-4-prd-2021-search"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

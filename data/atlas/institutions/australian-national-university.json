@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "ANU"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": -35.28346,
+    "locator": "ROR organization record https://ror.org/019wvm592, locations[0]",
+    "lon": 149.12807,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-019wvm592"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "AU"
+  ],
+  "country": "AU",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/019wvm592"
+  },
+  "facility_id": null,
+  "id": "institution:australian-national-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-019wvm592"
+      ],
+      "value": "https://www.anu.edu.au",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Australian National University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Canberra",
+    "country": "AU",
+    "region": "Australian Capital Territory"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-019wvm592"
+  ],
+  "summary": {
+    "plain": "A university in Canberra, Australia.",
+    "technical": "University (ROR https://ror.org/019wvm592); established 1946."
+  },
+  "type": "institution"
+}

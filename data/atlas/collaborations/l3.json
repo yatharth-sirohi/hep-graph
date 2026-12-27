@@ -9,7 +9,7 @@
   "distinct_from": [],
   "formation": {
     "confidence": "verified",
-    "locator": "INSPIRE experiment record 1109313, field date_approved",
+    "locator": "INSPIRE experiment record 1109313, approval date field",
     "note": "",
     "quote": "\"date_approved\":\"1982-11-18\"",
     "sources": [
@@ -23,11 +23,11 @@
   "id": "collaboration:l3",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "2000-11",
       "label": "collaboration",
       "locator": "INSPIRE experiment record 1109313",
-      "note": "Spans CERN LEPC approval to L3's completion date. Operating interval; the terminal event is its end.",
+      "note": "Spans CERN LEPC approval to L3's completion date. Operating interval; the terminal event is its end. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:l3-inspire-experiment-record"
       ],
@@ -36,11 +36,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "completed",
       "locator": "INSPIRE experiment record 1109313",
-      "note": "Spans CERN LEPC approval to L3's completion date. Terminal event: the end of the operating interval above.",
+      "note": "Spans CERN LEPC approval to L3's completion date. Terminal event: the end of the operating interval above. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:l3-inspire-experiment-record"
       ],
@@ -108,7 +108,7 @@
   ],
   "status": "completed",
   "summary": {
-    "plain": "The international team who built and ran the L3 detector at CERN's LEP collider, drawing on institutes across roughly 22 countries.",
+    "plain": "The international team behind L3 at CERN's LEP collider, built to measure electrons, muons and photons with exceptional precision.",
     "technical": "Approved by the CERN LEPC on 18 November 1982; the collaboration's own institute list (last updated 1999-04-01) names roughly 54 institutes across 22 countries."
   },
   "superseded_by": null,

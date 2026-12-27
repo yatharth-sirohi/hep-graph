@@ -1,0 +1,88 @@
+{
+  "aliases": [
+    "strong coupling",
+    "alpha_s",
+    "alpha s",
+    "alphas"
+  ],
+  "default_panel": "main",
+  "description": "The strength of the strong force at the mass of the Z boson, found in many different ways.",
+  "order": 12,
+  "panels": [
+    {
+      "id": "main",
+      "lede": "One number sets how strongly quarks and gluons pull on one another. It shrinks as the energy rises, so very different methods are compared here at one energy, the mass of the Z boson.",
+      "left_out": [
+        "This is a choice of well-known determinations, not all of them. The Particle Data Group’s review lists many more.",
+        "Determinations share data and theory, so the marks are not independent. The methods also differ in how they treat the theory, and so in what their error bars hold."
+      ],
+      "read": "Each colour and shape is one method. The plain band is the Particle Data Group’s world average, which already draws on many of these results. Bands span all years only for comparison: the average is newer than the marks. Hollow marks were replaced by a later result of the same group or data.",
+      "series": [
+        {
+          "id": "lattice",
+          "label": "Lattice QCD",
+          "style": 0
+        },
+        {
+          "id": "tau",
+          "label": "Tau decays",
+          "style": 1
+        },
+        {
+          "id": "quarkonia",
+          "label": "Heavy quark pairs",
+          "style": 2
+        },
+        {
+          "id": "pdf",
+          "label": "Proton structure",
+          "style": 3
+        },
+        {
+          "id": "ee",
+          "label": "Electron-positron jets",
+          "style": 4
+        },
+        {
+          "id": "hadron",
+          "label": "Hadron colliders",
+          "style": 5
+        },
+        {
+          "id": "electroweak",
+          "label": "Z boson and electroweak fits",
+          "style": 6
+        },
+        {
+          "id": "average",
+          "label": "World average",
+          "style": null
+        }
+      ],
+      "short": "Coupling",
+      "title": "Strong coupling at the Z mass",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "linear",
+        "label": "Strong coupling at the Z mass",
+        "offset": 0,
+        "unit": ""
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "strong-coupling",
+  "status": "published",
+  "title": "How strong is the strong force?",
+  "topics": [
+    {
+      "panel": "main",
+      "topic_id": "topic:qcd"
+    }
+  ],
+  "type": "plot"
+}

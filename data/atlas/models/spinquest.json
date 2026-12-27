@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:seaquest-spectrometer-arxiv-2017",
+      "src:hadron2-spinquest-sivers-arxiv-2019"
+    ],
+    "text": "One part, not the whole detector: the spectrometer taken over from SeaQuest, at SeaQuest's 25 m and as wide and tall as its last station's 3.66 m tubes. SpinQuest's own target is not drawn."
+  },
+  "detector_id": "detector:spinquest",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the spectrometer"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12 ft (3.66 m)",
+          "locator": "arXiv:1706.09990, section 7 (muon identification)",
+          "note": "Length of one proportional tube of the last tracking station, whose planes hold tubes lying both ways. Used to give the outline a height; not the outer size of the spectrometer.",
+          "quote": "each 12 ft (3.66 m)",
+          "sources": [
+            "src:seaquest-spectrometer-arxiv-2017"
+          ],
+          "unit": "m",
+          "value": 3.66,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "25 m",
+          "locator": "arXiv:1706.09990, Figure 1 (schematic of the spectrometer)",
+          "note": "label on the drawing: SeaQuest's length, from SeaQuest's own targets to the far end. No length is printed for SpinQuest, whose target was to stand 1.5 m farther upstream (arXiv:1901.09994, section 5).",
+          "sources": [
+            "src:seaquest-spectrometer-arxiv-2017"
+          ],
+          "unit": "m",
+          "value": 25,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12 ft (3.66 m)",
+          "locator": "arXiv:1706.09990, section 7 (muon identification)",
+          "note": "Length of one proportional tube of the last tracking station, whose planes hold tubes lying both ways. Used to give the outline a width; not the outer size of the spectrometer.",
+          "quote": "each 12 ft (3.66 m)",
+          "sources": [
+            "src:seaquest-spectrometer-arxiv-2017"
+          ],
+          "unit": "m",
+          "value": 3.66,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "detector",
+      "name": "Spectrometer taken over from SeaQuest",
+      "role": "muon_system",
+      "shape": "box",
+      "what": "Picks out pairs of muons made when a proton beam hits a polarised target: an iron magnet stops the rest, and a second magnet measures the muons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Polarised target",
+      "reason": "It was planned 1.5 m upstream of SeaQuest's targets; its size is not entered here."
+    },
+    {
+      "name": "Magnets, hodoscopes, chambers and iron wall",
+      "reason": "This outline shows only one length and one cross-section."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "spinquest",
+  "template": "forward-spectrometer",
+  "type": "detector_model"
+}

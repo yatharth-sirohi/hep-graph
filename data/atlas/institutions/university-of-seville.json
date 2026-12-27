@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "US",
+    "Universidad de Sevilla"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 37.38283,
+    "locator": "ROR organization record https://ror.org/03yxnpp24, locations[0]",
+    "lon": -5.97317,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-03yxnpp24"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "ES"
+  ],
+  "country": "ES",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/03yxnpp24"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-seville",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-03yxnpp24"
+      ],
+      "value": "https://www.us.es/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Seville",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Seville",
+    "country": "ES",
+    "region": "Andalusia"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-03yxnpp24"
+  ],
+  "summary": {
+    "plain": "A university in Seville, Spain.",
+    "technical": "University (ROR https://ror.org/03yxnpp24); established 1505."
+  },
+  "type": "institution"
+}

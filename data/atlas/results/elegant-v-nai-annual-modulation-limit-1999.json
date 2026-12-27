@@ -1,0 +1,87 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Astropart. Phys. 12, 185, title",
+    "quote": "Limits on the annual modulation of WIMPs-nucleus scattering with large-volume NaI(Tl) scintillators",
+    "sources": [
+      "src:elegant-v-nai-annual-modulation-limit-1999"
+    ]
+  },
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1016/s0927-6505(99)00086-9, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:elegant-v-nai-annual-modulation-limit-1999"
+    ],
+    "value": "1999-11",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:elegant-v-nai"
+  ],
+  "experiment_ids": [
+    "experiment:elegant-v-nai"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:elegant-v-nai-annual-modulation-limit-1999",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:elegant-v-nai-annual-modulation-limit-1999"
+      ],
+      "value": "https://doi.org/10.1016/s0927-6505(99)00086-9",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Limits on the annual modulation of WIMPs-nucleus scattering with large-volume NaI(Tl) scintillators",
+  "notes": [
+    "The paper's title does not name the experiment; the attribution to ELEGANT V rests on arXiv:astro-ph/0506329, which cites Astropart. Phys. 12, 185 for the ELEGANT group's NaI(Tl) WIMP search (read 2026-12-22).",
+    "No laboratory is linked: the paper's text could not be read, and sources differ in period (ELEGANT V ran at Kamioka, then at Oto from April 1997; arXiv:astro-ph/9912554 lists an earlier ELEGANTS-V modulation search at Kamioka)."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:elegant-v-nai-annual-modulation-limit-1999"
+    ],
+    "value": "https://doi.org/10.1016/s0927-6505(99)00086-9",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1016/s0927-6505(99)00086-9",
+    "url": "https://doi.org/10.1016/s0927-6505(99)00086-9"
+  },
+  "publication_source_id": "src:elegant-v-nai-annual-modulation-limit-1999",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:elegant-v-nai-annual-modulation-limit-1999",
+    "src:wimp-direct-searches-overview-2002"
+  ],
+  "summary": {
+    "plain": "Researchers in Japan used a large array of sodium iodide crystals to look for a yearly rise and fall in event rate that dark matter should cause as the Earth circles the Sun. They reported limits on such a variation.",
+    "technical": "Annual-modulation analysis of WIMP-nucleus scattering with the large-volume NaI(Tl) scintillators of ELEGANT V; published as Astroparticle Physics 12, 185 (1999). Only the title and bibliographic record were accessible, so no numbers are quoted here."
+  },
+  "title": "Limits on the annual modulation of WIMPs-nucleus scattering with large-volume NaI(Tl) scintillators",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "A later overview of dark matter searches reports that the ELEGANTS V annual-modulation search showed no indication of modulation."
+}

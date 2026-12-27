@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:donut-plb-2001-observation"
+    ],
+    "text": "One part of DONuT, not the whole detector: one emulsion target module. The other modules, the trackers, magnet, calorimeter and muon system are not shown."
+  },
+  "detector_id": "detector:donut",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the module"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50 cm",
+          "locator": "arXiv:hep-ex/0012035, description of the emulsion target",
+          "note": "Size of the sheets, 50 cm by 50 cm.",
+          "quote": "All of the emulsion and steel sheets were 50 cm ... oriented perpendicular to the beamline",
+          "sources": [
+            "src:donut-plb-2001-observation"
+          ],
+          "unit": "cm",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7 cm",
+          "locator": "arXiv:hep-ex/0012035, description of the emulsion target",
+          "note": "Thickness of one module along the beam.",
+          "quote": "Up to four emulsion modules, each 7 cm thick",
+          "sources": [
+            "src:donut-plb-2001-observation"
+          ],
+          "unit": "cm",
+          "value": 7,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50 cm",
+          "locator": "arXiv:hep-ex/0012035, description of the emulsion target",
+          "note": "Size of the sheets, 50 cm by 50 cm.",
+          "quote": "All of the emulsion and steel sheets were 50 cm ... oriented perpendicular to the beamline",
+          "sources": [
+            "src:donut-plb-2001-observation"
+          ],
+          "unit": "cm",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "module",
+      "name": "One emulsion target module",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "Sheets of photographic emulsion, mostly between steel sheets, where neutrinos interacted and left visible tracks."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other target modules",
+      "reason": "Up to four stood along the beam at a time, about 20 cm apart; the paper does not say where each one was."
+    },
+    {
+      "name": "Spectrometer, calorimeter and muon system",
+      "reason": "The paper does not print their outer sizes."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "donut",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

@@ -11,7 +11,7 @@
     "lat": 36.35248,
     "locator": "Hyper-Kamiokande Letter of Intent (arXiv:1109.3262), Section II.1: \"Lat. 36°21′08.928″N, Long. 137°18′49.688″E\"",
     "lon": 137.313802,
-    "note": "Directly published site coordinate from the 2011 Letter of Intent (pre-excavation), replacing an offset-derived estimate 346 m away; precision reflects the possibility that the final cavern position differs from the LoI candidate site. Previous record: underground_lab point 36.3538, 137.3103 at 3000 m precision, sources ['src:sk-nim-2003', 'src:hk-pos-icrc2021-status']; moved 404 m (2026-09-21).",
+    "note": "Directly published site coordinate from the 2011 Letter of Intent (pre-excavation), replacing an offset-derived estimate 346 m away; precision reflects the possibility that the final cavern position differs from the LoI candidate site. Previous record: underground-laboratory point 36.3538, 137.3103 at 3000 m precision, sources ['src:sk-nim-2003', 'src:hk-pos-icrc2021-status']; moved 404 m (2026-09-21).",
     "precision_m": 150,
     "sources": [
       "src:geo-kamioka-cjpl-hk-loi-2011"
@@ -46,7 +46,7 @@
     "dimension": "depth_mwe",
     "display": "1750 m.w.e.",
     "locator": "Sec. II.2 (Hyper-K candidate site), Hyper-Kamiokande Design Report",
-    "note": "Under the peak of Nijuugo-yama. No muon flux has been measured here: the design report gives only a calculated (MUSIC) value, 7.55 × 10^-7 cm^-2 s^-1 at a basing point 600 m vertically below the surface (Table XXIX, about 20% uncertain), so muon_flux is left empty.",
+    "note": "Under the peak of Nijuugo-yama. No muon flux has been measured here: the design report gives only a calculated (MUSIC) value, 7.55 × 10^-7 cm^-2 s^-1 at a basing point 600 m vertically below the surface (Table XXIX, about 20% uncertain), so no muon flux is recorded.",
     "quote": "with an overburden of 650 meters of rock or 1,750 meters-water-equivalent (m.w.e.)",
     "sources": [
       "src:hk-design-report-2018"
@@ -62,7 +62,7 @@
   },
   "name": "Tochibora mine, Kamioka — Hyper-Kamiokande cavern",
   "notes": [
-    "No latitude/longitude was published in any source read on 2026-09-16. The coordinates are derived: the Super-Kamiokande GPS position from the SK detector paper, moved 8 km south, following the PoS(ICRC2021)1192 statement that the Hyper-K site is \"approximately 8 km south of the Super-Kamiokande site\". precision_m is set accordingly."
+    "No latitude/longitude was published in any source read on 2026-09-16. The coordinates are derived: the Super-Kamiokande GPS position from the SK detector paper, moved 8 km south, following the PoS(ICRC2021)1192 statement that the Hyper-K site is \"approximately 8 km south of the Super-Kamiokande site\". The stated precision is set accordingly."
   ],
   "place": {
     "city": "Hida",

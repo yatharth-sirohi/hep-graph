@@ -1,0 +1,45 @@
+{
+  "configuration": {
+    "sources": [
+      "src:opal-detector-tour-page"
+    ],
+    "text": "OPAL as it ran at LEP, using the overall size on the collaboration tour page."
+  },
+  "detector_id": "detector:opal",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the whole detector"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "detector",
+      "name": "Whole detector",
+      "role": "support",
+      "shape": "box",
+      "what": "Layers of tracking chambers, calorimeters and muon detectors around the LEP beam pipe."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The parts inside",
+      "reason": "This outline shows only the outer size of the whole detector."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "opal",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

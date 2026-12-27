@@ -1,0 +1,40 @@
+{
+  "configuration": {
+    "sources": [
+      "src:geo-boulby-darksphere-2023"
+    ],
+    "text": "The conceptual design of 2023. A proposed detector; its final size may differ."
+  },
+  "detector_id": "detector:darksphere",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the sphere"
+  },
+  "layers": [
+    {
+      "dims": {
+        "d_in": {
+          "from_spec": "diameter"
+        }
+      },
+      "form": "sphere",
+      "id": "sphere",
+      "name": "Gas sphere",
+      "role": "target_volume",
+      "shape": "vessel",
+      "what": "The proposed sphere of gas, in which a dark matter particle would free electrons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Water shield and central sensor",
+      "reason": "This outline shows the sphere only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "darksphere",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

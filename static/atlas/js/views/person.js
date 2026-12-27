@@ -1,6 +1,6 @@
 // person.js — "Researcher on the Atlas": where the Atlas places one INSPIRE author.
 //
-//   #/view/person/<inspire-author-id>          e.g. #/view/person/1005149
+//   /atlas/view/person/<inspire-author-id>          e.g. /atlas/view/person/1005149
 //
 // The one join key with HEP Graph is the INSPIRE author record id, so the route carries
 // it and nothing else. From it:
@@ -23,6 +23,8 @@ import {
   PERSON_VIEW_TITLE, authorIdOf, fetchHepGraphPerson, hepGraphPersonUrl, parseAuthorId, rosterPeople,
 } from '../hepgraph.js';
 import { siteLatLon } from './beam-rows.js';
+import { activeLine, recordCard } from '../record-card.js';
+import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -55,6 +57,14 @@ function s(tag, attrs = {}, children = []) {
 }
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/** A closed section under the record card (open where the page has no card). */
+function fold(title, className, nodes, open = false) {
+  return h('details', { class: `pv-section ${className}`.trim(), open: open ? '' : null }, [
+    h('summary', {}, h('h3', {}, title)), ...nodes]);
+}
+const andList = (names) => (names.length < 2 ? names.join('')
+  : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
+
 /** A message as a sentence: one full stop at the end, however it arrived. */
 const sentence = (text) => `${String(text).replace(/\.+$/, '')}.`;
 const idRoute = (id) => {
@@ -65,7 +75,7 @@ const idRoute = (id) => {
 /** A link to an Atlas record that opens it in this page (a plain href for a new tab). */
 function recordLink(navigate, id, text, extra = {}) {
   const route = idRoute(id);
-  const a = h('a', { href: `#/${route.type}/${route.slug}`, class: 'entity-link', ...extra }, text);
+  const a = h('a', { href: routeHref(route), class: 'entity-link', ...extra }, text);
   a.addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -150,7 +160,7 @@ function drawMap({ places, land, name, navigate }) {
   const mark = (entry, kind) => {
     const route = idRoute(entry.record.id);
     const a = s('a', {
-      class: `pv-mark pv-mark-${kind}`, href: `#/${route.type}/${route.slug}`,
+      class: `pv-mark pv-mark-${kind}`, href: routeHref(route),
       'aria-label': `${entry.record.name} (${kind === 'inst' ? 'institution' : 'experiment site'}), open its Atlas record`,
       transform: `translate(${mapX(entry.where.lon).toFixed(1)} ${mapY(entry.where.lat).toFixed(1)})`,
     }, [
@@ -185,10 +195,9 @@ function datesText(row) {
  * (this person's among them) on the globe. Only offered where the Atlas has a roster. */
 function globeLink(navigate, collaboration) {
   const slug = collaboration.id.split(':')[1];
-  const data = new URLSearchParams(window.location.search).get('data');
   const a = h('a', {
     class: 'pv-globe-link',
-    href: `?${data ? `data=${encodeURIComponent(data)}&` : ''}m=collab&c=${slug}#/collaboration/${slug}`,
+    href: routeHref({ type: 'collaboration', slug }, { m: 'collab', c: slug }),
   }, 'Show its institutions on the globe');
   a.addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -282,14 +291,14 @@ export async function mount(ctx) {
   host.setExportReason('The map marks places without naming them (the table below does), so it is not offered as an image.');
   if (!authorId) {
     host.fail(`“${arg}” is not an INSPIRE author id. The route takes the number from an INSPIRE author link, `
-      + 'for example #/view/person/1005149.');
+      + 'for example /atlas/view/person/1005149.');
     return null;
   }
   host.setSubtitle(`INSPIRE author ${authorId}`);
 
-  const route = window.location.hash;
+  const route = window.location.pathname;
   let alive = true;
-  const stale = () => !alive || window.location.hash !== route;
+  const stale = () => !alive || window.location.pathname !== route;
   let hepGraphOutcome = null;
   let slot = null;
 
@@ -345,18 +354,25 @@ export async function mount(ctx) {
     host.setTitle(name);
 
     const page = h('div', { class: 'pv' });
-    const experimentIds = new Set(rows.flatMap((r) => r.experiments.map((e) => e.id)));
-    const institutionIds = new Set(rows.map((r) => r.row.institution_id).filter(Boolean));
     const collaborationIds = new Set(rows.map((r) => r.row.collaboration_id).filter(Boolean));
+    const collaborations = [...new Map(rows.filter((r) => r.collaboration)
+      .map((r) => [r.collaboration.id, r.collaboration])).values()];
+    if (rows.length) {
+      try {
+        page.appendChild(h('p', { class: 'card-status' }, activeLine(collaborations, {}, 'Collaborations')));
+        page.appendChild(recordCard('person', `person:inspire-${authorId}`, rows,
+          { atlas, life: { rows: collaborations, noun: 'Collaborations' } }));
+      } catch (error) {
+        console.error('record card', authorId, error);
+      }
+    }
     page.appendChild(h('p', { class: 'pv-lede' }, rows.length
-      ? `${name} has ${plural(rows.length, 'membership')} recorded in the Atlas: ${plural(collaborationIds.size, 'collaboration')} `
-        + `at ${plural(institutionIds.size, 'institution')}, reaching ${plural(experimentIds.size, 'experiment')}.`
+      ? `Listed in the Atlas as a member of ${andList(collaborations.map((c) => c.name)) || 'a collaboration it does not name'}.`
       : `The Atlas has no membership recorded for INSPIRE author ${authorId}. That is unknown, not none.`));
     page.appendChild(h('p', { class: 'pv-partial', role: 'note' }, [
       h('strong', {}, 'The Atlas’s institution rosters are only partial. '),
-      `It names ${plural(knownPeople.size, 'researcher')} with an INSPIRE author id, in ${plural(knownCollaborations.size, 'collaboration')} `
-      + `(${plural(scan.bundleCount, 'people file')}); every other researcher is simply not in its rosters. A person or a membership `
-      + 'missing here is unknown to the Atlas, not evidence that it does not exist.',
+      `It names only ${plural(knownPeople.size, 'researcher')} so far, in ${plural(knownCollaborations.size, 'collaboration')}. `
+      + 'A person or a membership missing here is unknown to the Atlas, not evidence that it does not exist.',
     ]));
 
     if (rows.length) {
@@ -369,12 +385,13 @@ export async function mount(ctx) {
       let land = null;
       try { land = await loader.getLandOutline(); } catch (error) { land = null; }
       if (stale()) return;
+      const placed = [];
       const total = places.institutions.length + places.sites.length;
       const unplaced = rows.filter((r) => !(r.institution && siteLatLon(r.institution))).length;
       if (!total) {
-        page.appendChild(h('p', { class: 'pv-note' }, 'No institution or experiment site of these memberships has a recorded '
+        placed.push(h('p', { class: 'pv-note' }, 'No institution or experiment site of these memberships has a recorded '
           + 'position in the Atlas, so there is no map. The table lists them.'));
-      } else page.appendChild(h('figure', { class: 'pv-figure' }, [
+      } else placed.push(h('figure', { class: 'pv-figure' }, [
         h('div', { class: 'pv-map' }, drawMap({ places, land, name, navigate })),
         h('figcaption', { class: 'pv-caption' }, [
           h('span', { class: 'pv-key' }, [h('i', { class: 'pv-key-inst' }), ' institution']),
@@ -384,13 +401,11 @@ export async function mount(ctx) {
           land ? '' : ' (The coastline file did not load; the marks are still positioned.)',
         ]),
       ]));
-      page.appendChild(h('section', { class: 'pv-section' }, [h('h3', {}, 'Where the Atlas places them'), drawTable(rows, navigate, rosterListed)]));
+      page.appendChild(fold('Where the Atlas places them', 'pv-places', [...placed, drawTable(rows, navigate, rosterListed)]));
     }
 
-    const hgSection = h('section', { class: 'pv-section pv-hepgraph' }, [h('h3', {}, 'In HEP Graph')]);
     slot = h('div', { class: 'pv-hg-slot' });
-    hgSection.appendChild(slot);
-    page.appendChild(hgSection);
+    page.appendChild(fold('In HEP Graph', 'pv-hepgraph', [slot], !rows.length));
     host.body.replaceChildren(page);
     fillHepGraph(slot, authorId, hepGraphOutcome, { retry: askHepGraph });
 

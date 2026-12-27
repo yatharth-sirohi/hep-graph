@@ -1,0 +1,63 @@
+{
+  "configuration": {
+    "sources": [
+      "src:essnusb-cdr-2022"
+    ],
+    "text": "One part of the proposed ESSnuSB near detector, not the whole detector: its water Cherenkov detector. From the 2022 conceptual design; the pool and tracking detectors are not shown."
+  },
+  "detector_id": "detector:essnusb-near-detector",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the tank"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10.8 m",
+          "locator": "arXiv:2206.01208, near water Cherenkov detector section",
+          "note": "Proposed: the water Cherenkov tank only, one part of the near detector.",
+          "quote": "Due to restrictions imposed by the PMT installations, the diameter and length of the tank are set to 9.4 m and 10.8 m respectively",
+          "sources": [
+            "src:essnusb-cdr-2022"
+          ],
+          "unit": "m",
+          "value": 10.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "water-tank",
+      "name": "Water Cherenkov detector (one part)",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A planned cylinder of light sensors on a frame, immersed in a pool of water, that would measure neutrino interactions close to the source. The paper calls this cylinder the tank."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Fine-grained tracker",
+      "reason": "No size is used in this outline."
+    },
+    {
+      "name": "Emulsion detector",
+      "reason": "No size is used in this outline."
+    },
+    {
+      "name": "Magnet and water pool",
+      "reason": "Not drawn in this outline."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "essnusb-near-detector",
+  "template": "water-tank",
+  "type": "detector_model"
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2005-07-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0507091, submission history",
+  "date_quote": "Submitted on 21 Jul 2005",
+  "experiment_id": null,
+  "experiment_name": "CDF and D0",
+  "label": "CDF and D0 combined (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0507091",
+    "doi": null,
+    "journal": null,
+    "title": "Combination of CDF and D0 Results on the Top-Quark Mass"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "172.7",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0507091, abstract",
+      "panel": "main",
+      "quote": "$\\MT=172.7\\pm 2.9 \\GeVc2$",
+      "series": "combination",
+      "uncertainties": [
+        {
+          "as_written": "2.9",
+          "minus": 2.9,
+          "plus": 2.9,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 172.7,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Tevatron 2005",
+  "slug": "tevatron-2005-top-mass",
+  "sources": [
+    "src:plots-tevatron-2005"
+  ],
+  "superseded_by": "tevatron-2008-top-mass",
+  "type": "measurement"
+}

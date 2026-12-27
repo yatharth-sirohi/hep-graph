@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1803.05088, abstract",
+    "quote": "We report on an upward traveling, radio-detected cosmic-ray-like impulsive event with characteristics closely matching an extensive air shower.",
+    "sources": [
+      "src:anita-upward-going-anomalous-event-2018"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:anita"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1803.05088, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 121, 161102 (2018).",
+    "quote": "Submitted on 14 Mar 2018",
+    "sources": [
+      "src:anita-upward-going-anomalous-event-2018"
+    ],
+    "value": "2018-03-14",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:anita"
+  ],
+  "experiment_ids": [
+    "experiment:anita"
+  ],
+  "facility_ids": [
+    "facility:mcmurdo-ldb"
+  ],
+  "hepdata": null,
+  "id": "result:anita-upward-going-anomalous-event-2018",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1803.05088, abstract",
+    "note": "",
+    "quote": "Each of the two events have $a~posteriori$ background estimates of $\\lesssim 10^{-2}$ events.",
+    "sources": [
+      "src:anita-upward-going-anomalous-event-2018"
+    ],
+    "value": "Each of the two events has an a posteriori background estimate of about 0.01 events or less.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:anita-upward-going-anomalous-event-2018"
+      ],
+      "value": "https://arxiv.org/abs/1803.05088",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Observation of an Unusual Upward-going Cosmic-ray-like Event in the Third Flight of ANITA",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:anita-upward-going-anomalous-event-2018"
+    ],
+    "value": "https://arxiv.org/abs/1803.05088",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1803.05088",
+    "doi": "10.1103/PhysRevLett.121.161102",
+    "url": "https://arxiv.org/abs/1803.05088"
+  },
+  "publication_source_id": "src:anita-upward-going-anomalous-event-2018",
+  "published": null,
+  "result_type": "anomaly",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:anita-upward-going-anomalous-event-2018"
+  ],
+  "summary": {
+    "plain": "ANITA picked up a radio pulse that looked like a particle shower coming up out of the Antarctic ice at a steep angle. A similar event had been seen on an earlier flight. Such steep upward particles are hard to explain with standard physics.",
+    "technical": "Event from the third ANITA flight, consistent with an earlier one. Both may arise from decay of an upward-going tau lepton made by a tau neutrino, but the steep arrival angles are in tension with the Standard Model neutrino cross section. Each has an a posteriori background estimate of at most about 0.01 events."
+  },
+  "title": "Observation of an Unusual Upward-going Cosmic-ray-like Event in the Third Flight of ANITA",
+  "topic_ids": [
+    "topic:high-energy-astrophysical-neutrinos",
+    "topic:cosmic-rays"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says that, if due to tau decay, either the tau-neutrino cross section is suppressed at EeV energies or a transient source far brighter than the expected cosmogenic background was active."
+}

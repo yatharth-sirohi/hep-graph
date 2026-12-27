@@ -1,0 +1,48 @@
+{
+  "date": "1980-07",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1007/BF02776193, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1980,7]]",
+  "experiment_id": null,
+  "experiment_name": "Bern conversion search",
+  "label": "Search on sulphur at SIN (1980)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1007/BF02776193",
+    "journal": null,
+    "title": "New upper limits for muon-electron conversion in sulfur"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "7 × 10−11",
+      "confidence": "verified",
+      "definition": "compared with ordinary capture, which turns sulphur into phosphorus",
+      "key": "sulphur",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "Particle Data Group 2024 muon listing, limits on μ−→e− conversion, sulphur, row BADERTSCHER 80",
+      "panel": "others",
+      "quote": "σ(µ− 32 S → e − 32 S) / σ(µ− 32 S → νµ 32 P∗ ) ... <7 × 10−11\n90\nBADERT...\n80 STRC SIN\n• • • We do not use",
+      "series": "nuclei",
+      "side": "upper",
+      "unit": "",
+      "value": 7e-11,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Sulphur 1980",
+  "slug": "bern-1980-muon-conversion",
+  "sources": [
+    "src:plots-pdg-muon-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

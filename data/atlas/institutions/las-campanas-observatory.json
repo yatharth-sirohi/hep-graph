@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "LCO"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": -29.90591,
+    "locator": "ROR organization record https://ror.org/042ga5208, locations[0]",
+    "lon": -71.25014,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-042ga5208"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CL"
+  ],
+  "country": "CL",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/042ga5208"
+  },
+  "facility_id": null,
+  "id": "institution:las-campanas-observatory",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-042ga5208"
+      ],
+      "value": "https://www.lco.cl/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Las Campanas Observatory",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "La Serena",
+    "country": "CL",
+    "region": "Coquimbo Region"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-042ga5208"
+  ],
+  "summary": {
+    "plain": "A research institute in La Serena, Chile.",
+    "technical": "Research institute (ROR https://ror.org/042ga5208); established 1969."
+  },
+  "type": "institution"
+}

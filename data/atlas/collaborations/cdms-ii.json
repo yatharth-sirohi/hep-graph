@@ -13,30 +13,31 @@
   "intervals": [
     {
       "confidence": "uncertain",
-      "end": "2009",
+      "end": "2008-09",
       "label": "collaboration",
-      "locator": "INSPIRE experiment record 1108506, fields date_approved / date_completed",
-      "note": "No dedicated collaboration-formation source was fetched; the interval mirrors the experiment's approved-to-completed span from the INSPIRE registry, standing in for a founding date.",
+      "locator": "INSPIRE experiment record 1108506, approval date / end date fields",
+      "note": "No dedicated collaboration-formation source consulted; the start is the approval year in the INSPIRE registry, standing in for a founding date. The end is the last data of the final analysis (arXiv:0912.3592).",
       "sources": [
-        "src:cdms-ii-inspire-experiment"
+        "src:cdms-ii-inspire-experiment",
+        "src:cdms-ii-final-results-2009-arxiv"
       ],
       "start": "2002",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "verified",
       "end": null,
       "label": "completed",
+      "locator": "arXiv:0912.3592, section on the data set",
       "note": "Terminal marker matching experiment:cdms-ii's completed status; the collaboration's own activity as 'CDMS' concluded with the final CDMS II exposure, succeeded by the SuperCDMS collaboration.",
-      "quote": "A total raw exposure of 612 kg-days was analyzed for this work.",
+      "quote": "Data taken during four periods of stable operation between July 2007 and September 2008 were analyzed for this work.",
       "sources": [
-        "src:cdms-ii-inspire-experiment",
         "src:cdms-ii-final-results-2009-arxiv"
       ],
-      "start": "2009",
+      "start": "2008-09",
       "status": "completed",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "leadership": [],
@@ -69,7 +70,7 @@
   ],
   "status": "completed",
   "summary": {
-    "plain": "The group of physicists who built and ran the CDMS II dark matter detector at the Soudan mine in Minnesota from the mid-2000s to 2009.",
+    "plain": "The group of physicists who built and ran the CDMS II dark matter detector, which took data at the Soudan mine in Minnesota from 2003 to 2008.",
     "technical": "Collaboration operating the CDMS II cryogenic germanium/silicon dark matter search at the Soudan Underground Laboratory; continuous with the earlier CDMS programme and succeeded by the SuperCDMS collaboration."
   },
   "type": "collaboration"

@@ -25,22 +25,19 @@
   "id": "beamline:bnb",
   "intervals": [
     {
-      "confidence": "uncertain",
+      "confidence": "verified",
       "end": null,
       "label": "operating",
-      "note": "Evidence date only: the MiniBooNE flux paper (submitted June 2008) describes the BNB in routine operation for MiniBooNE. No source consulted (checked 2026-09-16) confirms the BNB first-beam date (commonly given as 2002).",
+      "locator": "Fermilab newsroom, 12 September 2002, first paragraph",
+      "note": "First neutrinos from the Booster beam in the MiniBooNE detector, announced 12 September 2002; the same release says the experiment \"relies on an intense beam of muon neutrinos created by the Booster accelerator\". The beam may have run earlier; no source consulted dates that.",
+      "quote": "Scientists of the Booster Neutrino Experiment collaboration announced this week that a new detector ... has observed its first neutrino events.",
       "sources": [
+        "src:miniboone-fermilab-news-2002-goes-live",
         "src:fermilab-miniboone-flux-paper-2009"
       ],
-      "start": {
-        "approx": true,
-        "date": "2008",
-        "display": "in routine operation by 2008",
-        "earliest": "1999",
-        "latest": "2008"
-      },
+      "start": "2002-09",
       "status": "active",
-      "verified_at": "2026-09-16"
+      "verified_at": "2026-12-22"
     }
   ],
   "links": {
@@ -51,7 +48,6 @@
     "site:fermilab-main-campus"
   ],
   "notes": [
-    "The BNB start date (2002) is not sourced; see the interval note.",
     "Short-baseline detector baselines are not recorded: SBND, MicroBooNE and ICARUS all sit on site:fermilab-main-campus, the same campus point as the beamline, so no site-to-site distance exists. Sourced figures for when separate detector sites exist (SBN proposal, arXiv:1503.01520, src:sbn-proposal-2015): SBND (then LAr1-ND) \"will be located 110 m from the BNB target\"; MicroBooNE \"is located in the Liquid Argon Test Facility (LArTF) at 470 m\"; the ICARUS T600 \"will be located 600 m from the BNB target\". SBND's own detector paper (arXiv:2504.00245) gives \"located 110 meters from the Booster Neutrino Beam (BNB) target at Fermilab\"."
   ],
   "primary_beam": {
@@ -99,6 +95,7 @@
   "sources": [
     "src:fermilab-miniboone-flux-paper-2009",
     "src:microboone-detector-paper-2017",
+    "src:miniboone-fermilab-news-2002-goes-live",
     "src:sbn-proposal-2015",
     "src:sbnd-detector-paper-2025"
   ],
@@ -137,7 +134,7 @@
   },
   "status": "active",
   "summary": {
-    "plain": "A low-energy neutrino beam at Fermilab made by firing 8-billion-electronvolt protons at a beryllium target. It feeds the short-baseline detectors on the laboratory site.",
+    "plain": "A low-energy neutrino beam at Fermilab, made by firing protons at a metal target, that feeds detectors a short distance away on the laboratory site.",
     "technical": "On-axis muon-neutrino beam from 8 GeV kinetic (8.89 GeV/c) Booster protons on a beryllium target inside a pulsed horn, mean neutrino energy about 800 MeV, serving MiniBooNE, MicroBooNE, SBND and ICARUS at baselines of order 500 m."
   },
   "target": {

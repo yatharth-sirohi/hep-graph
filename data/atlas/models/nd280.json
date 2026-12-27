@@ -1,0 +1,45 @@
+{
+  "configuration": {
+    "sources": [
+      "src:t2k-nim-2011"
+    ],
+    "text": "The off-axis near detector as built, drawn as the outer size of the UA1 magnet that surrounds its inner detectors."
+  },
+  "detector_id": "detector:nd280",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "magnet-outline",
+      "name": "UA1 magnet (outer size)",
+      "role": "magnet",
+      "shape": "box",
+      "what": "A recycled magnet and its iron yoke enclose the detector; the magnetic field curves the paths of charged particles so that their momentum can be measured."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "PØD, tracker and calorimeters",
+      "reason": "They sit inside the magnet; this outline shows the outer size only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "nd280",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

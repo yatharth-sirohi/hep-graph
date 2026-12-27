@@ -30,7 +30,7 @@
       "detector:supercdms total/active/fiducial mass in kg (only the 24-crystal count is sourced)"
     ],
     "name": "SuperCDMS",
-    "notes": "Richly sourced current-affairs history: DOE construction approval (Symmetry Magazine, 2018-05-07), cooldown/commissioning (SLAC news, 2026-03-17), and early-science start (SLAC news, 2026-08-26) all carry verbatim quotes. RESOLVED by independent verification (2026-09-18): the earlier SuperCDMS-Soudan programme (INSPIRE recid 1298909) is now split out as its own record, experiment:supercdms-soudan, linked via lineage (relation upgrade_of), instead of being folded in as a deliberately-mislabelled non-terminal interval on this record. A citable predecessor link to experiment:cdms-ii was also found (INSPIRE 1298909's own description field) and recorded on the new Soudan record, resolving that previously-unresolved lineage gap.",
+    "notes": "Richly sourced current-affairs history: DOE construction approval (Symmetry Magazine, 2018-05-07), cooldown/commissioning (SLAC news, 2026-03-17), and early-science start (SLAC news, 2026-08-26) all carry verbatim quotes. RESOLVED by independent verification (2026-09-18): the earlier SuperCDMS-Soudan programme (INSPIRE recid 1298909) is now split out as its own record, experiment:supercdms-soudan, linked via lineage (relation upgrade_of), instead of being folded in as a deliberately-mislabelled non-terminal interval on this page. A citable predecessor link to experiment:cdms-ii was also found (INSPIRE 1298909's own description field) and recorded on the new Soudan record, resolving that previously-unresolved lineage gap.",
     "owner": "dm-cryogenic-low-threshold",
     "priority": 3,
     "researched": "partial",
@@ -45,7 +45,7 @@
     "missing_fields": [
       "results (optional for tier B)",
       "documents (optional for tier B)",
-      "collaboration:sensei membership and website (no live official page found)",
+      "collaboration:sensei website (no live official page found)",
       "SNOLAB placement (a 2020 paper describes a ~100 g detector 'planned' for SNOLAB, but the most recent source found, 2026-05, still places the operating detector 'near the MINOS cavern' at Fermilab, so no SNOLAB placement/facility_role is recorded)"
     ],
     "name": "SENSEI",
@@ -64,7 +64,7 @@
     "missing_fields": [
       "results (no result: records written; optional for tier B)",
       "documents (no TDR/detector-paper document: records written; optional for tier B)",
-      "collaboration:damic membership"
+      "collaboration:damic membership history (one dated institution list is recorded)"
     ],
     "name": "DAMIC",
     "notes": "Two INSPIRE experiment records (original Fermilab prototype 1108203, current SNOLAB programme 1401315) are combined into one experiment record. Detector specs (7 x 16-Mpixel CCDs, 6.0 g each, 11 kg-day exposure) are sourced to arXiv:2007.15622. Status is 'completed': the 2025 SNOLAB Future Projects Workshop report (arXiv:2507.11368) states that the original DAMIC detector at SNOLAB has become a test stand for background studies.",
@@ -82,7 +82,7 @@
     "missing_fields": [
       "results (optional for tier B)",
       "documents (optional for tier B)",
-      "collaboration:damic-m membership and website",
+      "collaboration:damic-m website",
       "the full-scale final DAMIC-M detector's status (only the 20 g 'Low Background Chamber' prototype is confirmed operating by the sources consulted)"
     ],
     "name": "DAMIC-M",

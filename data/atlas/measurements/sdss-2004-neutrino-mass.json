@@ -1,0 +1,48 @@
+{
+  "date": "2004-07-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:astro-ph/0407372, submission history",
+  "date_quote": "Submitted on 19 Jul 2004",
+  "experiment_id": "experiment:sdss",
+  "experiment_name": null,
+  "label": "SDSS Lyman-alpha forest with WMAP (2004)",
+  "paper": {
+    "arxiv": "astro-ph/0407372",
+    "doi": "10.1103/PhysRevD.71.103515",
+    "journal": "Phys.Rev.D71:103515,2005",
+    "title": "Cosmological parameter analysis including SDSS Ly-alpha forest and galaxy bias: constraints on the primordial spectrum of fluctuations, neutrino mass, and dark energy"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.42",
+      "confidence": "verified",
+      "definition": "WMAP, SDSS galaxies and Lyman-alpha forest, supernovae",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:astro-ph/0407372, abstract",
+      "panel": "cosmology",
+      "quote": "for the case of 3 massive neutrino families with an inflationary prior, mν < 0.42eV",
+      "series": "surveys",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.42,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SDSS forest 2004",
+  "slug": "sdss-2004-neutrino-mass",
+  "sources": [
+    "src:plots-sdss-2004"
+  ],
+  "superseded_by": "sdss-2006-neutrino-mass",
+  "type": "measurement"
+}

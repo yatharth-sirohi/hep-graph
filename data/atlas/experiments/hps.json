@@ -102,7 +102,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Electron beam energy (2016 run)",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "2.3 GeV",
+        "locator": "beamline section",
+        "note": "",
+        "quote": "The 2.3 GeV electron beam is transported ≈57 m from the upstream Hall B tunnel to HPS",
+        "sources": [
+          "src:hadron2-hps-2016-run-arxiv-2022"
+        ],
+        "unit": "GeV",
+        "value": 2.3,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "fixed_target",
   "lineage": [],
   "links": {
@@ -149,7 +168,7 @@
   ],
   "status": "active",
   "summary": {
-    "plain": "HPS fires electrons from Jefferson Lab onto a thin tungsten foil and looks for electron-positron pairs that would reveal a hypothetical 'dark photon' - a new light force carrier tied to dark matter - either as a narrow bump in mass or as a pair born a little downstream of the target.",
+    "plain": "HPS, at Jefferson Lab, looks for a hypothetical \"dark photon\", a new light force carrier tied to dark matter. It fires electrons onto a thin tungsten foil and watches for electron-positron pairs.",
     "technical": "Fixed-target dark-photon search in the Hall B alcove: tungsten foil target, silicon micro-strip vertex tracker in a dipole magnet, PbWO4 calorimeter and scintillator hodoscope, searching for A' to e+e- resonances (20-220 MeV) and displaced vertices; engineering runs 2015-2016 (first limits at eps^2 ~ 10^-5), high-luminosity runs in 2019 and 2021, second physics run under way as of 2024."
   },
   "superseded_by": null,

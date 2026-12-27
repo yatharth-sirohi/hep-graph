@@ -61,7 +61,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Single-event sensitivity, goal (graphite)",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "1×10⁻¹³",
+        "locator": "abstract",
+        "note": "A design goal: how rare a muon-to-electron conversion it could see.",
+        "quote": "Our goal is to measure the process with a single event sensitivity of $1 \\times 10^{-13}$",
+        "sources": [
+          "src:precision-2-deeme-status-arxiv-1911-07143"
+        ],
+        "unit": "",
+        "value": 1e-13,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "muon_precision",
   "lineage": [],
   "links": {
@@ -92,7 +111,7 @@
   ],
   "status": "commissioning",
   "summary": {
-    "plain": "An experiment at J-PARC in Japan that searches for a muon turning directly into an electron inside a nucleus, a process the Standard Model does not allow at a measurable rate. Its beamline and spectrometer have been built; no result has been published yet.",
+    "plain": "DeeMe, in Japan, searches for a muon turning directly into an electron inside a nucleus, which the Standard Model does not expect to see. Its beamline and spectrometer have been built; no result has been published yet.",
     "technical": "DeeMe at the MLF H line: 3 GeV RCS proton bunches on a graphite target, muonic carbon atoms, 105 MeV/c electron spectrometer of a dipole and four MWPCs; design single-event sensitivity 1e-13 (graphite) or 2e-14 (SiC) for mu-e conversion. Commissioning planned for 2022."
   },
   "topic_ids": [

@@ -12,7 +12,7 @@
   "formation": {
     "confidence": "uncertain",
     "locator": "arXiv:1211.0310, abstract",
-    "note": "No fetched source gives a formation date; the white paper (submitted 1 November 2012) is the earliest document fetched.",
+    "note": "No source consulted gives a formation date; the white paper (submitted 1 November 2012) is the earliest document consulted.",
     "quote": "This white paper describes the LSST Dark Energy Science Collaboration (DESC)",
     "sources": [
       "src:c2-de-lsst-desc-white-paper-arxiv-2012"
@@ -58,7 +58,8 @@
     "country_count": {
       "confidence": "approximate",
       "locator": "lsstdesc.org home page",
-      "note": "Lower bound (\"27+ countries\"); page undated, so as_of is the retrieval month.",
+      "note": "Lower bound (\"27+ countries\"); page undated, so the date given is the retrieval month.",
+      "qualifier": "over",
       "quote": "1450+ members in 27+ countries",
       "sources": [
         "src:c2-de-lsst-desc-homepage"
@@ -72,6 +73,7 @@
       "confidence": "approximate",
       "locator": "lsstdesc.org home page",
       "note": "Lower bound (\"1450+ members\").",
+      "qualifier": "over",
       "quote": "1450+ members in 27+ countries",
       "sources": [
         "src:c2-de-lsst-desc-homepage"

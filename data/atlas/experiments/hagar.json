@@ -4,7 +4,9 @@
     "High Altitude GAmma-Ray (HAGAR) telescope array"
   ],
   "beamline_ids": [],
-  "collaboration_ids": [],
+  "collaboration_ids": [
+    "collaboration:hagar"
+  ],
   "coverage": {
     "researched": "partial",
     "tier": "C"
@@ -53,7 +55,7 @@
       "end": null,
       "label": "operation after 2017 (not documented)",
       "locator": "arXiv:2406.15037, section 2.2",
-      "note": "No source fetched dates the end of HAGAR observations. A 2024 review describes the array in the present tense; the status is carried forward from that and not confirmed.",
+      "note": "No source consulted dates the end of HAGAR observations. A 2024 review describes the array in the present tense; the status is carried forward from that and not confirmed.",
       "quote": "The HAGAR telescopes (Singh, et al. 2019) are located in Hanle in the Himalayas at 4500 m above sea level, on the same site as the 21 m diameter Cherenkov imaging telescope MACE",
       "sources": [
         "src:c2-gr-mirzoyan-history-arxiv-2024"
@@ -144,8 +146,7 @@
   },
   "name": "HAGAR",
   "notes": [
-    "No collaboration is recorded: the sources name none. HAGAR was built by TIFR, IIA, BARC and SINP (author affiliations, Astrophys. Space Sci. Trans. 7, 501).",
-    "No official HAGAR website is recorded: none was found that could be fetched.",
+    "No official HAGAR website is recorded: none was found that could be read.",
     "Unresolved: whether HAGAR is still observing in 2026; see the second interval."
   ],
   "physics_goals": [
@@ -166,7 +167,8 @@
   "sources": [
     "src:c2-gr-hagar-asstr-2011",
     "src:c2-gr-hagar-crab-arxiv-2019",
-    "src:c2-gr-mirzoyan-history-arxiv-2024"
+    "src:c2-gr-mirzoyan-history-arxiv-2024",
+    "src:hagar-fermi-symposium-2011-arxiv"
   ],
   "status": "active",
   "summary": {

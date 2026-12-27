@@ -1,0 +1,76 @@
+{
+  "configuration": {
+    "sources": [
+      "src:geo-arrays2-veritas-perkins-2009",
+      "src:cosmic-gamma-veritas-official-homepage"
+    ],
+    "text": "VERITAS after the first telescope was moved in summer 2009."
+  },
+  "detector_id": "detector:veritas",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the telescopes, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "81 to 127 m",
+          "locator": "arXiv:0912.3841, Figure 1 (T2 to T4 label)",
+          "note": "label on the drawing. The paper gives the new-layout distances as ranging from 81 m to 127 m; 102 m is one of them.",
+          "sources": [
+            "src:geo-arrays2-veritas-perkins-2009"
+          ],
+          "unit": "m",
+          "value": 102,
+          "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12 m",
+          "locator": "VERITAS home page",
+          "note": "Diameter of each mirror dish.",
+          "quote": "an array of four 12m optical reflectors",
+          "sources": [
+            "src:cosmic-gamma-veritas-official-homepage"
+          ],
+          "unit": "m",
+          "value": 12,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "from_spec": "telescope_count"
+        }
+      },
+      "id": "stations",
+      "name": "Four 12 m Cherenkov telescopes",
+      "positions_from": [
+        "geometry:veritas-t1",
+        "geometry:veritas-t2",
+        "geometry:veritas-t3",
+        "geometry:veritas-t4"
+      ],
+      "role": "detector_units",
+      "shape": "surface_array",
+      "unit_word": "telescopes",
+      "what": "Each dish catches the faint flashes of light that air showers make, and several views together fix the shower direction."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Telescope mounts, cameras and buildings",
+      "reason": "Each telescope is drawn only as a drum as wide as its mirror."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "veritas",
+  "template": "surface-array",
+  "type": "detector_model"
+}

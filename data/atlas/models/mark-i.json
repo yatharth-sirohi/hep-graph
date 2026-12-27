@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:mark-i-spear-design-slac-pub-1122"
+    ],
+    "text": "One part, not the whole detector: the magnet coil, with the design sizes published in 1972."
+  },
+  "detector_id": "detector:mark-i",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the coil"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.2 m",
+          "locator": "SLAC-PUB-1122, table of design parameters",
+          "note": "Design value. The table prints 'Coil Diameter 3.2 m' and 'Coil Length 3.56 m' on one row, checked on the page image; the paper does not say inner or outer diameter.",
+          "quote": "Coil Diameter ... 3.2 m",
+          "sources": [
+            "src:mark-i-spear-design-slac-pub-1122"
+          ],
+          "unit": "m",
+          "value": 3.2,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.56 m",
+          "locator": "SLAC-PUB-1122, table of design parameters",
+          "note": "Design value. The table prints 'Coil Diameter 3.2 m' and 'Coil Length 3.56 m' on one row, checked on the page image; the paper does not say inner or outer diameter.",
+          "quote": "Coil Diameter ... Coil Length ... 3.56 m",
+          "sources": [
+            "src:mark-i-spear-design-slac-pub-1122"
+          ],
+          "unit": "m",
+          "value": 3.56,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Magnet coil",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "An aluminium coil that makes the magnetic field which bends the paths of charged particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Spark chambers, scintillation and shower counters, iron flux return",
+      "reason": "The outline shows one part, whose size is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "mark-i",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

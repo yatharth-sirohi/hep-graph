@@ -235,6 +235,21 @@
       "value": 2,
       "verified_at": "2026-09-16"
     },
+    "circumference": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "~157 m (each of the four rings)",
+      "locator": "CERN BE-OP PSB 'Introduction' page, first paragraph",
+      "note": "Each of the four stacked rings.",
+      "quote": "four superimposed rings with a circumference of ~157m each",
+      "sources": [
+        "src:geo-cern-psb-op-intro"
+      ],
+      "unit": "m",
+      "value": 157,
+      "verified_at": "2026-10-25"
+    },
     "injection_energy": {
       "approx": false,
       "confidence": "verified",
@@ -254,7 +269,7 @@
   },
   "status": "shutdown",
   "summary": {
-    "plain": "Four small accelerator rings stacked on top of each other that take particles from the linear accelerator and give them their first big push before the Proton Synchrotron. Adding the Booster in 1972 let CERN put more than a hundred times as many protons into the next machine.",
+    "plain": "Four small rings stacked on each other that give protons their first big push at CERN, letting far more protons go into the next machine.",
     "technical": "Four superimposed synchrotron rings; receives 160 MeV H- from Linac4 (stripped to protons on injection) and accelerates to 2 GeV for the PS. From 1978 to 2018 it received 50 MeV protons from Linac2 and delivered 1.4 GeV."
   },
   "type": "accelerator"

@@ -50,7 +50,7 @@
       "confidence": "approximate",
       "end": "2012",
       "locator": "arXiv:1506.05845, Section 2",
-      "note": "TRIUMF campus-grade site; the M13 channel area is not located in a fetched source.",
+      "note": "TRIUMF campus-grade site; the M13 channel area is not located in a source consulted.",
       "quote": "a 75-MeV/c π + beam from the TRIUMF M13 channel",
       "role": "main",
       "site_id": "site:triumf-vancouver",
@@ -67,13 +67,14 @@
     "src:precision-2-pienu-prl-arxiv-1506-05845",
     "src:precision-2-pienu-site-home",
     "src:precision-2-pienu-status-2010-arxiv-1006-0695",
-    "src:precision-2-pienu-status-2015-arxiv-1509-08437"
+    "src:precision-2-pienu-status-2015-arxiv-1509-08437",
+    "src:pienu-detector-paper-2015"
   ],
   "specs": {},
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "A stack of scintillators and wire chambers that stops pions, with a very large crystal calorimeter that measures the energies of the positrons from the two decay routes.",
+    "plain": "A stack of detectors that stopped short-lived particles called pions, with a very large crystal that measured the energies of the particles they decayed into.",
     "technical": "Plastic scintillator and wire-chamber pion tracking, an 8 mm scintillator stopping target and a large NaI(Tl) crystal calorimeter surrounded by CsI crystals, for the pi -> e nu / pi -> mu nu ratio."
   },
   "technology_classes": [

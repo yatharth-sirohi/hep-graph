@@ -1,0 +1,49 @@
+{
+  "configuration": {
+    "sources": [
+      "src:drift-long-term-backgrounds-2014"
+    ],
+    "text": "The DRIFT-II detector as installed at Boulby."
+  },
+  "detector_id": "detector:drift",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the vessel"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "vessel",
+      "name": "Stainless steel vacuum vessel",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "Holds low-pressure gas, in which wire chambers trace the short track left by a struck atom."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Wire chambers, cathode and field cages",
+      "reason": "They are inside the vessel; the model is its outline only."
+    },
+    {
+      "name": "Neutron shielding around the vessel",
+      "reason": "Its overall size is not entered."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "drift",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

@@ -72,7 +72,7 @@
       "kind": "lifecycle",
       "label": "CYGNO-04 (0.4 m^3) demonstrator under construction in LNGS Hall F",
       "locator": "arXiv:2510.23229, abstract",
-      "note": "Start = the date of the first source stating 'is constructing' (arXiv:2510.23229 v1, 23 October 2025); the true start is earlier or unpublished. The March 2026 paper says the demonstrator is 'to be completed in 2026'; no source read says it has been completed.",
+      "note": "Start = the date of the first source stating 'is constructing' (arXiv:2510.23229 v1, 23 October 2025); the true start is earlier or unpublished. The March 2026 paper says the demonstrator is 'to be completed in 2026'; no source consulted says it has been completed.",
       "quote": "Currently, the CYGNO Collaboration is constructing the detector demonstrator, CYGNO-04, in Hall F at Laboratori Nazionali del Gran Sasso (LNGS).",
       "sources": [
         "src:cygno-field-cage-cathode-2025",
@@ -125,7 +125,15 @@
   "kind": "direct_dark_matter",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-cygno"
+      ],
+      "value": "https://web.infn.it/cygnus/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "CYGNO",
   "notes": [
@@ -159,11 +167,12 @@
     "src:cygno-gaseous-tpc-optical-readout-2026",
     "src:cygno-light-yield-enhancement-2024",
     "src:cygno-bayesian-3d-reconstruction-2025",
-    "src:cygno-negative-ion-drift-2026"
+    "src:cygno-negative-ion-drift-2026",
+    "src:site-cygno"
   ],
   "status": "construction",
   "summary": {
-    "plain": "CYGNO is a directional dark matter project at Gran Sasso. A gas chamber of helium and CF4 turns particle tracks into light that cameras photograph, giving 3D tracks and their direction. A 50-litre prototype ran underground; a 0.4 cubic-metre demonstrator is being built.",
+    "plain": "CYGNO, at Italy's Gran Sasso laboratory, hunts dark matter with a gas chamber whose cameras photograph particle tracks and show which way they came from. A 50-litre prototype ran underground; a 0.4 cubic-metre demonstrator is being built.",
     "technical": "CYGNus module with Optical readout: He:CF4 (60:40) atmospheric-pressure TPC with triple-GEM amplification and optical readout (sCMOS camera for X-Y, PMTs for the drift coordinate). PHASE 0: 50 L LIME prototype, commissioned overground at LNF and installed underground at LNGS in February 2022 (about 27 months of data in five shielding configurations). PHASE 1: CYGNO-04, a 0.4 m^3 back-to-back TPC in LNGS Hall F, under construction; PHASE 2 aims at O(30) m^3. Part of the CYGNUS proto-collaboration; INITIUM ERC grant."
   },
   "topic_ids": [

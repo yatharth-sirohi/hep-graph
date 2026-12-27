@@ -9,7 +9,7 @@
   "distinct_from": [],
   "formation": {
     "confidence": "verified",
-    "locator": "INSPIRE experiment record 1109643, field date_approved",
+    "locator": "INSPIRE experiment record 1109643, approval date field",
     "note": "",
     "quote": "\"date_approved\":\"1978-06-29\"",
     "sources": [
@@ -23,11 +23,11 @@
   "id": "collaboration:ua1",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "1990-02",
       "label": "collaboration",
       "locator": "INSPIRE experiment record 1109643",
-      "note": "Spans from CERN's approval of the UA1 proposal to the experiment's completion date. Operating interval; the terminal event is its end.",
+      "note": "Spans from CERN's approval of the UA1 proposal to the experiment's completion date. Operating interval; the terminal event is its end. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:ua1-inspire-experiment-record"
       ],
@@ -36,11 +36,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "completed",
       "locator": "INSPIRE experiment record 1109643",
-      "note": "Spans from CERN's approval of the UA1 proposal to the experiment's completion date. Terminal event: the end of the operating interval above.",
+      "note": "Spans from CERN's approval of the UA1 proposal to the experiment's completion date. Terminal event: the end of the operating interval above. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:ua1-inspire-experiment-record"
       ],

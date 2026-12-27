@@ -1,0 +1,50 @@
+{
+  "date": "2024-05-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2405.19700, submission history",
+  "date_quote": "Submitted on 30 May 2024 (v1)",
+  "experiment_id": "experiment:sno-plus",
+  "experiment_name": null,
+  "label": "SNO+, initial reactor measurement (2024)",
+  "paper": {
+    "arxiv": "2405.19700",
+    "doi": "10.1140/epjc/s10052-024-13687-5",
+    "journal": "Eur. Phys. J. C 85, 17 (2025)",
+    "title": "Initial measurement of reactor antineutrino oscillation at SNO+"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "8.85",
+      "confidence": "verified",
+      "definition": "SNO+ reactor data, 114 tonne-years",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:2405.19700, abstract",
+      "panel": "dm2-21",
+      "quote": "the best-fit $Δm^2_{21}$ is (8.85$^{+1.10}_{-1.33}$) $\\times$ 10$^{-5}$ eV$^2$",
+      "series": "sno-plus",
+      "uncertainties": [
+        {
+          "as_written": "^{+1.10}_{-1.33}",
+          "minus": 1.33,
+          "plus": 1.1,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 8.85,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO+ 2024",
+  "slug": "sno-plus-2024-mixing",
+  "sources": [
+    "src:plots-sno-plus-2024"
+  ],
+  "superseded_by": "sno-plus-2025-mixing",
+  "type": "measurement"
+}

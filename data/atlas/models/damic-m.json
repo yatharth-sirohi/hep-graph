@@ -1,0 +1,77 @@
+{
+  "configuration": {
+    "sources": [
+      "src:damic-m-lbc-2024-arxiv"
+    ],
+    "text": "One part, not the whole detector: the top can of the Low Background Chamber's copper cryostat. The lead and plastic shielding around it is not drawn."
+  },
+  "detector_id": "detector:damic-m",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the top can"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "40 cm",
+          "locator": "arXiv:2407.17872, section 3, detector description",
+          "note": "Inner diameter of the top can.",
+          "quote": "A top can with an inner diameter of 40 cm and height of 25 cm can be lifted up and away from the detector",
+          "sources": [
+            "src:damic-m-lbc-2024-arxiv"
+          ],
+          "unit": "cm",
+          "value": 40,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "25 cm",
+          "locator": "arXiv:2407.17872, section 3, detector description",
+          "note": "Height of the top can; the paper does not say inside or outside.",
+          "quote": "A top can with an inner diameter of 40 cm and height of 25 cm can be lifted up and away from the detector",
+          "sources": [
+            "src:damic-m-lbc-2024-arxiv"
+          ],
+          "unit": "cm",
+          "value": 25,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "cryostat-top-can",
+      "length_is": "unstated",
+      "name": "Cryostat top can",
+      "role": "cryostat",
+      "shape": "vessel",
+      "what": "The lift-off upper part of the copper vacuum vessel around the CCDs and their inner lead."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Bottom cross of the cryostat",
+      "reason": "Its size is not given."
+    },
+    {
+      "name": "Lead and polyethylene shield",
+      "reason": "Only thicknesses are given, not an outer size."
+    },
+    {
+      "name": "CCD modules and inner lead",
+      "reason": "This outline shows the can only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "damic-m",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

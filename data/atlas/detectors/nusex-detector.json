@@ -29,7 +29,7 @@
       "end": null,
       "label": "completed",
       "locator": "section 2 'Nucleon decay experiments'",
-      "note": "Terminal event with an unknown date, given as a window: the earliest bound (March 1985) is June 1982 plus the '2.8 years of operation' of the 1985 ICRC paper, i.e. the detector was still running then; the latest bound (July 2004) is the review (arXiv v1, 26 Jul 2004) saying NUSEX 'stopped data-taking'. No fetched source dates the end; later NUSEX analysis papers (EPL 8, 611, received 22 November 1988) show the analysis continued into 1988-89.",
+      "note": "Terminal event with an unknown date, given as a window: the earliest bound (March 1985) is June 1982 plus the '2.8 years of operation' of the 1985 ICRC paper, i.e. the detector was still running then; the latest bound (July 2004) is the review (arXiv v1, 26 Jul 2004) saying NUSEX 'stopped data-taking'. No source consulted dates the end; later NUSEX analysis papers (EPL 8, 611, received 22 November 1988) show the analysis continued into 1988-89.",
       "quote": "We note that NUSEX, Fréjus, Soudan, Kamiokande and IMB stopped data-taking and currently only Superkamiokande is active.",
       "sources": [
         "src:frejus-hep-ph0407297",
@@ -72,9 +72,40 @@
   "sources": [
     "src:frejus-hep-ph0407297",
     "src:nusex-ntrs-icrc1985-he6-2-6",
-    "src:nusex-springer-monopole83-price-1984"
+    "src:nusex-springer-monopole83-price-1984",
+    "src:nusex-ntrs-icrc1985-cygnus"
   ],
   "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.5 m",
+      "locator": "NASA NTRS 19860022036, p. 455, \"The apparatus\"",
+      "note": "Side of the whole cube-shaped detector.",
+      "quote": "of a cube of 150 t mass and 3.5 m side, made of 136",
+      "sources": [
+        "src:nusex-ntrs-icrc1985-cygnus"
+      ],
+      "unit": "m",
+      "value": 3.5,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.5 m",
+      "locator": "NASA NTRS 19860022036, p. 455, \"The apparatus\"",
+      "note": "Side of the whole cube-shaped detector.",
+      "quote": "of a cube of 150 t mass and 3.5 m side, made of 136",
+      "sources": [
+        "src:nusex-ntrs-icrc1985-cygnus"
+      ],
+      "unit": "m",
+      "value": 3.5,
+      "verified_at": "2026-12-22"
+    },
     "total_mass": {
       "approx": false,
       "confidence": "verified",
@@ -89,6 +120,21 @@
       "unit": "t",
       "value": 150,
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.5 m",
+      "locator": "NASA NTRS 19860022036, p. 455, \"The apparatus\"",
+      "note": "Side of the whole cube-shaped detector.",
+      "quote": "of a cube of 150 t mass and 3.5 m side, made of 136",
+      "sources": [
+        "src:nusex-ntrs-icrc1985-cygnus"
+      ],
+      "unit": "m",
+      "value": 3.5,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

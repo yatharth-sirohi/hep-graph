@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "BMC"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 40.01983,
+    "locator": "ROR organization record https://ror.org/05sjwtp51, locations[0]",
+    "lon": -75.30463,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05sjwtp51"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05sjwtp51"
+  },
+  "facility_id": null,
+  "id": "institution:bryn-mawr-college",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05sjwtp51"
+      ],
+      "value": "https://www.brynmawr.edu/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Bryn Mawr College",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Bryn Mawr",
+    "country": "US",
+    "region": "Pennsylvania"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05sjwtp51"
+  ],
+  "summary": {
+    "plain": "A university in Bryn Mawr, United States.",
+    "technical": "University (ROR https://ror.org/05sjwtp51); established 1885."
+  },
+  "type": "institution"
+}

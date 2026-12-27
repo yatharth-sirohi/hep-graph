@@ -1,0 +1,102 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "PoS(PSTP2024)038, abstract",
+    "quote": "The target system and the spectrometer were commissioned with the proton beam from May through July 2024.",
+    "sources": [
+      "src:spinquest-polarized-target-commissioning-2024-quote"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:spinquest"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.22323/1.472.0038, publication date",
+    "note": "Pre-publication date; the proceedings page gives 27 June 2025 as the publication date.",
+    "sources": [
+      "src:spinquest-polarized-target-commissioning-2024"
+    ],
+    "value": "2025-04-16",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:spinquest"
+  ],
+  "experiment_ids": [
+    "experiment:spinquest"
+  ],
+  "facility_ids": [
+    "facility:fermilab"
+  ],
+  "hepdata": null,
+  "id": "result:spinquest-polarized-target-commissioning-2024",
+  "key_value": {
+    "approx": true,
+    "confidence": "verified",
+    "dimension": "fraction",
+    "display": "about 90%",
+    "locator": "PoS(PSTP2024)038, section on commissioning results",
+    "note": "NH3 target polarisation from online NMR analysis, both signs.",
+    "quote": "The polarization of both the samples reached about 90% within two hours in both the positive and negative directions.",
+    "sources": [
+      "src:spinquest-polarized-target-commissioning-2024-quote"
+    ],
+    "unit": "%",
+    "value": 90,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:spinquest-polarized-target-commissioning-2024"
+      ],
+      "value": "https://doi.org/10.22323/1.472.0038",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Beam Commissioning Result of Polarized Target at SpinQuest",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:spinquest-polarized-target-commissioning-2024"
+    ],
+    "value": "https://doi.org/10.22323/1.472.0038",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.22323/1.472.0038",
+    "url": "https://doi.org/10.22323/1.472.0038"
+  },
+  "publication_source_id": "src:spinquest-polarized-target-commissioning-2024",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:spinquest-polarized-target-commissioning-2024",
+    "src:spinquest-polarized-target-commissioning-2024-quote"
+  ],
+  "summary": {
+    "plain": "SpinQuest ran its spin-aligned target with a Fermilab proton beam during commissioning in 2024. The ammonia target reached about 90% spin alignment in both directions. This is a test of the equipment, not yet a physics measurement.",
+    "technical": "Beam commissioning of the polarised target and spectrometer, May to July 2024 (5 T, about 1 K). Online NMR analysis: polarisation about 90% for NH3 in both signs within two hours and 26% for CH2; no drop during spills at 3e12 protons per spill. Offline re-analysis of the NMR data was still in progress."
+  },
+  "title": "Beam Commissioning Result of Polarized Target at SpinQuest",
+  "topic_ids": [
+    "topic:hadron-structure",
+    "topic:qcd"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper reports that practical operation of the target under high-intensity beam was established."
+}

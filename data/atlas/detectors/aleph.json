@@ -19,7 +19,7 @@
       "confidence": "approximate",
       "end": "1989-07",
       "label": "construction",
-      "locator": "INSPIRE experiment record 1109311, fields date_approved and date_started (construction interval bounded by these, not independently sourced)",
+      "locator": "INSPIRE experiment record 1109311, approval date and start date fields (construction interval bounded by these, not independently sourced)",
       "note": "Bounded by the CERN LEPC approval date and ALEPH's first measured events; no separate detector-construction date sourced.",
       "sources": [
         "src:aleph-inspire-experiment-record"
@@ -44,11 +44,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "completed",
-      "locator": "INSPIRE experiment record 1109311, field date_completed",
-      "note": "",
+      "locator": "INSPIRE experiment record 1109311, end date field",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "\"date_completed\":\"2000-11\"",
       "sources": [
         "src:aleph-inspire-experiment-record"
@@ -62,11 +62,29 @@
   "name": "ALEPH detector",
   "notes": [],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "verified",
+      "end": "2000-11",
+      "locator": "arXiv:hep-ex/0410026, footnote on the interaction points",
+      "note": "Dates are the data-taking period.",
+      "quote": "The four experimental interaction points were IP2 (L3), IP4 (ALEPH), IP6 (OPAL) and IP8 (DELPHI).",
+      "role": "main",
+      "site_id": "site:cern-lep-point-4-aleph",
+      "sources": [
+        "src:lep-energy-working-group-2004",
+        "src:aleph-cern-courier-article"
+      ],
+      "start": "1989-07",
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:aleph-cern-experiment-page",
-    "src:aleph-cern-courier-article"
+    "src:aleph-cern-courier-article",
+    "src:aleph-gmsb-thesis-2002",
+    "src:lep-energy-working-group-2004"
   ],
   "specs": {
     "calorimeters": {
@@ -79,6 +97,36 @@
       ],
       "value": "Electromagnetic calorimeter to identify electrons and photons; hadron calorimeter to detect hadrons",
       "verified_at": "2026-09-17"
+    },
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12 m",
+      "locator": "arXiv:hep-ex/0212024, section 2.2",
+      "note": "Whole detector.",
+      "quote": "Its shape was cylindrical, built around the interaction point, with 12 m in diameter and 12 m in length",
+      "sources": [
+        "src:aleph-gmsb-thesis-2002"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12 m",
+      "locator": "arXiv:hep-ex/0212024, section 2.2",
+      "note": "Whole detector.",
+      "quote": "Its shape was cylindrical, built around the interaction point, with 12 m in diameter and 12 m in length",
+      "sources": [
+        "src:aleph-gmsb-thesis-2002"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
     },
     "solenoid_field": {
       "approx": false,

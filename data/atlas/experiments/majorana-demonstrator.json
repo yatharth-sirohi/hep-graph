@@ -52,7 +52,7 @@
       "confidence": "uncertain",
       "end": "2022",
       "label": "data taking",
-      "locator": "no fetched primary source gives exact data-taking start/end dates",
+      "locator": "no primary source consulted gives exact data-taking start/end dates",
       "note": "No source consulted (checked 2026-09-17) directly states the data-taking start and end years; 2015-2022 is carried over from a secondary web summary of MAJORANA DEMONSTRATOR status and results, and is uncertain until checked against the full text of the final-results paper (only its abstract was read).",
       "quote": "",
       "sources": [
@@ -67,7 +67,7 @@
       "end": null,
       "label": "completed",
       "locator": "MAJORANA final-results paper (arXiv:2207.07638), abstract",
-      "note": "The collaboration's own final-results paper reports the accumulated exposure and final half-life limit; day-level shutdown date not found in a fetched source.",
+      "note": "The collaboration's own final-results paper reports the accumulated exposure and final half-life limit; day-level shutdown date not found in a source consulted.",
       "quote": "the DEMONSTRATOR has accumulated 64.5 kg yr of enriched active exposure ... T1/2>8.3x10^25 yr (90% C.L.)",
       "sources": [
         "src:majorana-demonstrator-final-results-arxiv-2207"
@@ -118,7 +118,15 @@
   "kind": "double_beta_decay",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-majorana"
+      ],
+      "value": "https://www.npl.washington.edu/majorana/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Majorana Demonstrator",
   "notes": [
@@ -144,7 +152,8 @@
   "sources": [
     "src:majorana-demonstrator-surf-news",
     "src:majorana-demonstrator-final-results-arxiv-2207",
-    "src:majorana-demonstrator-sdsmt-news"
+    "src:majorana-demonstrator-sdsmt-news",
+    "src:site-majorana"
   ],
   "status": "completed",
   "summary": {

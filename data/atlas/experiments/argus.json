@@ -67,7 +67,62 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Beam energy",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "5.6 GeV",
+        "locator": "DORIS section",
+        "note": "",
+        "quote": "The higher energies of 5.6 GeV per beam allowed the two new detectors, ARGUS and Crystal Ball, to investigate pairs of B-mesons",
+        "sources": [
+          "src:colliders2-ziemann-german-beams"
+        ],
+        "unit": "GeV",
+        "value": 5.6,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Solenoid field",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "0.8 T",
+        "locator": "section 'ARGUS'",
+        "note": "",
+        "quote": "0.8 Tesla solenoid, 13 copper coils",
+        "sources": [
+          "src:argus-lbl-major-detectors-1985"
+        ],
+        "unit": "T",
+        "value": 0.8,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Magnet diameter",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "2.8 m",
+        "locator": "section 'ARGUS'",
+        "note": "",
+        "quote": "Diameter = 2.8 m, length = 2.9 m",
+        "sources": [
+          "src:argus-lbl-major-detectors-1985"
+        ],
+        "unit": "m",
+        "value": 2.8,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {
@@ -83,11 +138,12 @@
   "sources": [
     "src:colliders2-ziemann-german-beams",
     "src:colliders2-desy-doris-history",
-    "src:colliders2-argus-detector-nim-1989"
+    "src:colliders2-argus-detector-nim-1989",
+    "src:argus-lbl-major-detectors-1985"
   ],
   "status": "completed",
   "summary": {
-    "plain": "A detector at DESY's DORIS ring in Hamburg that studied B mesons, particles containing the bottom quark. In 1987 ARGUS made the first observation of B-meson mixing, showing that a neutral B can turn into its antiparticle; it ran until about 1993.",
+    "plain": "ARGUS, a detector at DESY in Hamburg, first saw that a neutral B meson can turn into its own antiparticle, in 1987. B mesons contain the bottom quark; it ran at the DORIS collider until about 1993.",
     "technical": "ARGUS, a universal detector at the single-ring DORIS II e⁺e⁻ collider (5.6 GeV per beam, Υ region): 'Argus: A universal detector at DORIS II' (NIM A275 (1989) 1-48). First observation of B⁰-B̄⁰ mixing (1987). Operated at DORIS until 1993 per DESY."
   },
   "topic_ids": [

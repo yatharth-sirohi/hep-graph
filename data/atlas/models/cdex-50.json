@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cdex-50-projected-sensitivity-2024"
+    ],
+    "text": "The proposed CDEX-50 setup: the liquid nitrogen in its large cryostat, with the germanium array planned at the middle."
+  },
+  "detector_id": "detector:cdex-50",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the liquid nitrogen"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "nitrogen",
+      "name": "Liquid-nitrogen shield",
+      "role": "shielding",
+      "shape": "tube",
+      "what": "Liquid nitrogen that cools the germanium detectors and stops radiation from the rock reaching them."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Germanium detector array",
+      "reason": "It sits at the middle; this outline shows the liquid only."
+    },
+    {
+      "name": "Cryostat walls",
+      "reason": "Their sizes are not sourced here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cdex-50",
+  "template": "water-tank",
+  "type": "detector_model"
+}

@@ -67,9 +67,56 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:hadron2-clas-detector-nim-2003"
+    "src:hadron2-clas-detector-nim-2003",
+    "src:clas-exclusive-pi0-arxiv-2014"
   ],
-  "specs": {},
+  "specs": {
+    "diameter": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 10 m",
+      "locator": "arXiv:1405.0988, figure caption of the CLAS schematic",
+      "note": "Whole detector.",
+      "quote": "The diameter of the CLAS detector is ∼10 m.",
+      "sources": [
+        "src:clas-exclusive-pi0-arxiv-2014"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
+    "main_spectrometer_diameter": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 5 m",
+      "locator": "Nucl. Instrum. Meth. A 503 (2003) 513, section 3.1 (torus magnet)",
+      "note": "Superconducting torus magnet.",
+      "quote": "The magnet is approximately 5 m in diameter and 5 m in length.",
+      "sources": [
+        "src:hadron2-clas-detector-nim-2003"
+      ],
+      "unit": "m",
+      "value": 5,
+      "verified_at": "2026-12-22"
+    },
+    "main_spectrometer_length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 5 m",
+      "locator": "Nucl. Instrum. Meth. A 503 (2003) 513, section 3.1 (torus magnet)",
+      "note": "Superconducting torus magnet.",
+      "quote": "The magnet is approximately 5 m in diameter and 5 m in length.",
+      "sources": [
+        "src:hadron2-clas-detector-nim-2003"
+      ],
+      "unit": "m",
+      "value": 5,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [
     {

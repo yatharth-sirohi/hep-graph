@@ -1,0 +1,82 @@
+{
+  "configuration": {
+    "sources": [
+      "src:plots-e949-2007"
+    ],
+    "text": "One part, not the whole detector: the barrel veto, the outer photon detector of E949 inside its magnet."
+  },
+  "detector_id": "detector:e949",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the barrel veto"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.9 m",
+          "locator": "arXiv:0709.1000, photon veto",
+          "note": "",
+          "quote": "The 1.9-meter-long, 14.3 radiation length thick BV",
+          "sources": [
+            "src:plots-e949-2007"
+          ],
+          "unit": "m",
+          "value": 1.9,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "94.5 cm",
+          "locator": "arXiv:0709.1000, photon veto",
+          "note": "",
+          "quote": "was located in the outermost barrel region with an inner radius of 94.5 cm and an outer radius of 145 cm",
+          "sources": [
+            "src:plots-e949-2007"
+          ],
+          "unit": "cm",
+          "value": 94.5,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "145 cm",
+          "locator": "arXiv:0709.1000, photon veto",
+          "note": "",
+          "quote": "was located in the outermost barrel region with an inner radius of 94.5 cm and an outer radius of 145 cm",
+          "sources": [
+            "src:plots-e949-2007"
+          ],
+          "unit": "cm",
+          "value": 145,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "barrel-veto",
+      "name": "Barrel photon veto",
+      "role": "veto",
+      "shape": "tube",
+      "what": "Layers of lead and scintillator that catch photons, so that decays which made them can be rejected."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Target, drift chamber, range stack, end caps and magnet",
+      "reason": "The outline shows one part, whose whole size is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "e949",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

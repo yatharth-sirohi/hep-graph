@@ -50,9 +50,27 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:hadron2-cbm-detectors-electronics-arxiv-2025"
+    "src:hadron2-cbm-detectors-electronics-arxiv-2025",
+    "src:cbm-fair-fundamental-physics-arxiv-2019",
+    "src:cbm-physics-program-arxiv-2026"
   ],
-  "specs": {},
+  "specs": {
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 m",
+      "locator": "arXiv:1903.05693, section 3.4",
+      "note": "The planned CBM experiment as described in 2019. A 2026 paper places the Forward Spectator Detector 12 m downstream of the target.",
+      "quote": "Ten meters long, the CBM experiment will measure both hadronic and leptonic probes",
+      "sources": [
+        "src:cbm-fair-fundamental-physics-arxiv-2019"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "construction",
   "subsystems": [],
   "summary": {

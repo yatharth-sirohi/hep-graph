@@ -1,0 +1,74 @@
+{
+  "date": "2008-03-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0803.2534, submission history",
+  "date_quote": "Submitted on 17 Mar 2008",
+  "experiment_id": "experiment:delphi",
+  "experiment_name": null,
+  "label": "DELPHI, full LEP2 data (2008)",
+  "paper": {
+    "arxiv": "0803.2534",
+    "doi": "10.1140/epjc/s10052-008-0585-7",
+    "journal": null,
+    "title": "Measurement of the Mass and Width of the W Boson in e+e- Collisions at sqrt{s} = 161 - 209 GeV"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.336",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:0803.2534, abstract",
+      "note": "The theory part is final-state interactions; the other part is the LEP beam energy.",
+      "panel": "main",
+      "quote": "M_W = 80.336 +/- 0.055 (Stat.) +/- 0.028 (Syst.) +/- 0.025 (FSI) +/- 0.009 (LEP) GeV/c^2",
+      "series": "lep",
+      "uncertainties": [
+        {
+          "as_written": "0.055",
+          "minus": 55.0,
+          "plus": 55.0,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.028",
+          "minus": 28.0,
+          "plus": 28.0,
+          "type": "syst"
+        },
+        {
+          "as_written": "0.025",
+          "minus": 25.0,
+          "plus": 25.0,
+          "type": "theory"
+        },
+        {
+          "as_written": "0.009",
+          "minus": 9.0,
+          "plus": 9.0,
+          "type": "other"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80336.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "DELPHI 2008",
+  "slug": "delphi-2008-w-mass",
+  "sources": [
+    "src:plots-delphi-2008"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

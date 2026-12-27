@@ -1,0 +1,43 @@
+{
+  "configuration": {
+    "sources": [
+      "src:delphi-cern-experiment-page"
+    ],
+    "text": "DELPHI as it ran at LEP, using the overall size CERN gives."
+  },
+  "detector_id": "detector:delphi",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the whole detector"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "detector",
+      "name": "Whole detector",
+      "role": "support",
+      "shape": "tube",
+      "what": "A central cylinder of subdetectors with two end-caps, which recorded electron-positron collisions at LEP."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The parts inside",
+      "reason": "This outline shows only the outer size of the whole detector."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "delphi",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

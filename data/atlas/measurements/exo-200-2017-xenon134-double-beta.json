@@ -1,0 +1,49 @@
+{
+  "date": "2017-04-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1704.05042, submission history",
+  "date_quote": "Submitted on 17 Apr 2017 (v1)",
+  "experiment_id": "experiment:exo-200",
+  "experiment_name": null,
+  "label": "EXO-200, xenon-134 (2017)",
+  "paper": {
+    "arxiv": "1704.05042",
+    "doi": "10.1103/PhysRevD.96.092001",
+    "journal": "Phys. Rev. D 96, 092001 (2017)",
+    "title": "Searches for Double Beta Decay of $^{134}$Xe with EXO-200"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.1\\cdot10^{23}",
+      "confidence": "verified",
+      "definition": "Xenon-134",
+      "key": "xe134",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1704.05042, abstract",
+      "panel": "main",
+      "quote": "the lower limits of $\\text{T}_{1/2}^{2νβ\\!β}>8.7\\cdot10^{20}\\text{ yr}$ and $\\text{T}_{1/2}^{0νβ\\!β}>1.1\\cdot10^{23}\\text{ yr}$ at 90% confidence level were derived",
+      "run": "134Xe",
+      "series": "other",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.1e+23,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "EXO-200 ¹³⁴Xe 2017",
+  "slug": "exo-200-2017-xenon134-double-beta",
+  "sources": [
+    "src:plots-exo-200-2017-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

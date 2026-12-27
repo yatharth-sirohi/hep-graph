@@ -1,0 +1,48 @@
+{
+  "date": "1993-02",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(93)90355-L, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1993,2]]",
+  "experiment_id": "experiment:mainz-neutrino-mass",
+  "experiment_name": null,
+  "label": "Mainz, first result (1993)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(93)90355-L",
+    "journal": "Physics Letters B 300 210-216 (1993)",
+    "title": "Improved limit on the electron-antineutrino rest mass from tritium β-decay"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "7.2",
+      "confidence": "verified",
+      "definition": "Effective electron-neutrino mass from tritium beta decay",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row WEINHEIMER 93; paper: Phys. Lett. B300, 210",
+      "panel": "direct",
+      "quote": "16 WEINHEIMER 93 SPEC 3 H β decay < 7.2 95",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 7.2,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Mainz 1993",
+  "slug": "mainz-1993-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-2026-electron-neutrino-mass"
+  ],
+  "superseded_by": "mainz-1999-neutrino-mass",
+  "type": "measurement"
+}

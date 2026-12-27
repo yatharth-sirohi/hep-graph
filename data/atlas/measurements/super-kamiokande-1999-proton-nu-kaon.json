@@ -1,0 +1,48 @@
+{
+  "date": "1999-04-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9904020, submission history",
+  "date_quote": "Submitted on 21 Apr 1999",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande (1999)",
+  "paper": {
+    "arxiv": "hep-ex/9904020",
+    "doi": "10.1103/PhysRevLett.83.1529",
+    "journal": "Phys.Rev.Lett.83:1529-1533,1999",
+    "title": "Search for proton decay through p->\\bar{\\nu} K^+ in a large water Cherenkov detector"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "6.7 \\times 10^{32}",
+      "confidence": "verified",
+      "definition": "p → ν̄K⁺; 33 kton-year exposure",
+      "key": "nu-kaon",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/9904020, abstract",
+      "panel": "nu-kaon",
+      "quote": "a lower limit on the partial lifetime of the proton $\\tau / B(p \\to \\bar{\\nu} K^+)$ was found to be $6.7 \\times 10^{32}$ years at 90% confidence level.",
+      "series": "sk",
+      "side": "lower",
+      "unit": "yr",
+      "value": 6.7e+32,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K 1999",
+  "slug": "super-kamiokande-1999-proton-nu-kaon",
+  "sources": [
+    "src:plots-super-kamiokande-1999"
+  ],
+  "superseded_by": "super-kamiokande-2005-proton-nu-kaon",
+  "type": "measurement"
+}

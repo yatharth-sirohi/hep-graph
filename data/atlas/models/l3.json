@@ -1,0 +1,62 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders-lhc-alice-detector-jinst-2008"
+    ],
+    "text": "The magnet L3 built at LEP. Its sizes are not from L3's own papers but from the 2008 ALICE detector paper: ALICE reuses this magnet at the LHC."
+  },
+  "detector_id": "detector:l3",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5930 mm",
+          "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
+          "note": "Inner radius of the coil. The same paper gives 5.75 m as the radius of the space inside.",
+          "quote": "Inner radius of coil … 5930",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 5930,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "magnet",
+      "name": "Magnet (coil and yoke)",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "The room-temperature solenoid magnet built for the L3 experiment at LEP, with an eight-sided coil and steel yoke. ALICE now reuses it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Detectors inside the magnet",
+      "reason": "This outline shows only the magnet."
+    },
+    {
+      "name": "The magnet's end doors",
+      "reason": "The drawing is a tube with open ends. The real yoke is closed by doors, whose own size is not given in the source used here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "l3",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

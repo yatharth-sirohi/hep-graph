@@ -82,7 +82,44 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Solenoid field",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "0.5 T",
+        "locator": "section 'TASSO'",
+        "note": "The source gives 5 kG.",
+        "quote": "Solenoid, 5 kG",
+        "sources": [
+          "src:argus-lbl-major-detectors-1985"
+        ],
+        "unit": "T",
+        "value": 0.5,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "PETRA beam energy, highest",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "23.39 GeV",
+        "locator": "Timeline of the e+ e- storage ring PETRA",
+        "note": "",
+        "quote": "maximum Eb of 23.390 GeV",
+        "sources": [
+          "src:colliders2-jade-history-bethke-wagner"
+        ],
+        "unit": "GeV",
+        "value": 23.39,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {
@@ -111,7 +148,8 @@
   "sources": [
     "src:colliders2-desy-gluon-40-years",
     "src:colliders2-jade-history-bethke-wagner",
-    "src:colliders2-ellis-discovery-of-the-gluon"
+    "src:colliders2-ellis-discovery-of-the-gluon",
+    "src:argus-lbl-major-detectors-1985"
   ],
   "status": "completed",
   "summary": {

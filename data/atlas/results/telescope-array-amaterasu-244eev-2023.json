@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2311.14231, abstract",
+    "quote": "we report the detection of an extremely energetic particle recorded by the surface detector array of the Telescope Array experiment.",
+    "sources": [
+      "src:telescope-array-amaterasu-244eev-2023"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:telescope-array"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2311.14231, submission history",
+    "note": "arXiv v1 submission date. Published as Science 382, 903-907 (2023).",
+    "quote": "Submitted on 24 Nov 2023",
+    "sources": [
+      "src:telescope-array-amaterasu-244eev-2023"
+    ],
+    "value": "2023-11-24",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:telescope-array"
+  ],
+  "experiment_ids": [
+    "experiment:telescope-array"
+  ],
+  "facility_ids": [
+    "facility:telescope-array-utah"
+  ],
+  "hepdata": null,
+  "id": "result:telescope-array-amaterasu-244eev-2023",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "energy",
+    "display": "244 ± 29 (stat.) +51/−76 (syst.) EeV",
+    "locator": "arXiv:2311.14231, abstract",
+    "note": "Reconstructed energy of the single event.",
+    "quote": "We calculate the particle's energy as 244 +- 29 (stat.) +51,-76 (syst.) exa-electron volts",
+    "sources": [
+      "src:telescope-array-amaterasu-244eev-2023"
+    ],
+    "unit": "EeV",
+    "value": 244,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:telescope-array-amaterasu-244eev-2023"
+      ],
+      "value": "https://arxiv.org/abs/2311.14231",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "An extremely energetic cosmic ray observed by a surface detector array",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:telescope-array-amaterasu-244eev-2023"
+    ],
+    "value": "https://arxiv.org/abs/2311.14231",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2311.14231",
+    "doi": "10.1126/science.abo5095",
+    "url": "https://arxiv.org/abs/2311.14231"
+  },
+  "publication_source_id": "src:telescope-array-amaterasu-244eev-2023",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:telescope-array-amaterasu-244eev-2023"
+  ],
+  "summary": {
+    "plain": "The array recorded a single cosmic-ray particle carrying about 40 joules of energy, among the most energetic ever seen. It seems to come from a nearly empty region of nearby space, so its origin is unexplained.",
+    "technical": "Surface-detector event with energy 244 +- 29 (stat.) +51 -76 (syst.) EeV. The arrival direction points back to a void in large-scale structure; suggested explanations are strong magnetic deflection, an unidentified local source, or incomplete particle physics."
+  },
+  "title": "An extremely energetic cosmic ray observed by a surface detector array",
+  "topic_ids": [
+    "topic:cosmic-rays",
+    "topic:astroparticle-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "Its arrival direction points to a void in the large-scale structure of the Universe; the authors suggest strong magnetic deflection, an unidentified nearby source or gaps in particle physics as possible explanations."
+}

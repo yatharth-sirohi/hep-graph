@@ -1,0 +1,59 @@
+{
+  "configuration": {
+    "sources": [
+      "src:dw-sno-plus-detector-jinst-2021"
+    ],
+    "text": "SNO+ as described in its 2021 detector paper: the SNO acrylic vessel refilled with liquid scintillator."
+  },
+  "detector_id": "detector:sno-plus",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the main vessel"
+  },
+  "layers": [
+    {
+      "dims": {
+        "d_in": {
+          "from_spec": "central_detector_diameter"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.5 cm",
+          "locator": "arXiv:2104.11687, section on the SNO+ detector",
+          "note": "Thickness of the acrylic shell.",
+          "quote": "The AV has a shell thickness of 5.5 cm and contains the target medium.",
+          "sources": [
+            "src:dw-sno-plus-detector-jinst-2021"
+          ],
+          "unit": "cm",
+          "value": 5.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "sphere",
+      "id": "vessel",
+      "name": "Acrylic vessel",
+      "role": "target_volume",
+      "shape": "vessel",
+      "what": "A clear plastic sphere holding the liquid that gives off light when a particle deposits energy in it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Light sensors and their support structure",
+      "reason": "This outline shows the acrylic vessel only."
+    },
+    {
+      "name": "Water-filled cavity, ropes and neck",
+      "reason": "This outline shows the acrylic vessel only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "sno-plus",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

@@ -82,7 +82,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Mass of the new particle it studied in 1974",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "3.1 GeV",
+        "locator": "abstract",
+        "note": "The J/psi. BeV is the older name for GeV.",
+        "quote": "We report on the results at ADONE to study the properties of the newly found 3.1-BeV particle.",
+        "sources": [
+          "src:colliders2-adone-new-3-1-gev-particle-prl-1974"
+        ],
+        "unit": "GeV",
+        "value": 3.1,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {
@@ -90,7 +109,7 @@
   },
   "name": "MEA",
   "notes": [
-    "Greco (arXiv:2502.09671, arXiv:2201.00775) cites an 'MEA Group' paper from 1970 (Nuovo Cimento A 70, 615) among the first multihadron results; the INFN-LNF page describes MEA as a second-generation detector, so this record follows the INFN-LNF page and the 1970 attribution is left unresolved."
+    "Greco (arXiv:2502.09671, arXiv:2201.00775) cites an 'MEA Group' paper from 1970 (Nuovo Cimento A 70, 615) among the first multihadron results; the INFN-LNF page describes MEA as a second-generation detector, so this page follows the INFN-LNF page and the 1970 attribution is left unresolved."
   ],
   "physics_goals": [
     {

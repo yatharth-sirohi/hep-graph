@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:project-8-tritium-cres-2023"
+    ],
+    "text": "The Phase II CRES cell, the gas volume in which single electrons are trapped and measured."
+  },
+  "detector_id": "detector:project-8",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the CRES cell"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10.03 mm",
+          "locator": "arXiv:2303.12055, caption of Fig. 1",
+          "note": "Cold interior diameter of the cell waveguide. The apparatus paper (arXiv:2503.08807) gives 10 mm.",
+          "quote": "The cell waveguide has a cold interior diameter of 10.03 mm and length of 132 mm (distance between RF windows).",
+          "sources": [
+            "src:project-8-tritium-cres-2023"
+          ],
+          "unit": "mm",
+          "value": 10.03,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "132 mm",
+          "locator": "arXiv:2303.12055, caption of Fig. 1",
+          "note": "Distance between the radio-frequency windows.",
+          "quote": "The cell waveguide has a cold interior diameter of 10.03 mm and length of 132 mm (distance between RF windows).",
+          "sources": [
+            "src:project-8-tritium-cres-2023"
+          ],
+          "unit": "mm",
+          "value": 132,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "cres-cell",
+      "name": "CRES cell (Phase II gas volume)",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "The waveguide of gas where decay electrons spiral in a magnetic trap and their microwave signal is picked up."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnet, cryogenic insert, gas system and receiver",
+      "reason": "This outline shows the gas cell only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "project-8",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

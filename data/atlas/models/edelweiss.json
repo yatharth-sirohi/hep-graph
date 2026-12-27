@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:edelweiss-iii-performance-arxiv"
+    ],
+    "text": "One part of EDELWEISS, not the whole detector: a single germanium crystal of the EDELWEISS-III FID type. The array of crystals, cryostat and shields are not shown."
+  },
+  "detector_id": "detector:edelweiss",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7 cm",
+          "locator": "arXiv:1706.01070, section on the FID detectors",
+          "note": "One FID germanium crystal, not the whole detector.",
+          "quote": "ultrapure germanium cylindrical crystals with a height of 4 cm, a diameter of 7 cm",
+          "sources": [
+            "src:edelweiss-iii-performance-arxiv"
+          ],
+          "unit": "cm",
+          "value": 7,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4 cm",
+          "locator": "arXiv:1706.01070, section on the FID detectors",
+          "note": "One FID germanium crystal, not the whole detector.",
+          "quote": "ultrapure germanium cylindrical crystals with a height of 4 cm, a diameter of 7 cm",
+          "sources": [
+            "src:edelweiss-iii-performance-arxiv"
+          ],
+          "unit": "cm",
+          "value": 4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "germanium-crystal",
+      "name": "One germanium crystal",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "One of the ultra-cold germanium crystals that record the heat and electric charge left by a particle."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other crystals",
+      "reason": "This outline shows one crystal of the array."
+    },
+    {
+      "name": "Cryostat, shields and muon veto",
+      "reason": "No overall size of the set-up is entered here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "edelweiss",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

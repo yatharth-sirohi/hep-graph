@@ -1,0 +1,47 @@
+{
+  "date": "2016-05-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1605.05081, submission history",
+  "date_quote": "Submitted on 17 May 2016 (v1)",
+  "experiment_id": "experiment:meg",
+  "experiment_name": null,
+  "label": "MEG, full dataset (2016)",
+  "paper": {
+    "arxiv": "1605.05081",
+    "doi": null,
+    "journal": null,
+    "title": "Search for the Lepton Flavour Violating Decay $\\mu^{+} \\to e^+ \\gamma$ with the Full Dataset of the MEG Experiment"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "4.2 \\times 10^{-13}",
+      "confidence": "verified",
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1605.05081, abstract",
+      "panel": "main",
+      "quote": "a new upper limit on the branching ratio of this decay of $BR( μ^{+} \\rightarrow {\\rm e^{+}} γ) < 4.2 \\times 10^{-13}$ (90\\%\\ confidence level) is established",
+      "series": "meg",
+      "side": "upper",
+      "unit": "",
+      "value": 4.2e-13,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:meg-mu-to-e-gamma-limit-2016",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MEG 2016",
+  "slug": "meg-2016-muon-egamma",
+  "sources": [
+    "src:muons-arxiv-1605-05081"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

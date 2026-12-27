@@ -6,7 +6,7 @@
   },
   "formation": {
     "confidence": "uncertain",
-    "locator": "no fetched source states an explicit KATRIN collaboration formation date",
+    "locator": "no source consulted states an explicit KATRIN collaboration formation date",
     "note": "No source consulted (checked 2026-09-17) states an explicit formation date; left null.",
     "sources": [
       "src:katrin-official-site"
@@ -74,6 +74,7 @@
       "confidence": "verified",
       "locator": "KATRIN official site",
       "note": "",
+      "qualifier": "over",
       "quote": "more than 150 scientists, engineers, technicians and students from 12 institutions in Germany, the United Kingdom, the Czech Republic and the United States",
       "sources": [
         "src:katrin-official-site"
@@ -87,7 +88,6 @@
   },
   "name": "KATRIN Collaboration",
   "notes": [
-    "No institution-level member list is recorded in the Atlas for this collaboration.",
     "No leadership list is recorded in the Atlas for this collaboration; no source consulted (checked 2026-09-17) names spokespeople with dates."
   ],
   "schema": "hep-atlas/0.2",

@@ -1,0 +1,86 @@
+{
+  "date": "2012-04-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1204.3933, submission history",
+  "date_quote": "Submitted on 17 Apr 2012 (v1)",
+  "experiment_id": "experiment:babar",
+  "experiment_name": null,
+  "label": "BaBar, 471 million B pairs (2012)",
+  "paper": {
+    "arxiv": "1204.3933",
+    "doi": "10.1103/PhysRevD.86.032012",
+    "journal": null,
+    "title": "Measurement of Branching Fractions and Rate Asymmetries in the Rare Decays B -> K(*) l+ l-"
+  },
+  "plot": "lepton-universality",
+  "points": [
+    {
+      "as_written": "0.74",
+      "confidence": "verified",
+      "definition": "B → K, q² from 0.10 to 8.12 GeV²/c⁴",
+      "key": "rk",
+      "kind": "value",
+      "locator": "arXiv:1204.3933, Table VII, row 0.10 to 8.12 GeV²/c⁴",
+      "note": "The words are from the web rendering of the paper, which holds each number twice: as shown, then as typeset source.",
+      "panel": "rk",
+      "quote": "0.10–8.12 0.74−0.31+0.40±0.060.74_{-0.31}^{+0.40}\\pm 0.06 1.06−0.33+0.48±0.081.06_{-0.33}^{+0.48}\\pm 0.08",
+      "series": "babar",
+      "uncertainties": [
+        {
+          "as_written": "_{-0.31}^{+0.40}",
+          "minus": 0.31,
+          "plus": 0.4,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.06",
+          "minus": 0.06,
+          "plus": 0.06,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.74,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "1.06",
+      "confidence": "verified",
+      "definition": "B → K*, q² from 0.10 to 8.12 GeV²/c⁴",
+      "key": "rkstar",
+      "kind": "value",
+      "locator": "arXiv:1204.3933, Table VII, row 0.10 to 8.12 GeV²/c⁴",
+      "note": "The words are from the web rendering of the paper, which holds each number twice: as shown, then as typeset source.",
+      "panel": "rkstar",
+      "quote": "0.10–8.12 0.74−0.31+0.40±0.060.74_{-0.31}^{+0.40}\\pm 0.06 1.06−0.33+0.48±0.081.06_{-0.33}^{+0.48}\\pm 0.08",
+      "series": "babar",
+      "uncertainties": [
+        {
+          "as_written": "_{-0.33}^{+0.48}",
+          "minus": 0.33,
+          "plus": 0.48,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.08",
+          "minus": 0.08,
+          "plus": 0.08,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 1.06,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BaBar 2012",
+  "slug": "babar-2012-lepton-universality",
+  "sources": [
+    "src:plots-babar-2012"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Nuovo Cimento A 70, 615 (1970), abstract",
+    "quote": "Multiple particle production in electron-positron interactions has been observed in an experiment performed at Adone",
+    "sources": [
+      "src:adone-boson-multiparticle-production-1970-quote"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:adone-boson"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1007/BF02734498, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:adone-boson-multiparticle-production-1970"
+    ],
+    "value": "1970-12",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:adone-boson"
+  ],
+  "experiment_ids": [
+    "experiment:adone-boson"
+  ],
+  "facility_ids": [
+    "facility:infn-lnf-frascati"
+  ],
+  "hepdata": null,
+  "id": "result:adone-boson-multiparticle-production-1970",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "cross_section",
+    "display": "≥ 3 × 10⁻³² cm²",
+    "locator": "abstract",
+    "note": "observed lower limit on the total multiple-particle production cross section, 1.6-2 GeV; ±10% statistical, ±25% systematic",
+    "quote": "The observed lower limit to the total cross-section for multiple particle production in e+e− interactions, averaged over the energy range explored, is 3·10−32 cm2",
+    "sources": [
+      "src:adone-boson-multiparticle-production-1970-quote"
+    ],
+    "unit": "cm^2",
+    "value": 3e-32,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:adone-boson-multiparticle-production-1970"
+      ],
+      "value": "https://doi.org/10.1007/BF02734498",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Multiple particle production from e+e− interactions at C.M. energies between 1.6 and 2 GeV",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:adone-boson-multiparticle-production-1970"
+    ],
+    "value": "https://doi.org/10.1007/BF02734498",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1007/BF02734498",
+    "url": "https://doi.org/10.1007/BF02734498"
+  },
+  "publication_source_id": "src:adone-boson-multiparticle-production-1970",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:adone-boson-multiparticle-production-1970",
+    "src:adone-boson-multiparticle-production-1970-quote"
+  ],
+  "summary": {
+    "plain": "At the Frascati electron-positron collider, physicists saw collisions that produced many particles at once, at collision energies of 1.6 to 2 billion electronvolts. They analysed 239 such events.",
+    "technical": "239 events at beam energies 0.8-1.0 GeV. The observed lower limit on the total multiparticle production cross section, averaged over the energy range, is 3×10⁻³² cm², ±10% statistical and ±25% systematic."
+  },
+  "title": "Multiple particle production from e+e− interactions at C.M. energies between 1.6 and 2 GeV",
+  "topic_ids": [
+    "topic:collider-physics",
+    "topic:qcd",
+    "topic:hadron-structure"
+  ],
+  "type": "result",
+  "why_it_matters": "It reports, from one of the first experiments at ADONE, that electron-positron collisions can produce many particles at once."
+}

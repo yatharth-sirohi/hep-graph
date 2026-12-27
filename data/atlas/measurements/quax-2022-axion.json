@@ -1,0 +1,58 @@
+{
+  "date": "2022-08-26",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2208.12670, submission history",
+  "date_quote": "Submitted on 26 Aug 2022",
+  "experiment_id": "experiment:quax",
+  "experiment_name": null,
+  "label": "QUAX-aγ with a dielectric cavity (2022)",
+  "paper": {
+    "arxiv": "2208.12670",
+    "doi": "10.1103/PhysRevD.106.052007",
+    "journal": null,
+    "title": "Search for galactic axions with a high-Q dielectric cavity"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": "42.8",
+      "as_written_y": "0.731\\times10^{-13}",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2208.12670, abstract",
+      "panel": "main",
+      "quote": "galactic axion with mass $m_a\\simeq42.8~\\mu\\text{eV}$ ... we set a limit on the axion-photon coupling $g_{a\\gamma\\gamma}< 0.731\\times10^{-13}$ GeV$^{-1}$ with the confidence level set at $90\\%$",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": 4.28e-05,
+      "y": 7.31e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "QUAX 2022",
+  "slug": "quax-2022-axion",
+  "sources": [
+    "src:plots-quax-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,40 @@
+{
+  "configuration": {
+    "sources": [
+      "src:news-g-snolab-detector-2022-arxiv"
+    ],
+    "text": "The S140 sphere, the 135 cm detector at SNOLAB. The earlier 60 cm SEDINE sphere is not this one."
+  },
+  "detector_id": "detector:news-g",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the sphere"
+  },
+  "layers": [
+    {
+      "dims": {
+        "d_in": {
+          "from_spec": "sphere_diameter_s140"
+        }
+      },
+      "form": "sphere",
+      "id": "sphere",
+      "name": "S140 copper sphere",
+      "role": "target_volume",
+      "shape": "vessel",
+      "what": "Holds the gas. An electron freed by a particle drifts to the sensor at the centre."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Lead and polyethylene shield, central sensor",
+      "reason": "This outline shows the sphere only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "news-g",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2511.11856, abstract",
+    "quote": "The SNO+ Collaboration reports new results on reactor antineutrino oscillations using data acquired from May 2022 through July 2025.",
+    "sources": [
+      "src:sno-plus-reactor-antineutrino-oscillation-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:sno-plus"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2511.11856, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 14 Nov 2025 (v1)",
+    "sources": [
+      "src:sno-plus-reactor-antineutrino-oscillation-2025"
+    ],
+    "value": "2025-11-14",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:sno-plus"
+  ],
+  "experiment_ids": [
+    "experiment:sno-plus"
+  ],
+  "facility_ids": [
+    "facility:snolab"
+  ],
+  "hepdata": null,
+  "id": "result:sno-plus-reactor-antineutrino-oscillation-2025",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2511.11856, abstract",
+    "note": "",
+    "quote": "yields the mass-squared difference $Δm^2_{21}=(7.93^{+0.21}_{-0.24})\\times 10^{-5}$ eV$^2$",
+    "sources": [
+      "src:sno-plus-reactor-antineutrino-oscillation-2025"
+    ],
+    "value": "Δm²21 = (7.93 +0.21 −0.24) × 10⁻⁵ eV²",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:sno-plus-reactor-antineutrino-oscillation-2025"
+      ],
+      "value": "https://arxiv.org/abs/2511.11856",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Measurement of reactor antineutrino oscillations with 1.46 ktonne-years of data at SNO+",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:sno-plus-reactor-antineutrino-oscillation-2025"
+    ],
+    "value": "https://arxiv.org/abs/2511.11856",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2511.11856",
+    "doi": "10.1103/mv5z-pfb7",
+    "url": "https://arxiv.org/abs/2511.11856"
+  },
+  "publication_source_id": "src:sno-plus-reactor-antineutrino-oscillation-2025",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:sno-plus-reactor-antineutrino-oscillation-2025"
+  ],
+  "summary": {
+    "plain": "SNO+ measured how antineutrinos from nuclear power reactors hundreds of kilometres away change type on the way, giving a precise value of one of the neutrino mass differences.",
+    "technical": "Reactor antineutrino spectral analysis, data May 2022 to July 2025 (1.46 ktonne-years), baselines 240-355 km: Δm²21 = (7.93 +0.21 −0.24) × 10⁻⁵ eV². The geoneutrino signal is measured as 49 +13 −12 TNU."
+  },
+  "title": "Measurement of reactor antineutrino oscillations with 1.46 ktonne-years of data at SNO+",
+  "topic_ids": [
+    "topic:reactor-neutrinos",
+    "topic:neutrino-oscillations"
+  ],
+  "type": "result",
+  "why_it_matters": "The result approaches the precision of KamLAND, which the paper calls the only other long-baseline reactor antineutrino measurement."
+}

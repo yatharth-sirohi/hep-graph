@@ -117,11 +117,51 @@ explicit choice made by `localmap.js` — OpenStreetMap standard tiles with the
 mandatory attribution, no API key, toggleable, and the one third-party origin
 named in the server's `img-src` (`hepgraph/server.py`).
 
+## three/
+
+The 3D engine for the lazily loaded 3D viewer. Plain ES modules: no global, no
+build step. It is a second copy of three.js beside the one sealed inside
+`globe.gl.min.js`, which does not export it; both are r180, so the browser may
+log "Multiple instances of Three.js being imported." when both are loaded.
+
+| | |
+| --- | --- |
+| package | `three` |
+| version | 0.180.0 (r180) |
+| url | https://registry.npmjs.org/three/-/three-0.180.0.tgz (upstream: https://github.com/mrdoob/three.js) |
+| licence | MIT (three.js authors; `three/LICENSE.txt`) |
+| globals | none of its own (the core sets `window.__THREE__`, its duplicate-copy marker) |
+| WebGL | requires WebGL2; gate on `supportsWebGL2()` and offer a fallback |
+
+| file | from the package | bytes | sha256 |
+| --- | --- | --- | --- |
+| `three.module.min.js` | `build/three.module.min.js`, unmodified | 338908 | `e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6` |
+| `three.core.min.js` | `build/three.core.min.js`, unmodified; the module imports it as a sibling | 381124 | `61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de` |
+| `OrbitControls.js` | `examples/jsm/controls/OrbitControls.js`, one edit | 38719 | `6c860c6b342200f8aef65493319c12bfb2d652107355b1d25eb2154371128391` |
+| `LICENSE.txt` | `LICENSE`, unmodified | 1081 | `bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601` |
+
+The one edit, in `OrbitControls.js`: the closing line of its import, `} from 'three';`,
+is now `} from './three.module.min.js';`, because without a build step or an import
+map the browser cannot resolve a bare `three`. Nothing else is changed. The folder
+is flat because a folder named `build` is git-ignored.
+
+**Rule.** Import these only from lazily loaded modules (`static/atlas/js/model3d/`
+or a view, reached through `import()`), never from anything on the first-load path:
+no static import chain from a script that `index.html` or `about.html` loads
+(`js/app.js`, `js/phone.js`, ...) may reach this folder. Never assign
+`window.THREE`: `globe.gl.min.js` reads it when it loads and would build the globe
+from a mix of two copies. `tests/test_atlas_vendor_three.py` checks both.
+
+Updating: `npm pack three@<version>` into an empty folder outside the repository,
+unpack, copy the four files as in the table, redo the one edit, and update the
+version, bytes and sha256 here and the revision in the test. Keep it at the
+revision `globe.gl.min.js` bundles unless there is a reason not to.
+
 ## fonts/
 
 Self-hosted typefaces for the interface (`atlas.css`, `@font-face` at the top).
 The CSP is `default-src 'self'`, so a CDN or Google Fonts link would be blocked;
-these are real files. 119,036 bytes in all (budget 300 KB), each loaded only when
+these are real files. 120,352 bytes in all (budget 300 KB), each loaded only when
 a character in its `unicode-range` is on screen, `font-display: swap`.
 
 | file | bytes | sha256 | what it is |
@@ -129,6 +169,7 @@ a character in its `unicode-range` is on screen, `font-display: swap`.
 | `inter-latin-wght-normal.woff2` | 48256 | `3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62` | Inter variable (weight 100-900), the Latin slice, **unmodified** from `@fontsource-variable/inter` 5.3.0 (`files/inter-latin-wght-normal.woff2`) |
 | `inter-latin-ext-a-wght-normal.woff2` | 14536 | `204c779645a081d82fa0a3e08baef799a6f9a5b11f2004a7b13f7a27c64e2b7d` | The Latin Extended-A block (U+0100-017F: ā ō š č ł ğ …, which occur in institution names) cut from that package's `inter-latin-ext-wght-normal.woff2` with `pyftsubset` (fonttools 4.67, `--layout-features='*'`) |
 | `stix-two-math-subset.woff2` | 56244 | `987402fd948d3d6c5286d7c8215a118f4b2999dc6de7e9d5223e45058ec39878` | STIX Two Math Regular, cut from `@fontsource/stix-two-math` 5.3.0 (`files/stix-two-math-latin-400-normal.woff2`, 403 KB) to Greek and combining marks, letterlike symbols, super/subscripts, arrows, mathematical operators and miscellaneous technical symbols, geometric shapes, ± × ÷ ² ³ ¹ and the primes. The OpenType `MATH` table (layout constants for equation engines, not used by a browser's text layout) is dropped; kerning, marks, `ssty`/`sups`/`subs`/`frac` and GDEF/GPOS/GSUB are kept |
+| `stix-two-math-interface.woff2` | 1316 | `dc487945b5fb025f74586ddd098d2ed5238c093f410310471480296d5197684a` | The thirteen symbols the interface itself draws (U+00D7 ×, U+2190 ←, U+2192 →, U+2194 ↔, U+22EF ⋯, U+2318 ⌘, U+23F8 ⏸, U+25B4 ▴, U+25B6 ▶, U+25B8 ▸, U+25BE ▾, U+25C9 ◉, U+25CE ◎), cut from `stix-two-math-subset.woff2` (the row above) with `pyftsubset stix-two-math-subset.woff2 --unicodes="U+00D7,U+2190,U+2192,U+2194,U+22EF,U+2318,U+23F8,U+25B4,U+25B6,U+25B8,U+25BE,U+25C9,U+25CE" --flavor=woff2 --layout-features='*'` (fonttools 4.67): the same outlines and advances, so a symbol looks the same from either file |
 | `OFL-Inter.txt` | 4477 | | SIL Open Font License 1.1, Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) |
 | `OFL-STIX-Two-Math.txt` | 4391 | | SIL Open Font License 1.1, Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts) |
 
@@ -142,6 +183,19 @@ comes from two faces. Inter's Latin slice is therefore declared in `atlas.css`
 (U+2212), all of which STIX Two Math draws, and without the combining macron
 U+0304 so that "ν̄" (an antineutrino, 124 occurrences in the data) is one cluster
 set entirely in STIX Two Math.
+
+Why STIX Two Math is two files: the first screen shows three symbols (the Start
+card's ×, the timeline's ▶ and ⋯) and no notation, and with one file those three
+fetched all 56 KB of it. `atlas.css` declares the family twice with disjoint
+ranges: the interface file for the thirteen symbols above, the large file for the
+rest of the range it always had. A page that shows only buttons, arrows and menus
+fetches 1.3 KB; the first Greek letter, superscript or operator fetches the rest.
+To put another symbol on the first screen without the large file, add its code
+point to the `--unicodes` list, cut the interface file again, move the code point
+from the large file's `unicode-range` to the small one's in `atlas.css`, and
+update the row above (`tests/test_atlas_first_load.py` checks the two ranges and
+the file's size; `tests/browser_atlas_first_load.cjs` fails when the first screen
+fetches the large file).
 
 Re-vendoring: `npm pack @fontsource-variable/inter @fontsource/stix-two-math`, unpack,
 re-run the `pyftsubset` commands above, check the sizes (budget: 300 KB for all

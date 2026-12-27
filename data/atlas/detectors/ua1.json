@@ -17,7 +17,7 @@
       "confidence": "approximate",
       "end": "1981-07-17",
       "label": "construction",
-      "locator": "INSPIRE experiment record 1109643, fields date_approved and date_started (construction interval bounded by these, not independently sourced)",
+      "locator": "INSPIRE experiment record 1109643, approval date and start date fields (construction interval bounded by these, not independently sourced)",
       "note": "Bounded by the experiment's approval and first-collision dates; no separate detector-construction date sourced.",
       "sources": [
         "src:ua1-inspire-experiment-record"
@@ -30,21 +30,23 @@
       "confidence": "verified",
       "end": "1990-02",
       "label": "operation",
-      "locator": "INSPIRE experiment record 1109643",
-      "note": "Mirrors the experiment's SppS data-taking interval.",
+      "locator": "CERN experiment page",
+      "note": "CERN gives the years; the days or months are from the INSPIRE record.",
+      "quote": "It ran from 1981 until 1990",
       "sources": [
-        "src:ua1-inspire-experiment-record"
+        "src:ua1-inspire-experiment-record",
+        "src:ua1-cern-experiment-page"
       ],
       "start": "1981-07-17",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "1990-02",
       "label": "second-phase upgrade",
       "locator": "INSPIRE experiment record 1109643, field description",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "For the second phase of operation (1988/89 collider runs) the following items were upgraded: the muon detection system, the data acquisition system, and the central detector.",
       "sources": [
         "src:ua1-inspire-experiment-record"
@@ -54,11 +56,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "completed",
-      "locator": "INSPIRE experiment record 1109643, field date_completed",
-      "note": "",
+      "locator": "INSPIRE experiment record 1109643, end date field",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "\"date_completed\":\"1990-02\"",
       "sources": [
         "src:ua1-inspire-experiment-record"
@@ -70,14 +72,32 @@
   ],
   "links": {},
   "name": "UA1 detector",
-  "notes": [
-    "Detector site placement carries the same LSS4-vs-LSS5 caveat as site:cern-sps-lss5-ua1 (see that record's notes): the specific SPS hall was not independently verified by a source consulted."
-  ],
+  "notes": [],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1990-02",
+      "locator": "Greybook record for UA1",
+      "note": "Greybook lists the beam as LSS5. The position is that of the SPS access building for that section, not of the underground hall, so it is approximate. Dates are the collider data-taking period.",
+      "quote": "\"beam\" : \"LSS5\", \"email\" : \"Grey.Book@cern.ch\"",
+      "role": "main",
+      "site_id": "site:cern-sps-lss5-ua1",
+      "sources": [
+        "src:greybook-ua1",
+        "src:ua1-inspire-experiment-record",
+        "src:ua1-cern-experiment-page"
+      ],
+      "start": "1981-07-17",
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:ua1-cern-experiment-page"
+    "src:ua1-cern-experiment-page",
+    "src:ua1-inspire-experiment-record",
+    "src:greybook-ua1",
+    "src:t2k-nim-2011"
   ],
   "specs": {
     "calorimeters": {
@@ -90,6 +110,36 @@
       ],
       "value": "48 lead-layer electromagnetic subdetectors nicknamed 'gondolas', plus hadronic calorimetry",
       "verified_at": "2026-09-17"
+    },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6.1 m",
+      "locator": "arXiv:1106.1238, section 4.3.1 (UA1 Magnet)",
+      "note": "The UA1 magnet with its iron yoke, as reused by ND280. The paper prints three sizes without naming them; muon chambers outside the magnet are not included.",
+      "quote": "The external dimensions are 7.6 m × 5.6 m × 6.1 m",
+      "sources": [
+        "src:t2k-nim-2011"
+      ],
+      "unit": "m",
+      "value": 6.1,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.6 m",
+      "locator": "arXiv:1106.1238, section 4.3.1 (UA1 Magnet)",
+      "note": "The UA1 magnet with its iron yoke, as reused by ND280. The paper prints three sizes without naming them; muon chambers outside the magnet are not included.",
+      "quote": "The external dimensions are 7.6 m × 5.6 m × 6.1 m",
+      "sources": [
+        "src:t2k-nim-2011"
+      ],
+      "unit": "m",
+      "value": 7.6,
+      "verified_at": "2026-12-22"
     },
     "muon_system": {
       "confidence": "verified",
@@ -112,6 +162,21 @@
       ],
       "value": "Six-chambered central imaging drift chamber, 5.8 m long and 2.3 m in diameter - the largest imaging drift chamber of its day",
       "verified_at": "2026-09-17"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5.6 m",
+      "locator": "arXiv:1106.1238, section 4.3.1 (UA1 Magnet)",
+      "note": "The UA1 magnet with its iron yoke, as reused by ND280. The paper prints three sizes without naming them; muon chambers outside the magnet are not included.",
+      "quote": "The external dimensions are 7.6 m × 5.6 m × 6.1 m",
+      "sources": [
+        "src:t2k-nim-2011"
+      ],
+      "unit": "m",
+      "value": 5.6,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
@@ -146,7 +211,7 @@
     }
   ],
   "summary": {
-    "plain": "A house-sized detector wrapped around the SPS beam pipe, with a giant electronic 'camera' (a drift chamber) at its heart to photograph particle tracks from each collision.",
+    "plain": "A house-sized detector around a CERN accelerator's beam pipe, with a giant electronic camera at its heart to photograph the particle tracks from each collision.",
     "technical": "General-purpose (4π) collider detector: central six-chambered imaging drift chamber (5.8 m long, 2.3 m diameter) inside an 800-tonne conventional dipole magnet, 48 lead-layer ('gondola') electromagnetic subdetectors, hadron calorimetry and muon chambers requiring about 30 km of extruded aluminium."
   },
   "superseded_by": null,

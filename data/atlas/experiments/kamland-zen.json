@@ -129,11 +129,19 @@
   "kind": "double_beta_decay",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "The site of the KamLAND detector and its collaboration, which has a section on KamLAND-Zen; in Japanese.",
+      "sources": [
+        "src:kamland-official-site"
+      ],
+      "value": "https://www.awa.tohoku.ac.jp/kamland/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "KamLAND-Zen",
   "notes": [
-    "Uses detector:kamland (shared apparatus with an inner Xe-loaded liquid-scintillator balloon suspended inside the KamLAND outer detector); this experiment has no separate detector record. Isotope/technology-specific specs are recorded in this experiment's key_specs instead of on a detector record.",
+    "Uses detector:kamland (shared apparatus with an inner Xe-loaded liquid-scintillator balloon suspended inside the KamLAND outer detector); this experiment has no separate detector record. Isotope/technology-specific specs are recorded in this experiment's key figures instead of on a detector record.",
     "No INSPIRE experiment lookup was performed; external.inspire_experiment is left empty rather than guessed.",
     "Collaboration formation date is not sourced."
   ],
@@ -154,7 +162,8 @@
   "secondary_kinds": [],
   "sources": [
     "src:kamland-zen-arxiv-2406-complete-dataset",
-    "src:kamland-zen-arxiv-2203-inverted-ordering"
+    "src:kamland-zen-arxiv-2203-inverted-ordering",
+    "src:kamland-official-site"
   ],
   "status": "upgrade",
   "summary": {

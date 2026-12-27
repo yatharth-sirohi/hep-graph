@@ -1,0 +1,59 @@
+{
+  "date": "2020-12-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2012.09498, submission history",
+  "date_quote": "Submitted on 17 Dec 2020 (v1)",
+  "experiment_id": "experiment:quax",
+  "experiment_name": null,
+  "label": "QUAX-aγ haloscope (2020)",
+  "paper": {
+    "arxiv": "2012.09498",
+    "doi": "10.1103/PhysRevD.103.102004",
+    "journal": "Phys. Rev. D 103, 102004 (2021)",
+    "title": "Search for invisible axion dark matter of mass m$_a=43~\\mu$eV with the QUAX--$a\\gamma$ experiment"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": "43.0182",
+      "as_written_y": "0.766 × 10−13",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "Best value in a 3.7 neV window; all of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2012.09498, introduction",
+      "note": "The paper prints 0.766 × 10⁻¹³ GeV⁻¹; the abstract on the arXiv listing page still reads 0.639 × 10⁻¹³.",
+      "panel": "main",
+      "quote": "exclude values of gaγγ > 0.766 × 10−13 GeV−1 at 90% C.L. in a small region of 3.7 neV around ma = 43.0182 µeV",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": 4.30182e-05,
+      "y": 7.66e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "QUAX 2020",
+  "slug": "quax-2020-axion",
+  "sources": [
+    "src:plots-quax-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "Centro de Vuelo Espacial Goddard",
+    "GSFC"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 39.00455,
+    "locator": "ROR organization record https://ror.org/0171mag52, locations[0]",
+    "lon": -76.87553,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-0171mag52"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/0171mag52"
+  },
+  "facility_id": null,
+  "id": "institution:goddard-space-flight-center",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-0171mag52"
+      ],
+      "value": "https://www.nasa.gov/centers/goddard/home/index.html",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Goddard Space Flight Center",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Greenbelt",
+    "country": "US",
+    "region": "Maryland"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-0171mag52"
+  ],
+  "summary": {
+    "plain": "A research institute in Greenbelt, United States.",
+    "technical": "Research institute (ROR https://ror.org/0171mag52); established 1959."
+  },
+  "type": "institution"
+}

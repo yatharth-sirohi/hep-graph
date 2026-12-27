@@ -14,7 +14,7 @@
       "end": null,
       "label": "construction (assembly in the plant)",
       "locator": "IAEA TM talk (April 2025), slide \"Assembling in Taishan\"",
-      "note": "April 2025 talk: liquid-scintillator filling was to start in late April 2025 and commissioning data taking in May 2025 (both planned). No fetched source confirms that commissioning has begun or that data taking has started, so the experiment stays at `construction`.",
+      "note": "April 2025 talk: liquid-scintillator filling was to start in late April 2025 and commissioning data taking in May 2025 (both planned). No source consulted confirms that commissioning has begun or that data taking has started, so the experiment stays at `construction`.",
       "quote": "Assembling in Taishan • Started from Sept. 2024",
       "sources": [
         "src:juno-tao-iaea-2025-status"
@@ -52,6 +52,36 @@
     "src:juno-tao-iaea-2025-status"
   ],
   "specs": {
+    "central_detector_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.506 m",
+      "locator": "arXiv:2005.08745, chapter 3, text with Table 3-1",
+      "note": "Central detector (CD) including its thermal insulation, as designed.",
+      "quote": "The diameter of the CD is 2.506 m. The height is 2.626 m.",
+      "sources": [
+        "src:juno-tao-cdr-2020"
+      ],
+      "unit": "m",
+      "value": 2.506,
+      "verified_at": "2026-12-22"
+    },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.626 m",
+      "locator": "arXiv:2005.08745, chapter 3, text with Table 3-1",
+      "note": "Height of the central detector.",
+      "quote": "The diameter of the CD is 2.506 m. The height is 2.626 m.",
+      "sources": [
+        "src:juno-tao-cdr-2020"
+      ],
+      "unit": "m",
+      "value": 2.626,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",
@@ -71,7 +101,7 @@
   "status": "construction",
   "subsystems": [],
   "summary": {
-    "plain": "A sphere of gadolinium-doped liquid scintillator, cooled to minus 50 degrees and covered almost entirely with silicon light sensors, inside layers of shielding in a basement at the reactor.",
+    "plain": "A sphere of liquid that flashes when particles hit, cooled to minus 50 degrees and covered in silicon light sensors, being built in a basement at a nuclear reactor.",
     "technical": "Central detector: 2.8 t GdLS in a 1.8 m inner-diameter acrylic vessel, ~10 m^2 SiPM tiles on a 1.882 m copper shell, LAB buffer, cryogenic stainless-steel tank, water and HDPE shield, top muon veto; operates at -50 C."
   },
   "technology": {

@@ -1,0 +1,65 @@
+{
+  "date": "2021-12-02",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2112.01120, submission history",
+  "date_quote": "Submitted on 2 Dec 2021",
+  "experiment_id": null,
+  "experiment_name": "H1 and ZEUS",
+  "experiment_page_ids": [
+    "experiment:h1",
+    "experiment:zeus"
+  ],
+  "label": "HERAPDF2.0Jets, H1 and ZEUS (2021)",
+  "paper": {
+    "arxiv": "2112.01120",
+    "doi": null,
+    "journal": null,
+    "title": "Impact of jet-production data on the next-to-next-to-leading-order determination of HERAPDF2.0 parton distributions"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1156",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:2112.01120, abstract",
+      "panel": "main",
+      "quote": "α s (MZ2 ) = 0.1156 ± 0.0011 (exp) +0.0001 −0.0002 (model +parameterisation) ± 0.0029 (scale).",
+      "series": "pdf",
+      "uncertainties": [
+        {
+          "as_written": "0.0011",
+          "minus": 0.0011,
+          "plus": 0.0011,
+          "type": "syst"
+        },
+        {
+          "as_written": "+0.0001 −0.0002",
+          "minus": 0.0002,
+          "plus": 0.0001,
+          "type": "other"
+        },
+        {
+          "as_written": "0.0029",
+          "minus": 0.0029,
+          "plus": 0.0029,
+          "type": "theory"
+        }
+      ],
+      "unit": "",
+      "value": 0.1156,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "H1 and ZEUS 2021",
+  "slug": "h1-zeus-2021-strong-coupling",
+  "sources": [
+    "src:plots-h1-zeus-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

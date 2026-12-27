@@ -1,0 +1,96 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "AMS physics page, abstract",
+    "quote": "These experimental data on cosmic ray positrons show that, at high energies, they predominantly originate either from dark matter annihilation or from other astrophysical sources.",
+    "sources": [
+      "src:space-ams-positrons"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:ams-02"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "AMS physics page, reference line",
+    "note": "",
+    "quote": "Phys. Rev. Lett. 122, 041102 (2019) January 29, 2019",
+    "sources": [
+      "src:space-ams-positrons"
+    ],
+    "value": "2019-01-29",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:ams-02"
+  ],
+  "experiment_ids": [
+    "experiment:ams-02"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:ams-02-positron-source-term-2019",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "a significant excess starting from $25.2 \\pm 1.8$ GeV compared to the lower-energy, power-law trend, (b) a sharp dropoff above $284^{+91}_{−64} $ GeV",
+    "sources": [
+      "src:space-ams-positrons"
+    ],
+    "value": "A positron excess from 25.2 GeV with a sharp drop above 284 GeV",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:space-ams-positrons"
+      ],
+      "value": "https://ams02.space/physics/towards-understanding-origin-cosmic-ray-positrons",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "AMS positron flux: an excess of high-energy positrons that falls off above about 284 GeV",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:space-ams-positrons"
+    ],
+    "value": "https://ams02.space/physics/towards-understanding-origin-cosmic-ray-positrons",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1103/PhysRevLett.122.041102",
+    "url": "https://ams02.space/physics/towards-understanding-origin-cosmic-ray-positrons"
+  },
+  "publication_source_id": "src:space-ams-positrons",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:space-ams-positrons"
+  ],
+  "summary": {
+    "plain": "AMS counted 1.9 million positrons (antimatter electrons) and found more of them at high energies than cosmic-ray collisions explain. The extra ones must come from a new source: dark matter or something astrophysical. The data do not say which.",
+    "technical": "Positron flux up to 1 TeV from 1.9 million positrons: excess from 25.2 ± 1.8 GeV, sharp drop-off above 284 (+91, -64) GeV, source-term cutoff 810 (+310, -180) GeV at more than 4 sigma."
+  },
+  "title": "AMS positron flux: an excess of high-energy positrons that falls off above about 284 GeV",
+  "topic_ids": [
+    "topic:cosmic-rays",
+    "topic:antimatter",
+    "topic:indirect-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "It is one of the clearest signs that something beyond ordinary cosmic-ray collisions makes high-energy antimatter."
+}

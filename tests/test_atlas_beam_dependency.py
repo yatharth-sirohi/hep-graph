@@ -80,7 +80,7 @@ const href=mapStepHref('fermilab',2016,7,'?data=generated&embed=1&theme=projecto
 window.location=new URL(href,window.location);
 console.log(JSON.stringify({href,target:state.init()}));
 """)
-    assert data['href'] == '?data=generated&embed=1&theme=projector&y=2016&proton=7#/map/fermilab'
+    assert data['href'] == '/atlas/map/fermilab?data=generated&embed=1&theme=projector&y=2016&proton=7'
     assert data['target']['entity'] == {'type':'map','slug':'fermilab'}
     assert data['target']['year'] == 2016 and data['target']['proton'] == 7
     assert data['target']['range'] is None and data['target']['energy'] is None

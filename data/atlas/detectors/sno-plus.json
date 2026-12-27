@@ -29,6 +29,20 @@
     },
     {
       "confidence": "approximate",
+      "end": "2022",
+      "label": "scintillator filling and partial fill",
+      "locator": "Neutrino 2026 talk, slide 'SNO+ phased approach', milestones",
+      "note": "Year precision, from the collaboration's milestone list.",
+      "quote": "2019 - 2022: Scintillator filling & partial fill",
+      "sources": [
+        "src:sno-plus-neutrino-2026-talk"
+      ],
+      "start": "2019",
+      "status": "commissioning",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
       "end": {
         "approx": true,
         "date": "2026-04",
@@ -36,7 +50,7 @@
       },
       "label": "liquid-scintillator phase",
       "locator": "SNOLAB news item, 17 May 2022",
-      "note": "Start is taken as May 2022, the date of the SNOLAB news item announcing the scintillator fill and PPO loading complete; earlier filling steps are not dated here. The acrylic-vessel leak repair was under way by April 2026 (LIP slide: \"lowering water now to repair\"); onset date not sourced.",
+      "note": "Start is taken as May 2022, the date of the SNOLAB news item announcing the scintillator fill and PPO loading complete; earlier filling steps are not dated here. The collaboration's June 2026 talk says a leak near the top of the acrylic vessel was identified in 2025; the April 2026 LIP slide shows the repair under way. The day scintillator data-taking stopped is not sourced.",
       "quote": "The SNO+ experiment completes scintillator fill and PPO loading May 17, 2022 ... has completed the liquid scintillator detector fill and PPO loading marking a huge milestone for the experiment.",
       "sources": [
         "src:dw-snolab-news-sno-plus-fill-2022",
@@ -47,19 +61,14 @@
       "verified_at": "2026-10-26"
     },
     {
-      "confidence": "approximate",
-      "end": {
-        "approx": true,
-        "date": "2026-10",
-        "display": "autumn 2026 restart (planned)",
-        "earliest": "2026-09",
-        "latest": "2026-11",
-        "planned": true
-      },
-      "label": "acrylic vessel leak repair",
-      "note": "LIP Advisory Committee slide (27-28 April 2026, J. Maneira): \"Acrylic Vessel Repairs: leak in AV, height identified, lowering water now to repair, autumn restart\". SNOLAB report of 26 May 2026 has a slide 'SNO+ Cavity Access for Repairs' (rope-access team, boat in the cavity, \"No damage to the neck. AV was not stuck\", \"Installing lights\"; photo of the cavity with the water level lowered), so the repair was under way in spring 2026. No source gives the day the scintillator data-taking stopped (the April 2026 reactor analysis, arXiv:2604.05746, uses data \"between May 2022 and July 2025\", which is an analysis cut, not an end of running), so the start is 'by April 2026' at month precision, approximate. The restart is a plan: 'autumn restart' (autumn 2026 = September-November, middle month 2026-10); the slide does not say what restarts (scintillator data-taking or water fill) and no source dated after 26 May 2026 reports it, so the shutdown is kept at 2026-10-25 and is unconfirmed.",
-      "quote": "leak in AV, height identified, lowering water now to repair, autumn restart",
+      "confidence": "derived",
+      "end": null,
+      "label": "last reported: shut down for acrylic vessel leak repair",
+      "locator": "Neutrino 2026 talk, slide 'Current status & plans'; LIP Advisory Committee 2026 slides",
+      "note": "Last reported state, kept open as an assumption and not a new observation that the repair continues. Reported: April 2026 (LIP slide) \"lowering water now to repair, autumn restart\"; SNOLAB slides of 26 May 2026 show the cavity access for repairs; 26 June 2026 (Neutrino 2026) \"currently draining to repair the leak\". Plans only, none reported as having happened: restart in autumn 2026 (April slide); leak fix by November 2026, then recirculation and nitrogen stripping of the whole scintillator finishing March 2027 (June talk). No report that the repair was finished or that the detector restarted was found as of 2026-12-22.",
+      "quote": "SNO+ is currently draining to repair the leak. Projected fix by Nov. 2026.",
       "sources": [
+        "src:sno-plus-neutrino-2026-talk",
         "src:currency2-sno-plus-lip-advisory-2026",
         "src:currency2-snolab-report-2026-05-26"
       ],
@@ -69,7 +78,7 @@
         "display": "by April 2026 (leak repair under way); onset not sourced"
       },
       "status": "shutdown",
-      "verified_at": "2026-10-25"
+      "verified_at": "2026-12-22"
     }
   ],
   "links": {
@@ -77,7 +86,8 @@
   },
   "name": "SNO+ detector",
   "notes": [
-    "Modelled as a distinct detector record from detector:sno despite sharing the same physical acrylic vessel/cavern, because the target medium and physics program changed materially (heavy water -> water -> liquid scintillator, eventually tellurium-loaded); see experiment:sno-plus.lineage (`upgrade_of` experiment:sno)."
+    "Modelled as a distinct detector record from detector:sno despite sharing the same physical acrylic vessel/cavern, because the target medium and physics program changed materially (heavy water -> water -> liquid scintillator, eventually tellurium-loaded); see experiment:sno-plus.lineage (`upgrade_of` experiment:sno).",
+    "Status 'shutdown' is the last reported state (leak repair). No report that the repair was finished or that the detector restarted was found as of 2026-12-22."
   ],
   "parent_detector_id": null,
   "placements": [
@@ -103,9 +113,25 @@
     "src:currency2-snolab-report-2026-05-26",
     "src:dw-sno-plus-about-page",
     "src:dw-sno-plus-detector-jinst-2021",
-    "src:dw-snolab-news-sno-plus-fill-2022"
+    "src:dw-snolab-news-sno-plus-fill-2022",
+    "src:sno-plus-neutrino-2026-talk"
   ],
   "specs": {
+    "central_detector_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12 m",
+      "locator": "arXiv:2104.11687, section on the SNO+ detector",
+      "note": "The spherical acrylic vessel that holds the target liquid.",
+      "quote": "volume of the SNO+ detector consists of a 12-m diameter spherical acrylic vessel (AV).",
+      "sources": [
+        "src:dw-sno-plus-detector-jinst-2021"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",
@@ -126,8 +152,8 @@
   "status": "shutdown",
   "subsystems": [],
   "summary": {
-    "plain": "The same 12-metre acrylic ball that once held SNO's heavy water, now filled with liquid scintillator, watching for solar neutrinos, reactor antineutrinos, and a hoped-for rare nuclear decay.",
-    "technical": "SNO's original acrylic vessel and PMT support structure, water-filled 2017-2019 for commissioning, then filled with 780 t of LAB+PPO liquid scintillator from 2022; a future phase will load natural tellurium for a 0νββ search."
+    "plain": "The 12-metre acrylic ball that held the SNO experiment's heavy water, refilled with a liquid that flashes to watch for neutrinos, and last reported stopped in 2026 to repair a leak.",
+    "technical": "SNO's original acrylic vessel and PMT support structure, water-filled 2017-2019, then filled with LAB+PPO liquid scintillator (780 t) from 2022; last reported (June 2026) being drained to repair a leak near the top of the vessel. A later phase is planned to load tellurium for a 0νββ search."
   },
   "technology": {
     "confidence": "verified",

@@ -96,7 +96,44 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Lead beam energy per nucleon",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "158 GeV",
+        "locator": "abstract",
+        "note": "",
+        "quote": "in 158 GeV/n {Pb-Au} ($\\sqrt{s}$= 17.2 GeV) collisions taken at the CERN SPS in 1995 and 1996",
+        "sources": [
+          "src:hadron2-ceres-ee-pairs-pb-au-arxiv-2005"
+        ],
+        "unit": "GeV",
+        "value": 158,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Collision energy per nucleon pair",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "17.2 GeV",
+        "locator": "abstract",
+        "note": "",
+        "quote": "in 158 GeV/n {Pb-Au} ($\\sqrt{s}$= 17.2 GeV) collisions taken at the CERN SPS in 1995 and 1996",
+        "sources": [
+          "src:hadron2-ceres-ee-pairs-pb-au-arxiv-2005"
+        ],
+        "unit": "GeV",
+        "value": 17.2,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "heavy_ion",
   "lineage": [],
   "links": {

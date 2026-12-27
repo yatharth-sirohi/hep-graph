@@ -41,13 +41,23 @@
   "hepdata": null,
   "id": "result:cms-lhcb-bs-to-mumu-observation-2015",
   "key_value": null,
-  "key_value_text": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "abstract",
+    "note": "",
+    "quote": "with a statistical significance exceeding six standard deviations",
+    "sources": [
+      "src:cms-bs-mumu-arxiv-2014"
+    ],
+    "value": "Significance above six standard deviations",
+    "verified_at": "2026-12-22"
+  },
   "links": {
     "website": null
   },
   "name": "Observation of the rare decay B⁰ₛ → μ⁺μ⁻ (CMS and LHCb combined)",
   "notes": [
-    "A joint CMS and LHCb result; only the CMS experiment and collaboration are linked on this record."
+    "A joint CMS and LHCb result; only the CMS experiment and collaboration are linked on this page."
   ],
   "official_url": {
     "confidence": "verified",
@@ -93,7 +103,7 @@
     "src:cms-bs-mumu-arxiv-2014"
   ],
   "summary": {
-    "plain": "CMS and LHCb combined their 2011–2012 data to make the first observation of a B_s meson decaying into two muons, a decay the Standard Model predicts to be very rare: about four in every billion B_s mesons produced.",
+    "plain": "CMS and LHCb together first saw a B meson decaying into two muons, which the Standard Model predicts for only about four in a billion. The two experiments combined their 2011 and 2012 data.",
     "technical": "Joint CMS+LHCb analysis of 7 TeV (2011) and 8 TeV (2012) data: first observation of B_s → μ⁺μ⁻ with a statistical significance exceeding six standard deviations, and evidence for B⁰ → μ⁺μ⁻ with a significance of three standard deviations; the branching fractions are statistically compatible with SM predictions."
   },
   "title": "Observation of the rare $B^0_s\\to\\mu^+\\mu^-$ decay from the combined analysis of CMS and LHCb data",

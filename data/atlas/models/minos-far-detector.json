@@ -1,0 +1,69 @@
+{
+  "configuration": {
+    "sources": [
+      "src:minos-detector-paper-2008",
+      "src:minos-prd-2007-muon-charge-ratio"
+    ],
+    "text": "The far detector as built in the Soudan mine: two supermodules of magnetised steel and scintillator planes."
+  },
+  "detector_id": "detector:minos-far-detector",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "486 planes",
+          "locator": "arXiv:0805.3170, section 2.1",
+          "note": "",
+          "quote": "The far detector consists of 486 octagonal steel planes, with edge to edge dimension of 8 m, interleaved with planes of plastic scintillator strips.",
+          "sources": [
+            "src:minos-detector-paper-2008"
+          ],
+          "unit": "",
+          "value": 486,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "planes",
+      "name": "Steel and scintillator planes",
+      "role": "target_volume",
+      "shape": "plane_stack",
+      "what": "Magnetised steel plates with strips of plastic scintillator. A neutrino hits the steel, and the particles it makes leave flashes of light."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Gap between the two supermodules",
+      "reason": "The planes are built as two groups 1.15 m apart; they are drawn evenly spaced."
+    },
+    {
+      "name": "Octagon corners",
+      "reason": "Each plane is eight-sided; it is drawn as a square of the same edge to edge size."
+    },
+    {
+      "name": "Magnet coils, veto shield and electronics",
+      "reason": "This outline shows the planes only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "minos-far-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

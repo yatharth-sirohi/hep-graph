@@ -19,7 +19,7 @@
       "confidence": "approximate",
       "end": "1989-08",
       "label": "construction",
-      "locator": "INSPIRE experiment record 1109313, fields date_approved and date_started (construction interval bounded by these, not independently sourced)",
+      "locator": "INSPIRE experiment record 1109313, approval date and start date fields (construction interval bounded by these, not independently sourced)",
       "note": "Bounded by the CERN LEPC approval date and L3's data-taking start; no separate detector-construction date sourced.",
       "sources": [
         "src:l3-inspire-experiment-record"
@@ -61,11 +61,29 @@
   "name": "L3 detector",
   "notes": [],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "verified",
+      "end": "2000-11",
+      "locator": "arXiv:hep-ex/0410026, footnote on the interaction points",
+      "note": "Dates are the data-taking period.",
+      "quote": "The four experimental interaction points were IP2 (L3), IP4 (ALEPH), IP6 (OPAL) and IP8 (DELPHI).",
+      "role": "main",
+      "site_id": "site:cern-lep-point-2-l3",
+      "sources": [
+        "src:lep-energy-working-group-2004",
+        "src:l3-cern-experiment-page"
+      ],
+      "start": "1989-08",
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:l3-cern-experiment-page",
-    "src:lep-cern-courier-l3-magnet-alice"
+    "src:lep-cern-courier-l3-magnet-alice",
+    "src:colliders-lhc-alice-detector-jinst-2008",
+    "src:lep-energy-working-group-2004"
   ],
   "specs": {
     "calorimeters": {
@@ -78,6 +96,36 @@
       ],
       "value": "Bismuth-germanate (BGO) electromagnetic calorimeter, plus a hadronic calorimeter",
       "verified_at": "2026-09-17"
+    },
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "15.8 m",
+      "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
+      "note": "Overall diameter of the L3 magnet (coil and yoke), as ALICE, which reuses it, gives it.",
+      "quote": "Overall dimensions (D×L) … 15.8×14.1",
+      "sources": [
+        "src:colliders-lhc-alice-detector-jinst-2008"
+      ],
+      "unit": "m",
+      "value": 15.8,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "14.1 m",
+      "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
+      "note": "Overall length of the L3 magnet (coil and yoke), as ALICE, which reuses it, gives it.",
+      "quote": "Overall dimensions (D×L) … 15.8×14.1",
+      "sources": [
+        "src:colliders-lhc-alice-detector-jinst-2008"
+      ],
+      "unit": "m",
+      "value": 14.1,
+      "verified_at": "2026-12-22"
     },
     "muon_system": {
       "confidence": "verified",
@@ -134,7 +182,7 @@
     }
   ],
   "summary": {
-    "plain": "A detector at LEP's Point 2 built to measure electrons, muons and photons with exceptional precision, using dense bismuth-germanate crystals and one of the largest magnets ever built for a particle detector.",
+    "plain": "A detector at a former CERN collider built to measure electrons, muons and particles of light with exceptional precision, using dense crystals and one of the largest magnets ever built for a detector.",
     "technical": "L3-optimised (not fully general-purpose) LEP detector: silicon-strip microvertex detector and time-expansion chamber for tracking, a bismuth-germanate (BGO) electromagnetic calorimeter, a hadron calorimeter, a muon spectrometer and scintillation counters, all inside a very large solenoid magnet. That magnet was left in place after LEP shut down and now forms the core of the ALICE detector at the same point."
   },
   "superseded_by": null,

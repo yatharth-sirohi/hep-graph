@@ -113,7 +113,7 @@
       "end": null,
       "label": "observing completed",
       "locator": "NOIRLab release noao1901 (8 January 2019), first paragraph",
-      "note": "The release is dated 8 January 2019 and states in the future tense that the final image will be taken on the night of 9 January; the Y6 paper independently gives 2019 January 9 as the end of the allocated window. No post-event page could be fetched because darkenergysurvey.org returned HTTP 504 or timed out on every attempt. Data analysis continues (DES Y6 results, 2026).",
+      "note": "The release is dated 8 January 2019 and states in the future tense that the final image will be taken on the night of 9 January; the Y6 paper independently gives 2019 January 9 as the end of the allocated window. No post-event page could be read because darkenergysurvey.org returned HTTP 504 or timed out on every attempt. Data analysis continues (DES Y6 results, 2026).",
       "quote": "On the night of 9 January 2019, the V. M. Blanco 4-meter telescope at the National Science Foundation’s (NSF) Cerro Tololo Inter-American Observatory (CTIO), high in the mountains of Chile, will close the camera’s shutter on the final image from the Dark Energy Survey (DES)",
       "sources": [
         "src:c2-de-noirlab-des-legacy-release-2019"
@@ -196,9 +196,9 @@
   },
   "name": "Dark Energy Survey",
   "notes": [
-    "external.inspire_experiment is left null: INSPIRE-HEP was not contacted (STREAM_RULES forbid it), so no INSPIRE experiment recid could be fetched.",
+    "external.inspire_experiment is left null: INSPIRE-HEP was not contacted (STREAM_RULES forbid it), so no INSPIRE experiment recid could be read.",
     "Survey sky coverage (~5000 deg², stated in the DES DR2 abstract) is not a Quantity because the Atlas area dimension has no deg² unit.",
-    "darkenergysurvey.org (including the collaboration, overview and end-of-nights pages) returned HTTP 504 or timed out on every fetch except its home page, so dates come from collaboration papers and a NOIRLab release."
+    "darkenergysurvey.org (including the collaboration, overview and end-of-nights pages) returned HTTP 504 or timed out on every attempt except its home page, so dates come from collaboration papers and a NOIRLab release."
   ],
   "physics_goals": [
     {

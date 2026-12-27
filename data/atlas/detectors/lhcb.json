@@ -16,8 +16,8 @@
       "confidence": "uncertain",
       "end": "2008-09",
       "label": "construction and installation",
-      "locator": "INSPIRE experiment record 1110643, fields date_approved and date_completed",
-      "note": "Mirrors experiment:lhcb's construction interval. Confidence is 'uncertain': experiment:lhcb's matching interval note explains why INSPIRE's date_completed field ('2008-09') should not be taken at face value for an active, non-terminal experiment (ATLAS's and LHCf's records show the placeholder '9999' in the same field).",
+      "locator": "INSPIRE experiment record 1110643, approval date and end date fields",
+      "note": "Mirrors experiment:lhcb's construction interval. Confidence is 'uncertain': experiment:lhcb's matching interval note explains why INSPIRE's end date field ('2008-09') should not be taken at face value for an active, non-terminal experiment (ATLAS's and LHCf's records show the placeholder '9999' in the same field).",
       "sources": [
         "src:colliders-lhc-lhcb-inspire-experiment-record"
       ],
@@ -33,14 +33,16 @@
         "note": "Ends at the LHC-wide start of Long Shutdown 3 (June 2026); LHCb cannot record collisions the LHC is not delivering."
       },
       "label": "operating",
-      "locator": "INSPIRE experiment record 1110643, field date_started",
-      "note": "The detector has recorded data (with the Upgrade I replacement of its tracking/trigger subsystems in 2019-2023) continuously since first collisions; see experiment:lhcb for the full run/shutdown history.",
+      "locator": "CERN, The Large Hadron Collider",
+      "note": "CERN dates the first LHC collisions; this is when data taking could begin. See experiment:lhcb for the full run and shutdown history, including Upgrade I.",
+      "quote": "producing its first collisions on 23 November 2009",
       "sources": [
-        "src:colliders-lhc-lhcb-inspire-experiment-record"
+        "src:colliders-lhc-lhcb-inspire-experiment-record",
+        "src:cern-lhc-page"
       ],
       "start": "2009-11-23",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "approximate",
@@ -71,7 +73,7 @@
   },
   "name": "LHCb detector",
   "notes": [
-    "Placed at site:cern-point-8-lhcb. The detector paper (2008 JINST 3 S08005) was found but its full text was blocked by CERN's document-server bot protection (cds.cern.ch) and exceeded the fetch size limit at the SISSA mirror; only its abstract (via the INSPIRE literature API) is cited. Pseudorapidity coverage, dipole bending power and the RICH/VELO/calorimeter/muon-system specs are left unsourced rather than guessed.",
+    "Placed at site:cern-point-8-lhcb. Sizes of the parts drawn in the 3D model come from the detector paper (2008 JINST 3 S08005), read from the publisher's open copy, except the positions of the magnet and the T stations, which come from two other LHCb papers. Its magnet is described by a field integral of 4 Tm, not a field in tesla, so no magnetic_field spec is recorded.",
     "The detector record carries the same Long Shutdown 3 interval and status as experiment:lhcb, so that the two agree."
   ],
   "parent_detector_id": null,
@@ -98,7 +100,8 @@
     "src:lep-cern-lhcb-experiment-page",
     "src:colliders-lhc-lhcb-detector-jinst-2008",
     "src:colliders-lhc-lhcb-outreach-detector-page",
-    "src:cern-ls3-farewell-2026"
+    "src:cern-ls3-farewell-2026",
+    "src:cern-lhc-page"
   ],
   "specs": {
     "height": {
@@ -121,31 +124,30 @@
       "confidence": "verified",
       "dimension": "length",
       "display": "21 m",
-      "locator": "INSPIRE experiment record 1110643, field description",
+      "locator": "CERN LHCb experiment page, \"LHCb\" overview paragraph",
       "note": "",
-      "quote": "It is 21 metres long, 10 metres high and 13 metres wide, and sits 100 metres below ground near the village of Ferney-Voltaire, France.",
+      "quote": "It is 21 metres long, 10 metres high and 13 metres wide, and sits 100 metres below ground near the town of Ferney-Voltaire, France.",
       "sources": [
-        "src:colliders-lhc-lhcb-inspire-experiment-record"
+        "src:lep-cern-lhcb-experiment-page"
       ],
       "unit": "m",
       "value": 21,
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     "total_mass": {
       "approx": false,
       "confidence": "verified",
       "dimension": "mass",
       "display": "5600 t",
-      "locator": "INSPIRE experiment record 1110643, field description",
-      "note": "Sources disagree: lhcb-outreach.web.cern.ch's own detector page gives '4,500 tonne'; see the experiment:lhcb key_specs note. The 5600 t figure is used because it is corroborated by a verbatim quote from two sources.",
+      "locator": "CERN LHCb experiment page, \"LHCb\" overview paragraph",
+      "note": "Sources disagree: lhcb-outreach.web.cern.ch's own detector page gives '4,500 tonne'; see the experiment:lhcb key figures note. The 5600 t figure is the CERN experiment page's.",
       "quote": "The 5600-tonne LHCb detector is made up of a forward spectrometer and planar detectors.",
       "sources": [
-        "src:colliders-lhc-lhcb-inspire-experiment-record",
         "src:lep-cern-lhcb-experiment-page"
       ],
       "unit": "t",
       "value": 5600,
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     "width": {
       "approx": false,
@@ -166,7 +168,7 @@
   "status": "upgrade",
   "subsystems": [],
   "summary": {
-    "plain": "The LHCb detector is a single forward-pointing spectrometer, 21 metres long, 5600 tonnes, sitting 100 metres underground at CERN. Instead of surrounding the collision point on all sides like ATLAS or CMS, it stacks its sub-detectors one behind another to catch particles thrown forward by the collision.",
+    "plain": "A 21-metre-long detector 100 metres underground at CERN that, instead of surrounding the collision point, stacks its parts in a line to catch particles thrown forward.",
     "technical": "Single-arm forward spectrometer at LHC Point 8: VELO, dipole magnet, two RICH detectors, tracking stations, calorimeters and a muon system arranged sequentially along the outgoing beam direction over ~20 m; 5600 t (per INSPIRE/home.cern; lhcb-outreach states 4500 t, unresolved conflict), 21 m × 10 m × 13 m."
   },
   "technology": {

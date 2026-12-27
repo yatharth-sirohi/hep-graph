@@ -1,0 +1,58 @@
+{
+  "date": "2019-03-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1903.08726, submission history",
+  "date_quote": "Submitted on 20 Mar 2019 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb (2019)",
+  "paper": {
+    "arxiv": "1903.08726",
+    "doi": "10.1103/PhysRevLett.122.211803",
+    "journal": null,
+    "title": "Observation of $C\\!P$ violation in charm decays"
+  },
+  "plot": "charm-cp-violation",
+  "points": [
+    {
+      "as_written": "-15.4",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 0.01
+        },
+        "note": "Printed in other units; scaled to per cent.",
+        "rule": "scale"
+      },
+      "key": "diff",
+      "kind": "value",
+      "locator": "arXiv:1903.08726, abstract",
+      "panel": "difference",
+      "priority": 0,
+      "quote": "Combining these with previous LHCb results leads to $$ΔA_{C\\!P} = ( -15.4 \\pm 2.9) \\times 10^{-4},$$ where the uncertainty includes both statistical and systematic contributions.",
+      "series": "lhcb",
+      "tag": "observation",
+      "uncertainties": [
+        {
+          "as_written": "2.9",
+          "minus": 0.029,
+          "plus": 0.029,
+          "type": "total"
+        }
+      ],
+      "unit": "%",
+      "value": -0.154,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:lhcb-cp-violation-charm-observation-2019",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2019",
+  "slug": "lhcb-2019-charm-cp",
+  "sources": [
+    "src:colliders-lhc-lhcb-cp-violation-charm-2019"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

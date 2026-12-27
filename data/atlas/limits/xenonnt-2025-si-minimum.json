@@ -1,0 +1,45 @@
+{
+  "columns": {
+    "x": {
+      "quantity": "WIMP mass",
+      "unit": "GeV/c^2"
+    },
+    "y": {
+      "quantity": "spin-independent WIMP-nucleon cross section",
+      "unit": "cm^2"
+    }
+  },
+  "confidence_level": {
+    "display": "90% CL",
+    "value": 0.9
+  },
+  "experiment_id": "experiment:xenonnt",
+  "hepdata": null,
+  "hepdata_note": "No HEPData record for this paper was found (HEPData searched 2026-12-22 by collaboration and title words). Only the one minimum the abstract publishes is drawn; the limit curve itself is not drawn. The collaboration publishes its curve in its own data release (github.com/XENONnT/wimp_data_release, directory SR0+SR1), which this plot does not use: it draws curves from HEPData only.",
+  "label": "XENONnT, 3.1 tonne-years (2025): published minimum",
+  "locator": "arXiv:2502.18005, abstract",
+  "mass_as_written": "30 GeV/c2",
+  "order": 5,
+  "paper": {
+    "arxiv": "2502.18005",
+    "doi": "10.1103/msw4-t342",
+    "journal": "Phys. Rev. Lett. 135, 221003 (2025)",
+    "title": "WIMP Dark Matter Search using a 3.1 Tonne-Year Exposure of the XENONnT Experiment"
+  },
+  "plot": "wimp-si",
+  "point": {
+    "x": 30.0,
+    "y": 1.7e-47
+  },
+  "quantity": "minimum of the 90% CL upper limit on the spin-independent WIMP-nucleon cross section",
+  "quote": "We set new upper limits on the spin-independent WIMP-nucleon scattering cross section for WIMP masses above 10 GeV/c2 with a minimum of 1.7 × 10−47 cm2 at 90 % confidence level for a WIMP mass of 30 GeV/c2 .",
+  "result_id": "result:xenonnt-wimp-search-sr0-sr1-2025",
+  "schema": "hep-atlas/0.2",
+  "short_label": "XENONnT 2025 (min.)",
+  "slug": "xenonnt-2025-si-minimum",
+  "sources": [
+    "src:xenonnt-wimp-search-sr0-sr1-2025"
+  ],
+  "type": "limit_marker",
+  "value_as_written": "1.7 × 10−47 cm2"
+}

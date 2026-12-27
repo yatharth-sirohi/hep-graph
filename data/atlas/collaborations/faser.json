@@ -9,7 +9,7 @@
   ],
   "formation": {
     "confidence": "verified",
-    "locator": "INSPIRE experiment record 1711193, field date_proposed",
+    "locator": "INSPIRE experiment record 1711193, proposal date field",
     "note": "Uses the proposal date as formation, matching the pattern used for collaboration:lhcb/collaboration:atlas.",
     "quote": "FASER is a proposed small and inexpensive experiment designed to search for light, weakly-interacting particles during Run 3 of the LHC from 2021-23.",
     "sources": [
@@ -23,11 +23,11 @@
   "id": "collaboration:faser",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "collaboration",
-      "locator": "INSPIRE experiment record 1711193, field date_proposed",
-      "note": "",
+      "locator": "INSPIRE experiment record 1711193, proposal date field",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:colliders-lhc-faser-inspire-experiment-record"
       ],
@@ -91,7 +91,7 @@
   ],
   "status": "active",
   "summary": {
-    "plain": "The scientists who proposed, built and run the FASER experiment at CERN.",
+    "plain": "The scientists behind FASER, a small detector in a tunnel near CERN's ATLAS that watches for rare, long-lived particles and neutrinos.",
     "technical": "Collaboration operating the FASER forward-physics experiment at LHC Point 1's TI12 tunnel; proposed September 2018, approved March 2019."
   },
   "type": "collaboration"

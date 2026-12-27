@@ -48,7 +48,7 @@
       "confidence": "verified",
       "end": null,
       "label": "commissioning and first operation at design energy",
-      "note": "Month precision from 'in July of 1960'; the AGS has operated continuously since (src:bnl-rhic-ags-page, fetched 2026-09-17, describes it in the present tense as an active part of RHIC's injector chain).",
+      "note": "Month precision from 'in July of 1960'; the AGS has operated continuously since (src:bnl-rhic-ags-page, read 2026-09-17, describes it in the present tense as an active part of RHIC's injector chain).",
       "quote": "The AGS became the world's premiere accelerator when it reached its design energy of 33 billion electron volts (GeV) in July of 1960.",
       "sources": [
         "src:bnl-about-history-accelerators-page"
@@ -63,7 +63,7 @@
       "kind": "phase",
       "label": "RHIC injector (24 GeV protons)",
       "locator": "Aidala et al., Rev. Mod. Phys. 85, 655 (arXiv:1209.2803), §II.A",
-      "note": "Start/end as on the AGS to RHIC relationship. Gold ions left the AGS at 8.86 GeV per nucleon: \"The nominal momentum and kinetic energy at extraction are 9.75 GeV/c and 8.86 GeV per nucleon (γ = 10.520).\" (Ahrens et al., PAC 2001). The 33 GeV top-level beam_energy is the AGS design energy for protons.",
+      "note": "Start/end as on the AGS to RHIC relationship. Gold ions left the AGS at 8.86 GeV per nucleon: \"The nominal momentum and kinetic energy at extraction are 9.75 GeV/c and 8.86 GeV per nucleon (γ = 10.520).\" (Ahrens et al., PAC 2001). The accelerator's own recorded beam energy, 33 GeV, is the AGS design energy for protons.",
       "quote": "The bunch of polarized protons is then transferred to the Alternating Gradient Synchrotron (AGS) and accelerated to 24 GeV before injection into RHIC.",
       "sources": [
         "src:aidala-spin-structure-rmp-2013",
@@ -169,7 +169,7 @@
   },
   "status": "active",
   "summary": {
-    "plain": "A ring-shaped particle accelerator at Brookhaven National Laboratory, running since 1960. It once held the world speed record for protons and its experiments won three Nobel Prizes; today it accelerates particles before feeding them into other machines, including the RHIC collider.",
+    "plain": "A ring-shaped accelerator at Brookhaven, running since 1960, whose experiments won three Nobel Prizes and which later fed particles to a large collider there until 2026.",
     "technical": "Brookhaven's Alternating Gradient Synchrotron, commissioned in 1960 using the strong-focusing (alternating-gradient) principle invented there; reached a design energy of 33 GeV for protons. Now serves as part of the injector chain that accelerates protons and heavy ions before delivery to the Relativistic Heavy Ion Collider."
   },
   "type": "accelerator"

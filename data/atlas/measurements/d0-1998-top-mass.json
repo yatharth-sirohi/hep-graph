@@ -1,0 +1,55 @@
+{
+  "date": "1998-01-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9801025, submission history",
+  "date_quote": "Submitted on 27 Jan 1998",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0, first run (1998)",
+  "paper": {
+    "arxiv": "hep-ex/9801025",
+    "doi": "10.1103/PhysRevD.58.052001",
+    "journal": null,
+    "title": "Direct Measurement of the Top Quark Mass at D0"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "172.1",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9801025, abstract",
+      "panel": "main",
+      "quote": "we obtain m_t = 172.1 +- 5.2 (stat) +- 4.9 (syst) GeV/c^2",
+      "series": "d0",
+      "uncertainties": [
+        {
+          "as_written": "5.2",
+          "minus": 5.2,
+          "plus": 5.2,
+          "type": "stat"
+        },
+        {
+          "as_written": "4.9",
+          "minus": 4.9,
+          "plus": 4.9,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 172.1,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 1998",
+  "slug": "d0-1998-top-mass",
+  "sources": [
+    "src:plots-d0-1998-2"
+  ],
+  "superseded_by": "d0-2017-top-mass",
+  "type": "measurement"
+}

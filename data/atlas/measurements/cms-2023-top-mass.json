@@ -1,0 +1,50 @@
+{
+  "date": "2023-02-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2302.01967, submission history",
+  "date_quote": "Submitted on 3 Feb 2023 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, lepton and jets, profile fit (2023)",
+  "paper": {
+    "arxiv": "2302.01967",
+    "doi": "10.1140/epjc/s10052-023-12050-4",
+    "journal": null,
+    "title": "Measurement of the top quark mass using a profile likelihood approach with the lepton+jets final states in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "171.77",
+      "channel": "lepton and jets, 13 TeV",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:2302.01967, abstract",
+      "panel": "main",
+      "quote": "The top quark mass is measured to be 171.77 $\\pm$ 0.37 GeV.",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "0.37",
+          "minus": 0.37,
+          "plus": 0.37,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 171.77,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:cms-top-quark-mass-measurement-2023",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2023",
+  "slug": "cms-2023-top-mass",
+  "sources": [
+    "src:cms-top-mass-arxiv-2023"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

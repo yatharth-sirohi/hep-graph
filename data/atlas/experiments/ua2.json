@@ -48,11 +48,11 @@
   "id": "experiment:ua2",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "1978-12-14",
       "label": "proposal",
-      "locator": "INSPIRE experiment record 1109640, field date_proposed",
-      "note": "",
+      "locator": "INSPIRE experiment record 1109640, proposal date field",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "\"date_proposed\":\"1978-01-31\"",
       "sources": [
         "src:ua2-inspire-experiment-record"
@@ -65,7 +65,7 @@
       "confidence": "verified",
       "end": "1981-11",
       "label": "approval",
-      "locator": "INSPIRE experiment record 1109640, field date_approved",
+      "locator": "INSPIRE experiment record 1109640, approval date field",
       "note": "",
       "quote": "The UA2 experiment was approved in December 1978.",
       "sources": [
@@ -80,7 +80,7 @@
       "confidence": "approximate",
       "end": "1981-11",
       "label": "construction",
-      "locator": "INSPIRE experiment record 1109640, fields date_approved and date_started (construction interval bounded by these, not independently sourced)",
+      "locator": "INSPIRE experiment record 1109640, approval date and start date fields (construction interval bounded by these, not independently sourced)",
       "note": "No explicit 'construction began' sentence was found; bounded by the sourced approval date and the sourced start of data-taking.",
       "sources": [
         "src:ua2-inspire-experiment-record"
@@ -94,7 +94,7 @@
       "end": "1990-12-21",
       "label": "SppS data taking",
       "locator": "University of Cambridge HEP, UA2 page",
-      "note": "INSPIRE's date_started (1981-11) is used as the sourced start; home.cern's narrative gives 'first collisions in December 1981' and the Cambridge group page dates the SppS switch-on to 1981 generally.",
+      "note": "INSPIRE's start date (1981-11) is used as the sourced start; home.cern's narrative gives 'first collisions in December 1981' and the Cambridge group page dates the SppS switch-on to 1981 generally.",
       "quote": "Soon after the new SppS proton-antiproton collider at CERN was switched on in 1981 the UA2 experiment co-discovered the W and Z bosons with the UA1 experiment.",
       "sources": [
         "src:ua2-inspire-experiment-record",
@@ -120,11 +120,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "completed",
-      "locator": "INSPIRE experiment record 1109640, field date_completed",
-      "note": "",
+      "locator": "INSPIRE experiment record 1109640, end date field",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "\"date_completed\":\"1990-12-21\"",
       "sources": [
         "src:ua2-inspire-experiment-record"
@@ -170,7 +170,7 @@
   "name": "UA2",
   "notes": [
     "The upgrade window (1985-1987) is the CERN archives guide's: 'Between 1985 and 1987, the UA2 detector was upgraded' (src:ua2-cern-archives-guide). It is the only dated upgrade sourced.",
-    "home.cern's narrative ('UA2, which saw its first collisions in December 1981') and INSPIRE's date_started (1981-11) differ by about a month; INSPIRE (rank 3, day/month-precision field) is used as the sourced start, with the home.cern quote recorded here for completeness."
+    "home.cern's narrative ('UA2, which saw its first collisions in December 1981') and INSPIRE's start date (1981-11) differ by about a month; INSPIRE (rank 3, day/month-precision field) is used as the sourced start, with the home.cern quote recorded here for completeness."
   ],
   "physics_goals": [
     {

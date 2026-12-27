@@ -1,0 +1,102 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1506.06042, abstract",
+    "quote": "A combination is presented of all inclusive deep inelastic cross sections previously published by the H1 and ZEUS collaborations at HERA",
+    "sources": [
+      "src:h1-zeus-combined-dis-herapdf-2015"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:h1",
+    "collaboration:zeus"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1506.06042, submission history",
+    "note": "arXiv v1 submission date. Report number DESY-15-039.",
+    "quote": "Submitted on 19 Jun 2015 (v1)",
+    "sources": [
+      "src:h1-zeus-combined-dis-herapdf-2015"
+    ],
+    "value": "2015-06-19",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:h1",
+    "detector:zeus"
+  ],
+  "experiment_ids": [
+    "experiment:h1",
+    "experiment:zeus"
+  ],
+  "facility_ids": [
+    "facility:desy"
+  ],
+  "hepdata": null,
+  "id": "result:h1-zeus-combined-dis-herapdf-2015",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1506.06042, abstract",
+    "note": "",
+    "quote": "The data correspond to an integrated luminosity of about 1 fb$^{-1}$ and span six orders of magnitude in negative four-momentum-transfer squared, $Q^2$, and Bjorken $x$.",
+    "sources": [
+      "src:h1-zeus-combined-dis-herapdf-2015"
+    ],
+    "value": "Combined H1 and ZEUS data (about 1 fb⁻¹) spanning six orders of magnitude in Q² and x, yielding the HERAPDF2.0 parton distributions",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:h1-zeus-combined-dis-herapdf-2015"
+      ],
+      "value": "https://arxiv.org/abs/1506.06042",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Combination of Measurements of Inclusive Deep Inelastic $e^{\\pm}p$ Scattering Cross Sections and QCD Analysis of HERA Data",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:h1-zeus-combined-dis-herapdf-2015"
+    ],
+    "value": "https://arxiv.org/abs/1506.06042",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1506.06042",
+    "url": "https://arxiv.org/abs/1506.06042"
+  },
+  "publication_source_id": "src:h1-zeus-combined-dis-herapdf-2015",
+  "published": null,
+  "result_type": "precision_measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:h1-zeus-combined-dis-herapdf-2015"
+  ],
+  "summary": {
+    "plain": "The two HERA experiments, H1 and ZEUS, merged their published measurements of how often electrons and positrons scatter off protons. The result maps how the proton's momentum is shared among quarks and gluons, which is needed to calculate collision rates involving protons.",
+    "technical": "Combination of all H1 and ZEUS inclusive neutral- and charged-current e±p cross sections at zero beam polarisation, about 1 fb⁻¹, proton energies 920, 820, 575 and 460 GeV on 27.5 GeV electrons, spanning six orders of magnitude in Q² and x. QCD analyses at LO, NLO and NNLO give HERAPDF2.0; adding charm and jet data (NLO) gives α_s(M_Z) = 0.1183 ± 0.0009 (exp) plus model, hadronisation and scale uncertainties."
+  },
+  "title": "Combination of Measurements of Inclusive Deep Inelastic $e^{\\pm}p$ Scattering Cross Sections and QCD Analysis of HERA Data",
+  "topic_ids": [
+    "topic:hadron-structure",
+    "topic:qcd",
+    "topic:collider-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It is the combined legacy data set of HERA and provides the HERAPDF2.0 parton distribution functions of the proton."
+}

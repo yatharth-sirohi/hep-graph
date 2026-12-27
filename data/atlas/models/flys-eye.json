@@ -1,0 +1,43 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-cr-sokolsky-thomson"
+    ],
+    "text": "The two detector sites, Fly's Eye I with 67 mirrors and Fly's Eye II with 36."
+  },
+  "detector_id": "detector:flys-eye",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the two eyes, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "units": {
+          "from_spec": "station_count"
+        }
+      },
+      "id": "stations",
+      "name": "The two eyes",
+      "role": "photodetectors",
+      "shape": "surface_array",
+      "unit_word": "eyes",
+      "what": "Mirrors gather the faint light an air shower makes in the night sky onto clusters of phototubes."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The mirrors and phototubes of each eye",
+      "reason": "Each eye is drawn as one unit; its shape and size are a drawing."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "flys-eye",
+  "template": "surface-array",
+  "type": "detector_model"
+}

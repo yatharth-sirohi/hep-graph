@@ -6,8 +6,8 @@
   },
   "formation": {
     "confidence": "uncertain",
-    "locator": "Muon (g-2) TDR (arXiv:1501.06858) abstract/introduction; no formation date stated in the record fetched",
-    "note": "No fetched source states an explicit collaboration formation date; the TDR (2015-01) is the earliest dated collaboration document found, but is not itself a formation date and is not used as a lower-bound substitute here.",
+    "locator": "Muon (g-2) TDR (arXiv:1501.06858) abstract/introduction; no formation date stated in the record consulted",
+    "note": "No source consulted states an explicit collaboration formation date; the TDR (2015-01) is the earliest dated collaboration document found, but is not itself a formation date and is not used as a lower-bound substitute here.",
     "sources": [
       "src:muons-arxiv-1501-06858"
     ],
@@ -19,11 +19,11 @@
   "id": "collaboration:muon-g-2",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "2010-01",
       "label": "collaboration proposed",
       "locator": "INSPIRE experiment record 1108252, metadata.date_proposed",
-      "note": "Mirrors experiment:muon-g-2's proposed interval.",
+      "note": "Mirrors experiment:muon-g-2's proposed interval. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:muons-inspire-experiment-muon-g2"
       ],
@@ -32,11 +32,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "2013",
       "label": "collaboration approved",
       "locator": "INSPIRE experiment record 1108252, metadata.date_approved",
-      "note": "Mirrors experiment:muon-g-2's approved interval; capped at 2013 for the same reason (avoids overwriting the documented 2014-08..2017-04 gap).",
+      "note": "Mirrors experiment:muon-g-2's approved interval; capped at 2013 for the same reason (avoids overwriting the documented 2014-08..2017-04 gap). From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:muons-inspire-experiment-muon-g2"
       ],
@@ -88,6 +88,7 @@
     "member_count": {
       "confidence": "approximate",
       "note": "Source says 'nearly 176 scientists', not an exact count.",
+      "qualifier": "almost",
       "quote": "The Muon g-2 collaboration is made up of nearly 176 scientists from 34 institutions in seven countries.",
       "sources": [
         "src:muons-news-fnal-2025-final-result"
@@ -111,7 +112,7 @@
   ],
   "status": "active",
   "summary": {
-    "plain": "The scientists and engineers -- about 176 of them, from 34 institutions in seven countries -- who built and ran the Muon g-2 experiment.",
+    "plain": "The nearly 176 scientists from seven countries who watched muons wobble at Fermilab to test for unknown particles.",
     "technical": "International collaboration operating Fermilab E989; per the 2025 Fermilab press release, nearly 176 scientists from 34 institutions in seven countries as of the final result."
   },
   "type": "collaboration"

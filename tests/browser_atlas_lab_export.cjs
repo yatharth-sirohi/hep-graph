@@ -1,4 +1,5 @@
 /* Save the selected teaching model through the existing export dialog. */
+const {openMenu}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
 const engine=process.env.HEP_BROWSER||'chromium';const base=process.env.HEP_URL||'http://127.0.0.1:8876';
@@ -12,9 +13,10 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
    const page=await context.newPage();page.setDefaultTimeout(40000);page.on('pageerror',e=>errors.push(e.message));
    async function open() {
     const trigger=page.locator(mobile?'#phone-export-btn':'#export-btn');
+    if(!mobile)await openMenu(page);
     await trigger.waitFor();await trigger.focus();await page.keyboard.press('Enter');
     await page.locator('#export-popover').waitFor();
-    await page.waitForFunction(()=>!document.querySelector('.export-download')?.disabled);
+    await page.waitForFunction(()=>document.querySelector('.export-download')?.disabled===false);
    }
    async function ready(energy) {
     await page.waitForFunction(e=>{
@@ -50,7 +52,7 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
    assert.deepEqual([meta.width,meta.height],[1920,1080],'existing geometry slide stays unchanged');
    await page.locator('#export-figure').selectOption('oscillation');meta=await ready(2.5);
    assert.match(meta.filename,/oscillation-lab-lbnf/);
-   assert.match(meta.footerLines.join('\n'),/#\/view\/beam-section\/lbnf/);
+   assert.match(meta.footerLines.join('\n'),/\/atlas\/view\/beam-section\/lbnf/);
    assert.match(meta.footerLines.join('\n'),/1285 km/);
    assert.match(meta.footerLines.join('\n'),/2007.06722v4#page=12/);
    await page.locator('.export-image-notes > summary').focus();await page.keyboard.press('Enter');
@@ -63,7 +65,7 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
    await page.locator('#osc-energy').focus();await page.keyboard.press('ArrowRight');await ready(2.51);
    assert.equal(await page.locator('#export-popover').isVisible(),true);
    await page.keyboard.press('Escape');await page.locator('#export-popover').waitFor({state:'hidden'});
-   assert.equal(await page.evaluate(()=>document.activeElement?.id),mobile?'phone-export-btn':'export-btn');
+   assert.equal(await page.evaluate(()=>document.activeElement?.id),mobile?'phone-export-btn':'menu-btn');
    if(mobile)assert.equal(new URL(page.url()).searchParams.get('present'),'1','Escape closes the dialog before presenter mode');
    await page.locator('#osc-baseline').selectOption('j-parc-neutrino');
    await page.waitForFunction(()=>document.querySelector('#osc-baseline')?.value==='j-parc-neutrino');

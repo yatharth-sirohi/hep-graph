@@ -1,0 +1,56 @@
+{
+  "configuration": {
+    "sources": [
+      "src:clas12-spectrometer-nim-2020-accepted",
+      "src:clas12-torus-quench-analysis-2014"
+    ],
+    "text": "The CLAS12 detector as operating. It is 13 m long; it is drawn round with the 8 m diameter of its torus magnet, which is not the outer width of the whole detector."
+  },
+  "detector_id": "detector:clas12",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8 m",
+          "locator": "OSTI 1163954, abstract",
+          "note": "Diameter of the six-coil torus magnet system, used to give the outline a width. It is not the outer size of the detector.",
+          "quote": "The large magnet system dimensions (8 m diameter and 14 MJ of stored energy) dictate the need for quench protection.",
+          "sources": [
+            "src:clas12-torus-quench-analysis-2014"
+          ],
+          "unit": "m",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "detector",
+      "name": "Whole detector (outline)",
+      "role": "support",
+      "shape": "tube",
+      "what": "Tracks and identifies the particles knocked out when an electron beam hits a target, using a magnet around the target and another further forward."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnets, trackers, Cherenkov counters and calorimeters",
+      "reason": "This outline shows only the overall length and the torus magnet's diameter."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "clas12",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

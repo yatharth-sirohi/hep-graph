@@ -1,0 +1,234 @@
+{
+  "aliases": [
+    "JUNO central detector"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "A"
+  },
+  "document_ids": [],
+  "experiment_ids": [
+    "experiment:juno"
+  ],
+  "id": "detector:juno",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "2021-12-19",
+      "label": "civil construction of underground laboratory",
+      "note": "End = 19 December 2021, the day installation of the detector's Stainless Steel support structure began, per the JUNO Collaboration's own performance paper.",
+      "quote": "The civil construction of the JUNO underground lab started in January 2015.",
+      "sources": [
+        "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+      ],
+      "start": "2015-01",
+      "status": "construction",
+      "verified_at": "2026-09-18"
+    },
+    {
+      "confidence": "verified",
+      "end": "2024-12-17",
+      "label": "detector support-structure, acrylic-vessel and PMT installation",
+      "note": "Replaces the earlier single 'installation' interval (2021-2024-12, confidence approximate, sourced only to a search-engine summary of an IHEP report) with day-precision dates verified directly in the JUNO Collaboration's own paper.",
+      "quote": "The installation of the Stainless Steel support structure started on 19 December 2021 ... The installation of the photomultiplier tube (PMT) modules and electronics boxes started on 23 October 2022 and finished on 17 December 2024.",
+      "sources": [
+        "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+      ],
+      "start": "2021-12-19",
+      "status": "construction",
+      "verified_at": "2026-09-18"
+    },
+    {
+      "confidence": "verified",
+      "end": "2025-08-26",
+      "label": "filling with ultrapure water and liquid scintillator",
+      "note": "",
+      "quote": "During the first two months, the inner and outer spaces of the acrylic sphere will be filled with ultrapure water. Over the following six months, the ultrapure water inside the acrylic sphere will be replaced with liquid scintillator.",
+      "sources": [
+        "src:juno-ihep-detector-completion-2024",
+        "src:juno-ihep-first-results-en"
+      ],
+      "start": "2024-12-18",
+      "status": "commissioning",
+      "verified_at": "2026-09-17"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "physics data taking",
+      "note": "",
+      "quote": "JUNO began physics data taking on August 26, 2025",
+      "sources": [
+        "src:juno-ihep-first-results-en"
+      ],
+      "start": "2025-08-26",
+      "status": "active",
+      "verified_at": "2026-09-17"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "JUNO detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "note": "Superseded the earlier 'start 2021, approximate' value (drawn from a search-engine summary) with the day-precision date verified directly in the JUNO Collaboration's own Initial performance results paper (arXiv:2511.14590 = Chin. Phys. C 50, 043001 (2026)).",
+      "quote": "The installation of the Stainless Steel support structure started on 19 December 2021",
+      "role": "main",
+      "site_id": "site:juno-jiangmen-underground-lab",
+      "sources": [
+        "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+      ],
+      "start": "2021-12-19",
+      "verified_at": "2026-09-18"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:juno-cdr-arxiv-2015",
+    "src:juno-physics-detector-arxiv-2021",
+    "src:juno-ihep-detector-completion-2024",
+    "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+  ],
+  "specs": {
+    "central_detector_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "35.4 m",
+      "locator": "JUNO Physics and Detector (arXiv:2104.02565), section 3.2.1 \"Central Detector scheme and requirements\"",
+      "note": "Inner diameter of the spherical acrylic vessel holding the liquid scintillator (the central detector).",
+      "quote": "The LS will be contained in a spherical Acrylic Vessel with an inner diameter of 35.4 m and a thickness of 120 mm.",
+      "sources": [
+        "src:juno-physics-detector-arxiv-2021"
+      ],
+      "unit": "m",
+      "value": 35.4,
+      "verified_at": "2026-10-26"
+    },
+    "energy_resolution": {
+      "confidence": "verified",
+      "note": "This is the pre-operation design target: the 2021 design paper's abstract gives an \"effective energy resolution\" of 3.02%/√E (MeV) in simulations. The first measured performance (Chin. Phys. C 50, 043001 (2026)) reports 3.4% at 0.511 MeV; see result:juno-initial-performance-2026.",
+      "quote": "we expect a yield of 1345 p.e. per MeV and an effective energy resolution of 3.02%/\\sqrt{E (MeV)}$ in simulations",
+      "sources": [
+        "src:juno-physics-detector-arxiv-2021"
+      ],
+      "value": "3.02%/√E (MeV), design target",
+      "verified_at": "2026-09-18"
+    },
+    "pmt_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "17596 (4939 dynode-PMTs + 12657 MCP-PMTs)",
+      "note": "The as-built count comes from the JUNO Collaboration's own Initial performance results paper (arXiv:2511.14590 = Chin. Phys. C 50, 043001 (2026)): 17596 20-inch PMTs (4939 Hamamatsu R12860-50 dynode-PMTs + 12657 NNVT GDB6201 MCP-PMTs). The figure of 20000 is the 2015 design target, also the rounding in the 2024 IHEP press release. A separate array of 25587 3-inch PMTs (same source; IHEP's press release rounds this to 25,000, the 2021 design paper projected 25,600) forms a complementary double-calorimeter system and is listed under subsystems rather than as a second PMT count.",
+      "quote": "The main system consists of 17596 20-inch PMTs, (referred in the following as 'large PMTs') installed on the SS structure. Two types of PMTs have been employed: 4939 dynode-PMTs ... and 12657 Micro-Channel Plate photomultipliers, MCP-PMTs",
+      "sources": [
+        "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+      ],
+      "unit": "",
+      "value": 17596,
+      "verified_at": "2026-09-18"
+    },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "43.5 m",
+      "locator": "arXiv:2511.14590, section 2.2 \"The JUNO Veto System\"",
+      "note": "Water pool (the cylinder of water round the central detector).",
+      "quote": "The water pool is a cylinder with 44 m height and 43.5 m diameter",
+      "sources": [
+        "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+      ],
+      "unit": "m",
+      "value": 43.5,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "44 m",
+      "locator": "arXiv:2511.14590, section 2.2 \"The JUNO Veto System\"",
+      "note": "Water pool (the cylinder of water round the central detector).",
+      "quote": "The water pool is a cylinder with 44 m height and 43.5 m diameter",
+      "sources": [
+        "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+      ],
+      "unit": "m",
+      "value": 44,
+      "verified_at": "2026-12-22"
+    },
+    "target_mass": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass",
+      "display": "20 kt liquid scintillator",
+      "note": "",
+      "quote": "The central detector contains 20,000 tons liquid scintillator with an acrylic sphere of 35 m in diameter.",
+      "sources": [
+        "src:juno-cdr-arxiv-2015"
+      ],
+      "unit": "kt",
+      "value": 20,
+      "verified_at": "2026-09-17"
+    }
+  },
+  "status": "active",
+  "subsystems": [
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "note": "The count is the as-built figure (25587); an IHEP press release rounds it to 25,000.",
+          "quote": "In addition, 25587 3-inch PMTs (referred in the following as 'small PMTs') have been produced from Hainan Zhanchuang Photonics Technology (China) and installed in the space between the 20-inch PMTs.",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "value": "A complementary array of 25,587 3-inch photomultiplier tubes providing an independent, non-saturating energy measurement alongside the 20-inch PMT array",
+          "verified_at": "2026-09-18"
+        }
+      ],
+      "name": "3-inch PMT double-calorimeter array"
+    },
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "note": "",
+          "quote": "The veto system is used for muon detection, muon induced background study and reduction. It consists of a Water Cherenkov detector and a Top Tracker system.",
+          "sources": [
+            "src:juno-cdr-arxiv-2015"
+          ],
+          "value": "A water-Cherenkov detector plus an overhead Top Tracker system used for muon detection and cosmogenic-background rejection",
+          "verified_at": "2026-09-17"
+        }
+      ],
+      "name": "Water Cherenkov veto and Top Tracker"
+    }
+  ],
+  "summary": {
+    "plain": "A 20,000-tonne sphere of clear liquid, watched by more than 17,000 large light sensors and over 25,000 smaller ones, sitting inside a pool of water that screens out stray particles.",
+    "technical": "20 kt liquid-scintillator central detector in a 35 m acrylic sphere, read out by 17,596 20-inch PMTs (4,939 dynode + 12,657 MCP) and 25,587 3-inch PMTs, immersed in a water-Cherenkov veto pool with an overhead Top Tracker; design energy resolution 3.02%/√E (MeV), first measured at 3.4% for 0.511 MeV γ-rays."
+  },
+  "technology": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "The central detector contains 20,000 tons liquid scintillator with an acrylic sphere of 35 m in diameter. ... The veto system ... consists of a Water Cherenkov detector and a Top Tracker system.",
+    "sources": [
+      "src:juno-cdr-arxiv-2015"
+    ],
+    "value": "20-kiloton liquid-scintillator sphere viewed by large- and small-diameter photomultiplier tubes, immersed in a water-Cherenkov veto pool with an overhead Top Tracker",
+    "verified_at": "2026-09-17"
+  },
+  "technology_class": "liquid_scintillator",
+  "technology_classes": [
+    "liquid_scintillator"
+  ],
+  "type": "detector"
+}

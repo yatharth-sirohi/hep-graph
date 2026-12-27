@@ -29,7 +29,7 @@
       "confidence": "verified",
       "end": "2026-06",
       "label": "operating",
-      "locator": "INSPIRE experiment record 1108541, field date_started",
+      "locator": "INSPIRE experiment record 1108541, start date field",
       "note": "From the first recorded proton-proton collisions to the LHC switch-off for Long Shutdown 3 in June 2026.",
       "sources": [
         "src:atlas-inspire-experiment-record",
@@ -77,7 +77,7 @@
   },
   "name": "ATLAS detector",
   "notes": [
-    "CONFLICT on the overall length: the 2008 JINST detector paper says 'The dimensions of the detector are 25 m in height and 44 m in length', while atlas.cern ('46m long') and home.cern ('At 46 m long, 25 m high and 25 m wide') say 46 m. The 46 m value from the collaboration's own current page is recorded in specs.length; the 44 m JINST value is kept in the note of that quantity. The most likely explanation is that the two figures count the forward shielding differently, but no source consulted says so.",
+    "CONFLICT on the overall length: the 2008 JINST detector paper says 'The dimensions of the detector are 25 m in height and 44 m in length', while atlas.cern ('46m long') and home.cern ('At 46 m long, 25 m high and 25 m wide') say 46 m. The detector paper's 44 m is the length recorded here, as in the walk-in model; the web pages' 46 m is kept in the note beside it. The most likely explanation is that the two figures count the forward shielding differently, but no source consulted says so.",
     "CONFLICT on the toroid field: atlas.cern's magnet page says the toroids 'provide a magnetic field of up to 3.5 Tesla' in its text and lists '4 T magnetic field on superconductor' in its barrel- and end-cap-toroid tables. 3.5 T is recorded as the delivered field and 4 T is noted as the peak on the conductor.",
     "Trigger numbers are the 2008 design values from the JINST paper; atlas.cern's current Trigger & DAQ page quotes up to 100 000 events/s after the first level and ~1000 events/s to storage."
   ],
@@ -139,16 +139,16 @@
       "approx": false,
       "confidence": "verified",
       "dimension": "length",
-      "display": "46 m",
-      "note": "The 2008 JINST detector paper instead states 44 m: 'The dimensions of the detector are 25 m in height and 44 m in length.' See the record notes.",
-      "quote": "ATLAS has the dimensions of a cylinder, 46m long, 25m in diameter, and sits in a cavern 100m below ground.",
+      "display": "44 m",
+      "locator": "2008 JINST 3 S08003, figure 1.1 text, page 4",
+      "note": "From the 2008 detector paper, which the walk-in model and the line-up also follow. ATLAS and CERN web pages give 46 m instead: 'ATLAS has the dimensions of a cylinder, 46m long, 25m in diameter' (atlas.cern). The other figure is explained in the notes on this page.",
+      "quote": "The dimensions of the detector are 25 m in height and 44 m in length.",
       "sources": [
-        "src:atlas-detector-page",
-        "src:cern-atlas-page"
+        "src:atlas-detector-jinst-2008"
       ],
       "unit": "m",
-      "value": 46,
-      "verified_at": "2026-09-16"
+      "value": 44,
+      "verified_at": "2026-12-22"
     },
     "muon_system": {
       "confidence": "verified",
@@ -332,7 +332,7 @@
     }
   ],
   "summary": {
-    "plain": "A cylinder 46 metres long and 25 metres across weighing 7000 tonnes - the largest particle detector ever built. Layers of tracking chambers, calorimeters and muon chambers wrap around the point where the two proton beams meet, so that almost everything produced in a collision leaves a trace somewhere.",
+    "plain": "A cylinder 44 metres long and weighing 7000 tonnes, wrapped around the point where two proton beams collide so that almost everything a collision produces leaves a trace.",
     "technical": "General-purpose 4π collider detector: silicon pixel + SCT + TRT inner detector in a 2 T solenoid, liquid-argon EM and forward calorimetry, scintillator-tile hadronic calorimeter, and an air-core toroid muon spectrometer. Calorimetry to |η| = 4.9, precision tracking to |η| < 2.5, muon measurement to |η| < 2.7."
   },
   "technology": {

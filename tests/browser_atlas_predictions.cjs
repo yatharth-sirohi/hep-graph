@@ -92,7 +92,7 @@ async function assertFeedbackVisible(page){
   assert(await page.locator('.tour-question').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
   await page.screenshot({path:path.join(output,`${engine}-${mobile?'360':'desktop'}-higgs-prediction.png`)});
   await page.keyboard.press('Escape');await page.waitForURL(u=>!u.searchParams.has('present'));
-  await page.keyboard.press('Escape');await page.waitForURL(u=>u.hash!=='#/tour/higgs-hunt');
+  await page.keyboard.press('Escape');await page.waitForURL(u=>u.pathname!=='/atlas/tour/higgs-hunt');
   await page.goto(address,{waitUntil:'networkidle'});await radios.first().waitFor();
   assert.equal(await page.locator('.tour-choices input:checked').count(),0,'closing and reopening starts a fresh prediction');
   if(mobile){

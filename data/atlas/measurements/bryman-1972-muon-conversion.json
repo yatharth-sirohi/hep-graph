@@ -1,0 +1,48 @@
+{
+  "date": "1972-05-29",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.28.1469, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1972,5,29]]",
+  "experiment_id": null,
+  "experiment_name": "Bryman and others",
+  "label": "Search on copper, Bryman and others (1972)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.28.1469",
+    "journal": "Physical Review Letters 28 1469-1471 (1972)",
+    "title": "Search for the Reaction     μ    −     +  Cu  →     e    +     +  Co"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "1.6 × 10−8",
+      "confidence": "verified",
+      "definition": "per muon captured by copper",
+      "key": "copper",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "Particle Data Group 2024 muon listing, limits on μ−→e− conversion, copper, row BRYMAN 72",
+      "panel": "others",
+      "quote": "σ(µ− Cu → e − Cu) / σ(µ− Cu → capture) ... <1.6 × 10−8\n90\nBRYMAN\n72 SPEC",
+      "series": "nuclei",
+      "side": "upper",
+      "unit": "",
+      "value": 1.6e-08,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Copper 1972",
+  "slug": "bryman-1972-muon-conversion",
+  "sources": [
+    "src:plots-pdg-muon-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

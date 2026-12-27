@@ -69,7 +69,7 @@
     "approx": false,
     "confidence": "verified",
     "dimension": "muon_flux",
-    "display": "4.77 × 10⁻⁷ cm⁻² s⁻¹ (+0.08 −0.10)",
+    "display": "(4.77 +0.08 −0.10) × 10⁻⁷ cm⁻² s⁻¹",
     "locator": "Esch et al. 2005, Sec. 3.2, Eq. (9); Mei & Hime 2006, Table I (WIPP row)",
     "note": "The quote is the WIPP row of Mei & Hime Table I (total flux in cm^-2 s^-1, then equivalent depth in km.w.e.), which cites Esch et al.; Esch et al. state their total flux as (4.77 +0.08/-0.10) × 10^-7 Hz/cm^2 through two stacked scintillator panels (area 2.33 m^2, run time 532800 s), corrected for geometric efficiency. Their vertical intensity, (3.10 +0.05/-0.07) × 10^-7 cm^-2 s^-1 sr^-1, is not a flux and is not recorded. Measured in the Q area at 655 m depth. Woodley et al. 2024 Table III repeats (4.77 ± 0.09) × 10^-7. The table the quote is taken from gives the total flux in cm^-2 sec^-1, so the stored value is 4.77 × 10^-7 cm^-2 s^-1 with no unit conversion.",
     "quote": "WIPP (4.77±0.09) × 10−7 [6] 1.585±0.011",
@@ -82,7 +82,7 @@
     "value": 4.77e-07,
     "verified_at": "2026-10-26"
   },
-  "name": "WIPP surface campus, Carlsbad, New Mexico",
+  "name": "WIPP underground, Carlsbad, New Mexico",
   "notes": [
     "This is a campus-level approximate marker (coordinates from the EXO-200 detector design paper), not a detector-grade coordinate; EXO-200's underground hall and clean-room position is unsourced and is not given a detector-grade marker.",
     "The water-equivalent depth is the 1585 m.w.e. stated in the EXO-200 detector design paper (arXiv:1202.2192). A later EXO-200 paper reports ~1624 (+22/−21) m.w.e. instead (a subsequent re-estimate, not checked against the paper itself); see the note on the depth value."
@@ -99,8 +99,8 @@
     "src:0vbb-verify-exo-200-detector-design-arxiv-1202-2192"
   ],
   "summary": {
-    "plain": "A patch of New Mexico desert above a deep salt mine. The mine below stores nuclear waste, and from 2011 to 2018 also housed the EXO-200 neutrino experiment.",
-    "technical": "Surface campus of WIPP near Carlsbad, New Mexico; underground rooms ~655 m below in a Permian salt bed hosted the EXO-200 136Xe TPC 2011-2018."
+    "plain": "Rooms mined from salt deep under the New Mexico desert, in a mine that stores nuclear waste and from 2011 to 2018 also housed a neutrino experiment.",
+    "technical": "Underground area of WIPP near Carlsbad, New Mexico, ~655 m down in a Permian salt bed; it hosted the EXO-200 136Xe TPC 2011-2018. The map point is the surface campus: no source read gives underground coordinates."
   },
   "type": "site"
 }

@@ -9,19 +9,19 @@ import { createTimeline } from './timeline.js';
 import * as panels from './panels.js';
 import * as modes from './modes.js';
 import * as search from './search.js';
-import * as fallback from './fallback.js';
 import * as filtersModule from './filters.js';
-import * as localmap from './localmap.js';
 import { createChrome } from './chrome.js';
+import { createHeaderMenus } from './header-menus.js';
 import * as classroom from './classroom.js';
 import * as startModule from './start.js';
 import { createViewHost } from './views/host.js';
 import { mountTray } from './research/compare-tray.js';
 import * as tourModule from './tours.js';
-import { viewSearchEntries } from './views/registry.js';
-import * as exportModule from './export.js';
+import { getView, parseViewSlug, viewSearchEntries } from './views/registry.js';
+import { syncPageTitle } from './page-title.js';
+import * as exportLazy from './export-lazy.js';
 import {
-  buildIndex, topicMarkerIds, markerPoints, worldView, statusColor,
+  buildIndex, topicMarkerIds, statusForTimeline,
 } from './model.js';
 import {
   facilityKeyEntries, buildGlyph, cssToken, beamKeyGlyph,
@@ -66,12 +66,23 @@ if (els.retryBtn) {
   els.retryBtn.addEventListener('click', () => window.location.reload());
 }
 
-function loadVendorScript(src) {
+/** Loads a vendored script. `dropFrames`: an animation frame the script asks for while it
+ * is itself being read is not granted. globe.gl makes throw-away copies of its layers as
+ * its file is read (to list their settings) and each starts a frame ticker that nothing
+ * ever stops: four callbacks on every animation frame for as long as the page lives, with
+ * nothing to do. The globe that is drawn is made later and is not touched by this. */
+function loadVendorScript(src, { dropFrames = false } = {}) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = src;
-    script.onload = resolve;
-    script.onerror = () => reject(new Error(`Failed to load ${src}`));
+    let restore = () => {};
+    if (dropFrames) {
+      const request = window.requestAnimationFrame;
+      window.requestAnimationFrame = (callback) => (document.currentScript === script ? 0 : request.call(window, callback));
+      restore = () => { window.requestAnimationFrame = request; };
+    }
+    script.onload = () => { restore(); resolve(); };
+    script.onerror = () => { restore(); reject(new Error(`Failed to load ${src}`)); };
     document.head.appendChild(script);
   });
 }
@@ -123,7 +134,7 @@ function renderLegend() {
   // the same glyph builder, the beam arcs are copies of the arcs' own colours and
   // dashes — so the Key cannot drift from what it explains.
   els.legend.innerHTML = `
-    <div class="legend-group" id="legend-facility-kinds"><strong>Shape: what kind of place</strong></div>
+    <div class="legend-group" id="legend-facility-kinds"><strong>Shape and colour: what kind of place</strong></div>
     <div class="legend-group"><strong>Dots: member institutions (with a collaboration)</strong>
       <span class="legend-item"><i class="dot solid"></i>Confirmed / counted</span>
       <span class="legend-item"><i class="dot hollow"></i>Uncounted / historical</span>
@@ -147,17 +158,11 @@ function renderLegend() {
   const count = document.createElement('b');
   count.textContent = '3';
   badge.append(buildGlyph({
-    shape: 'cluster', color: cssToken('--amber', '#f2b441'), size: 26,
+    shape: 'cluster', color: cssToken('--globe-amber', '#f2b441'), size: 26,
   }), count);
-  // A site: the 12 px dot, in the colour of its status (three of them, so it is
-  // plain that the colour is the status's and not the dot's).
-  const dots = ['active', 'construction', 'completed'].map((status) => buildGlyph({
-    shape: 'circle', color: statusColor(status), size: 12, hollow: false, hatched: false, approximate: false,
-  }));
   els.keyGlobe.replaceChildren(
-    legendGroup('Rings and small dots', [
+    legendGroup('Rings', [
       legendItem(keyArt(badge), 'Cluster of places close together; the number is how many'),
-      legendItem(keyArt(...dots), 'Experiment site: a small dot, coloured by status'),
     ]),
     legendGroup('Lines: particle beams', [
       legendItem(keyArt(beamKeyGlyph({ running: true })), 'Beam running: a bright line, flowing'),
@@ -166,7 +171,72 @@ function renderLegend() {
   );
 }
 
+// The local map (js/localmap.js, with its styles) is fetched with the first map route, not on
+// the first screen.
+let localmap = null;
+let mapTicket = 0; // each route change: a map still on its way for an older one is dropped
+
+/** True for a route that takes the whole stage, so that the globe is not on screen. */
+function coversGlobe(entity) {
+  return !!entity && (entity.type === 'view' || entity.type === 'map');
+}
+
+/** Where the map would have been, when its module could not be fetched. */
+/** In the map's place while its code and the records' details are on their way. */
+function showMapLoading() {
+  const box = document.createElement('section');
+  box.className = 'map-view map-loading';
+  box.style.display = 'block';
+  const note = document.createElement('p');
+  note.className = 'loading-note';
+  note.setAttribute('role', 'status');
+  note.style.margin = 'var(--space-4)';
+  note.textContent = 'Loading the local map…';
+  box.appendChild(note);
+  document.getElementById('atlas-main').appendChild(box);
+}
+
+function showMapLoadError(retry, leave) {
+  const box = document.createElement('section');
+  box.className = 'map-view map-load-error';
+  box.style.display = 'block';
+  const inner = document.createElement('div');
+  inner.className = 'view-error';
+  inner.setAttribute('role', 'alert');
+  inner.style.margin = 'var(--space-4)';
+  const message = document.createElement('p');
+  message.textContent = exportLazy.LOAD_FAILED;
+  inner.appendChild(message);
+  for (const [label, action] of [['Try again', retry], ['Back to globe', leave]]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'text-btn';
+    button.textContent = label;
+    button.style.marginRight = 'var(--space-3)';
+    button.addEventListener('click', action);
+    inner.appendChild(button);
+  }
+  box.appendChild(inner);
+  document.getElementById('atlas-main').appendChild(box);
+  exportLazy.refreshExportButton();
+}
+
 async function main() {
+  // The header's Browse and Menu popovers. First, so that an open one takes Escape before the
+  // map, the tour or a record behind it; `chrome` is made below, before anything can be pressed.
+  let chrome = null;
+  createHeaderMenus({
+    pairs: [['browse-btn', 'browse-popover'], ['menu-btn', 'menu-popover']],
+    onOpen: (button) => {
+      chrome?.closeKey();
+      // Closing the save-image dialog puts focus back where it was opened from: not here.
+      if (exportLazy.closeDialog()) button.focus({ preventScroll: true });
+    },
+  });
+  // The map's Escape (the depth diagram, then the drawer) answers first, ahead of every other
+  // capture listener registered below.
+  document.addEventListener('keydown', (event) => localmap?.onEscape(event), true);
+
   // Read the URL before anything else. The components created below call
   // state.navigate() as they initialise, and navigate() rebuilds the address
   // from the current state — so if the route has not been parsed yet, the
@@ -175,11 +245,12 @@ async function main() {
   // Decided from the address as it arrived — the timeline rewrites it (?y=) as it starts.
   const firstVisit = startModule.isFirstVisit();
   state.init();
+  state.openLinksInPage();
 
   // The header's Key and Filters buttons answer from the first paint, not only once
   // the data has arrived (the Key's marker legend needs none of it).
   renderLegend();
-  const chrome = createChrome();
+  chrome = createChrome();
   // Projector theme button, embed link and timeline (answers from the first paint too).
   classroom.init();
 
@@ -201,14 +272,19 @@ async function main() {
   }
 
   // Only what the first view needs. institutions.json is half a megabyte and
-  // is not read until a collaboration or an institution is opened; results and
-  // documents are fetched when their modes are.
-  const [manifest, atlas, searchEntries] = await Promise.all([
-    loader.getManifest(), loader.getAtlas(), loader.getSearchEntries(),
-  ]);
-  const [resultsBundle, documentsBundle] = await Promise.all([
-    loader.getResults(), loader.getDocuments(),
-  ]);
+  // is not read until a collaboration or an institution is opened; search.json
+  // waits for the first use of the search box (search.init below).
+  const [manifest, atlas] = await Promise.all([loader.getManifest(), loader.getAtlas()]);
+  // results.json and documents.json are not part of the first screen either. Each arrives
+  // with the first thing that reads it: a record panel, the Results or Documents list
+  // (modes.js), the search box, a view, the globe's selection for a result (applyEffective)
+  // or the page without WebGL (useFallback). An address that opens on one of the two lists
+  // is given its data before the first draw, as it always was.
+  const opening = state.get();
+  const lists = {
+    results: opening.mode === 'results' ? await loader.getResults() : null,
+    documents: opening.mode === 'docs' ? await loader.getDocuments() : null,
+  };
 
   // Replace the loading text with the fixture-fallback notice, if any, or
   // clear it now that the cold load has actually finished.
@@ -242,6 +318,7 @@ async function main() {
   versionText.textContent = ` \u00b7 data version ${manifest.data_version || manifest.version || ''}, updated ${manifest.coverage_updated || manifest.build_date || ''}`;
   versionText.title = 'The version of the Atlas data on screen: cite it with anything you take from here';
   els.versionLabel.appendChild(versionText);
+  classroom.carryTheme(); // the coverage link above was made after classroom.init()
   if (manifest.fixture && manifest.banner) {
     els.bannerLabel.textContent = manifest.banner;
     els.bannerLabel.classList.remove('hidden');
@@ -253,7 +330,7 @@ async function main() {
   // Guided tours (js/tours.js) are only offered when the data build carries tours.json
   // (the fixture tree does not): the header's Tours button, the Start card's row.
   const hasTours = await loader.isBundleListed('tours.json');
-  const tourRows = searchEntries.filter((entry) => entry.type === 'tour').length;
+  const tourRows = counts.tours || 0;
 
   // ---- filters (docs/HEP_ATLAS_ARCHITECTURE.md "Clustering and filters")
   const topicIndex = filtersModule.buildTopicIndex(atlas.topics);
@@ -285,15 +362,28 @@ async function main() {
   });
   const hasGL2 = globeModule.supportsWebGL2();
   // "Take it to a slide": the header's Export image control and the facility sheet.
-  exportModule.init({ atlas, index, manifest, getGlobe: () => globeApi });
+  exportLazy.initExport({
+    atlas, index, manifest, getGlobe: () => globeApi, getLocalmap: () => localmap,
+  });
 
+  // Without WebGL the page is tables, and one of them lists the results. The code that
+  // draws them (fallback.js) is fetched only then: a page with a globe never reads it.
+  let fallback = null;
+  let fallbackResults = null;
   function renderFallbackIfActive(current) {
     if (!fallbackActive) return;
     const filters = filtersModule.filtersFromState(current);
     const timelineState = current.range ? { range: current.range } : { year: current.year };
     fallback.render(els.fallbackContainer, {
-      atlas, results: resultsBundle, navigate: state.navigate, filters, timelineState, topicIndex, siteExperimentIndex,
+      atlas, results: fallbackResults, navigate: state.navigate, filters, timelineState, topicIndex, siteExperimentIndex,
     });
+  }
+  async function useFallback() {
+    els.globeContainer.classList.add('hidden');
+    els.fallbackContainer.classList.remove('hidden');
+    [fallback, fallbackResults] = await Promise.all([import('./fallback.js'), loader.getResults()]);
+    fallbackActive = true;
+    renderFallbackIfActive(state.get());
   }
 
   // The camera follows the *selection* (applyState -> globeApi.select), which
@@ -336,59 +426,75 @@ async function main() {
   // compare", in a corner of the stage while it holds any.
   mountTray({ main: document.getElementById('atlas-main'), atlas, navigate: state.navigate });
 
-  // The views' frame (js/views/host.js): mounted lazily, only when a `#/view/...` route opens.
+  // The views' frame (js/views/host.js): mounted lazily, only when a `/atlas/view/...` route opens.
   const views = createViewHost({
     main: document.getElementById('atlas-main'), atlas, index, loader, navigate: state.navigate,
   });
   // "Export image" makes a picture from a view's figure: the host says whether it has one.
-  exportModule.attachViews(views);
+  exportLazy.attachViews(views);
 
   modes.init({
     container: els.modePanel,
     atlas,
-    results: resultsBundle,
-    documents: documentsBundle,
+    results: lists.results,
+    documents: lists.documents,
+    loadResults: loader.getResults,
+    loadDocuments: loader.getDocuments,
     navigate: state.navigate,
     getState: state.get,
     setTimelineYear: (year) => timeline.setYear(year),
   });
 
+  // The rows are fetched on the first focus of the box, not with the first screen.
   // Views (js/views/registry.js) add their own rows, so "beam through the Earth" and
   // "DUNE beam" reach the beam section without the build knowing about views.
   search.init({
     inputEl: els.searchInput,
     listEl: els.searchResults,
-    entries: [...searchEntries, ...viewSearchEntries(atlas)],
+    load: async () => {
+      // The words the search knows beyond those rows, the glossary it defines from, and the
+      // specifications by which the views' own rows below are chosen and worded.
+      const beyond = Promise.all([import('./searchwords.js'), loader.getGlossary().catch(() => ({ terms: [] })),
+        loader.getDetails()]);
+      const [rows, results] = await Promise.all([loader.getSearchEntries(), loader.getResults()]);
+      const [words, glossary] = await beyond;
+      const { entries, hints } = words.searchData({
+        entries: [...rows, ...viewSearchEntries(atlas)], atlas, results: results.list, terms: glossary.terms,
+      });
+      return {
+        entries,
+        hints,
+        // Experiments, facilities and results are also found through the research
+        // topic they are filed under (search "Higgs", reach ATLAS, CMS and CERN).
+        atlas,
+        results: results.list,
+      };
+    },
     navigate: state.navigate,
-    // Experiments, facilities and results are also found through the research
-    // topic they are filed under (search "Higgs", reach ATLAS, CMS and CERN).
-    atlas,
-    results: resultsBundle.list,
   });
 
   if (hasGL2) {
     try {
-      if (!window.Globe) await loadVendorScript('/atlas/vendor/globe.gl.min.js');
+      if (!window.Globe) await loadVendorScript('/atlas/vendor/globe.gl.min.js', { dropFrames: true });
       globeApi = globeModule.createGlobe(els.globeContainer, {
         atlas,
         index,
         onSelect: (route) => state.navigate({ entity: route }),
         coverElements: [els.detailPanel, els.modePanel],
+        sideElements: [els.modePanel, document.getElementById('start-card')],
       });
+      // A link opened straight onto a full-page view or a local map: the globe rests from
+      // the start, whatever start-up still waits for before the route is applied, and is
+      // not drawn until it is first shown.
+      globeApi.setPaused(coversGlobe(state.get().entity));
       globeApi.ready();
       window.addEventListener('resize', () => globeApi.resize());
     } catch (error) {
       window.console.error(error);
-      els.globeContainer.classList.add('hidden');
-      els.fallbackContainer.classList.remove('hidden');
-      fallbackActive = true;
-      renderFallbackIfActive(state.get());
+      await useFallback();
     }
   } else {
-    els.globeContainer.classList.add('hidden');
-    els.fallbackContainer.classList.remove('hidden');
-    fallbackActive = true;
-    renderFallbackIfActive(state.get());
+    await useFallback();
   }
 
   // ---- timeline -------------------------------------------------------
@@ -407,11 +513,49 @@ async function main() {
       else globeApi.setYear(timelineState.year);
     }
     filterPanel.updateForTimeline(timelineState);
+    sayIfNoPlaces(filterPanel.getFilters(), timelineState);
+  }
+  // A filter that leaves nothing on the globe says so there, with the way out.
+  function sayIfNoPlaces(filters, timelineState) {
+    const box = document.getElementById('filter-empty');
+    if (!box) return;
+    const shown = filtersModule.isEmptyFilterState(filters) ? null
+      : filtersModule.shownPlaceCounts(atlas, filters, timelineState, siteExperimentIndex, topicIndex);
+    box.hidden = !shown || shown.facilities > 0;
+    if (box.hidden) return;
+    document.getElementById('filter-empty-text').textContent = shown.sites
+      ? `No laboratories match. Zoom in to see the matching site${shown.sites === 1 ? '' : 's'} (${shown.sites}).`
+      : 'No places match.';
+  }
+  document.getElementById('filter-empty-clear')?.addEventListener('click', () => {
+    state.navigate(filtersModule.filtersToPatch(filtersModule.emptyFilterState()), { replace: true });
+  });
+  // Playing from the early years: the first places are in North America, so the resting
+  // globe turns there, and east across the Atlantic as Europe's laboratories open. Once only
+  // under reduced motion; never after the reader has taken the camera, or with a record open.
+  let following = false;
+  function followPlay(year, starting) {
+    if (!globeApi) return;
+    if (starting) {
+      following = year <= 1945 && !state.get().entity;
+      if (following) globeApi.showView({ lat: 38, lng: -98, altitude: globeApi.overviewAltitude() });
+      return;
+    }
+    if (!following || state.get().entity || !globeApi.viewHeld()) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (year === 1950) globeApi.showView({ lat: 42, lng: -48, altitude: globeApi.overviewAltitude() });
+    if (year === 1954) globeApi.showView({ lat: 40, lng: -15, altitude: globeApi.overviewAltitude() });
   }
   const timeline = createTimeline(els.timelineBar, {
     minYear: (manifest.timeline && manifest.timeline.min_year) || 1950,
     maxYear: (manifest.timeline && manifest.timeline.max_year) || new Date().getFullYear() + 10,
     defaultYear,
+    describeYear: (year) => {
+      const there = Object.values(atlas.facilities || {})
+        .filter((f) => statusForTimeline(f.state_segments, { year })).length;
+      return `${there} ${there === 1 ? 'laboratory' : 'laboratories'}`;
+    },
+    onPlayYear: followPlay,
     onChange: (t) => {
       const timelineState = t.mode === 'year' ? { year: t.year } : { range: t.range };
       applyTimelineToGlobe(timelineState);
@@ -427,7 +571,13 @@ async function main() {
   els.modeButtons.addEventListener('click', (event) => {
     const btn = event.target.closest('.mode-toggle');
     if (!btn) return;
-    state.navigate({ mode: btn.dataset.mode || null });
+    const mode = btn.dataset.mode || null;
+    // A map and a view cover the lists and the globe, so choosing one from there leaves them.
+    const { entity } = state.get();
+    // On a phone a record covers the lists too: a list chosen from Menu must not open under it.
+    const covering = ['map', 'view'].includes(entity?.type)
+      || (entity && mode && window.matchMedia('(max-width: 900px)').matches);
+    state.navigate(covering ? { mode, entity: null } : { mode });
   });
   els.arcsToggle.addEventListener('change', () => {
     state.navigate({ arcs: els.arcsToggle.checked }, { replace: true });
@@ -508,35 +658,43 @@ async function main() {
     shareTimer = window.setTimeout(clearShareStatus, 4000);
   });
 
-  // The camera for a topic: all of what is lit in one view. Places within a continent
-  // or two are framed by the globe's own fit (fitHighlight); a topic whose places are
-  // on opposite sides of the Earth (neutrino oscillations: Japan, Europe, North
-  // America, the South Pole) cannot be fitted that way, and the globe's fit would fall
-  // back on the densest region and hide the rest. For those, the camera goes out to a
-  // whole-Earth view from the spot that shows the most of them (showView).
-  function frameTopic(markers) {
-    const points = markerPoints(atlas, markers);
-    if (!points.length) return;
-    const fit = globeModule.fitView(points);
-    if (fit && fit.whole) {
-      globeApi.fitHighlight();
-      return;
-    }
-    const world = worldView(points);
-    if (world) globeApi.showView(world);
-  }
-
   // What the globe selects for an open record. A result has no place of its own, but
   // it says where it was done, so the globe goes to that facility and marks it
   // (the panel's "Where:" line names the same place). Anything else is selected as itself.
+  let resultsById = lists.results && lists.results.byId;
+  let documentsById = lists.documents && lists.documents.byId;
   function selectionFor(entity) {
     if (!entity || entity.type === 'map' || entity.type === 'view') return null;
-    if (entity.type === 'result' && resultsBundle.byId) {
-      const result = resultsBundle.byId.get(`result:${entity.slug}`);
+    if (entity.type === 'result' && resultsById) {
+      const result = resultsById.get(`result:${entity.slug}`);
       const facilityId = ((result && result.facility_ids) || []).find((fid) => atlas.facilities[fid]);
       if (facilityId) return facilityId;
     }
+    // A document has no place either: the globe goes to the first thing it describes.
+    if (entity.type === 'document' && documentsById) {
+      const record = documentsById.get(`document:${entity.slug}`);
+      const owner = ((record && record.owner_ids) || []).find((oid) => index.has(oid) && !oid.startsWith('topic:'));
+      if (owner) return owner;
+    }
     return `${entity.type}:${entity.slug}`;
+  }
+
+  // An institution's position is in its own bundle: turn to it when that has arrived. With no
+  // position recorded, go to the host of a collaboration it belongs to.
+  async function selectInstitution(entity, options) {
+    const id = `institution:${entity.slug}`;
+    let record = null;
+    try { record = (await loader.getInstitutions())[id]; } catch (error) { /* the panel reports it */ }
+    const current = state.get().entity;
+    if (!current || current.type !== 'institution' || current.slug !== entity.slug) return;
+    const c = record && record.coordinates;
+    if (c && c.lat != null && c.lon != null) {
+      globeApi.select(id, { ...options, point: { lat: c.lat, lon: c.lon, name: record.name } });
+      return;
+    }
+    const host = ((record && record.collaboration_ids) || []).map((cid) => atlas.collaborations[cid])
+      .map((collab) => collab && (collab.host_facility_id || collab.host_site_id)).find(Boolean);
+    globeApi.select(host || id, options);
   }
 
   // ---- state <-> UI -----------------------------------------------------
@@ -544,9 +702,9 @@ async function main() {
   // Which topic the globe is currently highlighting for (or null).
   let highlightedTopic = null;
 
-  // A tour route (`#/tour/<slug>?step=<n>`) is drawn as the state its current step names (a
+  // A tour route (`/atlas/tour/<slug>?step=<n>`) is drawn as the state its current step names (a
   // selection beside the globe, a local map or a view), by the code that draws each of
-  // those; the player holds the card. `#/view/tour/<slug>` is the same route by another name.
+  // those; the player holds the card. `/atlas/view/tour/<slug>` is the same route by another name.
   async function applyState(raw) {
     if (raw.entity && raw.entity.type === 'view' && raw.entity.slug.startsWith('tour/')) {
       state.navigate({
@@ -554,6 +712,7 @@ async function main() {
       }, { replace: true });
       return;
     }
+    syncPageTitle(raw, { atlas, loader });
     let current = raw;
     if (raw.entity && raw.entity.type === 'tour') {
       current = await tourPlayer.resolve(raw);
@@ -566,6 +725,13 @@ async function main() {
   }
 
   async function applyEffective(current) {
+    const ticket = ++mapTicket;
+    document.querySelector('.map-loading')?.remove();
+    const mapError = document.querySelector('.map-load-error');
+    if (mapError) {
+      mapError.remove();
+      exportLazy.refreshExportButton();
+    }
     for (const btn of els.modeButtons.querySelectorAll('.mode-toggle')) {
       const on = (btn.dataset.mode || null) === (current.mode || null);
       btn.classList.toggle('is-active', on);
@@ -578,6 +744,7 @@ async function main() {
     filterPanel.setFilters(filters);
     chrome.setFilterCount(Object.values(filters).reduce((sum, list) => sum + list.length, 0));
     if (globeApi) globeApi.setFilters(filters);
+    sayIfNoPlaces(filters, current.range ? { range: current.range } : { year: current.year });
     renderFallbackIfActive(current);
 
     // An open topic highlights the facilities and sites of its experiments and
@@ -594,7 +761,7 @@ async function main() {
         globeApi.setHighlight(markers && markers.size ? markers : null);
         // The camera goes to what is lit: the places the topic is about (a tour step names
         // its own camera).
-        if (markers && markers.size && !tourPlayer.ownsCamera()) frameTopic(markers);
+        if (markers && markers.size && !tourPlayer.ownsCamera()) globeApi.fitHighlight();
       }
     }
 
@@ -602,10 +769,31 @@ async function main() {
     // (a no-op while it is unchanged). In collaboration mode setCollaboration()
     // below owns the camera, so only the highlight is applied.
     if (globeApi) {
+      const opened = current.entity && current.entity.type;
+      if ((opened === 'result' && !resultsById) || (opened === 'document' && !documentsById)) {
+        // The place of a result is named in results.json and that of a document in
+        // documents.json, which the record's panel reads too. A failure is the panel's to
+        // report; the globe then has no place to mark.
+        try {
+          if (opened === 'result') resultsById = (await loader.getResults()).byId;
+          else documentsById = (await loader.getDocuments()).byId;
+        } catch (error) {
+          window.console.error(error);
+        }
+        // Another route was opened while it travelled: that call draws everything.
+        if (ticket !== mapTicket) return;
+      }
       const entity = selectionFor(current.entity);
       const cameraOwnedByCollaboration = current.mode === 'collab'
         && !!current.entity && current.entity.type === 'collaboration';
-      globeApi.select(entity, { fly: !cameraOwnedByCollaboration && !tourPlayer.ownsCamera() });
+      const options = {
+        fly: !cameraOwnedByCollaboration && !tourPlayer.ownsCamera(),
+        // A result's beams are those of its experiments (the globe holds no results).
+        experimentIds: opened === 'result' && resultsById
+          ? (resultsById.get(`result:${current.entity.slug}`) || {}).experiment_ids : [],
+      };
+      if (current.entity && current.entity.type === 'institution') selectInstitution(current.entity, options);
+      else globeApi.select(entity, options);
     }
 
     timeline.syncFromState(current);
@@ -660,13 +848,18 @@ async function main() {
     }
 
     // ---- views (js/views/) -- begin ---------------------------------------
-    // `#/view/<name>/<arg>` takes over #atlas-main the way the local map does: the
+    // `/atlas/view/<name>/<arg>` takes over #atlas-main the way the local map does: the
     // globe stage, the lists and the record panel step aside and the view's frame
     // (views/host.js) holds the whole stage. A view loads its module only now.
     const viewRoute = current.entity && current.entity.type === 'view' ? current.entity : null;
     const mainEl = document.getElementById('atlas-main');
+    // Hidden, the globe would still draw every frame: it rests under every full-page view
+    // and local map, and draws again when the stage is back.
+    globeApi?.setPaused(coversGlobe(current.entity));
     mainEl.classList.toggle('is-view-route', !!viewRoute);
     document.body.classList.toggle('is-view-route', !!viewRoute);
+    // A view that does not follow the year (registry.js, readsYear) has the room the year bar took.
+    els.timelineBar.style.display = viewRoute && getView(parseViewSlug(viewRoute.slug).name)?.readsYear === false ? 'none' : '';
     if (viewRoute) {
       mainEl.classList.remove('is-map-route');
       document.body.classList.remove('is-map-route');
@@ -674,7 +867,7 @@ async function main() {
       modes.show(null);
       els.detailPanel.classList.add('hidden');
       els.detailPanel.innerHTML = '';
-      if (localmap.isOpen()) {
+      if (localmap?.isOpen()) {
         localmap.hide();
         panels.init({
           el: els.detailPanel, atlas, index, navigate: panelNavigate, focusGlobe, viewOnGlobe,
@@ -692,7 +885,7 @@ async function main() {
       modes.show(null);
     }
     // ---- local map view (docs/HEP_ATLAS_GEOMETRY.md §4) -- begin --------
-    // `#/map/<slug>` takes over #atlas-main: filters, globe stage and mode
+    // `/atlas/map/<slug>` takes over #atlas-main: filters, globe stage and mode
     // panel step aside for a three-column map layout, and panels.js is
     // re-pointed at the map's drawer so the selected entity gets its normal
     // detail panel there rather than in the (now hidden) side panel.
@@ -705,6 +898,23 @@ async function main() {
       modes.show(null);
       els.detailPanel.classList.add('hidden');
       els.detailPanel.innerHTML = '';
+      if (!localmap) {
+        let module = null;
+        showMapLoading();
+        try {
+          // With the parts of the records its cards show (loader.js, getDetails).
+          [module] = await Promise.all([import('./localmap.js'), loader.getDetails()]);
+        } catch (error) {
+          window.console.error(error);
+        }
+        localmap = module || localmap;
+        if (ticket !== mapTicket) return;
+        document.querySelector('.map-loading')?.remove();
+        if (!localmap) {
+          showMapLoadError(() => applyState(state.get()), () => state.navigate({ entity: null }));
+          return;
+        }
+      }
       panels.init({
         el: localmap.drawerPanelEl(), atlas, index, navigate: state.navigate, focusGlobe, viewOnGlobe,
         closeButton: false,
@@ -717,7 +927,7 @@ async function main() {
       });
       return;
     }
-    if (localmap.isOpen()) {
+    if (localmap?.isOpen()) {
       localmap.hide();
       panels.init({
         el: els.detailPanel, atlas, index, navigate: panelNavigate, focusGlobe, viewOnGlobe,

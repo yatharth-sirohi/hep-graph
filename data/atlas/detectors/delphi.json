@@ -19,7 +19,7 @@
       "confidence": "approximate",
       "end": "1989-08",
       "label": "construction",
-      "locator": "INSPIRE experiment record 1109312, fields date_approved and date_started (construction interval bounded by these, not independently sourced)",
+      "locator": "INSPIRE experiment record 1109312, approval date and start date fields (construction interval bounded by these, not independently sourced)",
       "note": "Bounded by the CERN LEPC approval date and DELPHI's data-taking start; no separate detector-construction date sourced.",
       "sources": [
         "src:delphi-inspire-experiment-record"
@@ -61,13 +61,60 @@
   "name": "DELPHI detector",
   "notes": [],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "verified",
+      "end": "2000-12",
+      "locator": "arXiv:hep-ex/0410026, footnote on the interaction points",
+      "note": "Dates are the data-taking period.",
+      "quote": "The four experimental interaction points were IP2 (L3), IP4 (ALEPH), IP6 (OPAL) and IP8 (DELPHI).",
+      "role": "main",
+      "site_id": "site:cern-lep-point-8-delphi",
+      "sources": [
+        "src:lep-energy-working-group-2004",
+        "src:delphi-cern-experiment-page"
+      ],
+      "start": "1989-08",
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:delphi-cern-experiment-page",
-    "src:delphi-collaboration-detector-page"
+    "src:delphi-collaboration-detector-page",
+    "src:lep-energy-working-group-2004"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 m",
+      "locator": "home.cern DELPHI page",
+      "note": "Whole detector.",
+      "quote": "It was 10 metres in length and diameter, and weighed 3500 tonnes.",
+      "sources": [
+        "src:delphi-cern-experiment-page"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 m",
+      "locator": "home.cern DELPHI page",
+      "note": "Whole detector.",
+      "quote": "It was 10 metres in length and diameter, and weighed 3500 tonnes.",
+      "sources": [
+        "src:delphi-cern-experiment-page"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
     "tracker": {
       "confidence": "verified",
       "locator": "delphi-www.web.cern.ch, pubdet2.html",
@@ -112,7 +159,7 @@
     }
   ],
   "summary": {
-    "plain": "A roughly 10-metre cube of instruments at LEP's Point 8, famous for being able to tell exactly which kind of charged particle flew through it using rings of light (Cherenkov radiation).",
+    "plain": "A roughly 10-metre detector at a former CERN collider, known for telling exactly which kind of charged particle flew through it by the rings of light it gave off.",
     "technical": "General-purpose LEP detector, about 10 m in length and diameter, with roughly 20 subdetectors: a Ring Imaging Cherenkov (RICH) system for full charged-particle identification and a high-precision silicon vertex detector for short-lived-particle tracking, alongside standard tracking, calorimetry and muon systems."
   },
   "superseded_by": null,

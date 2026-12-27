@@ -116,6 +116,21 @@
       "value": 1660,
       "verified_at": "2026-10-25"
     },
+    "station_spacing": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1500 m",
+      "locator": "arXiv:1502.01323, section 1 (PDF page 8)",
+      "note": "Main surface array. A smaller infill array has 750 m spacing.",
+      "quote": "a baseline array, comprising 1660 water Cherenkov stations placed in a triangular grid with nearest neighbors separated by 1500 m, and a smaller array (stations separated by 750 m).",
+      "sources": [
+        "src:geo-arrays-auger-nim-2015"
+      ],
+      "unit": "m",
+      "value": 1500,
+      "verified_at": "2026-12-22"
+    },
     "telescope_count": {
       "approx": false,
       "confidence": "verified",
@@ -167,7 +182,7 @@
     }
   ],
   "summary": {
-    "plain": "A two-in-one detector: 1660 tanks of water spread over 3000 square kilometres sense particles from cosmic-ray showers reaching the ground, while 27 telescopes watch the same showers develop as faint ultraviolet flashes in the night sky.",
+    "plain": "A two-in-one detector in which 1660 water tanks spread over 3000 square kilometres and 27 telescopes record the showers of particles that cosmic rays make in the air.",
     "technical": "Hybrid surface-detector/fluorescence-detector system: 1660 water-Cherenkov tanks on a 1.5 km grid across 3000 km², plus 27 fluorescence telescopes in four buildings; currently being upgraded (AugerPrime) with scintillator panels, radio antennas, upgraded electronics and underground muon counters on each surface station."
   },
   "superseded_by": null,

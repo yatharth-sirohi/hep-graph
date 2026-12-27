@@ -1,0 +1,54 @@
+{
+  "date": "1999-01-13",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ph/9901288, submission history",
+  "date_quote": "Submitted on 13 Jan 1999",
+  "experiment_id": null,
+  "experiment_name": "Buchalla and Buras",
+  "label": "Standard Model: Buchalla and Buras (1999)",
+  "paper": {
+    "arxiv": "hep-ph/9901288",
+    "doi": "10.1016/S0550-3213(99)00149-2",
+    "journal": null,
+    "title": "The Rare Decays $K\\to\\pi\\nu\\bar\\nu$, $B\\to X\\nu\\bar\\nu$ and $B\\to l^+l^-$ -- An Update"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "bkpi",
+      "kind": "value",
+      "locator": "arXiv:hep-ph/9901288, eq. (30)",
+      "panel": "charged",
+      "quote": "B(K + → π + ν ν̄) = (0.82 ± 0.32) · 10−10",
+      "series": "prediction",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "An earlier prediction, not drawn: the plot shows the two newer ones."
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "bkl",
+      "kind": "value",
+      "locator": "arXiv:hep-ph/9901288, eq. (45)",
+      "panel": "neutral",
+      "quote": "B(KL → π 0 ν ν̄) = (3.1 ± 1.3) · 10−11",
+      "series": "prediction",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "An earlier prediction, not drawn: the plot shows the two newer ones."
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Buchalla, Buras 1999",
+  "slug": "theory-bb-1999-kaon",
+  "sources": [
+    "src:plots-theory-bb-1999"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

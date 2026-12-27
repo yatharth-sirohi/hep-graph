@@ -1,0 +1,62 @@
+{
+  "date": "2012-03-01",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1203.0275, submission history",
+  "date_quote": "Submitted on 1 Mar 2012",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF II, 2.2 fb⁻¹ (2012)",
+  "paper": {
+    "arxiv": "1203.0275",
+    "doi": "10.1103/PhysRevLett.108.151803",
+    "journal": null,
+    "title": "Precise measurement of the W-boson mass with the CDF II detector"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80387",
+      "confidence": "verified",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:1203.0275, abstract",
+      "panel": "main",
+      "quote": "MW = 80387 +- 12 (stat) +- 15 (syst) = 80387 +- 19 MeV",
+      "run": "Run II",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "19",
+          "minus": 19,
+          "plus": 19,
+          "type": "total"
+        },
+        {
+          "as_written": "12",
+          "minus": 12,
+          "plus": 12,
+          "type": "stat"
+        },
+        {
+          "as_written": "15",
+          "minus": 15,
+          "plus": 15,
+          "type": "syst"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80387,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 2012",
+  "slug": "cdf-2012-w-mass",
+  "sources": [
+    "src:plots-cdf-2012"
+  ],
+  "superseded_by": "cdf-2022-w-mass",
+  "type": "measurement"
+}

@@ -49,7 +49,7 @@
       "confidence": "approximate",
       "end": null,
       "locator": "TUM PERKEO III page, figure caption",
-      "note": "ILL reactor-hall campus-grade site; the PF1B hall is not located in a fetched source.",
+      "note": "ILL reactor-hall campus-grade site; the PF1B hall is not located in a source consulted.",
       "quote": "PERKEO III installed at the cold neutron beam line PF1b at the Institut Laue-Langevin, Grenoble, France.",
       "role": "main",
       "site_id": "site:ill-grenoble-reactor-hall",
@@ -62,13 +62,14 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:precision-2-perkeo-iii-tum-page"
+    "src:precision-2-perkeo-iii-tum-page",
+    "src:perkeo-iii-saul-thesis-2018"
   ],
   "specs": {},
   "status": "active",
   "subsystems": [],
   "summary": {
-    "plain": "An eight-metre magnet system in which the electrons and protons from neutron decays are guided to two detectors, with a pulsed neutron beam that lets the background be measured under the same conditions as the signal.",
+    "plain": "An eight-metre chain of magnets that guides the particles from decaying neutrons to two detectors.",
     "technical": "8 m, 54-coil magnet system with a large decay volume accepting a large part of the natural beam divergence, two connected detector systems and a pulsed, polarized cold neutron beam at PF1B."
   },
   "technology": {

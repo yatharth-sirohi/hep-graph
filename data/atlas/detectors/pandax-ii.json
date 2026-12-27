@@ -145,12 +145,42 @@
       "unit": "kg",
       "value": 500,
       "verified_at": "2026-10-26"
+    },
+    "tpc_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "646 mm",
+      "locator": "arXiv:1602.06563, time projection chamber",
+      "note": "Inner diameter of the reflector panels around the sensitive liquid xenon.",
+      "quote": "reflective panels with an inner diameter of 646 mm and a maximum drift length of 600 mm",
+      "sources": [
+        "src:pandax-ii-commissioning-run-2016"
+      ],
+      "unit": "mm",
+      "value": 646,
+      "verified_at": "2026-12-22"
+    },
+    "tpc_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "600 mm",
+      "locator": "arXiv:1602.06563, time projection chamber",
+      "note": "Maximum drift length of the sensitive liquid xenon.",
+      "quote": "reflective panels with an inner diameter of 646 mm and a maximum drift length of 600 mm",
+      "sources": [
+        "src:pandax-ii-commissioning-run-2016"
+      ],
+      "unit": "mm",
+      "value": 600,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "PandaX-II was the second stage of the Chinese PandaX programme: a half-tonne liquid xenon detector in the Jinping underground laboratory, running from 2016 to 2019. It saw no dark matter and, in 2016-2017, set the strongest limits then published.",
+    "plain": "A half-tonne liquid xenon dark matter detector in China's Jinping underground laboratory that ran from 2016 to 2019, saw nothing and for a time set the strongest limits published.",
     "technical": "Dual-phase xenon TPC with a 500 kg liquid xenon target at CJPL. Commissioning run 21 Nov - 14 Dec 2015; physics Runs 9, 10, 11 (March 2016 - August 2018, 132 ton day total); official shutdown 29 June 2019. Full-exposure spin-independent limit 2.2e-46 cm^2 at 30 GeV/c^2. Successor of PandaX-I; superseded by PandaX-4T."
   },
   "technology": {

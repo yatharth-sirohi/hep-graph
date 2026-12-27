@@ -23,11 +23,11 @@ fs.mkdirSync(output,{recursive:true});
   const next=page.locator('.osc-flavors a[data-tour-step-link]');await next.waitFor();
   assert.match(await page.locator('.osc-flavor-evidence').innerText(),/solar.*not a fit|not.*solar/s);
   const href=await next.getAttribute('href');const target=new URL(href,page.url());
-  assert.equal(target.hash,'#/tour/neutrino-oscillation-story');assert.equal(target.searchParams.get('step'),'3');
+  assert.equal(target.pathname,'/atlas/tour/neutrino-oscillation-story');assert.equal(target.searchParams.get('step'),'3');
   assert.equal(target.searchParams.get('theme'),'projector');assert.equal(target.searchParams.get('data'),'generated');
   assert.equal(target.searchParams.has('e'),false);assert.equal(target.searchParams.has('le'),false);
   await next.focus();await page.keyboard.press('Enter');
-  await page.waitForURL(url=>url.hash==='#/tour/neutrino-oscillation-story'&&url.searchParams.get('step')==='3');
+  await page.waitForURL(url=>url.pathname==='/atlas/tour/neutrino-oscillation-story'&&url.searchParams.get('step')==='3');
   await page.locator('.tour-question').waitFor();assert.equal(await page.locator('.tour-answer').isVisible(),false);
   assert.match(await page.locator('.tour-q-prompt').innerText(),/CC = 1.76.*NC = 5.09/s);
   const radios=page.locator('.tour-choices input[type=radio]');assert.equal(await radios.count(),3,'the SNO checkpoint needs three predictions');
@@ -81,10 +81,10 @@ fs.mkdirSync(output,{recursive:true});
   for(const key of ['b','w']) {
    await presenterLink.focus();await page.keyboard.press(key);await page.locator('#tour-blank').waitFor();
    await page.keyboard.press('Enter');await page.locator('#tour-blank').waitFor({state:'hidden',timeout:5000});
-   assert.equal(new URL(page.url()).hash,'#/tour/neutrino-beams-through-the-earth','Enter first dismisses blanking');
+   assert.equal(new URL(page.url()).pathname,'/atlas/tour/neutrino-beams-through-the-earth','Enter first dismisses blanking');
   }
   await presenterLink.focus();await page.keyboard.press('Enter');
-  await page.waitForURL(url=>url.hash==='#/tour/neutrino-oscillation-story'&&url.searchParams.get('step')==='3');
+  await page.waitForURL(url=>url.pathname==='/atlas/tour/neutrino-oscillation-story'&&url.searchParams.get('step')==='3');
   await page.locator('.tour-question').waitFor();assert.equal(new URL(page.url()).searchParams.get('present'),'1');
   assert.equal(await page.locator('.tour-answer').isVisible(),false);
   await page.locator('#tour-card').focus();await page.keyboard.press('a');assert.equal(await page.locator('.tour-answer').isVisible(),false,'presenter reveal also requires a prediction');

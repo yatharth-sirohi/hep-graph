@@ -1,0 +1,55 @@
+{
+  "date": "2021-02-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2102.11642, submission history",
+  "date_quote": "Submitted on 23 Feb 2021 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Dispersion analysis of scattering data",
+  "label": "Lin, Hammer and Meissner, dispersion analysis (2021)",
+  "paper": {
+    "arxiv": "2102.11642",
+    "doi": "10.1016/j.physletb.2021.136254",
+    "journal": "Physics Letters B 816 (2021) 136254",
+    "title": "High-precision determination of the electric and magnetic radius of the proton"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.838",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "arXiv:2102.11642, abstract",
+      "panel": "main",
+      "quote": "$r_E = (0.838^{+0.005}_{-0.004}{}^{+0.004}_{-0.003})\\,$fm",
+      "series": "reanalysis",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.005}_{-0.004}",
+          "minus": 0.004,
+          "plus": 0.005,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+0.004}_{-0.003}",
+          "minus": 0.003,
+          "plus": 0.004,
+          "type": "syst"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.838,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Dispersion 2021",
+  "slug": "lin-2021-proton-radius",
+  "sources": [
+    "src:plots-lin-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -63,7 +63,7 @@
       "confidence": "approximate",
       "end": null,
       "label": "Phase I construction",
-      "note": "Start is a lower bound, not a stated \"construction began\" date: the earliest dated source found that calls Phase I \"under construction\" is the December 2018 European-Strategy submission (arXiv:1812.06540v1, 16 Dec 2018), whose own Mu3e section says \"Construction of the Mu3e Phase-I experiment will begin in 2019\" (a plan). PSI's news list shows a construction meeting in Wengen on 01.03.2019 and the solenoid arriving on 29.07.2020. Phase I was still described as \"currently under construction\" in the June 2026 abstract (Phi-Psi 2026) and on 16.09.2026 the fourth pixel layer was still to follow for the next beam time, so the interval stays open. Status checked 2026-10-25: the newest PSI news item is dated 24.09.2026 (detector craned into the PiE5 magnet); no fetched source reports the start of the two-month beam time planned for October-November 2026, so the current state is recorded as construction and not as active.",
+      "note": "Start is a lower bound, not a stated \"construction began\" date: the earliest dated source found that calls Phase I \"under construction\" is the December 2018 European-Strategy submission (arXiv:1812.06540v1, 16 Dec 2018), whose own Mu3e section says \"Construction of the Mu3e Phase-I experiment will begin in 2019\" (a plan). PSI's news list shows a construction meeting in Wengen on 01.03.2019 and the solenoid arriving on 29.07.2020. Phase I was still described as \"currently under construction\" in the June 2026 abstract (Phi-Psi 2026) and on 16.09.2026 the fourth pixel layer was still to follow for the next beam time, so the interval stays open. Status checked 2026-12-22: the October-November 2026 beam time took place with a partial detector (recorded as a commissioning run) and the experiment was then craned out to be prepared for the 2027 beam time, so the current state is still recorded as construction and not as active.",
       "quote": "The first phase of the Mu3e experiment is under construction at PSI",
       "sources": [
         "src:currency-mu3e-arxiv-1812-06540",
@@ -76,7 +76,7 @@
         "display": "by December 2018 (earliest dated \"under construction\")"
       },
       "status": "construction",
-      "verified_at": "2026-10-25"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "verified",
@@ -157,35 +157,33 @@
       "verified_at": "2026-10-25"
     },
     {
-      "confidence": "approximate",
-      "end": {
-        "date": "2026-11",
-        "planned": true
-      },
+      "confidence": "verified",
+      "end": "2026-11",
       "kind": "run",
-      "label": "two-month beam time (planned)",
-      "note": "A schedule, not a report of an event (kind run, planned). As of 2026-10-25 no fetched source says the beam time has begun. RE-CHECK 2026-10-25: the PSI Mu3e news page (https://www.psi.ch/en/mu3e/news) lists as its newest item 24.09.2026 (\"Today Mu3e was craned from the staging setup to the PiE5 area, where the experiment was inserted into the Mu3e magnet.\"); it has nothing on the start of the October-November beam time, and the PSI secondary-beam-line schedule page links only schedules from 2013 to 2020, so the start is not confirmed and the interval stays planned.",
-      "quote": "The layer three installation is the last big installation before our two month beam time in October and November.",
+      "label": "October-November 2026 beam time (eight weeks, partial detector)",
+      "locator": "PSI Mu3e news item \"Beam Time 2026\" (22.11.2026); https://www.psi.ch/en/mu3e/news/mu3e-craned-out (24.11.2026)",
+      "note": "Run annotation (kind run), recorded as commissioning like the June 2025 beam time. Per the news item the setup was the complete vertex pixel and scintillating fibre detectors, one layer of the outer pixel detector (operated for the first time) and one scintillating tile station, and several TB of data were recorded. The experiment was craned out of the area afterwards (24.11.2026). This replaces the earlier planned entry for a two-month beam time.",
+      "quote": "Mu3e took eight weeks of muon beam time in October and November",
       "sources": [
-        "src:currency-mu3e-psi-news-layer3"
+        "src:currency-mu3e-psi-news-beamtime-2026",
+        "src:currency-mu3e-psi-news-craned-out"
       ],
-      "start": {
-        "date": "2026-10",
-        "planned": true
-      },
-      "status": "planned",
-      "verified_at": "2026-10-25"
+      "start": "2026-10",
+      "status": "commissioning",
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "approximate",
       "end": null,
       "label": "first physics run (planned)",
-      "note": "Schedule slip, all planned values: European-Strategy submission of Dec 2018 expected a first commissioning run in 2020 (arXiv:1812.06540); the Jan 2025 status paper \"Later on, the first physics data-taking is estimated for 2026\" (arXiv:2501.14667, section 3); the Mar 2025 review expects a first physics data run in 2026 and, \"After the long shutdown of the HIPA accelerator in 2027 and 2028, data-taking will resume at the end of 2028\" (arXiv:2503.22461, section 2.3); the June 2026 abstract says the physics run is anticipated in 2027. How a 2027 run fits the HIPA shutdown is not stated in any fetched source dated after March 2025.",
+      "note": "Schedule slip, all planned values: European-Strategy submission of Dec 2018 expected a first commissioning run in 2020 (arXiv:1812.06540); the Jan 2025 status paper \"Later on, the first physics data-taking is estimated for 2026\" (arXiv:2501.14667, section 3); the Mar 2025 review expects a first physics data run in 2026 and, \"After the long shutdown of the HIPA accelerator in 2027 and 2028, data-taking will resume at the end of 2028\" (arXiv:2503.22461, section 2.3); the June 2026 abstract says the physics run is anticipated in 2027. The PSI Facility Newsletter I/2026 (30 March 2026) moves the HIPA shutdown from 2027/28 to 2028/29, running from the end of 2027 until early September 2029, and the Mu3e news item of 24 November 2026 says the components will be prepared for the 2027 beam time.",
       "quote": "an outlook on the 2026 campaign leading towards the physics run, anticipated in 2027",
       "sources": [
         "src:currency-mu3e-pisa-2026-abstract",
         "src:currency-mu3e-arxiv-2501-14667",
-        "src:currency-mu3e-arxiv-2503-22461"
+        "src:currency-mu3e-arxiv-2503-22461",
+        "src:currency-mu3e-psi-news-craned-out",
+        "src:currency-psi-facility-newsletter-2026-1"
       ],
       "start": {
         "approx": true,
@@ -193,7 +191,7 @@
         "planned": true
       },
       "status": "planned",
-      "verified_at": "2026-10-25"
+      "verified_at": "2026-12-22"
     }
   ],
   "key_specs": [
@@ -230,7 +228,7 @@
   },
   "name": "Mu3e",
   "notes": [
-    "No physics results exist yet; the detector is still being assembled and commissioned (most recent dated evidence: the experiment was craned into the PiE5 magnet on 2026-09-24; a two-month beam time was planned for October-November 2026). Stated explicitly rather than left to silence.",
+    "No physics result from Mu3e was found as of 2026-12-22; the detector is still being completed and commissioned. Most recent dated evidence: an eight-week beam time in October-November 2026 with a partial detector, after which the experiment was craned out (2026-11-24) to be prepared for the 2027 beam time. Stated explicitly rather than left to silence.",
     "external.inspire_experiment (1114537) is sourced from https://inspirehep.net/api/experiments?q=mu3e, confirmed at https://inspirehep.net/experiments/1114537."
   ],
   "physics_goals": [
@@ -251,12 +249,16 @@
     "src:muons-inspire-experiment-mu3e",
     "src:muons-psi-mu3e-site",
     "src:currency-mu3e-arxiv-1812-06540",
-    "src:currency-mu3e-pisa-2026-abstract"
+    "src:currency-mu3e-pisa-2026-abstract",
+    "src:currency-mu3e-psi-news-beamtime-2026",
+    "src:currency-mu3e-psi-news-craned-out",
+    "src:currency-psi-facility-newsletter-2026-1",
+    "src:currency-mu3e-arxiv-2501-14667"
   ],
   "status": "construction",
   "summary": {
-    "plain": "An experiment being built at the Paul Scherrer Institute in Switzerland to look for a muon splitting into three lighter particles (two positrons and an electron), which the Standard Model says essentially never happens. It is still under construction.",
-    "technical": "Mu3e (PSI, on the HiMB/piE5 beamline fed by the High Intensity Proton Accelerator, HIPA): searches for μ⁺ → e⁺e⁺e⁻ using an ultra-thin HV-MAPS silicon pixel tracker plus scintillating fibre and tile timing detectors, targeting a branching-ratio sensitivity of 10⁻¹⁶. As of the most recent official update (2026-09-24), the experiment had been craned into the PiE5 magnet after the third pixel layer was installed (2026-09-16); the detector remains under construction, a beam time was planned for October-November 2026, and no physics result has been produced yet."
+    "plain": "An experiment at the Paul Scherrer Institute in Switzerland to look for a muon splitting into three lighter particles (two positrons and an electron), which the Standard Model says essentially never happens. It is still being built: a partial detector ran in a muon beam in autumn 2026.",
+    "technical": "Mu3e (PSI, on the compact muon beam line in the piE5 area, fed by the High Intensity Proton Accelerator, HIPA; the higher-intensity HiMB beamline is for Phase II): searches for μ⁺ → e⁺e⁺e⁻ using an ultra-thin HV-MAPS silicon pixel tracker plus scintillating fibre and tile timing detectors, targeting a branching-ratio sensitivity of 10⁻¹⁶. In October-November 2026 Mu3e took eight weeks of muon beam in the piE5 area with the complete vertex pixel and scintillating-fibre detectors, one outer pixel layer and one scintillating tile station. The detector is still being completed; the physics run was anticipated in 2027 (June 2026 abstract), and no physics result was found as of 2026-12-22."
   },
   "topic_ids": [
     "topic:lepton-flavor-violation",

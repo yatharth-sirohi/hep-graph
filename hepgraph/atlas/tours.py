@@ -51,12 +51,23 @@ WARNING = 'warning'
 #: of the Earth along one beamline (M2); its `arg` is the beamline slug.
 VIEW_NAMES: tuple[str, ...] = ('beam-section', 'underground', 'results-story')
 
+# ---- the walk-in pages a step may also open (plots and activities); `check_walk_view` ----
+WALK_VIEW_NAMES: tuple[str, ...] = ('plot', 'shaft', 'fire', 'ride', 'powers', 'room', 'detector-scale')
+VIEW_NAMES += WALK_VIEW_NAMES
+
 #: The entity types the app can route to (`TYPE_PREFIX` in static/atlas/js/state.js;
 #: `tests/test_atlas_tours.py` keeps the two in step).  A step may `select` only these.
 ROUTABLE_TYPES: tuple[str, ...] = (
     'facility', 'experiment', 'collaboration', 'institution', 'topic', 'result',
     'document', 'site', 'detector', 'accelerator', 'beamline', 'map',
 )
+
+# ---- 3D tour steps: a step may open a walk-in detector model; `check_model_view` ----
+#: `arg` is the model slug, and the view may carry a `state` (which part is chosen, whether
+#: the model is cut open, how far into the walk). Each key of the state is written to the
+#: address parameter static/atlas/js/state.js reads (`ml`, `mc`, `mi`).
+VIEW_NAMES += ('model',)
+MODEL_STATE: dict[str, str] = {'layer': 'ml', 'cut': 'mc', 'walk': 'mi'}
 
 STEP_MIN, STEP_MAX = 5, 9
 QUESTION_MIN, QUESTION_MAX = 2, 3
@@ -179,7 +190,8 @@ def _numbers_in(text: str) -> list[float]:
     """Every number a source states, including ``299 792 458`` (SI digit grouping)."""
     out = [_token_value(token) for token, _s, _e in number_tokens(text)]
     out.extend(float(re.sub(r'[ \u00a0\u202f]', '', m.group(0))) for m in _GROUPED_RE.finditer(text))
-    if re.search(r'\d\s*[x×]\s*10\^?[-−+]?\d', text):      # "1.7x10^-9": the 10 is a number too
+    # "1.7x10^-9" and the TeX "9.0\\times10^{29}" of an abstract: the 10 is a number too.
+    if re.search(r'\d\s*(?:[x×]|\\(?:times|cdot))\s*10\^?\{?[-−+]?\d', text):
         out.append(10.0)
     return out
 
@@ -370,6 +382,51 @@ def round_sig(value: float, digits: int) -> float:
     if value == 0:
         return 0.0
     return float(f'{value:.{digits - 1}e}')
+
+
+# ---------------------------------------------------------------------------
+# The walk-in pages a step may open
+# ---------------------------------------------------------------------------
+
+def _walk_view_problem(atlas: Any, name: str, arg: str) -> str | None:
+    """Why `/atlas/view/<name>/<arg>` would not show what it names, or None."""
+    from . import models, pages  # late: both are heavier than a tour needs
+
+    if name in ('powers', 'detector-scale'):
+        return f'{name} takes an empty argument' if arg else None
+    if name == 'plot':
+        slug, _, panel = arg.partition('/')
+        plot = atlas.plots.get(slug)
+        if plot is None:
+            return f'there is no plot {slug!r}'
+        if plot.get('status') != 'published':
+            return f'the plot {slug!r} is not published'
+        if '/' in arg and panel not in [p.get('id') for p in plot.get('panels') or []]:
+            return f'the plot {slug!r} has no panel {panel!r}'
+        return None
+    if name == 'shaft':
+        if arg and f'view/shaft/{arg}' in pages.shaft_pages(atlas.by_type('site')):
+            return None
+        return f'the shaft ride does not go to a site {arg!r}'
+    if name == 'ride':
+        if arg == 'lhc':
+            return None
+        beamline = atlas.get(f'beamline:{arg}')
+        if beamline and any(row.get('distance') for row in beamline.get('baselines') or []):
+            return None
+        return f'there is no ride {arg!r} (`lhc`, or a beamline with a sourced baseline)'
+    detectors = [slug for slug in atlas.models if atlas.has(f'detector:{slug}')]
+    if name == 'fire':
+        if arg in detectors and models.resolve(atlas.models[arg], atlas.get(f'detector:{arg}'),
+                                               atlas.get)['fire']['ok']:
+            return None
+        return f'"Fire a particle" cannot use {arg!r}'
+    if name == 'room':
+        pair = arg.split(',')
+        if len(pair) == 2 and pair[0] != pair[1] and all(slug in detectors for slug in pair):
+            return None
+        return f'the room takes two different detector models `<a>,<b>`, not {arg!r}'
+    return f'no argument rule for the view {name!r}'
 
 
 # ---------------------------------------------------------------------------
@@ -593,6 +650,32 @@ class _Checker:
         if 'question' in step and step['question'] is not None:
             self.check_question(base + ('question',), step['question'])
 
+    def check_model_view(self, base: tuple, view: Any) -> None:
+        """The model and the state a 3D step names must exist (nothing to say of other views)."""
+        if not isinstance(view, dict) or view.get('name') != 'model' or 'arg' not in view:
+            return
+        base = base + ('view',)
+        model = self.atlas.models.get(view['arg']) if isinstance(view['arg'], str) else None
+        if model is None:
+            self.error('tour-view-arg', _pointer(*base, 'arg'),
+                       f'model takes the slug of a walk-in model; there is no model {view["arg"]!r}')
+            return
+        state = view.get('state', {})
+        if not isinstance(state, dict) or set(state) - set(MODEL_STATE):
+            self.error('tour-view-state', _pointer(*base, 'state'),
+                       f'a model view\'s `state` takes only {sorted(MODEL_STATE)}')
+            return
+        layers = {layer.get('id') for layer in model.get('layers') or []}
+        if 'layer' in state and state['layer'] not in layers:
+            self.error('tour-view-state', _pointer(*base, 'state', 'layer'),
+                       f'{view["arg"]} has no part {state["layer"]!r}')
+        if 'cut' in state and not isinstance(state['cut'], bool):
+            self.error('tour-view-state', _pointer(*base, 'state', 'cut'), '`cut` is true or false')
+        walk = state.get('walk')
+        if 'walk' in state and (not isinstance(walk, int) or isinstance(walk, bool) or not 0 <= walk <= 100):
+            self.error('tour-view-state', _pointer(*base, 'state', 'walk'),
+                       '`walk` is a whole number, 0 (the centre) to 100')
+
     def check_placement(self, base: tuple, step: dict) -> None:
         camera = step.get('camera')
         if camera is not None:
@@ -632,13 +715,20 @@ class _Checker:
             if not isinstance(local_map, str) or not self.atlas.has(f'map:{local_map}'):
                 self.error('tour-map', _pointer(*base, 'map'),
                            f'`map` is the slug of a local map; there is no map:{local_map}')
+        self.check_model_view(base, step.get('view'))  # a 3D step
         view = step.get('view')
         if view is not None:
-            if not isinstance(view, dict) or set(view) != {'name', 'arg'}:
-                self.error('tour-view', _pointer(*base, 'view'), '`view` is {"name", "arg"}')
+            keys = set(view) if isinstance(view, dict) else set()
+            if keys - {'state'} != {'name', 'arg'} or ('state' in keys and view['name'] != 'model'):
+                self.error('tour-view', _pointer(*base, 'view'),
+                           '`view` is {"name", "arg"}, and a model view may add "state"')
             elif view['name'] not in VIEW_NAMES:
                 self.error('tour-view', _pointer(*base, 'view', 'name'),
                            f'view name {view["name"]!r} is not one of {list(VIEW_NAMES)}')
+            elif not isinstance(view['arg'], str):
+                self.error('tour-view-arg', _pointer(*base, 'view', 'arg'), '`arg` is text (empty for a page with none)')
+            elif view['name'] in WALK_VIEW_NAMES:
+                self.check_walk_view(base, view['name'], view['arg'])
             elif view['name'] == 'underground' and view['arg'] != '':
                 self.error('tour-view-arg', _pointer(*base, 'view', 'arg'), 'underground takes an empty argument')
             elif view['name'] == 'results-story' and view['arg'] and not self.atlas.has(f'topic:{view["arg"]}'):
@@ -646,6 +736,12 @@ class _Checker:
             elif view['name'] == 'beam-section' and not self.atlas.has(f'beamline:{view["arg"]}'):
                 self.warn('tour-view-arg', _pointer(*base, 'view', 'arg'),
                           f'beam-section takes a beamline slug; there is no beamline:{view["arg"]}')
+
+    def check_walk_view(self, base: tuple, name: str, arg: str) -> None:
+        """The `arg` of a walk-in page must name something that page can show."""
+        problem = _walk_view_problem(self.atlas, name, arg)
+        if problem:
+            self.error('tour-view-arg', _pointer(*base, 'view', 'arg'), problem)
 
     def check_present(self, base: tuple, entity_id: str, record: dict, year: int) -> None:
         """A selection the timeline hides at `year` would open a blank view."""
@@ -916,13 +1012,19 @@ def step_href(step: dict) -> str:
 
     A view beats a map beats a selection, because the app has one route at a
     time; the year rides along as ``?y=`` and, on a map, the selection as ``sel=``.  `state.js` is the grammar:
-    ``#/<type>/<slug>``, ``#/map/<slug>``, and the future ``#/view/<name>/<arg>``.
+    ``#/<type>/<slug>``, ``#/map/<slug>`` and ``#/view/<name>/<arg>``; a model view's state rides
+    along as ``ml``, ``mc`` and ``mi``.
     """
     year = step.get('year')
     query = f'?y={year}' if isinstance(year, int) else ''
     view, local_map, select = step.get('view'), step.get('map'), step.get('select')
     if isinstance(view, dict):
         suffix = f"/{view['arg']}" if view['arg'] else ''
+        for key, param in MODEL_STATE.items():
+            value = (view.get('state') or {}).get(key)
+            if value is not None:
+                value = int(value) if isinstance(value, bool) else value
+                query += ('&' if query else '?') + f'{param}={_urlquote(str(value), safe="")}'
         return f"{query}#/view/{view['name']}{suffix}"
     if local_map:
         # On a map route the selection is the `sel` parameter (an entity id), as in localmap.js.

@@ -8,7 +8,7 @@
       "exact dates of the final observations and decommissioning (year only)",
       "official ACT website (HTTP 403)",
       "collaboration formation date and membership counts",
-      "INSPIRE experiment id (not fetched)"
+      "INSPIRE experiment id (not read)"
     ],
     "name": "Atacama Cosmology Telescope",
     "notes": "Phases from LAMBDA; instrument paper gives the telescope coordinates (22 57 31 S, 67 47 15 W, 5190 m).",
@@ -26,7 +26,7 @@
     "missing_fields": [
       "which receivers are deployed in 2026",
       "survey-grade position (pole anchor used)",
-      "INSPIRE experiment id (not fetched)"
+      "INSPIRE experiment id (not read)"
     ],
     "name": "BICEP Array",
     "notes": "First receiver (30/40 GHz) since early 2020; 2026 SPIE papers on the 150 and 220/270 GHz receivers.",
@@ -44,7 +44,7 @@
     "missing_fields": [
       "exact end of observations (year precision)",
       "survey-grade position (pole anchor used)",
-      "INSPIRE experiment id (not fetched)"
+      "INSPIRE experiment id (not read)"
     ],
     "name": "BICEP1",
     "notes": "BICEP1 is the 2006-2008 predecessor of BICEP2; dates from the BICEP1 papers and LAMBDA.",
@@ -62,7 +62,7 @@
     "missing_fields": [
       "exact end date",
       "survey-grade position (pole anchor used)",
-      "INSPIRE experiment id (not fetched)"
+      "INSPIRE experiment id (not read)"
     ],
     "name": "BICEP2",
     "notes": "Three observing seasons 2010-2012; headline result and its retraction recorded as results.",
@@ -80,7 +80,7 @@
     "missing_fields": [
       "a 2026-dated statement that BICEP3 is observing",
       "survey-grade position (pole anchor used)",
-      "INSPIRE experiment id (not fetched)"
+      "INSPIRE experiment id (not read)"
     ],
     "name": "BICEP3",
     "notes": "Deployed 2014-15 austral summer; first science season 2016.",
@@ -100,7 +100,7 @@
       "official CLASS website (HTTP 403)",
       "survey-grade position of the telescopes",
       "collaboration formation date and counts",
-      "INSPIRE experiment id (not fetched)"
+      "INSPIRE experiment id (not read)"
     ],
     "name": "CLASS",
     "notes": "40 GHz data from 31 Aug 2016; 90 GHz from June 2018; shut down 19 May 2022 for upgrades and later resumed (data through 2024).",
@@ -118,7 +118,7 @@
     "missing_fields": [
       "Chilean placement (no site record for an unbuilt location)",
       "earlier proposal dates (Snowmass 2013, DOE CD-0)",
-      "INSPIRE experiment id (not fetched)"
+      "INSPIRE experiment id (not read)"
     ],
     "name": "CMB-S4",
     "notes": "Status as stated by DOE/NSF on 9 July 2025: \"can no longer support the CMB-S4 Project\"; orderly shutdown under way.",
@@ -155,7 +155,7 @@
     "missing_fields": [
       "exact decommissioning date (\"late 2019\")",
       "survey-grade position (pole anchor used)",
-      "INSPIRE experiment id (not fetched)"
+      "INSPIRE experiment id (not read)"
     ],
     "name": "Keck Array",
     "notes": "Five-receiver array on the former DASI/QUaD mount at MAPO; replaced by BICEP Array.",
@@ -175,7 +175,7 @@
       "Simons Array start/end beyond LAMBDA's years",
       "official POLARBEAR website (connection refused)",
       "collaboration formation date and counts",
-      "INSPIRE experiment id (not fetched)"
+      "INSPIRE experiment id (not read)"
     ],
     "name": "POLARBEAR / Simons Array",
     "notes": "First light 10 Jan 2012 (instrument paper); Simons Array (2019-2024) per LAMBDA; the brief groups POLARBEAR and the Simons Array.",
@@ -194,7 +194,7 @@
       "exact start of science observations (press-release date used)",
       "membership counts are undated",
       "survey-grade position of the individual telescopes",
-      "INSPIRE experiment id (not fetched)"
+      "INSPIRE experiment id (not read)"
     ],
     "name": "Simons Observatory",
     "notes": "Status from the Simons Foundation release of 22 Oct 2026; coordinates from the official site page (arcminute precision).",
@@ -212,7 +212,7 @@
     "missing_fields": [
       "collaboration formation date and membership counts",
       "survey-grade position of the telescope (pole anchor used)",
-      "INSPIRE experiment id (not fetched)"
+      "INSPIRE experiment id (not read)"
     ],
     "name": "South Pole Telescope",
     "notes": "Phases SPT-SZ/SPTpol/SPT-3G from LAMBDA and instrument papers; official site is pole.uchicago.edu.",
@@ -228,7 +228,7 @@
     "experiment_id": "experiment:agasa",
     "facility": "Akeno Observatory, Yamanashi, Japan",
     "missing_fields": [
-      "collaboration formation date and roster",
+      "collaboration formation date",
       "predecessor row on experiment:telescope-array (the integrator must add it)"
     ],
     "name": "AGASA",
@@ -266,7 +266,7 @@
       "official website (grapes-3.tifr.res.in did not resolve)",
       "site coordinates finer than 0.1 degree",
       "start of the scintillator array",
-      "collaboration roster"
+      "collaboration membership history (one dated institution list is recorded)"
     ],
     "name": "GRAPES-3",
     "notes": "Array and muon-telescope parameters from collaboration papers; start 2000 refers to the muon telescope. Thundercloud-potential PRL result recorded.",
@@ -301,7 +301,7 @@
     "missing_fields": [
       "array-level coordinates (only 49.1 N, 8.4 E to 0.1 degree is published; the campus-grade site of KATRIN is reused)",
       "start of construction",
-      "collaboration formation date and roster"
+      "collaboration formation date"
     ],
     "name": "KASCADE",
     "notes": "Operation 1996-2012 from the KIT IAP page and the KCDC paper; knee-composition result recorded. Facility kit-karlsruhe has no interval before 2019, so a validator warning remains (integrator).",
@@ -318,7 +318,7 @@
     "facility": "KIT Campus North, Karlsruhe, Germany",
     "missing_fields": [
       "array-level coordinates",
-      "collaboration formation date and roster",
+      "collaboration formation date",
       "LOPES radio extension (not recorded as its own experiment)"
     ],
     "name": "KASCADE-Grande",
@@ -337,7 +337,7 @@
     "missing_fields": [
       "official website (taiga-experiment.info returned 404)",
       "survey positions of the individual detectors",
-      "collaboration formation date and roster",
+      "collaboration formation date",
       "Tunka-Rex, Tunka-Grande and TAIGA-HiSCORE as separate experiment records (kept as subsystems)"
     ],
     "name": "TAIGA",
@@ -425,7 +425,7 @@
     "facility": "Kitt Peak National Observatory, Arizona (Mayall 4-m)",
     "missing_fields": [
       "collaboration formation date",
-      "collaboration leadership and institution roster",
+      "collaboration leadership",
       "INSPIRE experiment recid (INSPIRE not contacted)",
       "DESI-II / Spec-S5 successor (not assigned)"
     ],
@@ -633,7 +633,7 @@
     "missing_fields": [
       "reconciliation of the 1990 (Tibet-I) and 1993-1997 (ICRR construction) dates",
       "confirmation that data taking continues in 2026",
-      "collaboration roster"
+      "collaboration membership history (one dated institution list is recorded)"
     ],
     "name": "Tibet ASgamma",
     "notes": "Site and array parameters from the official ICRR pages and collaboration papers; two PRL results recorded (Crab above 100 TeV, 2019; diffuse sub-PeV gamma rays, 2021). The brief cited the wrong arXiv number for the 2021 paper; the correct one is 2104.05181.",

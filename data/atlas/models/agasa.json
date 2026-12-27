@@ -1,0 +1,42 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-cr-agasa-official-page"
+    ],
+    "text": "The 111 surface detectors of AGASA as its home page describes them. The muon detectors are not drawn."
+  },
+  "detector_id": "detector:agasa",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the array, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "units": {
+          "from_spec": "station_count"
+        }
+      },
+      "id": "stations",
+      "name": "Surface detectors",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "what": "Counters on the ground record the particles of an air shower as it arrives, giving its size and direction."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Muon detectors",
+      "reason": "Set under absorbers at some sites; no size is entered for them."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "agasa",
+  "template": "surface-array",
+  "type": "detector_model"
+}

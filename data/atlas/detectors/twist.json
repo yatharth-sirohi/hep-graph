@@ -50,7 +50,7 @@
       "confidence": "approximate",
       "end": "2010-10",
       "locator": "arXiv:0810.3181, experimental setup",
-      "note": "TRIUMF campus-grade site; the M13 area is not located in a fetched source.",
+      "note": "TRIUMF campus-grade site; the M13 area is not located in a source consulted.",
       "quote": "The muons from pions that decayed on the surface of the target were transported by the M13 surface muon channel to the detector",
       "role": "main",
       "site_id": "site:triumf-vancouver",
@@ -65,14 +65,61 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:precision-2-twist-final-arxiv-1010-4998",
-    "src:precision-2-twist-ichep-2008-arxiv-0810-3181"
+    "src:precision-2-twist-ichep-2008-arxiv-0810-3181",
+    "src:twist-rho-delta-arxiv-1112-3606"
   ],
-  "specs": {},
+  "specs": {
+    "height": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 3 m",
+      "locator": "arXiv:1112.3606, section II (experimental setup)",
+      "note": "Outer size of the steel yoke around the solenoid, a cube. The removable beam-monitoring chambers upstream and the scintillator outside the yoke downstream are not included.",
+      "quote": "it was necessary to surround the solenoid cryostat with a cube-shaped yoke of approximately 3 m on a side.",
+      "sources": [
+        "src:twist-rho-delta-arxiv-1112-3606"
+      ],
+      "unit": "m",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 3 m",
+      "locator": "arXiv:1112.3606, section II (experimental setup)",
+      "note": "Outer size of the steel yoke around the solenoid, a cube. The removable beam-monitoring chambers upstream and the scintillator outside the yoke downstream are not included.",
+      "quote": "it was necessary to surround the solenoid cryostat with a cube-shaped yoke of approximately 3 m on a side.",
+      "sources": [
+        "src:twist-rho-delta-arxiv-1112-3606"
+      ],
+      "unit": "m",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    },
+    "width": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 3 m",
+      "locator": "arXiv:1112.3606, section II (experimental setup)",
+      "note": "Outer size of the steel yoke around the solenoid, a cube. The removable beam-monitoring chambers upstream and the scintillator outside the yoke downstream are not included.",
+      "quote": "it was necessary to surround the solenoid cryostat with a cube-shaped yoke of approximately 3 m on a side.",
+      "sources": [
+        "src:twist-rho-delta-arxiv-1112-3606"
+      ],
+      "unit": "m",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {
     "plain": "A stack of very thin wire chambers in a magnetic field that tracks the positrons from the decays of muons stopped in the middle.",
-    "technical": "Planar drift and proportional chamber stack in a solenoid measuring the positron momentum and angle from polarized surface-muon decay; details not recorded because no source consulted gives them."
+    "technical": "Stack of 44 planar drift chambers and 12 planar proportional chambers in a 2 T superconducting solenoid with a steel yoke, measuring the positron momentum and angle from polarized surface-muon decay (arXiv:1112.3606)."
   },
   "technology_classes": [
     "other"

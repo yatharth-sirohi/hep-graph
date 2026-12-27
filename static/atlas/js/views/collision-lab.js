@@ -1,5 +1,5 @@
 // A derived comparison beside the historical energy chart; no machine point is converted.
-import { h } from './chart.js';
+import { figureScale, h } from './chart.js';
 import { patchQuietly } from '../state.js';
 import { COLLISION_ENERGY as RANGE, COLLISION_MODEL as MODEL, collisionEnergies, normaliseCollisionEnergy, quadrupleExperiment } from './collision-model.js';
 const fmt=value=>Number(value.toPrecision(4)).toLocaleString('en-US',{maximumSignificantDigits:4});
@@ -35,15 +35,16 @@ export function createCollisionLab(ctx) {
     h('p',{class:'collision-sources'},[source(MODEL.kinematicsURL,'PDG 2024 Kinematics · §49.2, Eqs. 49.2–49.5, PDF p.1'),' · ',source(MODEL.restEnergyURL,'PDG 2024 Physical Constants · Table 1.1, proton mass, PDF p.1')]),
   ]);
   const heading=h('h3',{id:'collision-title'},'Compare collision energies');
-  const introduction=h('p',{},'Explore ideal proton–proton kinematics. Compare the same total energy per moving proton: one proton strikes a stationary proton, or two equal proton beams meet exactly head-on.');
-  const budget=h('p',{class:'ch-note'},'The head-on case uses two accelerated beams. This is not an equal total beam-energy budget. The illustrative input does not convert or change any recorded machine point.');
+  const answerFirst=h('p',{class:'collision-answer-first'},'Hit a proton at rest and most of the energy goes into moving the wreckage; collide two beams head-on and all of it is available.');
+  const introduction=h('p',{},'In both cases each moving proton has the same total energy E: in one it strikes a proton at rest, in the other it meets an equal proton coming the other way.');
+  const budget=h('p',{class:'ch-note'},'This is an ideal calculation, not a real machine, and it changes no recorded value. The head-on case needs two accelerated beams, so it spends twice the beam energy.');
   const label=h('label',{for:'collision-energy'},'Total beam energy E (GeV)');
   const help=h('p',{id:'collision-control-help',class:'ch-note'},'Per moving proton, including rest energy. Range 1–10,000 GeV in 0.1 GeV steps. Use the number box or its arrow keys.');
-  const caption=h('p',{class:'ch-caption'},'Derived √s on one linear scale, from zero to 2E. Outline: fixed proton target; filled bar: equal head-on beams.');
+  const caption=h('p',{class:'ch-caption'},'One linear scale, from zero to 2E. Outline: proton on a target at rest; filled bar: two equal beams head-on.');
   if(questionEntry){
     root.classList.add('is-question-entry');heading.classList.add('visually-hidden');
-    root.append(heading,entryContext,plot,label,input,error,help,readout,reset,prediction,introduction,budget,caption,method);
-  }else root.append(heading,introduction,budget,label,input,help,error,readout,plot,caption,reset,prediction,method);
+    root.append(heading,answerFirst,plot,label,input,error,entryContext,help,readout,reset,prediction,introduction,budget,caption,method);
+  }else root.append(heading,answerFirst,introduction,budget,label,input,help,error,readout,plot,caption,reset,prediction,method);
 
   function figure(width,fontSize=14,prefix='collision-plot') {
     const values=collisionEnergies(energy),scale=fontSize/14,height=190*scale,left=16*scale,right=width-16*scale;
@@ -51,7 +52,7 @@ export function createCollisionLab(ctx) {
     const svg=svgNode('svg',{width,height,viewBox:`0 0 ${width} ${height}`,role:'img','aria-labelledby':`${prefix}-title ${prefix}-desc`});
     svg.append(svgNode('title',{id:`${prefix}-title`},'Derived proton collision energies'),svgNode('desc',{id:`${prefix}-desc`},`Total energy ${energy} GeV per moving proton. Fixed target: ${fmt(values.fixedTargetGeV)} GeV, outlined. Equal head-on beams: ${fmt(values.headOnGeV)} GeV, filled. The common linear scale ends at ${fmt(values.headOnGeV)} GeV.`));
     const text=(px,y,value,anchor='start')=>svgNode('text',{x:px,y:y*scale,'text-anchor':anchor,style:`font-size:${fontSize}px`},value);
-    svg.append(text(left,20,`Fixed target · ${fmt(values.fixedTargetGeV)} GeV`),
+    svg.append(text(left,20,`Target at rest · ${fmt(values.fixedTargetGeV)} GeV`),
       svgNode('rect',{x:left,y:32*scale,width:x(values.fixedTargetGeV)-left,height:14*scale,class:'collision-fixed-bar'}),
       text(left,78,`Head-on beams · ${fmt(values.headOnGeV)} GeV`),
       svgNode('rect',{x:left,y:90*scale,width:right-left,height:14*scale,class:'collision-headon-bar'}),
@@ -59,16 +60,17 @@ export function createCollisionLab(ctx) {
     for(const [value,anchor]of [[0,'start'],[energy,'middle'],[2*energy,'end']]){
       svg.append(svgNode('line',{x1:x(value),x2:x(value),y1:130*scale,y2:136*scale,class:'collision-axis'}),text(x(value),153,fmt(value),anchor));
     }
-    svg.append(text((left+right)/2,178,'Derived √s (GeV)','middle'));return svg;
+    // A narrow drawing takes the shorter name: the type never shrinks below the rest of the plot's.
+    svg.append(text((left+right)/2,178,width<23*fontSize?'Energy available (√s), GeV':'Energy available in the collision (√s), GeV','middle'));return svg;
   }
-  function draw(){if(!destroyed)plot.replaceChildren(figure(Math.max(260,Math.round(plot.getBoundingClientRect().width||800))))}
+  function draw(){if(!destroyed)plot.replaceChildren(figure(Math.max(260,Math.round(plot.getBoundingClientRect().width||800)),figureScale()>1?22:14))}
   function clearAnswer(){answer.hidden=true;answer.textContent='';test.setAttribute('aria-expanded','false')}
   function clearError(){error.hidden=true;error.textContent='';input.removeAttribute('aria-invalid')}
   function render(){
     input.value=String(energy);const values=collisionEnergies(energy);
-    if(entryContext)entryContext.textContent=`Total E = ${energy} GeV per moving proton. Head-on uses two accelerated beams.`;
+    if(entryContext)entryContext.textContent=`At ${energy} GeV per moving proton. Head-on uses two accelerated beams.`;
     fixed.textContent=`${fmt(values.fixedTargetGeV)} GeV`;headOn.textContent=`${fmt(values.headOnGeV)} GeV`;
-    readout.replaceChildren(`Accepted E = ${energy} GeV per moving proton. Fixed target: `,fixed,'; equal head-on beams: ',headOn,'.');
+    readout.replaceChildren(`At ${energy} GeV per proton, the energy available in the collision (√s) is `,fixed,' against a target at rest and ',headOn,' head-on.');
     const supported=energy<=RANGE.max/4;test.disabled=!supported;
     limit.textContent=supported?`Test E = ${energy} → ${4*energy} GeV.`:`For ×4, choose E at or below 2,500 GeV. Your current E would need ${inputText(4*energy)} GeV, outside this lab’s range.`;
     draw();
@@ -79,7 +81,7 @@ export function createCollisionLab(ctx) {
   }
   input.addEventListener('change',()=>{
     if(input.value.trim()===''||!input.checkValidity()){
-      input.setAttribute('aria-invalid','true');error.textContent='Enter a total energy from 1 to 10,000 GeV in 0.1 GeV steps. The comparison and link still use the last accepted energy shown below.';error.hidden=false;return;
+      input.setAttribute('aria-invalid','true');error.textContent='Enter a total energy from 1 to 10,000 GeV in 0.1 GeV steps. The comparison and link still use the last energy shown below.';error.hidden=false;return;
     }
     accept(Number(input.value));
   });

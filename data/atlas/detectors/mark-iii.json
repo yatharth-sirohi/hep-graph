@@ -63,7 +63,7 @@
       "confidence": "approximate",
       "end": "1988",
       "locator": "SLAC AHRO \"MARK\" page",
-      "note": "Campus-grade placement: no fetched source locates this experimental hall or interaction region; the marker is the SLAC campus point.",
+      "note": "Campus-grade placement: no source consulted locates this experimental hall or interaction region; the marker is the SLAC campus point.",
       "quote": "1981 Installed at SPEAR",
       "role": "main",
       "site_id": "site:slac-menlo-park-campus",
@@ -77,14 +77,15 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:colliders2-slac-ahro-mark-page",
-    "src:colliders2-aip-icos-mark-iii"
+    "src:colliders2-aip-icos-mark-iii",
+    "src:mark-iii-detector-slac-pub-3222"
   ],
   "specs": {},
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "The Mark III detector at SPEAR, the third general-purpose detector there, built to study D mesons and charmonium decays.",
-    "technical": "Mark III detector at SPEAR (1981-1988); a published technical description was not retrieved for this record."
+    "plain": "The third all-purpose detector on a collider ring at the SLAC laboratory, built to study decays of particles containing charm quarks.",
+    "technical": "Mark III detector at SPEAR (1981-1988); a published technical description was not retrieved for this page."
   },
   "technology": null,
   "technology_class": "general_purpose_collider",

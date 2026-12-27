@@ -1,0 +1,106 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "experiment_ids": [
+    "experiment:quax"
+  ],
+  "id": "detector:quax",
+  "intervals": [
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "haloscope runs reported from 2019 to 2024",
+      "locator": "arXiv:1903.06547, introduction",
+      "note": "The start is the date of the first haloscope paper on the Atlas plot; no source consulted gives an end.",
+      "quote": "This activity has been done within the QUAX experiment, which searches DM axions using a ferromagnetic haloscope",
+      "sources": [
+        "src:plots-quax-2019"
+      ],
+      "start": "2019-03",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {},
+  "name": "QUAX haloscopes",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "locator": "arXiv:1903.06547, section II B",
+      "note": "The dates are those of the experiment's reported runs.",
+      "quote": "mounted in the experimental site at Laboratori Nazionali di Legnaro (LNL), which hosts an apparatus capable to search for galactic axions",
+      "role": "main",
+      "site_id": "site:infn-lnl-legnaro-campus",
+      "sources": [
+        "src:plots-quax-2019"
+      ],
+      "start": "2019-03",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "locator": "arXiv:2402.19063, abstract",
+      "note": "The dates are those of the experiment's reported runs.",
+      "quote": "the new haloscope of the QUAX experiment located at Laboratori Nazionali di Frascati of INFN (LNF)",
+      "role": "main",
+      "site_id": "site:infn-lnf-frascati",
+      "sources": [
+        "src:plots-quax-lnf-2024"
+      ],
+      "start": "2024",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-quax-2019",
+    "src:plots-quax-lnf-2024"
+  ],
+  "specs": {
+    "magnetic_field": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "magnetic_field",
+      "display": "8 T",
+      "locator": "arXiv:2402.19063, abstract",
+      "note": "The Frascati haloscope; the first Legnaro run used 2 T.",
+      "quote": "The haloscope is composed of a OFHC Cu resonant cavity cooled down to about 30 mK and immersed in a magnetic field of 8 T.",
+      "sources": [
+        "src:plots-quax-lnf-2024"
+      ],
+      "unit": "T",
+      "value": 8,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "active",
+  "subsystems": [],
+  "summary": {
+    "plain": "Two cold metal cavities, one in Legnaro and one in Frascati, that listen for axions turning into microwaves in a strong magnet.",
+    "technical": "Resonant-cavity haloscopes at Legnaro (superconducting NbTi cavity, 2 T, 2019) and Frascati (copper cavity at about 30 mK, 8 T, 2024)."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:2402.19063, abstract",
+    "note": "The Frascati haloscope.",
+    "quote": "The haloscope is composed of a OFHC Cu resonant cavity cooled down to about 30 mK and immersed in a magnetic field of 8 T.",
+    "sources": [
+      "src:plots-quax-lnf-2024"
+    ],
+    "value": "Resonant microwave cavities in a magnetic field",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "haloscope",
+  "technology_classes": [
+    "haloscope"
+  ],
+  "type": "detector"
+}

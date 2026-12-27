@@ -1,0 +1,114 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2305.09383, abstract",
+    "quote": "We report the direct observation of muon neutrino interactions with the SND@LHC detector at the Large Hadron Collider.",
+    "sources": [
+      "src:colliders-lhc-snd-lhc-2023-prl-muon-neutrino"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:snd-lhc"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2305.09383, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 131, 031802 (2023).",
+    "quote": "Submitted on 16 May 2023",
+    "sources": [
+      "src:colliders-lhc-snd-lhc-2023-prl-muon-neutrino"
+    ],
+    "value": "2023-05-16",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:snd-lhc"
+  ],
+  "experiment_ids": [
+    "experiment:snd-lhc"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:snd-lhc-collider-muon-neutrino-observation-2023",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "count",
+    "display": "8 events",
+    "locator": "arXiv:2305.09383, abstract",
+    "note": "muon-neutrino candidates; expected background 0.076",
+    "quote": "8 $\\nu_\\mu$ interaction candidate events remain with an estimated background of 0.076 events",
+    "sources": [
+      "src:colliders-lhc-snd-lhc-2023-prl-muon-neutrino"
+    ],
+    "unit": "",
+    "value": 8,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:colliders-lhc-snd-lhc-2023-prl-muon-neutrino"
+      ],
+      "value": "https://arxiv.org/abs/2305.09383",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Observation of collider muon neutrinos with the SND@LHC experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:colliders-lhc-snd-lhc-2023-prl-muon-neutrino"
+    ],
+    "value": "https://arxiv.org/abs/2305.09383",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2305.09383",
+    "doi": "10.1103/PhysRevLett.131.031802",
+    "url": "https://arxiv.org/abs/2305.09383"
+  },
+  "publication_source_id": "src:colliders-lhc-snd-lhc-2023-prl-muon-neutrino",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "locator": "arXiv:2305.09383, abstract",
+    "note": "",
+    "quote": "yielding a significance of seven standard deviations for the observed",
+    "sources": [
+      "src:colliders-lhc-snd-lhc-2023-prl-muon-neutrino"
+    ],
+    "value": "7σ",
+    "verified_at": "2026-12-22"
+  },
+  "sources": [
+    "src:colliders-lhc-snd-lhc-2023-prl-muon-neutrino"
+  ],
+  "summary": {
+    "plain": "A compact detector far down the line from an LHC collision point caught muon neutrinos made in the proton collisions themselves. Eight candidate events were seen where less than one was expected from background.",
+    "technical": "36.8 fb^-1 of 13.6 TeV pp data from 2022; electronic detectors covering 7.2 < eta < 8.4. 8 nu_mu charged-current candidates with an estimated background of 0.076 events, a significance of 7 standard deviations."
+  },
+  "title": "Observation of collider muon neutrinos with the SND@LHC experiment",
+  "topic_ids": [
+    "topic:neutrino-interactions",
+    "topic:collider-physics",
+    "topic:neutrino-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It observes neutrinos from collider collisions in a pseudorapidity region the other LHC experiments cannot reach."
+}

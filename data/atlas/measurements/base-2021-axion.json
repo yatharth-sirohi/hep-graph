@@ -1,0 +1,65 @@
+{
+  "date": "2021-01-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2101.11290, submission history",
+  "date_quote": "Submitted on 27 Jan 2021",
+  "experiment_id": "experiment:base",
+  "experiment_name": null,
+  "label": "BASE Penning trap (2021)",
+  "paper": {
+    "arxiv": "2101.11290",
+    "doi": "10.1103/PhysRevLett.126.041301",
+    "journal": "Physical Review Letters 126, 041301 (2021)",
+    "title": "Constraints on the Coupling between Axionlike Dark Matter and Photons Using an Antiproton Superconducting Tuned Detection Circuit in a Cryogenic Penning Trap"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "2.7906",
+        "2.7914"
+      ],
+      "as_written_y": "1 \\times 10^{-11}",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-09
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2101.11290, abstract",
+      "note": "The 95% confidence level is stated in the text of the paper.",
+      "panel": "main",
+      "quote": "we are able to constrain the coupling of ALPs with masses around $2.7906-2.7914\\,\\textrm{neV/c}^2$ to $g_{a\\gamma}< 1 \\times 10^{-11}",
+      "series": "broadband",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        2.7906e-09,
+        2.7914e-09
+      ],
+      "y": 1e-11
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BASE 2021",
+  "slug": "base-2021-axion",
+  "sources": [
+    "src:plots-base-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

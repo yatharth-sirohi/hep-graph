@@ -81,7 +81,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Highest collision energy",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "900 GeV",
+        "locator": "title",
+        "note": "",
+        "quote": "Scaling violations in multiplicity distributions at 200 and 900 GeV",
+        "sources": [
+          "src:colliders2-ua5-scaling-violations-plb-1986"
+        ],
+        "unit": "GeV",
+        "value": 900,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {

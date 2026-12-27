@@ -1,0 +1,61 @@
+{
+  "date": "2005-11-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0511049, submission history",
+  "date_quote": "Submitted on 23 Nov 2005",
+  "experiment_id": "experiment:l3",
+  "experiment_name": null,
+  "label": "L3, full LEP2 data (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0511049",
+    "doi": "10.1140/epjc/s2005-02459-6",
+    "journal": null,
+    "title": "Measurement of the Mass and the Width of the W Boson at LEP"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.270",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0511049, abstract",
+      "panel": "main",
+      "quote": "mW = 80.270 +/- 0.046 +/- 0.031 GeV and GW = 2.18 +/- 0.11 +/- 0.09 GeV, where the first uncertainty is statistical and the second systematic.",
+      "series": "lep",
+      "uncertainties": [
+        {
+          "as_written": "0.046",
+          "minus": 46.0,
+          "plus": 46.0,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.031",
+          "minus": 31.0,
+          "plus": 31.0,
+          "type": "syst"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80270.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "L3 2005",
+  "slug": "l3-2005-w-mass",
+  "sources": [
+    "src:plots-l3-2005"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

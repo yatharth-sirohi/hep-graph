@@ -16,7 +16,7 @@
       "end": null,
       "label": "MAMI operation (MAMI B 855 MeV, MAMI C about 1.5 GeV)",
       "locator": "Institute home page; MAMI accelerator page",
-      "note": "\"operating and developing since the 1980s\"; the dates of the MAMI A/B/C stages are not given on the pages fetched.",
+      "note": "\"operating and developing since the 1980s\"; the dates of the MAMI A/B/C stages are not given on the pages consulted.",
       "quote": "The most important tool for our research is the electron accelerator MAMI, which we have been operating and developing since the 1980s.",
       "sources": [
         "src:hadron2-mainz-kph-home-page",
@@ -35,7 +35,15 @@
   "is_collider": false,
   "kind": "linac",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:hadron2-mainz-mami-page"
+      ],
+      "value": "https://www.kernphysik.uni-mainz.de/en/mami-accelerator-experiments/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "MAMI (Mainz Microtron)",
   "notes": [

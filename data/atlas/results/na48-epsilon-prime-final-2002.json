@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:hep-ex/0208009, abstract",
+    "quote": "an overall value of Re(epsilon'/epsilon) = (14.7 +/- 2.2) times 10^{-4} is obtained from the NA48 experiment.",
+    "sources": [
+      "src:na48-epsilon-prime-final-2002"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:na48"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0208009, submission history",
+    "note": "arXiv v1 submission date. Report number: CERN-EP/2002-061.",
+    "quote": "Submitted on 8 Aug 2002",
+    "sources": [
+      "src:na48-epsilon-prime-final-2002"
+    ],
+    "value": "2002-08-08",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:na48"
+  ],
+  "experiment_ids": [
+    "experiment:na48"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:na48-epsilon-prime-final-2002",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0208009, abstract",
+    "note": "",
+    "quote": "an overall value of Re(epsilon'/epsilon) = (14.7 +/- 2.2) times 10^{-4} is obtained",
+    "sources": [
+      "src:na48-epsilon-prime-final-2002"
+    ],
+    "value": "Re(epsilon'/epsilon) = (14.7 +- 2.2) x 10^-4 (all NA48 data)",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:na48-epsilon-prime-final-2002"
+      ],
+      "value": "https://arxiv.org/abs/hep-ex/0208009",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "A precision measurement of direct CP violation in the decay of neutral kaons into two pions",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:na48-epsilon-prime-final-2002"
+    ],
+    "value": "https://arxiv.org/abs/hep-ex/0208009",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "hep-ex/0208009",
+    "doi": "10.1016/S0370-2693(02)02476-0",
+    "url": "https://arxiv.org/abs/hep-ex/0208009"
+  },
+  "publication_source_id": "src:na48-epsilon-prime-final-2002",
+  "published": null,
+  "result_type": "precision_measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:na48-epsilon-prime-final-2002"
+  ],
+  "summary": {
+    "plain": "CERN's NA48 experiment made its final measurement of a small difference in how two types of neutral kaon decay into pions. The clearly non-zero value shows that the asymmetry between matter and antimatter also acts directly in particle decays.",
+    "technical": "Re(epsilon'/epsilon) from K_S and K_L decays into two pions with the NA48 detector at the CERN SPS: 2001 data alone give (13.7 +- 3.1) x 10^-4; combined with 1997-99 data the value is (14.7 +- 2.2) x 10^-4."
+  },
+  "title": "A precision measurement of direct CP violation in the decay of neutral kaons into two pions",
+  "topic_ids": [
+    "topic:rare-kaon-physics",
+    "topic:cp-violation"
+  ],
+  "type": "result",
+  "why_it_matters": "It is NA48's final combined value of the parameter that quantifies direct CP violation in neutral kaon decays."
+}

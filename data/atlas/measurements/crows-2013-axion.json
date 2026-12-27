@@ -1,0 +1,59 @@
+{
+  "date": "2013-10-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1310.8098, submission history",
+  "date_quote": "Submitted on 30 Oct 2013",
+  "experiment_id": null,
+  "experiment_name": "CROWS",
+  "label": "CROWS microwave light through a wall (2013)",
+  "paper": {
+    "arxiv": "1310.8098",
+    "doi": "10.1103/PhysRevD.88.075014",
+    "journal": "Phys. Rev. D 88, 075014 (2013)",
+    "title": "First results of the CERN Resonant WISP Search (CROWS)"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": "7.2",
+      "as_written_y": "4.5 \\cdot 10^{-8}",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "Laboratory only; at one mass",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1310.8098, abstract",
+      "note": "The abstract calls this a lower bound on the coupling; it is the smallest coupling excluded. The 95% level is in the caption of its Fig. 13.",
+      "panel": "main",
+      "quote": "Lower bounds were set on the coupling constant $g = 4.5 \\cdot 10^{-8} $GeV$^{-1}$ for axion like particles with a mass of $m_a = 7.2 \\mu$eV",
+      "series": "lsw",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": 7.2e-06,
+      "y": 4.5e-08
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CROWS 2013",
+  "slug": "crows-2013-axion",
+  "sources": [
+    "src:plots-crows-2013"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

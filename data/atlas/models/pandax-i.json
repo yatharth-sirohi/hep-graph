@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:pandax-i-detector-2014"
+    ],
+    "text": "The PandaX stage I passive shield at the Jinping laboratory: eight-sided, drawn here round with its 316 cm width as the diameter."
+  },
+  "detector_id": "detector:pandax-i",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the shield"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "width"
+        },
+        "length": {
+          "from_spec": "height"
+        }
+      },
+      "id": "shield",
+      "name": "Passive shield",
+      "role": "shielding",
+      "shape": "tube",
+      "what": "Layers of polyethylene, lead and copper that stop neutrons and gamma rays from the cavern before they reach the liquid xenon."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Liquid-xenon time projection chamber and cryostat",
+      "reason": "This outline shows the shield only."
+    },
+    {
+      "name": "Support platform",
+      "reason": "This outline shows the shield only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "pandax-i",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

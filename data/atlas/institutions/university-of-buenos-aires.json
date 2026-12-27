@@ -1,0 +1,63 @@
+{
+  "aliases": [
+    "UBA",
+    "Universidad de Buenos Aires",
+    "Università di Buenos Aires",
+    "Université de Buenos Aires"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": -34.61315,
+    "locator": "ROR organization record https://ror.org/0081fs513, locations[0]",
+    "lon": -58.37723,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-0081fs513"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "AR"
+  ],
+  "country": "AR",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/0081fs513"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-buenos-aires",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-0081fs513"
+      ],
+      "value": "https://www.uba.ar",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Buenos Aires",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "region": "Buenos Aires F.D."
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-0081fs513"
+  ],
+  "summary": {
+    "plain": "A university in Buenos Aires, Argentina.",
+    "technical": "University (ROR https://ror.org/0081fs513); established 1821."
+  },
+  "type": "institution"
+}

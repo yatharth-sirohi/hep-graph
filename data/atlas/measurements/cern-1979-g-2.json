@@ -1,0 +1,79 @@
+{
+  "date": "1979",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0550-3213(79)90292-X, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1979]]",
+  "experiment_id": null,
+  "experiment_name": "CERN muon storage ring",
+  "experiment_page_ids": [
+    "experiment:cern-muon-g-2"
+  ],
+  "label": "CERN, final report (1979)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0550-3213(79)90292-X",
+    "journal": "Nuclear Physics B 150 1-75 (1979)",
+    "title": "Final report on the CERN muon storage ring including the anomalous magnetic moment and the electric dipole moment of the muon, and a direct test of relativistic time dilation"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "as_written": "11659230",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "note": "The listing prints units of 10⁻¹⁰.",
+        "rule": "scale"
+      },
+      "definition": "Positive and negative muons combined; recalculated in 1999 (PDG listing)",
+      "draw": false,
+      "key": "amu",
+      "kind": "value",
+      "locator": "PDG 2025 muon listing, µ magnetic moment anomaly, BAILEY 79 (Nucl. Phys. B150, 1)",
+      "note": "Taken from the Particle Data Group listing, which gives the CERN values as recalculated by Hughes in 1999 with a later muon-to-proton moment ratio; the paper itself was not opened.",
+      "panel": "value",
+      "quote": "VALUE (units 10−10 ) ... BAILEY 11659230 ± 85 79 CNTR ± Storage ring",
+      "series": "cern",
+      "uncertainties": [
+        {
+          "as_written": "85",
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "On this axis it is 2,300 ± 850, as recalculated in 1999: the error bar would run off both ends, and reaching back to 1979 would squeeze the later results together. The precision panel shows it."
+    },
+    {
+      "as_written": "7.3",
+      "confidence": "verified",
+      "definition": "Positive and negative muons combined",
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, Section I (CERN III, ref. 5)",
+      "note": "The precision as the E821 final report states it.",
+      "panel": "precision",
+      "quote": "The CERN-III experiment achieved a precision of 10 ppm for each muon polarity. CPT symmetry was assumed, and the results were combined to give a 7.3 ppm measurement",
+      "series": "cern",
+      "sources": [
+        "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+      ],
+      "uncertainties": [],
+      "unit": "ppm",
+      "value": 7.3,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CERN 1979",
+  "slug": "cern-1979-g-2",
+  "sources": [
+    "src:plots-cern-1979"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

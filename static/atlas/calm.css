@@ -1,0 +1,412 @@
+/* calm.css — the calm shell: the header's four actions, its Browse and Menu popovers, the
+   one-line footer and the quiet timeline. Loaded after the sheets it overrides and before
+   classroom.css (Projector and embed modes). */
+
+/* ------------------------------------------------------------------ header */
+.header-pop {
+  position: relative;
+  display: flex;
+}
+.menu-popover {
+  position: absolute;
+  top: calc(100% + var(--space-3));
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 264px;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  padding: var(--space-2);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-3);
+}
+.menu-popover[hidden] {
+  display: none;
+}
+.menu-row {
+  appearance: none;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--white);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-row:hover {
+  background: var(--panel-2);
+}
+.menu-row:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.menu-row.theme-btn {
+  justify-content: space-between;
+}
+.menu-row.theme-btn[aria-pressed='true'] {
+  background: var(--teal);
+  color: var(--on-accent);
+}
+.menu-popover a.menu-row,
+.phone-section a.menu-row {
+  color: var(--teal);
+  text-decoration: underline;
+}
+.menu-popover .mode-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.menu-popover .mode-toggle {
+  min-height: 40px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+.menu-popover .mode-toggle[hidden] {
+  display: none;
+}
+.menu-popover .export-label {
+  display: inline;
+}
+.menu-popover .data-version-label {
+  flex: none;
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-xs);
+}
+.menu-popover .data-version-id,
+.phone-section .data-version-id {
+  white-space: normal;
+}
+/* Copy share link without the clipboard: the selected field stays inside the Menu (or the
+   phone's sheet), which stays open. */
+.menu-popover .share-status:empty {
+  display: none;
+}
+.menu-popover .share-status,
+.menu-popover .share-status.is-fallback,
+.phone-section .share-status.is-fallback {
+  position: static;
+  flex: none;
+  width: auto;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+}
+.see-and-do {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-1);
+}
+.see-and-do-title {
+  margin: 0;
+  padding: var(--space-1) var(--space-3) 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.phone-section .see-and-do .menu-row {
+  min-height: 44px;
+}
+.start-do {
+  margin: 0 0 var(--space-3);
+}
+.tool-btn.has-mode {
+  border-color: var(--teal);
+  box-shadow: inset 0 -2px 0 var(--teal);
+}
+/* The save-image dialog hangs from the right end of the header; its button is in the Menu. */
+.atlas-header .header-export,
+body.is-map-route .header-export {
+  align-self: stretch;
+  margin-left: calc(-1 * var(--space-4));
+}
+
+/* ============================================================= front door (C3+C4) ===== */
+/* The first-visit card (js/start.js): a title, four picture tiles two by two, "Questions and
+   help" closed, and the way to the globe. The card is no wider than lets all of that fit the
+   window's height, so the globe stays in view beside it. */
+.start-card .start-title {
+  margin-bottom: var(--space-1);
+}
+.start-card .start-lede {
+  margin-bottom: var(--space-3);
+  color: var(--muted);
+}
+.door-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+.door-tiles > li {
+  display: flex;
+}
+.door-tile {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: #060d13;
+  color: #f4f7f8;
+  text-decoration: none;
+}
+.door-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+.door-name {
+  flex: 1;
+  padding: var(--space-2) var(--space-3);
+  background: #060d13;
+  font-size: var(--text-lg);
+  font-weight: 650;
+  line-height: 1.25;
+}
+.door-tile:hover {
+  border-color: var(--teal);
+}
+.door-tile:hover .door-name {
+  text-decoration: underline;
+}
+.start-more > summary {
+  width: max-content;
+  max-width: 100%;
+  padding: var(--space-2) 0;
+  color: var(--teal);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.start-more[open] > summary {
+  margin-bottom: var(--space-2);
+}
+.start-pictures {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.start-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+@media (min-width: 901px) {
+  /* The header, timeline and footer, and the card's own title, names and buttons take about
+     425px of the height; two rows of 16:10 pictures take the rest. */
+  .start-card {
+    width: min(692px, calc(58% - var(--space-4)), max(440px, calc((100vh - 425px) * 1.6 + 60px)));
+  }
+  /* Projector's larger type takes more of the height (the id outweighs classroom.css). */
+  :root[data-theme='projector'] #start-card {
+    width: min(692px, calc(58% - var(--space-4)), max(440px, calc((100vh - 470px) * 1.6 + 60px)));
+  }
+  .start-card .start-actions {
+    justify-content: flex-end;
+  }
+  /* Closed, the summary and the button share one line. */
+  .start-card .start-more:not([open]) > summary {
+    height: 40px;
+    padding: 0;
+    line-height: 40px;
+  }
+  .start-card .start-more:not([open]) + .start-actions {
+    align-items: center;
+    height: 40px;
+    margin-top: -40px;
+    pointer-events: none;
+  }
+  .start-card .start-more:not([open]) + .start-actions > * {
+    pointer-events: auto;
+  }
+}
+/* A short laptop window: smaller names and padding, so the whole card still shows at once. */
+@media (min-width: 901px) and (max-height: 800px) {
+  .start-card,
+  :root[data-theme='projector'] #start-card {
+    padding: var(--space-3) var(--space-4);
+  }
+  .door-tiles {
+    gap: var(--space-2);
+  }
+  .door-name {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .start-card .start-title,
+  .start-card .start-lede {
+    margin-bottom: var(--space-1);
+  }
+}
+@media (max-width: 900px) {
+  .start-card .start-title {
+    margin-bottom: var(--space-2);
+  }
+  .start-card .start-lede {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .door-tiles {
+    gap: var(--space-2);
+  }
+  .door-name {
+    padding: 6px var(--space-2);
+    font-size: var(--text-md);
+  }
+  .start-card {
+    max-height: 92%;
+    padding-bottom: var(--space-3);
+  }
+  .start-more > summary {
+    min-height: var(--phone-touch);
+    padding: 0;
+    line-height: var(--phone-touch);
+  }
+  .start-extra .start-action {
+    min-height: var(--phone-touch);
+  }
+}
+/* A short phone window (the browser's own bars take their share): flatter pictures, so the
+   tiles and "Explore the globe" still show without scrolling. */
+@media (max-width: 900px) and (max-height: 700px) {
+  .door-tile img {
+    aspect-ratio: auto;
+    height: 56px;
+    object-fit: contain;
+  }
+  .door-name {
+    padding-block: 2px;
+  }
+}
+/* ========================================================= end front door (C3+C4) ===== */
+
+/* ------------------------------------------------------------------ footer */
+.atlas-footer {
+  justify-content: flex-end;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+.atlas-footer .footer-coverage {
+  display: inline;
+}
+
+/* ---------------------------------------------------------------- timeline */
+.timeline-modes[hidden] {
+  display: none;
+}
+.timeline-bar > .mode-btn {
+  flex: none;
+  min-width: 32px;
+}
+.timeline-bar > .timeline-readout {
+  min-width: 0;
+}
+
+/* ====================================================================== record card (C6)
+   The card every record opens with (js/record-card.js), its one sentence (js/summary.js)
+   and the status line of a record that has no lifecycle of its own. */
+.record-card { margin: 0 0 var(--space-3); }
+.card-status { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+.rc-life > summary { list-style: none; cursor: pointer; }
+.rc-life > summary::-webkit-details-marker { display: none; }
+.rc-bar { display: block; margin-bottom: var(--space-3); }
+.rc-bar-svg { display: block; width: 100%; height: 10px; border-radius: 5px; overflow: hidden; }
+.rc-bar-svg.is-activity { height: 24px; border-radius: 0; }
+.rc-bar-track { fill: var(--panel-2); }
+.rc-band.is-active { fill: var(--status-active); }
+.rc-band.is-upgrade { fill: var(--status-upgrade); }
+.rc-band.is-construction { fill: var(--status-construction); }
+.rc-band.is-planned { fill: var(--status-planned); }
+.rc-band.is-completed { fill: var(--status-completed); }
+.rc-band.is-retired { fill: var(--status-retired); }
+.rc-band.is-soft { opacity: .5; }
+.rc-band.is-plan { opacity: .45; stroke: var(--white); stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
+.rc-bar-now { fill: var(--white); }
+.rc-bar-title { display: block; margin-bottom: 2px; font-size: var(--text-xs); color: var(--muted); text-align: left; }
+.rc-bar-ends { display: flex; justify-content: space-between; gap: var(--space-2); margin-top: 2px; font-size: var(--text-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+.rc-bar-ends { position: relative; }
+.rc-bar-ends > :last-child { margin-left: auto; }
+.rc-bar-ends > .is-covered { visibility: hidden; }
+/* Under its own tick, kept inside the bar. */
+.rc-bar-mark.is-at { position: absolute; top: 0; left: clamp(2.5ch, var(--at), 100% - 2.5ch); transform: translateX(-50%); color: var(--white); }
+.rc-bar.has-more-below { margin-bottom: var(--space-1); }
+.rc-bar-more { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--muted); }
+.rc-bar-more::after { content: ''; width: 6px; height: 6px; margin: 0 3px 1px 0; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); }
+.rc-life[open] .rc-bar-more::after { transform: rotate(45deg); margin-bottom: 3px; }
+.rc-life-list { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
+.rc-swatch { display: inline-block; width: 10px; height: 10px; margin-right: var(--space-2); border-radius: 2px; }
+.rc-swatch.is-active { background: var(--status-active); }
+.rc-swatch.is-upgrade { background: var(--status-upgrade); }
+.rc-swatch.is-construction { background: var(--status-construction); }
+.rc-swatch.is-planned { background: var(--status-planned); }
+.rc-swatch.is-completed { background: var(--status-completed); }
+.rc-swatch.is-retired { background: var(--status-retired); }
+.rc-key { margin: 0 0 var(--space-3); font-size: var(--text-xs); color: var(--muted); }
+.rc-life-none { margin: 0 0 var(--space-3); font-size: var(--text-sm); color: var(--muted); }
+.rc-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.rc-facts[data-count='1'] { grid-template-columns: minmax(0, 1fr); }
+.rc-facts[data-count='2'],
+.rc-facts[data-count='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rc-facts[data-count='5'] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.rc-facts[data-count='5'] > li { grid-column: span 2; }
+.rc-facts[data-count='5'] > li:nth-child(n+4) { grid-column: span 3; }
+.rc-fact { background: var(--panel); min-width: 0; display: flex; flex-direction: column; }
+.rc-fact:not(:has(button)),
+.rc-fact-btn { padding: var(--space-2); gap: 1px; }
+.rc-fact:not(:has(button)) { align-items: flex-start; }
+.rc-fact-btn { appearance: none; flex: 1; display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-height: 44px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.rc-fact-btn:hover,
+.rc-fact-btn[aria-expanded='true'] { background: var(--panel-2); }
+.rc-fact-btn:focus-visible { outline-offset: -2px; }
+.rc-figure { font-size: var(--text-lg); font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rc-figure.is-worded { font-size: var(--text-sm); }
+.rc-unit { font-size: var(--text-sm); font-weight: 600; }
+.rc-label { font-size: var(--text-xs); line-height: 1.3; color: var(--white); overflow-wrap: anywhere; }
+.rc-mark { font-size: var(--text-xs); color: var(--muted); }
+.rc-fact-btn .rc-mark { color: var(--teal); text-decoration: underline dotted; }
+.rc-evidence { padding: var(--space-3); border: 1px solid var(--line); border-top: 0; font-size: var(--text-sm); overflow-wrap: anywhere; }
+.rc-evidence > :first-child { margin-top: 0; }
+.rc-note,
+.rc-few { margin: var(--space-1) 0 0; font-size: var(--text-xs); color: var(--muted); }
+.lede-more { display: inline-block; margin: calc(-1 * var(--space-2)) 0 var(--space-3); }
+@media (max-width: 900px) {
+  .rc-life > summary,
+  .lede-more { min-height: 44px; min-width: 44px; }
+  .rc-life > summary { display: block; padding-top: var(--space-2); }
+}
+/* The researcher page's closed sections, under its card. */
+details.pv-section > summary { display: list-item; min-height: 44px; cursor: pointer; }
+details.pv-section > summary > h3 { display: inline-block; margin: 0; }
+/* The map's card stands in a narrow column: two numbers to a row. */
+.map-layers .rc-facts[data-count] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.map-layers .rc-facts[data-count] > li { grid-column: auto; }
+.map-layers .rc-facts[data-count] > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* ================================================================== end record card (C6) */

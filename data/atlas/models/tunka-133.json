@@ -1,0 +1,87 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-cr-tunka133"
+    ],
+    "text": "One part of Tunka-133, not the whole detector: one of its 25 clusters of seven light detectors. The whole array covers about 3 km2; the places of its clusters are not given."
+  },
+  "detector_id": "detector:tunka-133",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The ground at the central detector of the cluster"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "85 m",
+          "locator": "arXiv:2104.03599, section 2 (The Tunka-133 Array)",
+          "note": "Another TAIGA paper (arXiv:1903.07460) says about 80 m.",
+          "quote": "The distance between the\ndetectors in a cluster is 85 m",
+          "sources": [
+            "src:c2-cr-tunka133"
+          ],
+          "unit": "m",
+          "value": 85,
+          "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50 cm",
+          "locator": "arXiv:2104.03599, section 2 (The Tunka-133 Array)",
+          "note": "The metal cylinder holding the light sensor.",
+          "quote": "Each optical detector consists of a metallic cylinder with 50 cm diameter",
+          "sources": [
+            "src:c2-cr-tunka133"
+          ],
+          "unit": "cm",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "7 detectors",
+          "locator": "arXiv:2104.03599, section 2 (The Tunka-133 Array)",
+          "note": "Per cluster.",
+          "quote": "grouped into 25 clusters with seven\ndetectors each",
+          "sources": [
+            "src:c2-cr-tunka133"
+          ],
+          "unit": "",
+          "value": 7,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "grid": "triangular",
+      "id": "cluster",
+      "name": "One cluster of seven light detectors",
+      "role": "photodetectors",
+      "shape": "surface_array",
+      "unit_word": "optical detectors",
+      "what": "Six detectors in a hexagon and one in the middle, each looking up for the flash of light from air showers."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other 24 clusters",
+      "reason": "Their places are not given well enough to draw them."
+    },
+    {
+      "name": "Cluster electronics box",
+      "reason": "Its size is not given."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "tunka-133",
+  "template": "surface-array",
+  "type": "detector_model"
+}

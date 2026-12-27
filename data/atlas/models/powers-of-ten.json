@@ -1,0 +1,75 @@
+{
+  "accelerator_id": "accelerator:lhc",
+  "cavern": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "24.5 m",
+      "locator": "slide headed 'LHC CMS Point 5 - Experiment Cavern UXC55'",
+      "note": "The CMS experiment's civil-engineering page, as read on 16 September 2026, gave 53 m long, 27 m wide and 24 m high (src:cms-official-civil-engineering-page); that page no longer shows its text, so the CERN table is used here.",
+      "quote": "LHC CMS Point 5 - Experiment Cavern UXC55 Length: 53 m Span: 24.3 m Height: 24.5 m",
+      "sources": [
+        "src:cms-cern-cavern-dimensions-2022"
+      ],
+      "unit": "m",
+      "value": 24.5,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "53 m",
+      "locator": "slide headed 'LHC CMS Point 5 - Experiment Cavern UXC55'",
+      "note": "",
+      "quote": "LHC CMS Point 5 - Experiment Cavern UXC55 Length: 53 m Span: 24.3 m Height: 24.5 m",
+      "sources": [
+        "src:cms-cern-cavern-dimensions-2022"
+      ],
+      "unit": "m",
+      "value": 53,
+      "verified_at": "2026-12-22"
+    },
+    "name": "CMS experiment cavern (UXC55)",
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "24.3 m",
+      "locator": "slide headed 'LHC CMS Point 5 - Experiment Cavern UXC55'",
+      "note": "The slide calls it the span. The CMS experiment's civil-engineering page, as read on 16 September 2026, gave 53 m long, 27 m wide and 24 m high (src:cms-official-civil-engineering-page); that page no longer shows its text, so the CERN table is used here.",
+      "quote": "LHC CMS Point 5 - Experiment Cavern UXC55 Length: 53 m Span: 24.3 m Height: 24.5 m",
+      "sources": [
+        "src:cms-cern-cavern-dimensions-2022"
+      ],
+      "unit": "m",
+      "value": 24.3,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "detector_id": "detector:cms",
+  "earth": {
+    "mean_radius": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6371 km",
+      "locator": "'Bulk parameters' table, volumetric mean radius",
+      "note": "A sphere with the same volume as the Earth; the equator is about 7 km further out.",
+      "quote": "Volumetric mean radius (km) 6371.000",
+      "sources": [
+        "src:tours-nasa-earth-fact-sheet"
+      ],
+      "unit": "km",
+      "value": 6371.0,
+      "verified_at": "2026-12-22"
+    },
+    "name": "The Earth"
+  },
+  "ring_geometry_id": "geometry:lhc-tunnel-ring",
+  "schema": "hep-atlas/0.2",
+  "site_id": "site:cern-point-5-cms",
+  "slug": "powers-of-ten",
+  "type": "scale_stops"
+}

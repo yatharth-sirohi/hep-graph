@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-prad-ii-proposal-arxiv-2020"
+    ],
+    "text": "One part, not the whole detector: the large vacuum chamber between the gas target and the detectors in the PRad run."
+  },
+  "detector_id": "detector:prad",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the chamber, on the beam line"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.8 m",
+          "locator": "arXiv:2009.10510, PRad beam line and hydrogen gas pressures",
+          "note": "",
+          "quote": "the 5 m long, 1.8 m diameter vacuum chamber just upstream of the calorimeter",
+          "sources": [
+            "src:hadron2-prad-ii-proposal-arxiv-2020"
+          ],
+          "unit": "m",
+          "value": 1.8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 m",
+          "locator": "arXiv:2009.10510, PRad beam line and hydrogen gas pressures",
+          "note": "",
+          "quote": "the 5 m long, 1.8 m diameter vacuum chamber just upstream of the calorimeter",
+          "sources": [
+            "src:hadron2-prad-ii-proposal-arxiv-2020"
+          ],
+          "unit": "m",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "chamber",
+      "name": "Large vacuum chamber",
+      "role": "support",
+      "shape": "tube",
+      "what": "Scattered electrons fly through this empty chamber from the target to the detectors, so that little gas or material disturbs them."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The gas target, the GEM detectors and the HyCal calorimeter",
+      "reason": "The outline is the vacuum chamber alone; no size of the whole set-up is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "prad",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

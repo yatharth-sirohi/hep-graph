@@ -1,0 +1,49 @@
+{
+  "configuration": {
+    "sources": [
+      "src:twist-rho-delta-arxiv-1112-3606"
+    ],
+    "text": "The TWIST spectrometer as described in the final muon-decay analysis paper (2011)."
+  },
+  "detector_id": "detector:twist",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the yoke"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "yoke",
+      "name": "Steel yoke around the solenoid",
+      "role": "magnet",
+      "shape": "box",
+      "what": "Steel around the superconducting solenoid; it keeps the 2 T field even where the positrons are tracked and reduces the field that leaks out."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Superconducting solenoid and wire chambers",
+      "reason": "They sit inside the yoke; this outline shows the outside only."
+    },
+    {
+      "name": "Beam line, beam monitors and scintillators",
+      "reason": "This outline shows the spectrometer yoke only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "twist",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

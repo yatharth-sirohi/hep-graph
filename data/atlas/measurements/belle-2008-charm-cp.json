@@ -1,0 +1,84 @@
+{
+  "date": "2008-07-01",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0807.0148, submission history",
+  "date_quote": "Submitted on 1 Jul 2008",
+  "experiment_id": "experiment:belle",
+  "experiment_name": null,
+  "label": "Belle (2008)",
+  "paper": {
+    "arxiv": "0807.0148",
+    "doi": "10.1016/j.physletb.2008.10.052",
+    "journal": "Phys.Lett.B670:190-195,2008",
+    "title": "Measurement of CP asymmetry in Cabibbo suppressed D0 decays"
+  },
+  "plot": "charm-cp-violation",
+  "points": [
+    {
+      "as_written": "-0.43",
+      "confidence": "verified",
+      "key": "kk",
+      "kind": "value",
+      "locator": "arXiv:0807.0148, abstract",
+      "panel": "kk",
+      "quote": "The results, A_{CP}^{KK} = (-0.43 +- 0.30 +- 0.11)% and A_{CP}^{pipi} = (+0.43 +- 0.52 +- 0.12)%, are consistent with no CP violation.",
+      "series": "belle",
+      "superseded_by": "belle-2012-charm-cp",
+      "uncertainties": [
+        {
+          "as_written": "0.30",
+          "minus": 0.3,
+          "plus": 0.3,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.11",
+          "minus": 0.11,
+          "plus": 0.11,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": -0.43,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "+0.43",
+      "confidence": "verified",
+      "key": "pipi",
+      "kind": "value",
+      "locator": "arXiv:0807.0148, abstract",
+      "panel": "pipi",
+      "quote": "The results, A_{CP}^{KK} = (-0.43 +- 0.30 +- 0.11)% and A_{CP}^{pipi} = (+0.43 +- 0.52 +- 0.12)%, are consistent with no CP violation.",
+      "series": "belle",
+      "superseded_by": "belle-2012-charm-cp",
+      "uncertainties": [
+        {
+          "as_written": "0.52",
+          "minus": 0.52,
+          "plus": 0.52,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.12",
+          "minus": 0.12,
+          "plus": 0.12,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": 0.43,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Belle 2008",
+  "slug": "belle-2008-charm-cp",
+  "sources": [
+    "src:plots-belle-2008"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

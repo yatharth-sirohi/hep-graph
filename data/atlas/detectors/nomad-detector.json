@@ -87,7 +87,7 @@
       "confidence": "approximate",
       "end": "1998",
       "locator": "Administrative history",
-      "note": "Approximate: no fetched source gives a coordinate or a hall for the SPS West Area, so the existing campus-grade point of the CERN Meyrin site (precision 500 m) is used. The cited sentence places the experiment in the West Area of the SPS.",
+      "note": "Approximate: no source consulted gives a coordinate or a hall for the SPS West Area, so the existing campus-grade point of the CERN Meyrin site (precision 500 m) is used. The cited sentence places the experiment in the West Area of the SPS.",
       "quote": "NOMAD (Neutrino Oscillation MAgnetic Detector) or WA96 located in the West Area of SPS experiment was approved at the end of 1991.",
       "role": "main",
       "site_id": "site:cern-meyrin",
@@ -101,7 +101,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:nomad-hep-ex0106102",
-    "src:nomad-cern-archives-guide"
+    "src:nomad-cern-archives-guide",
+    "src:nomad-detector-drift-chambers-2001"
   ],
   "specs": {
     "fiducial_mass": {

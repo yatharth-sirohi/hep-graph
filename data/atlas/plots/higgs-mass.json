@@ -1,0 +1,71 @@
+{
+  "aliases": [
+    "mass of the Higgs",
+    "125 GeV"
+  ],
+  "default_panel": "main",
+  "description": "Measurements of the mass of the Higgs boson, year by year, each one cited.",
+  "order": 7,
+  "panels": [
+    {
+      "id": "main",
+      "lede": "The Standard Model does not say how heavy the Higgs boson should be. It had to be measured, and two teams at the same collider did it independently.",
+      "left_out": [
+        "Many papers are one decay channel of the same data; each mark says which.",
+        "The earlier electron collider set only a lower limit, which is listed below the plot.",
+        "Later results reuse earlier data, so the marks are not independent of one another."
+      ],
+      "read": "Each mark is one result; the line through it is the uncertainty. The shapes tell the two experiments apart. Look how the lines shrink while the marks settle near the same height.",
+      "series": [
+        {
+          "id": "atlas",
+          "label": "ATLAS",
+          "style": 0
+        },
+        {
+          "id": "cms",
+          "label": "CMS",
+          "style": 1
+        },
+        {
+          "id": "combined",
+          "label": "ATLAS and CMS combined",
+          "style": 2
+        },
+        {
+          "id": "lep",
+          "label": "LEP experiments",
+          "style": 3
+        }
+      ],
+      "short": "Mass",
+      "title": "Higgs boson mass",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "linear",
+        "label": "Mass (GeV)",
+        "offset": 0,
+        "unit": "GeV"
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "higgs-mass",
+  "status": "published",
+  "title": "The mass of the Higgs boson",
+  "topics": [
+    {
+      "panel": "main",
+      "topic_id": "topic:higgs-physics"
+    },
+    {
+      "panel": "main",
+      "topic_id": "topic:collider-physics"
+    }
+  ],
+  "type": "plot"
+}

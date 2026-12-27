@@ -1,0 +1,108 @@
+{
+  "configuration": {
+    "sources": [
+      "src:antares-icrc-2011-contributions",
+      "src:astro-neutrino-antares-two-decades-detector-paper"
+    ],
+    "text": "The completed detector of 12 lines, which took data until February 2022."
+  },
+  "detector_id": "detector:antares",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The sea surface above the middle of the lines"
+  },
+  "layers": [
+    {
+      "dims": {
+        "floor_depth": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 2475 m",
+          "locator": "arXiv:1112.0478, A. Heijboer, \"Recent Results from the ANTARES Deep-sea Neutrino Telescope\", section I",
+          "note": "Depth of the sea bed at the site.",
+          "quote": "The ANTARES Collaboration has constructed a neutrino telescope [1] at a depth of about 2475 meters, offshore Toulon, France.",
+          "sources": [
+            "src:antares-icrc-2011-contributions"
+          ],
+          "unit": "m",
+          "value": 2475,
+          "verified_at": "2026-12-22"
+        },
+        "height_first": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "100 m",
+          "locator": "arXiv:1112.0478, A. Heijboer, \"Recent Results from the ANTARES Deep-sea Neutrino Telescope\", section I",
+          "note": "",
+          "quote": "Each line accommodates up to 25 triplets of PMTs, located between 100 and 450 m above the sea bed.",
+          "sources": [
+            "src:antares-icrc-2011-contributions"
+          ],
+          "unit": "m",
+          "value": 100,
+          "verified_at": "2026-12-22"
+        },
+        "height_last": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "450 m",
+          "locator": "arXiv:1112.0478, A. Heijboer, \"Recent Results from the ANTARES Deep-sea Neutrino Telescope\", section I",
+          "note": "",
+          "quote": "Each line accommodates up to 25 triplets of PMTs, located between 100 and 450 m above the sea bed.",
+          "sources": [
+            "src:antares-icrc-2011-contributions"
+          ],
+          "unit": "m",
+          "value": 450,
+          "verified_at": "2026-12-22"
+        },
+        "spacing": {
+          "from_spec": "string_spacing"
+        },
+        "strings": {
+          "from_spec": "string_count"
+        },
+        "units_per_string": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "at most 25 storeys",
+          "locator": "arXiv:1112.0478, A. Heijboer, \"Recent Results from the ANTARES Deep-sea Neutrino Telescope\", section I",
+          "note": "Each storey holds three optical modules. One line has 20 storeys and acoustic devices (arXiv:1104.1607, detector overview).",
+          "quote": "Each line accommodates up to 25 triplets of PMTs, located between 100 and 450 m above the sea bed.",
+          "sources": [
+            "src:antares-icrc-2011-contributions"
+          ],
+          "unit": "",
+          "value": 25,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "lines",
+      "name": "Twelve lines of optical modules",
+      "role": "photodetectors",
+      "shape": "string_array",
+      "unit_word": "storeys",
+      "what": "Light sensors held in triplets on cables anchored to the sea bed, which catch the faint blue light left by particles from neutrino interactions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Anchors, buoys, cables and junction box",
+      "reason": "Only the storeys of optical modules are drawn."
+    },
+    {
+      "name": "Instrumentation line",
+      "reason": "A thirteenth line for measuring the sea, not one of the 12 detection lines."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "antares",
+  "template": "string-array",
+  "type": "detector_model"
+}

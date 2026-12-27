@@ -16,7 +16,7 @@
       "end": null,
       "label": "construction (MESA)",
       "locator": "arXiv:1802.04759 (Feb 2018): \"MESA is under construction\"; MESA page: \"It is currently still under construction\"; PRISMA+ news: electron source beam at its final location on 25 April 2024",
-      "note": "February 2018 is the earliest source fetched that says MESA is under construction; the construction start is not stated. First beam from the MESA electron source at its final location in the LINAC tunnel on 25 April 2024; no source gives a date for first beam through the full machine.",
+      "note": "February 2018 is the earliest source consulted that says MESA is under construction; the construction start is not stated. First beam from the MESA electron source at its final location in the LINAC tunnel on 25 April 2024; no source gives a date for first beam through the full machine.",
       "quote": "the new Mainz Energy Recovery Superconducting Accelerator (MESA) is under construction",
       "sources": [
         "src:hadron2-p2-experiment-arxiv-2018",
@@ -31,7 +31,15 @@
   "is_collider": false,
   "kind": "linac",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-mesa"
+      ],
+      "value": "https://www.mesa.uni-mainz.de/eng/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "MESA (Mainz Energy-recovering Superconducting Accelerator)",
   "notes": [
@@ -45,7 +53,8 @@
   "sources": [
     "src:hadron2-mainz-mesa-page",
     "src:hadron2-mainz-prisma-mesa-source-news-2024",
-    "src:hadron2-p2-experiment-arxiv-2018"
+    "src:hadron2-p2-experiment-arxiv-2018",
+    "src:site-mesa"
   ],
   "specs": {
     "beam_energy": {
@@ -66,7 +75,7 @@
   },
   "status": "construction",
   "summary": {
-    "plain": "MESA is a new electron accelerator being built at Mainz University that recovers most of the beam energy in superconducting cavities, giving a very intense electron beam of up to 155 MeV for precision experiments such as P2 and MAGIX.",
+    "plain": "A new accelerator being built at a German university that recovers most of the beam's energy, giving a very intense electron beam for precision experiments.",
     "technical": "Mainz Energy-recovering Superconducting Accelerator: electrons pre-accelerated to 5 MeV by the MAMBO linac enter an energy-recovery linac accelerating them to up to 155 MeV (external-beam mode for P2) with up to 10 mA (6e16 electrons per second); under construction within the PRISMA+ cluster; electron source first beam at the final location on 2024-04-25."
   },
   "superseded_by": null,

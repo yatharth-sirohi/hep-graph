@@ -1,0 +1,156 @@
+{
+  "aliases": [
+    "E288 spectrometer"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:fermilab-e288"
+  ],
+  "id": "detector:e288-dimuon-spectrometer",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1975",
+      "kind": "lifecycle",
+      "label": "proposal",
+      "locator": "Fermilab History and Archives, 'Internal Notes of the E288 Upsilon-Discovery Experiment', section A",
+      "note": "E288 was the new experiment number given to phase 3 of E70, whose proposal was submitted on 17 June 1970.",
+      "quote": "February, 1974 -- Proposal E288 (formerly E70 phase 3) -- updated proposal for Di-electrons and Di-muons",
+      "sources": [
+        "src:disc-fnal-history-e288-internal-notes"
+      ],
+      "start": "1974-02",
+      "status": "proposed",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "approximate",
+      "end": {
+        "approx": true,
+        "date": "1977-09",
+        "latest": "1977-09"
+      },
+      "kind": "lifecycle",
+      "label": "data taking",
+      "locator": "Lederman Nobel Lecture, section VI",
+      "note": "Year precision. The end is the latest date by which a source shows data still being taken (September 1977); the true end of E288 running is not published in the sources consulted.",
+      "quote": "the originally proposed pair experiment got underway in 1975",
+      "sources": [
+        "src:disc-nobel-lecture-lederman-1988"
+      ],
+      "start": "1975",
+      "status": "active",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "approximate",
+      "end": "1977-06-04",
+      "kind": "run",
+      "label": "MuMu2 discovery run",
+      "locator": "Fermilab History and Archives, 'July 1, 1977: Discovery of the bottom quark'",
+      "note": "A fire in the Proton Center pit on 22 May briefly interrupted running (resumed 27 May). Yoh: data collected \"May 14-5 and May 28 -- June 4\" already showed a 9.5 GeV bump of at least 8 sigma; the Village Crier gives May 15 for the start of the run in one place and May 17 in another. The end is the last day of the data set Yoh describes on 6 June 1977.",
+      "quote": "The experimenters began taking data for E288 on May 15, 1977.",
+      "sources": [
+        "src:disc-fnal-history-bottom-quark-1977-07-01",
+        "src:disc-fnal-history-e288-internal-notes"
+      ],
+      "start": "1977-05-15",
+      "status": "active",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Lederman Nobel Lecture, section VI",
+      "note": "Latest date by which a source shows data still being taken; not an end-of-run date.",
+      "quote": "By September, with 30,000 events, the enhancement was resolved into three clearly separated peaks",
+      "sources": [
+        "src:disc-nobel-lecture-lederman-1988"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1977-09",
+        "latest": "1977-09"
+      },
+      "status": "completed",
+      "verified_at": "2026-10-26"
+    }
+  ],
+  "links": {},
+  "name": "E288 dimuon spectrometer",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1977-09",
+      "locator": "Lederman, Nobel lecture (1988)",
+      "note": "The laboratory campus; no source read gives the position of the beam hall.",
+      "quote": "a proposal to the Fermilab (then known as NAL and still a large hole-in-the-ground) to do a high-resolution lepton pair experiment",
+      "role": "main",
+      "site_id": "site:fermilab-main-campus",
+      "sources": [
+        "src:disc-nobel-lecture-lederman-1988"
+      ],
+      "start": "1975",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:disc-fnal-history-e288-internal-notes",
+    "src:disc-nobel-lecture-lederman-1988",
+    "src:disc-fnal-history-bottom-quark-1977-07-01"
+  ],
+  "specs": {
+    "shielding": {
+      "confidence": "verified",
+      "locator": "Lederman, Nobel lecture (1988)",
+      "note": "",
+      "quote": "actually 30 feet of beryllium",
+      "sources": [
+        "src:disc-nobel-lecture-lederman-1988"
+      ],
+      "value": "9.1 m (30 feet) of beryllium hadron absorber",
+      "verified_at": "2026-12-22"
+    },
+    "tracker": {
+      "confidence": "verified",
+      "locator": "Lederman, Nobel lecture (1988)",
+      "note": "",
+      "quote": "Each spectrometer arm includes 11 PWC’s P1-P11",
+      "sources": [
+        "src:disc-nobel-lecture-lederman-1988"
+      ],
+      "value": "11 multiwire proportional chambers and a drift chamber per arm",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "Two arms of magnets and trackers behind a thick beryllium wall that let only muons through; in their pairs the upsilon, the first sign of the bottom quark, showed up.",
+    "technical": "Dimuon spectrometer with two arms of proportional chambers, scintillator hodoscopes, a drift chamber and a threshold Cherenkov counter, behind 30 feet of beryllium hadron absorber, in the 400 GeV proton beam; 2% dimuon mass resolution."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "Lederman, Nobel lecture (1988)",
+    "note": "",
+    "quote": "Each spectrometer arm includes 11 PWC’s P1-P11, 7 scintillating counter hodoscopes H1-H7, a drift chamber Dl, and a gas-filled threshold Cerenkov counter C.",
+    "sources": [
+      "src:disc-nobel-lecture-lederman-1988"
+    ],
+    "value": "Two-arm dimuon spectrometer behind a beryllium hadron absorber",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "spectrometer",
+  "technology_classes": [
+    "spectrometer"
+  ],
+  "type": "detector"
+}

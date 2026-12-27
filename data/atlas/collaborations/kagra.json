@@ -1,0 +1,62 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "host_facility_id": "facility:kamioka-observatory",
+  "host_site_id": "site:kamioka-kagra",
+  "id": "collaboration:kagra",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "project approved and collaboration working",
+      "note": "Dated from the project approval.",
+      "quote": "The KAGRA project was approved in 2010",
+      "sources": [
+        "src:gw-kagra-overview"
+      ],
+      "start": "2010",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:gw-kagra-organization"
+      ],
+      "value": "https://gwcenter.icrr.u-tokyo.ac.jp/en/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": "derived",
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "KAGRA Collaboration",
+  "notes": [
+    "No member list or leadership is recorded in the Atlas for this collaboration; partner observatories are not researched to Atlas depth."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:gw-kagra-organization",
+    "src:gw-kagra-overview"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "The scientists who build and run the KAGRA detector.",
+    "technical": "Collaboration of the KAGRA project, hosted by ICRR, University of Tokyo."
+  },
+  "superseded_by": null,
+  "type": "collaboration"
+}

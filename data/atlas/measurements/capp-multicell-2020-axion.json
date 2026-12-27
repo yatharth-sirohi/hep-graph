@@ -1,0 +1,72 @@
+{
+  "date": "2020-08-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2008.10141, submission history",
+  "date_quote": "Submitted on 24 Aug 2020 (v1)",
+  "experiment_id": "experiment:capp",
+  "experiment_name": null,
+  "label": "CAPP multiple-cell cavity (2020)",
+  "paper": {
+    "arxiv": "2008.10141",
+    "doi": "10.1103/PhysRevLett.125.221302",
+    "journal": null,
+    "title": "Search for invisible axion dark matter with a multiple-cell haloscope"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "13.0",
+        "13.9"
+      ],
+      "as_written_y": "11.1",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 1.39e-05
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "Average over the range; all of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2008.10141, results",
+      "note": "The paper gives 11.1 times the KSVZ coupling, from the average noise over the range. Drawn at the model line for 13.9 µeV, the heaviest mass of the range. Small gaps, the largest near 13.35 µeV, are not excluded.",
+      "panel": "main",
+      "quote": "rejected the null hypothesis at 90% confidence level (CL). This excluded dark matter axions with coupling KSVZ gaγγ & 11.1 × gaγγ at the same CL in the mass range between 13.0 µeV and 13.9 µeV",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        1.3e-05,
+        1.39e-05
+      ],
+      "y": 6.01731e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAPP cells 2020",
+  "slug": "capp-multicell-2020-axion",
+  "sources": [
+    "src:plots-capp-multicell-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

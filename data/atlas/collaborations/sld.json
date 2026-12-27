@@ -34,11 +34,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "data-taking ended",
       "locator": "INSPIRE experiment record 1109249",
-      "note": "No fetched source states whether/for how long the collaboration continued to publish after 1998.",
+      "note": "No source consulted states whether/for how long the collaboration continued to publish after 1998. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "date_completed: 1998-06",
       "sources": [
         "src:colliders-historical-sld-inspire-experiment-record"
@@ -63,7 +63,7 @@
   "name": "SLD Collaboration",
   "notes": [
     "No source consulted (checked 2026-09-17) states an SLD collaboration membership/institution/country count; the membership sub-values are left null rather than guessed.",
-    "No institution-level member list or leadership list is recorded in the Atlas for this collaboration."
+    "No leadership list is recorded in the Atlas for this collaboration."
   ],
   "schema": "hep-atlas/0.2",
   "sources": [

@@ -1,0 +1,129 @@
+{
+  "configuration": {
+    "sources": [
+      "src:geo-polar-icetop-detector-paper-2013",
+      "src:icecube-official-detector-page"
+    ],
+    "text": "The completed array of 81 stations on the ice surface at the South Pole."
+  },
+  "detector_id": "detector:icetop",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the array, on the snow surface"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 125 m",
+          "locator": "arXiv:1207.6326, section 2.2 (PDF page 6)",
+          "note": "A mean grid spacing.",
+          "quote": "It consists of 162 ice Cherenkov tanks, placed at 81 stations and distributed over an area of 1 km2 on a grid with mean spacing of 125 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "m",
+          "value": 125,
+          "verified_at": "2026-12-22"
+        },
+        "stations": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "81 stations",
+          "locator": "arXiv:1207.6326, section 2.2 (PDF page 6)",
+          "note": "",
+          "quote": "It consists of 162 ice Cherenkov tanks, placed at 81 stations and distributed over an area of 1 km2 on a grid with mean spacing of 125 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "",
+          "value": 81,
+          "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.82 m",
+          "locator": "arXiv:1207.6326, section 2.3 (PDF page 8)",
+          "note": "",
+          "quote": "1.1 m high, with a 1.82 m inner diameter and are filled with ice to a height of 0.90 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "m",
+          "value": 1.82,
+          "verified_at": "2026-12-22"
+        },
+        "unit_height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.1 m",
+          "locator": "arXiv:1207.6326, section 2.3 (PDF page 8)",
+          "note": "",
+          "quote": "1.1 m high, with a 1.82 m inner diameter and are filled with ice to a height of 0.90 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "m",
+          "value": 1.1,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "162 tanks",
+          "locator": "arXiv:1207.6326, section 2.2 (PDF page 6)",
+          "note": "",
+          "quote": "It consists of 162 ice Cherenkov tanks, placed at 81 stations and distributed over an area of 1 km2 on a grid with mean spacing of 125 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "",
+          "value": 162,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "stations",
+      "installed": {
+        "confidence": "verified",
+        "date": "2010-12",
+        "locator": "arXiv 1207.6326, section 1",
+        "note": "The month the array was finished; its stations went in over several seasons. Table 2 of the paper lists the finished array as operational from 2011.",
+        "quote": "Construction of IceCube, including the IceTop component, was completed in December 2010.",
+        "sources": [
+          "src:geo-polar-icetop-detector-paper-2013"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "IceTop surface stations",
+      "positions_from": [
+        "geometry:icetop-tanks-stations-01-27",
+        "geometry:icetop-tanks-stations-28-54",
+        "geometry:icetop-tanks-stations-55-81"
+      ],
+      "role": "detector_units",
+      "shape": "surface_array",
+      "unit_word": "tanks",
+      "what": "Tanks of clear ice on the surface record air showers from cosmic rays. Each station has two tanks, 10 m apart."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Snow around the tanks",
+      "reason": "The tanks are sunk so their tops are level with the snow; they are drawn standing on it."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "icetop",
+  "template": "surface-array",
+  "type": "detector_model"
+}

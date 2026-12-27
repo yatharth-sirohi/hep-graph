@@ -1,0 +1,90 @@
+{
+  "configuration": {
+    "sources": [
+      "src:muons-arxiv-1501-05241"
+    ],
+    "text": "One part of Mu2e, not the whole detector: the Detector Solenoid cryostat, the magnet that holds the tracker and calorimeter. As designed in the technical design report."
+  },
+  "detector_id": "detector:mu2e",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the Detector Solenoid cryostat"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1900 mm",
+          "locator": "arXiv:1501.05241, section 6.3.3.8 (Detector Solenoid cryostat design)",
+          "note": "Inner diameter of the Detector Solenoid cryostat.",
+          "quote": "The length of the cryostat is 10900 mm. The outer diameter is 2656 mm, and the inner diameter is 1900 mm.",
+          "sources": [
+            "src:muons-arxiv-1501-05241"
+          ],
+          "unit": "mm",
+          "value": 1900,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2656 mm",
+          "locator": "arXiv:1501.05241, section 6.3.3.8 (Detector Solenoid cryostat design)",
+          "note": "Outer diameter of the Detector Solenoid cryostat.",
+          "quote": "The length of the cryostat is 10900 mm. The outer diameter is 2656 mm, and the inner diameter is 1900 mm.",
+          "sources": [
+            "src:muons-arxiv-1501-05241"
+          ],
+          "unit": "mm",
+          "value": 2656,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10900 mm",
+          "locator": "arXiv:1501.05241, section 6.3.3.8 (Detector Solenoid cryostat design)",
+          "note": "Length of the Detector Solenoid cryostat.",
+          "quote": "The length of the cryostat is 10900 mm. The outer diameter is 2656 mm, and the inner diameter is 1900 mm.",
+          "sources": [
+            "src:muons-arxiv-1501-05241"
+          ],
+          "unit": "mm",
+          "value": 10900,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Detector Solenoid (cryostat)",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A superconducting magnet around the target that stops the muons and the detectors that look for one turning into an electron."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Production and Transport Solenoids",
+      "reason": "Only the Detector Solenoid cryostat is drawn."
+    },
+    {
+      "name": "Tracker, calorimeter and stopping target",
+      "reason": "They sit inside the bore and are not drawn here."
+    },
+    {
+      "name": "Cosmic ray veto",
+      "reason": "It surrounds the solenoid and is not drawn here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "mu2e",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

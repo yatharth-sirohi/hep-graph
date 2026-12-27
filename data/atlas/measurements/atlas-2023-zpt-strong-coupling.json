@@ -1,0 +1,51 @@
+{
+  "date": "2023-09-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2309.12986, submission history",
+  "date_quote": "Submitted on 22 Sep 2023",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS Z boson recoil (2023)",
+  "paper": {
+    "arxiv": "2309.12986",
+    "doi": null,
+    "journal": null,
+    "title": "A precise determination of the strong-coupling constant from the recoil of $Z$ bosons with the ATLAS experiment at $\\sqrt{s} = 8$ TeV"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1183",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:2309.12986, abstract",
+      "panel": "main",
+      "quote": "is $\\alpha_\\text{s}(m_Z) = 0.1183 \\pm 0.0009$.",
+      "run": "Z recoil, 8 TeV",
+      "series": "hadron",
+      "tag": "Z recoil",
+      "uncertainties": [
+        {
+          "as_written": "0.0009",
+          "minus": 0.0009,
+          "plus": 0.0009,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1183,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS Z recoil 2023",
+  "slug": "atlas-2023-zpt-strong-coupling",
+  "sources": [
+    "src:plots-atlas-2023-4"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

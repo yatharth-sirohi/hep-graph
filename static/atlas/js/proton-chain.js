@@ -173,15 +173,25 @@ export function specAt(record, key, year) {
   if (!record) return null;
   const t = julyOf(year);
   let best = null;
+  let partYear = null; // covers some month of the year, but not July
   (record.intervals || []).forEach((interval, index) => {
     if (!interval.specs || !interval.specs[key]) return;
     const s = monthOf(interval.start, 'start');
     const e = monthOf(interval.end, 'end');
-    if ((s != null && s > t) || (interval.end != null && e != null && e < t)) return;
-    if (!best || (s != null ? s : -Infinity) >= best.start) best = { start: s != null ? s : -Infinity, index, interval };
+    const found = { start: s != null ? s : -Infinity, index, interval };
+    if ((s != null && s > t) || (interval.end != null && e != null && e < t)) {
+      const overlaps = (s == null || s <= year * 12 + 11) && (interval.end == null || e == null || e >= year * 12);
+      if (overlaps && (!partYear || found.start >= partYear.start)) partYear = { ...found, edge: s != null && s > t ? 'start' : 'end' };
+      return;
+    }
+    if (!best || found.start >= best.start) best = found;
   });
+  // A run that ended in June, or began in August, still says more than a design value.
+  if (!best) best = partYear;
   if (best) {
     return {
+      edge: best.edge || null,
+      edgeDate: best.edge ? best.interval[best.edge] : null,
       quantity: best.interval.specs[key],
       pointer: `/intervals/${best.index}/specs/${key}`,
       origin: 'interval',

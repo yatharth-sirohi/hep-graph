@@ -4,11 +4,12 @@
 // fetched lazily, on first panel open, via loader.js (which itself caches).
 
 import * as loader from './loader.js';
+import { headerPopupOpen } from './header-menus.js';
 import {
-  quantityText, fmtDate, fmtInterval, titleCase, kindLabel, statusEra, statusForTimeline, timelineAbsenceReason,
+  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, activeIn, byStart, stageLine, timelineAbsenceReason, topicFamily, keyValueName,
 } from './model.js';
 import * as provenance from './provenance.js';
-import { greatCircleM, initialBearing } from './localmap.js';
+import { greatCircleM, initialBearing } from './geo.js';
 import {
   VIEW_NAME, WORKING_TITLE, rowGeometry, rowsForBeamline, rowsForExperiment,
 } from './views/beam-rows.js';
@@ -18,14 +19,14 @@ import { limitsLinkForRecord } from './views/limits-rows.js';
 import { storyLinkForTopic } from './views/results-rows.js';
 import { testedBy } from './tested-by.js';
 import {
-  ICECUBE, ROSTER as SCALE_ROSTER, VIEW_NAME as SCALE_VIEW_NAME, WORKING_TITLE as SCALE_WORKING_TITLE,
+  ICECUBE, lineupEntry, VIEW_NAME as SCALE_VIEW_NAME, WORKING_TITLE as SCALE_WORKING_TITLE,
 } from './views/scale-detectors.js';
-import { quoteView, readableText, readableView } from './tex.js';
+import { quoteView, readableName, readableText, readableView } from './tex.js';
 import { tourMeta, tourSlug, toursCoveringTopic } from './tour-data.js';
 import { createTourStepLink, createMapStepLink, syncTourLinkThemes } from './tour-link.js';
 import { beamDependencyAvailable, DEPENDENCY_ENTRY } from './proton-dependency.js';
 import { unconfirmedRestart } from './restart-context.js';
-import { facilityPrintAction } from './export.js';
+import { facilityPrintAction } from './export-lazy.js';
 import {
   HEP_GRAPH_SEARCH_URL, authorIdOf, hepGraphPersonUrl, personViewRoute, rosterPeople,
 } from './hepgraph.js';
@@ -33,6 +34,9 @@ import { summaryParagraph, decorate as decorateSummaries } from './summary.js';
 import { RESULT_TYPE_HELP } from './result-types.js';
 import { compareControl } from './research/compare-tray.js';
 import { citeBody } from './research/cite-panel.js';
+import { isPlainClick, routeHref } from './address.js';
+// Physics plots (A33): the figure on a topic page, and the lines to the plots a record is on.
+import { placeTopicFigure, plotLinksFor } from './topic-figure.js';
 
 let ATLAS = null;
 let INDEX = null;
@@ -85,8 +89,9 @@ function h(tag, attrs = {}, children = []) {
 }
 
 function linkTo(route, text, extraClass) {
-  const a = h('a', { href: `#/${route.type}/${route.slug}`, class: `entity-link ${extraClass || ''}`.trim() }, text);
+  const a = h('a', { href: routeHref(route), class: `entity-link ${extraClass || ''}`.trim() }, text);
   a.addEventListener('click', (event) => {
+    if (!isPlainClick(event)) return;
     event.preventDefault();
     CALLBACKS.navigate({ entity: route });
   });
@@ -104,8 +109,12 @@ function idRoute(id) {
   return { type, slug };
 }
 
-function section(titleText, contentNodes, { open = true, count = null } = {}) {
-  const details = h('details', { class: 'panel-section', open: open ? '' : null });
+// Every section under the record card starts closed. `lists` names what a counted number on
+// the card opens (card-facts.js `opens`).
+function section(titleText, contentNodes, { open = false, count = null, lists = null } = {}) {
+  const details = h('details', {
+    class: 'panel-section', open: open ? '' : null, 'data-title': titleText, 'data-lists': lists,
+  });
   details.appendChild(h('summary', {}, [
     titleText,
     // Real text, so the name reads "Detectors 5".
@@ -148,6 +157,13 @@ function quantityReadable(quantity) {
   return readableText(display);
 }
 
+/** The row name over a result's number: a limit is never just a "Key value". */
+function foundLabel(result) {
+  const named = result.key_value_text ? null : keyValueName(result);
+  if (named) return named[0].toUpperCase() + named.slice(1);
+  return result.result_type === 'limit' && result.key_value_text ? 'Limit' : 'Key value';
+}
+
 function keyValueList(pairs) {
   const rows = pairs.filter(([, value]) => value != null && value !== '');
   if (!rows.length) return null;
@@ -168,9 +184,40 @@ function recordLinks(records) {
     : null;
 }
 
+const EXTERNAL_NAMES = { inspire_experiment: 'INSPIRE experiment', greybook: 'CERN Greybook' };
+
+/** The experiments of a facility or topic that the card's "active in 2026" counted: they come
+ * first in each of the lists and are marked, so the lists add up to the card's number. */
+function eraLinks(records, timelineState) {
+  if (!records.length) return null;
+  const { running, when } = activeOf(records, timelineState);
+  const ordered = [...running, ...records.filter((r) => !running.has(r))];
+  return h('ul', { class: 'entity-list' }, ordered.map((r) => h('li', {}, [linkTo(idRoute(r.id), r.name),
+    running.has(r) ? h('span', { class: 'entity-meta current-mark' }, ` · active in ${when}`) : null])));
+}
+
+function activeOf(records, timelineState) {
+  const t = timelineState && (timelineState.range || timelineState.year) ? timelineState : { year: new Date().getFullYear() };
+  return { running: new Set(records.filter((r) => activeIn(r.state_segments, t))), when: t.range ? `${t.range[0]}–${t.range[1]}` : String(t.year) };
+}
+
+/** The "current" list. The word takes in more than the card's "active in 2026", so the list
+ * says so; it also says how many the card counted that are listed as historical (`ended`). */
+function currentLinks(records, ended, timelineState) {
+  if (!records.length) return null;
+  const { running, when } = activeOf(records, timelineState);
+  const since = activeOf(ended, timelineState).running.size;
+  return [
+    h('p', { class: 'panel-hint current-note' }, ['Running, being built, upgraded or paused.',
+      running.size ? `Those active in ${when} come first, marked.` : '',
+      since ? `${since} more active in ${when} ${since === 1 ? 'has' : 'have'} ended since: see the historical list.` : ''].filter(Boolean).join(' ')),
+    eraLinks(records, timelineState),
+  ];
+}
+
 function resultLinks(results) {
   return results.length
-    ? h('ul', { class: 'entity-list' }, results.map((r) => h('li', {}, linkTo(idRoute(r.id), r.name || r.title))))
+    ? h('ul', { class: 'entity-list' }, results.map((r) => h('li', {}, linkTo(idRoute(r.id), readableName(r)))))
     : null;
 }
 
@@ -199,7 +246,7 @@ function emptyNote(text) {
 //                reason to carry, like a document's separate volumes).
 //       missing: pieces absent from a section that is drawn anyway (the
 //                plain-language summary of an otherwise filled Overview).
-//   groups(title, [[heading, node, label?], ...], { open, optional })
+//   groups(title, [[heading, node, label?], ...], { lists, optional })
 //       sub-headed lists; only the filled ones show. `optional` headings are
 //       not worth naming when empty.
 function panelSections(frag) {
@@ -215,7 +262,8 @@ function panelSections(frag) {
       omitted.push(...missing.filter(Boolean));
       // A section that is one list says how long it is, so a reader can tell what is
       // inside a closed one without opening it.
-      const list = nodes.length === 1 && nodes[0].matches && nodes[0].matches('ul.entity-list, ol.entity-list') ? nodes[0] : null;
+      const rest = nodes.filter((node) => !(node.matches && node.matches('.current-note')));
+      const list = rest.length === 1 && rest[0].matches && rest[0].matches('ul.entity-list, ol.entity-list') ? rest[0] : null;
       const el = section(titleText, nodes, { count: list ? list.children.length : null, ...options });
       frag.appendChild(el);
       return el;
@@ -229,7 +277,7 @@ function panelSections(frag) {
       for (const [heading, node, label] of entries) {
         if (node == null && !optional.includes(heading)) omitted.push(label || heading);
       }
-      const nodes = filled.flatMap(([heading, node]) => [h('h4', {}, heading), node]);
+      const nodes = filled.flatMap(([heading, node]) => [h('h4', {}, heading), ...[].concat(node)]);
       const el = section(titleText, nodes, options);
       frag.appendChild(el);
       return el;
@@ -301,11 +349,6 @@ async function documentsFor(id, record) {
   return list.filter((d) => (d.owner_ids || []).includes(id) || (record.document_ids || []).includes(d.id));
 }
 
-function intervalLine(iv) {
-  const label = iv.label ? `${titleCase(iv.label)}: ` : '';
-  const status = titleCase(iv.status);
-  return `${label}${status} (${fmtInterval(iv.start, iv.end) || '?–present'})`;
-}
 
 // Sources are ~2.2 MB combined (provenance.json + sources.json) and the
 // disclosure they render into is collapsed by default — P1-2 in
@@ -362,7 +405,7 @@ function sourcesDisclosure(entityId, record, { approximateSites = [], membership
       body.innerHTML = '';
       body.appendChild(items.length
         ? h('ul', { class: 'source-list' }, items)
-        : emptyNote('No sourced fields recorded for this entity yet.'));
+        : emptyNote('No sourced fields recorded for this record yet.'));
       loaded = true;
       details.dataset.state = 'loaded';
     } catch (error) {
@@ -483,12 +526,12 @@ export async function localMapLinks(record) {
   const items = rows.map(({ mapId, meta, how }) => {
     const drawn = `${meta.to_scale_count} feature${meta.to_scale_count === 1 ? '' : 's'} drawn to scale`;
     const unlocated = meta.unlocated_count
-      ? ` \u00b7 ${meta.unlocated_count} not drawn (geometry not verified)` : '';
+      ? ` \u00b7 ${meta.unlocated_count} not drawn: position not verified` : '';
     const note = {
       direction: noun === 'beamline'
         ? 'Draws only an inferred beam direction \u2014 a bearing, not to scale'
         : `Draws only an inferred direction toward this ${noun} \u2014 a bearing, not to scale`,
-      none: `This map covers its area, but nothing is drawn for this ${noun} (geometry not verified)`,
+      none: `This map covers its area, but nothing is drawn for this ${noun}: its position is not verified`,
       site: 'Its site is drawn to scale on this map',
     }[how] || `${drawn}${unlocated}`;
     return h('li', { class: 'entity-link-with-meta' }, [
@@ -497,7 +540,7 @@ export async function localMapLinks(record) {
     ]);
   });
   return section(items.length === 1 ? 'Local map' : 'Local maps', [h('ul', { class: 'entity-list' }, items)],
-    { open: false, count: items.length });
+    { count: items.length });
 }
 
 /**
@@ -543,7 +586,7 @@ export async function localMapHeader(record) {
   for (const { mapId, meta } of rows) {
     const drawn = `${meta.to_scale_count} feature${meta.to_scale_count === 1 ? '' : 's'} drawn to scale`;
     const unlocated = meta.unlocated_count
-      ? ` \u00b7 ${meta.unlocated_count} not drawn (geometry not verified)` : '';
+      ? ` \u00b7 ${meta.unlocated_count} not drawn: position not verified` : '';
     wrap.appendChild(h('p', { class: 'local-map-entry' }, [
       linkTo(idRoute(mapId), `\u25ce Open local map: ${meta.name}`, 'local-map-chip local-map-link'),
       h('span', { class: 'source-meta' }, `${drawn}${unlocated}`),
@@ -601,6 +644,27 @@ function restartFollowUp(record, pending) {
   ]);
 }
 
+// A beam outage that has ended is still worth its question: which beam needs which machine?
+// Shown from the outage's first year on, beside the status, whenever the lesson's map is in the data.
+function beamOutageContext(record, timelineState) {
+  if (!beamDependencyAvailable(ATLAS)) return null;
+  const outage = (record.intervals || []).filter((row) => (row.kind || 'lifecycle') === 'lifecycle' && row.status === 'shutdown'
+    && row.end != null && /^no (NuMI|Main Injector) beam$/i.test(row.label || '')).pop();
+  if (!outage) return null;
+  const selected = timelineState && (timelineState.range ? timelineState.range[1] : timelineState.year);
+  const began = Number(String(typeof outage.start === 'object' ? outage.start.date : outage.start).slice(0, 4));
+  if (selected && Number(selected) < began) return null;
+  const dateOf = (value) => (value && typeof value === 'object' ? value.date : value);
+  const after = (record.intervals || []).find((row) => (row.kind || 'lifecycle') === 'lifecycle' && row.status === 'active'
+    && row.label && dateOf(row.start) === dateOf(outage.end));
+  return h('section', { class: 'status-context', 'aria-label': 'Beam outage' }, [
+    h('p', {}, `${outage.label.replace(/^no /i, 'No ')} from ${fmtDate(outage.start)} to ${fmtDate(outage.end)}.${after ? ` Since then: ${after.label}.` : ''}`),
+    h('p', { class: 'status-next-question' },
+      createMapStepLink(DEPENDENCY_ENTRY.map, DEPENDENCY_ENTRY.year, DEPENDENCY_ENTRY.proton,
+        'Predict which beam needs Main Injector', CALLBACKS.navigate)),
+  ]);
+}
+
 function experimentBadge(record, timelineState) {
   const segments = record.state_segments;
   const resolved = statusForTimeline(segments, timelineState);
@@ -611,22 +675,32 @@ function experimentBadge(record, timelineState) {
     const pending = resolved.status === 'shutdown' && unconfirmedRestart(record, ATLAS.build_date, timelineState);
     const label = titleCase(resolved.status) + (pending ? ' · last reported' : resolved.certainty === 'possible' ? ' (uncertain)' : '');
     const badge = h('div', { class: `status-badge status-${resolved.status}` }, label);
-    if (!pending) return badge;
+    const context = pending ? restartFollowUp(record, pending) : beamOutageContext(record, timelineState);
+    if (!context) return badge;
     const group = document.createDocumentFragment();
-    group.append(badge, restartFollowUp(record, pending));
+    group.append(badge, context);
     return group;
   }
   const reason = timelineAbsenceReason(segments, timelineState || {});
+  // No history at all: the card says so in words, once, and there is no status to badge.
+  if (reason === 'no_history') return document.createDocumentFragment();
   const text = {
     not_yet: `Not yet proposed in ${when}`,
     ended: `No longer active in ${when}`,
     gap: `No recorded status in ${when}`,
-    no_history: 'No timeline data recorded for this entity',
-  }[reason] || 'No timeline data recorded for this entity';
+  }[reason] || 'No timeline data recorded';
   return h('div', { class: 'status-badge is-outside-timeline' }, text);
 }
 
 // ------------------------------------------------------------------ facility
+/** The record's own addresses (links.website and any other), each as a link; null when none. */
+function officialLinks(record) {
+  const links = Object.entries(record.links || {}).filter(([, v]) => v);
+  return links.length
+    ? h('ul', { class: 'entity-list official-links' }, links.map(([k, v]) => h('li', {}, h('a', { href: v, target: '_blank', rel: 'noopener' }, `${titleCase(k)}: ${v}`))))
+    : null;
+}
+
 async function renderFacility(id, timelineState) {
   const facility = ATLAS.facilities[id];
   if (!facility) return emptyNote('Unknown facility.');
@@ -669,22 +743,19 @@ async function renderFacility(id, timelineState) {
     ]),
   ], { missing: [!facilitySummary && 'Plain-language summary'] });
 
-  const specRows = Object.entries(facility.specs || {}).map(([k, v]) => [titleCase(k), quantityText(v)]);
-  sections.add('Technical information', keyValueList(specRows), { open: false });
+  const specRows = Object.entries(facility.specs || {}).map(([k, v]) => [specLabel(k), quantityText(v)]);
+  sections.add('Technical information', keyValueList(specRows));
 
-  sections.add('Current experiments', recordLinks(current));
-  sections.add('Historical experiments', recordLinks(historical), { open: false });
-  sections.add('Future / planned experiments', recordLinks(future), { open: false });
-  sections.add('Results', resultLinks(results), { open: false });
-  sections.add('Documents', documentLinks(documents), { open: false });
+  sections.add('Current experiments', currentLinks(current, historical, timelineState), { lists: 'experiments' });
+  sections.add('Historical experiments', eraLinks(historical, timelineState), { lists: 'experiments' });
+  sections.add('Future / planned experiments', recordLinks(future), { lists: 'experiments' });
+  sections.add('Results', resultLinks(results), { lists: 'results' });
+  sections.add('Documents', documentLinks(documents));
 
-  const links = Object.entries(facility.links || {}).filter(([, v]) => v);
-  sections.add('Official links', links.length
-    ? h('ul', { class: 'entity-list' }, links.map(([k, v]) => h('li', {}, h('a', { href: v, target: '_blank', rel: 'noopener' }, `${titleCase(k)}: ${v}`))))
-    : null, { open: false });
+  sections.add('Official links', officialLinks(facility));
 
   const related = (facility.related_facility_ids || []).map((rid) => ATLAS.facilities[rid]).filter(Boolean);
-  sections.add('Related facilities', recordLinks(related), { open: false });
+  sections.add('Related facilities', recordLinks(related));
 
   sections.note();
   frag.appendChild(sourcesDisclosure(id, facility));
@@ -718,7 +789,7 @@ function beamSectionCta(rows) {
     ...rows.map((row) => {
       const a = h('a', {
         class: 'beam-section-link',
-        href: `#/${route(row).type}/${route(row).slug}`,
+        href: routeHref(route(row)),
       }, [
         h('span', { class: 'beam-section-link-title' }, rows.length > 1 ? `${WORKING_TITLE}: ${row.label}` : WORKING_TITLE),
         h('span', { class: 'beam-section-link-hint' }, `${row.label} \u00b7 ${beamSectionHint(row)}`),
@@ -750,7 +821,7 @@ function beamSectionLinkLine(rows) {
 // year. The hints are the views' own numbers (views/underground-rows.js, frontier-rows.js), read from
 // atlas.json with nothing fetched; a record the chart cannot place says so instead of linking blindly.
 function chartCta(route, title, hint) {
-  const a = h('a', { class: 'chart-link', href: `#/${route.type}/${route.slug}` }, [
+  const a = h('a', { class: 'chart-link', href: routeHref(route) }, [
     h('span', { class: 'chart-link-title' }, title),
     hint ? h('span', { class: 'chart-link-hint' }, hint) : null,
   ]);
@@ -807,7 +878,7 @@ function viewCta(links, kicker = 'See the physics') {
     h('p', { class: 'beam-section-cta-kicker' }, kicker),
     ...shown.map((link) => {
       const route = viewRoute(link);
-      const a = h('a', { class: 'beam-section-link', href: `#/${route.type}/${route.slug}` }, [
+      const a = h('a', { class: 'beam-section-link', href: routeHref(route) }, [
         h('span', { class: 'beam-section-link-title' }, link.title),
         link.hint ? h('span', { class: 'beam-section-link-hint' }, link.hint) : null,
       ]);
@@ -832,6 +903,24 @@ function viewLinkLine(links) {
       linkTo(viewRoute(link), link.title),
     ]),
   ]);
+}
+
+// "Why each neutrino experiment sits where it does" (js/views/baseline.js): a link from the panel of
+// an experiment on its chart, opening on it. The map is fetched only for neutrino experiments.
+const NEUTRINO_TOPICS = ['topic:neutrino-oscillations', 'topic:sterile-neutrinos', 'topic:reactor-neutrinos'];
+async function baselineLinkLine(exp) {
+  if (exp.kind !== 'accelerator_neutrino' && !(exp.topic_ids || []).some((t) => NEUTRINO_TOPICS.includes(t))) return null;
+  const map = await loader.getBaselineMap().catch(() => null); // older data has none: no link
+  const row = map?.experiments.find((e) => e.id === exp.id);
+  if (!row) return null;
+  const route = { type: 'view', slug: 'baseline' };
+  const a = h('a', { href: routeHref(route, { le5: row.slug }), class: 'entity-link' }, 'Why it sits where it does');
+  a.addEventListener('click', (event) => {
+    if (!isPlainClick(event)) return;
+    event.preventDefault();
+    CALLBACKS.navigate({ entity: route, baseline: { exp: row.slug } });
+  });
+  return h('p', { class: 'baseline-link' }, ['Distance and energy: ', a]);
 }
 
 // ---- distance between an experiment's sites ------------------------------
@@ -962,6 +1051,13 @@ async function peopleInHepGraph(collaborationIds) {
 }
 
 // ---------------------------------------------------------------- experiment
+// A38: something in orbit has no place on the ground, so the globe cannot show it; say so.
+function orbitLine(record) {
+  return record.in_orbit
+    ? h('p', { class: 'orbit-line' }, [h('strong', {}, 'In orbit: '), `${record.in_orbit}. It is not on the globe, which shows places on the ground.`])
+    : null;
+}
+
 async function renderExperiment(id, timelineState) {
   const exp = ATLAS.experiments[id];
   if (!exp) return emptyNote('Unknown experiment.');
@@ -971,8 +1067,10 @@ async function renderExperiment(id, timelineState) {
   const frag = document.createDocumentFragment();
   const sections = panelSections(frag);
   frag.appendChild(h('h2', {}, exp.name));
-  frag.appendChild(h('p', { class: 'panel-subtitle' }, kindLabel(exp.kind)));
+  // "In orbit" stands under the name, where the card keeps it in view; the sentence follows below.
+  frag.appendChild(h('p', { class: 'panel-subtitle' }, exp.in_orbit ? `${kindLabel(exp.kind)} · In orbit` : kindLabel(exp.kind)));
   frag.appendChild(experimentBadge(exp, timelineState));
+  if (exp.in_orbit) frag.appendChild(orbitLine(exp));
 
   const collabs = (exp.collaboration_ids || []).map((cid) => ATLAS.collaborations[cid]).filter(Boolean);
   if (collabs.length) {
@@ -980,13 +1078,20 @@ async function renderExperiment(id, timelineState) {
       'Collaboration: ',
       ...collabs.flatMap((c, i) => (i === 0 ? [linkTo(idRoute(c.id), c.name, 'collab-link')] : [document.createTextNode(', '), linkTo(idRoute(c.id), c.name, 'collab-link')])),
     ]));
+  } else if (exp.team) {
+    frag.appendChild(h('p', { class: 'collab-line team-line' }, `No named collaboration is recorded. Who did the work: ${exp.team}`));
   }
 
   const experimentBeamRows = rowsForExperiment(ATLAS, exp);
   if (experimentBeamRows.length) frag.appendChild(beamSectionLinkLine(experimentBeamRows));
+  const baselineLine = await baselineLinkLine(exp);
+  if (baselineLine) frag.appendChild(baselineLine);
   // "Add to compare": the tray of research/compare-tray.js, up to four experiments.
   frag.appendChild(compareControl(exp, CALLBACKS.navigate));
-  const experimentLimits = viewLinkLine([limitsLinkForRecord(ATLAS, exp)]);
+  const experimentLimits = viewLinkLine([
+    limitsLinkForRecord(ATLAS, exp),
+    ...(await plotLinksFor(id)), // the plots its results are points of
+  ]);
   if (experimentLimits) frag.appendChild(experimentLimits);
 
   const expPlainSummary = summaryParagraph(exp, t, 'plain-summary');
@@ -1009,12 +1114,12 @@ async function renderExperiment(id, timelineState) {
     t.summary_technical ? h('p', { 'data-hide-when': 'technical' }, t.summary_technical) : null,
     keyValueList([
       ['Energy regime', exp.energy_regime],
-      ['External IDs', exp.external ? Object.entries(exp.external).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(' · ') : ''],
+      ['External IDs', Object.entries(exp.external || {}).filter(([, v]) => v).map(([k, v]) => `${EXTERNAL_NAMES[k] || titleCase(k)} ${v}`).join(' · ')],
     ]),
-  ], { open: false, missing: [!t.summary_technical && 'Technical summary'] });
+  ], { missing: [!t.summary_technical && 'Technical summary'] });
 
   const detectors = (exp.detector_ids || []).map((did) => ATLAS.detectors[did]).filter(Boolean);
-  sections.add('Detectors', recordLinks(detectors), { open: false });
+  sections.add('Detectors', recordLinks(detectors), { lists: 'detectors' });
 
   const beamlines = (exp.beamline_ids || []).map((bid) => ATLAS.beamlines[bid]).filter(Boolean);
   const sites = (exp.site_ids || []).map((sid) => ATLAS.sites[sid]).filter(Boolean);
@@ -1024,7 +1129,7 @@ async function renderExperiment(id, timelineState) {
   // position — so the location line names the coordinate's kind instead of
   // silently reusing the same "(setting)" phrasing a real detector point gets.
   const approximateSites = sites.filter((s) => s.coordinates && s.coordinates.approximate);
-  sections.add('Beam and sites', [
+  if (!exp.in_orbit) sections.add('Beam and sites', [
     beamlines.length ? h('ul', { class: 'entity-list' }, beamlines.map((b) => {
       const distances = (b.baselines || []).map((base) => (base.distance ? base.distance.display : '')).filter(Boolean);
       return h('li', {}, distances.length ? `${b.name}: ${distances.join(', ')}` : b.name);
@@ -1034,7 +1139,7 @@ async function renderExperiment(id, timelineState) {
       siteLocationNote(s),
     ]))) : null,
     siteDistances(sites, beamlines),
-  ], { open: false });
+  ]);
 
   const { byId: resultById } = await loader.getResults();
   const results = (exp.result_ids || []).map((rid) => resultById.get(rid)).filter(Boolean)
@@ -1048,13 +1153,14 @@ async function renderExperiment(id, timelineState) {
     ? h('ol', { class: 'entity-list timeline-list' }, results.map((r) => h('li', {}, [
       h('span', { class: 'result-date' }, r.date || String(r.year || '')),
       ' ',
-      linkTo(idRoute(r.id), r.name || r.title),
+      linkTo(idRoute(r.id), readableName(r)),
     ])))
-    : null, { open: false, label: notYetOperating ? 'Results (not yet operating, none expected)' : 'Results' });
+    : null, { lists: 'results', label: notYetOperating ? 'Results (not yet operating, none expected)'
+      : exp.status === 'cancelled' ? 'Results (cancelled, none expected)' : 'Results' });
 
   const { byId: docById } = await loader.getDocuments();
   const documents = (exp.document_ids || []).map((did) => docById.get(did)).filter(Boolean);
-  sections.add('Documents', documentLinks(documents), { open: false });
+  sections.add('Documents', documentLinks(documents));
 
   const predecessors = (exp.lineage || []).filter((l) => ['predecessor', 'upgrade_of'].includes(l.relation));
   const successors = (exp.lineage || []).filter((l) => ['successor', 'upgraded_to'].includes(l.relation));
@@ -1071,16 +1177,17 @@ async function renderExperiment(id, timelineState) {
     ['Predecessors', lineageList(predecessors)],
     ['Successors', lineageList(successors)],
     ['Related programs', lineageList(others)],
-  ], { open: false, optional: ['Related programs'] });
+  ], { optional: ['Related programs'] });
 
   if (collabs.length) {
-    sections.add('In HEP Graph', await peopleInHepGraph(collabs.map((c) => c.id)), { open: false });
+    sections.add('In HEP Graph', await peopleInHepGraph(collabs.map((c) => c.id)));
   }
 
   // The local maps of the facility it runs at (every one of them).
   const mapSection = await localMapLinks(exp);
   if (mapSection) frag.appendChild(mapSection);
 
+  sections.add('Official links', officialLinks(exp));
   sections.note();
   frag.appendChild(sourcesDisclosure(id, exp, { approximateSites }));
   CALLBACKS.focusGlobe(id);
@@ -1095,13 +1202,51 @@ const ROSTER_ROW_WORDS = {
   official_institution_list: (n, asOf) => `${n} institutions on the official list${asOf}, not individually dated`,
   publication_affiliation_current: (n, asOf) => `${n} institutions listed on a collaboration paper${asOf}; `
     + 'current membership not confirmed, not individually dated. The full membership is larger',
+  publication_affiliation_historical: (n, asOf) => `${n} institution${n === 1 ? '' : 's'} listed on a collaboration paper`
+    + `${asOf.replace(' as of ', ' of ')}. Others may have been members before or after it`,
 };
+
+// Why a collaboration's own count is lower than the rows, where its list says why (atlaspo's
+// institutions page: 175 institutions, 21 of them clusters, 246 institutes).
+const ROSTER_COUNT_REASONS = { 'collaboration:atlas': ', because some are clusters of several institutes' };
+
+/** A roster's institutions as links, by country, with what could not be placed named below. */
+function rosterList(membership) {
+  const byCountry = new Map();
+  for (const row of membership.members || []) {
+    const country = row.country ? regionName(row.country) : 'Country not recorded';
+    byCountry.set(country, [...(byCountry.get(country) || []), row]);
+  }
+  const notes = (membership.roster_snapshots || []).map((snapshot) => readerNote(snapshot.note)).filter(Boolean);
+  return [
+    ...[...byCountry].sort(([a], [b]) => a.localeCompare(b)).flatMap(([country, rows]) => [
+      h('h4', {}, `${country} (${rows.length})`),
+      recordLinks(rows.map((row) => ({ id: row.institution_id, name: row.name }))),
+    ]),
+    ...notes.map((note) => h('p', { class: 'membership-note' }, note)),
+  ];
+}
+
+/** The collaborations an institution is known in, and how: newest evidence first. */
+function collaborationsOf(institution) {
+  const rosters = institution.rosters || {};
+  const known = (institution.collaboration_ids || []).filter((id) => ATLAS.collaborations[id])
+    .map((id) => ({ id, name: ATLAS.collaborations[id].name, kind: (rosters[id] || [])[0], date: (rosters[id] || [])[1] || '' }))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name));
+  if (!known.length) return null;
+  return h('ul', { class: 'entity-list' }, known.map(({ id, name, kind, date }) => h('li', {}, [
+    linkTo(idRoute(id), name),
+    date ? h('span', { class: 'roster-evidence' }, kind === 'list' ? ` on its own list, ${date}` : ` on a paper, ${date}`) : null,
+  ])));
+}
 
 // The headline over a roster. A roster whose rows carry dates is counted as
 // confirmed and undated members. One whose rows carry none (`counts` all zero)
 // is not "0 confirmed institutions": it has a list, and the sentence says what
 // kind of list it is and that nothing on it is dated.
-function rosterCountLabel(membership) {
+// `own` is the collaboration's own count of institutions. Where the rows are another number,
+// the sentence gives both: the rows are what the Atlas could match, not what the list counts.
+function rosterCountLabel(membership, own) {
   const counts = membership.counts || {};
   const confirmed = counts.confirmed || 0;
   const undated = counts.undated || 0;
@@ -1115,15 +1260,29 @@ function rosterCountLabel(membership) {
       const key = row.evidence_class || row.evidence_label || 'unspecified';
       byClass.set(key, [...(byClass.get(key) || []), row]);
     }
-    return [...byClass].map(([key, group]) => {
+    const theirs = own && own !== rows.length ? ` The collaboration itself counts ${own} institutions` : '';
+    if (theirs && byClass.size === 1 && byClass.has('official_institution_list')) {
+      return `${rows.length} entries of the official list matched in the Atlas${asOf}, not individually dated.${theirs}`
+        + `${(own < rows.length && ROSTER_COUNT_REASONS[membership.collaboration_id]) || ''}.`;
+    }
+    const sentence = [...byClass].map(([key, group]) => {
       const words = ROSTER_ROW_WORDS[key];
       return words ? words(group.length, asOf)
         : `${group.length} institutions on the roster${asOf} (${group[0].evidence_label || key}), not individually dated`;
     }).join('; ');
+    // "The full membership is larger" is not to be said of rows that outnumber the own count.
+    if (!theirs) return sentence;
+    return `${own < rows.length ? sentence.replace('. The full membership is larger', '') : sentence}.${theirs}.`;
   }
   return (history === 'partial' || history === 'unknown')
     ? `Partial roster: ${confirmed} confirmed institutions (+${undated} undated)${asOf}; the full membership is larger`
     : `${confirmed} confirmed institutions (+${undated} undated)${asOf}`;
+}
+
+/** A collaboration's own count, after the "over" or "about" its source puts on it. */
+function ownCount(membership, field) {
+  const word = membership && membership.qualifiers && membership.qualifiers[field];
+  return word ? `${word} ${membership[field]}` : membership && membership[field];
 }
 
 async function renderCollaboration(id, timelineState) {
@@ -1139,7 +1298,7 @@ async function renderCollaboration(id, timelineState) {
   frag.appendChild(experimentBadge(collab, timelineState));
 
   const summary = summaryParagraph(collab, t)
-    || h('p', {}, `Formed ${collab.formation || 'at an unrecorded date'}${host ? `, hosted at ${host.name}` : ''}.`);
+    || h('p', { class: 'panel-lede' }, `Formed ${collab.formation || 'at an unrecorded date'}${host ? `, hosted at ${host.name}` : ''}.`);
   sections.add('Summary', summary);
 
   sections.add('Host facility', host ? linkTo(idRoute(host.id), host.name) : null);
@@ -1149,7 +1308,7 @@ async function renderCollaboration(id, timelineState) {
   // headline stats) — the actual roster counts, split into confirmed and
   // undated per ontology amendment A5, live in the membership bundle itself.
   // The loader answers `null` for a collaboration the build wrote no roster
-  // for (manifest.json does not list it — 119 of 122 today): that is not the
+  // for (manifest.json does not list it): that is not the
   // same absence as a roster that exists but is only partially researched, so
   // the two stay distinct instead of collapsing both into "0 members" or a
   // stale count. A listed roster that fails to load is an error, and renders
@@ -1173,13 +1332,14 @@ async function renderCollaboration(id, timelineState) {
     frag.appendChild(emptyNote('Institution roster not yet curated for this collaboration.'));
   } else {
     sections.add('Membership', [
-      h('p', { class: 'membership-count' }, rosterCountLabel(membership)),
+      h('p', { class: 'membership-count' }, rosterCountLabel(membership, collab.membership && collab.membership.institution_count)),
       keyValueList([
-        ['Institutions (collaboration’s own count)', collab.membership && collab.membership.institution_count],
-        ['Countries (collaboration’s own count)', collab.membership && collab.membership.country_count],
+        ['Institutions (collaboration’s own count)', ownCount(collab.membership, 'institution_count')],
+        ['Countries (collaboration’s own count)', ownCount(collab.membership, 'country_count')],
         ['As of', collab.membership && collab.membership.as_of],
       ]),
     ]);
+    sections.add('Institutions', rosterList(membership), { lists: 'institutions', count: (membership.members || []).length || null });
     // `/members/N` provenance pointers index the roster's *authored* file
     // order (`source_index`), not this display-sorted `members` array — see
     // build.py's `_membership_row` and docs/HEP_ATLAS_BUNDLES.md.
@@ -1189,8 +1349,9 @@ async function renderCollaboration(id, timelineState) {
     }
   }
 
-  sections.add('In HEP Graph', await peopleInHepGraph([id]), { open: false });
+  sections.add('In HEP Graph', await peopleInHepGraph([id]));
 
+  sections.add('Official links', officialLinks(collab));
   sections.note();
   frag.appendChild(sourcesDisclosure(id, collab, { membershipMembers }));
   return frag;
@@ -1216,10 +1377,18 @@ async function renderInstitution(id) {
   frag.appendChild(h('p', { class: 'panel-subtitle' }, [
     titleCase(institution.kind), institution.place ? ` · ${institution.place.city}, ${institution.place.country}` : '',
   ].join('')));
+  const institutionSummary = summaryParagraph(institution, {});
+  if (institutionSummary) frag.appendChild(institutionSummary);
 
-  const collabId = (institution.collaboration_ids || []).includes(lastCollaborationId)
-    ? lastCollaborationId
-    : (institution.collaboration_ids || [])[0];
+  // The one it was reached from is described in full; every one it is known in is listed.
+  const collaborationIds = institution.collaboration_ids || [];
+  let collabId = collaborationIds.includes(lastCollaborationId) ? lastCollaborationId : null;
+  if (!collabId) {
+    // Otherwise the one whose people the Atlas has, or the first.
+    const slug = idRoute(id).slug;
+    const listed = await Promise.all(collaborationIds.map((one) => loader.isBundleListed(`people/${idRoute(one).slug}/${slug}.json`)));
+    collabId = collaborationIds[Math.max(0, listed.indexOf(true))];
+  }
 
   if (!collabId) {
     frag.appendChild(emptyNote('No collaboration membership recorded in the Atlas for this institution.'));
@@ -1232,8 +1401,9 @@ async function renderInstitution(id) {
 
   sections.add(`Membership in ${collab ? collab.name : collabId}`, [
     row ? h('p', { class: 'evidence-label' }, row.evidence_label) : null,
-    row && row.note ? h('p', { class: 'membership-note' }, row.note) : null,
+    row && row.note ? h('p', { class: 'membership-note' }, readerNote(row.note)) : null,
   ]);
+  if (collaborationIds.length > 1) sections.add('Collaborations', collaborationsOf(institution), { lists: 'collaborations' });
 
   const peopleSection = h('div', { class: 'people-section' });
   const peopleList = h('ul', { class: 'people-list', id: 'people-list' });
@@ -1299,7 +1469,7 @@ async function renderInstitution(id) {
 }
 
 // -------------------------------------------------------------------- topic
-async function renderTopic(id) {
+async function renderTopic(id, timelineState = {}) {
   const topic = ATLAS.topics[id];
   if (!topic) return emptyNote('Unknown topic.');
   const text = await loader.getText();
@@ -1324,25 +1494,28 @@ async function renderTopic(id) {
   // list of derived inverse lists, which does not include topic). The link
   // does exist the other way round (`experiment.topic_ids`, `result.topic_ids`),
   // so resolve it here instead of reading a field that is always undefined.
-  const experiments = Object.values(ATLAS.experiments || {}).filter((e) => (e.topic_ids || []).includes(id));
+  const family = topicFamily(ATLAS, id);
+  const onTopic = (record) => (record.topic_ids || []).some((topicId) => family.has(topicId));
+  const experiments = Object.values(ATLAS.experiments || {}).filter(onTopic);
   const current = experiments.filter((e) => statusEra(e.status) === 'current');
   const historical = experiments.filter((e) => statusEra(e.status) === 'historical');
   const future = experiments.filter((e) => statusEra(e.status) === 'future');
   if (experiments.length) {
     // Coverage is partial, so the count is of what the Atlas holds, said as such.
     frag.appendChild(h('p', { class: 'panel-hint topic-count' },
-      `${experiments.length} experiment${experiments.length === 1 ? '' : 's'} in the Atlas study this. `
+      `${experiments.length} experiment${experiments.length === 1 ? '' : 's'} in the Atlas study this`
+      + `${family.size > 1 ? ', counting its sub-topics' : ''}. `
       + 'Their sites are lit on the globe; the rest is dimmed.'));
   }
   const counted = (title, list) => `${title} (${list.length})`;
   sections.groups('Experiments', [
-    [counted('Current', current), recordLinks(current), 'Current experiments'],
-    [counted('Historical', historical), recordLinks(historical), 'Historical experiments'],
+    [counted('Current', current), currentLinks(current, historical, timelineState), 'Current experiments'],
+    [counted('Historical', historical), eraLinks(historical, timelineState), 'Historical experiments'],
     [counted('Future / planned', future), recordLinks(future), 'Future / planned experiments'],
-  ]);
+  ], { lists: 'experiments' });
 
   const { list: allResults } = await loader.getResults();
-  const results = allResults.filter((r) => (r.topic_ids || []).includes(id));
+  const results = allResults.filter(onTopic);
   // Physics results first. A technology milestone (a cavern excavated, a
   // prototype's performance, a luminosity record) belongs to the topic's
   // instruments, not to what the topic has found, so it follows under its own
@@ -1353,7 +1526,7 @@ async function renderTopic(id) {
     resultLinks(physics),
     milestones.length ? h('h4', {}, 'Technology milestones') : null,
     resultLinks(milestones),
-  ], { open: false, label: 'Related results' });
+  ], { lists: 'results', label: 'Related results' });
 
   // The guided tours with a step about this topic. tours.json is not fetched before this
   // panel is open, and not waited for: the section appears when it has arrived, and a
@@ -1363,11 +1536,11 @@ async function renderTopic(id) {
   fillTopicTours(toursSection, id, allResults);
 
   sections.add('Technical overview', t.overview ? h('p', { 'data-gloss': '' }, t.overview) : null, {
-    open: false, label: 'Technical overview',
+    label: 'Technical overview',
   });
   sections.add('Observables', topic.observables && topic.observables.length
     ? h('ul', { class: 'entity-list' }, topic.observables.map((o) => h('li', {}, o)))
-    : null, { open: false });
+    : null, { lists: 'observables' });
 
   sections.note();
   return frag;
@@ -1400,7 +1573,7 @@ async function fillTopicTours(slot, topicId, results) {
   const el = section('Guided tours', [
     h('p', { class: 'source-meta' }, 'Tours with a step about this topic; each opens at the first such step.'),
     list,
-  ], { open: true });
+  ]);
   slot.replaceChildren(el);
   slot.hidden = false;
 }
@@ -1500,24 +1673,11 @@ async function renderResult(id) {
     class: 'panel-subtitle',
     title: RESULT_TYPE_HELP[result.result_type] || null,
   }, `${titleCase(result.result_type)} · ${fmtDate(result.date)}`));
-  // The answer first: the Atlas's plain sentence, then what was found (its significance and
-  // key value). Where it was done, what was announced with it and the paper's own title
-  // follow as context; then the paper's wording of the claim, as an excerpt.
+  // The answer first: the Atlas's plain sentence, then where it was done and what was
+  // announced with it, then what was found (its significance and key value). The paper's
+  // own title follows as context; then the paper's wording of the claim, as an excerpt.
   const lede = summaryParagraph(result, t, 'plain-summary result-lede');
   if (lede) frag.appendChild(lede);
-  // The bundle carries one `date` plus a `date_kind` ("announcement" |
-  // "preprint" | "publication"), not separate `announced` / `published`
-  // fields — those never exist on a real result record, so this used to
-  // silently drop both rows every time.
-  const facts = keyValueList([
-    // Both may be copied from an arXiv abstract with its TeX ("$S_m$=-0.0044$\pm$…");
-    // the panel shows the readable form, as it does for the quote.
-    ['Significance', result.significance ? readableText(String(result.significance)) : result.significance],
-    // A sentence when the paper gives one; otherwise the sourced number itself.
-    ['Key value', result.key_value_text ? readableText(result.key_value_text) : quantityReadable(result.key_value)],
-    [titleCase(result.date_kind) || 'Date', fmtDate(result.date)],
-  ]);
-  if (facts) frag.appendChild(h('div', { class: 'result-found' }, [h('p', { class: 'result-found-title' }, 'What was found'), facts]));
   // The facility records the result names (the globe is looking at the same place:
   // app.js selects the result's facility), each with its local map when the Atlas has
   // drawn one (an absent link means not mapped yet), then the results announced with it.
@@ -1557,11 +1717,24 @@ async function renderResult(id) {
         const names = (other.experiment_ids || []).map((eid) => ATLAS.experiments[eid]).filter(Boolean).map((e) => e.name);
         return [
           i ? document.createTextNode('; ') : null,
-          linkTo(idRoute(other.id), `${names.length ? `${names.join(', ')} \u2014 ` : ''}${other.name || other.title}`),
+          linkTo(idRoute(other.id), `${names.length ? `${names.join(', ')} \u2014 ` : ''}${readableName(other)}`),
         ];
       }),
     ]));
   }
+  // The bundle carries one `date` plus a `date_kind` ("announcement" |
+  // "preprint" | "publication"), not separate `announced` / `published`
+  // fields — those never exist on a real result record, so this used to
+  // silently drop both rows every time.
+  const facts = keyValueList([
+    // Both may be copied from an arXiv abstract with its TeX ("$S_m$=-0.0044$\pm$…");
+    // the panel shows the readable form, as it does for the quote.
+    ['Significance', result.significance ? readableText(String(result.significance)) : result.significance],
+    // A sentence when the paper gives one; otherwise the sourced number itself.
+    [foundLabel(result), result.key_value_text ? readableText(result.key_value_text) : quantityReadable(result.key_value)],
+    [titleCase(result.date_kind) || 'Date', fmtDate(result.date)],
+  ]);
+  if (facts) frag.appendChild(h('div', { class: 'result-found' }, [h('p', { class: 'result-found-title' }, 'What was found'), facts]));
   const { renderEvidenceTrail } = await import('./result-evidence.js');
   const evidenceTrail = renderEvidenceTrail(id, linkTo, tourStepLink);
   if (evidenceTrail) frag.appendChild(evidenceTrail);
@@ -1571,7 +1744,10 @@ async function renderResult(id) {
   // The paper's wording of the claim follows under a label that says where it was
   // taken from, so it reads as an excerpt and not as the Atlas speaking; a quote that
   // is only the paper's title is not repeated (the title is already on the page).
-  const resultLimits = viewLinkLine([limitsLinkForRecord(ATLAS, result)]);
+  const resultLimits = viewLinkLine([
+    limitsLinkForRecord(ATLAS, result),
+    ...(await plotLinksFor(id)), // the plots this result is a point of
+  ]);
   if (resultLimits) frag.appendChild(resultLimits);
   const claim = (t.claim && t.claim.quote) || (result.claim && result.claim.quote) || '';
   const locator = (t.claim && t.claim.locator) || (result.claim && result.claim.locator) || '';
@@ -1586,7 +1762,7 @@ async function renderResult(id) {
   sections.add('Experiment', recordLinks(experiments));
   // A claim does not stand alone: what other experiments' results say about it, open by default.
   const tested = testedBy(result, { atlas: ATLAS, resultList, text });
-  if (tested) sections.add('Tested by', testedByBody(tested), { open: true });
+  if (tested) sections.add('Tested by', testedByBody(tested));
   const pub = result.publication || {};
   const pubLinks = [];
   if (pub.doi) pubLinks.push(h('li', {}, h('a', { href: `https://doi.org/${pub.doi}`, target: '_blank', rel: 'noopener' }, `DOI ${pub.doi} (journal)`)));
@@ -1601,9 +1777,9 @@ async function renderResult(id) {
   if (result.official_url && result.official_url_kind !== 'arxiv' && result.official_url_kind !== 'doi') {
     pubLinks.push(h('li', {}, h('a', { href: result.official_url, target: '_blank', rel: 'noopener' }, 'Collaboration result page')));
   }
-  sections.add('Publication', pubLinks.length ? h('ul', { class: 'entity-list' }, pubLinks) : null, { open: false });
+  sections.add('Publication', pubLinks.length ? h('ul', { class: 'entity-list' }, pubLinks) : null);
   // BibTeX from the record's own DOI, arXiv id, title and collaboration (research/bibtex.js).
-  sections.add('Cite', citeBody({ record: result, atlas: ATLAS }), { open: false, quiet: true });
+  sections.add('Cite', citeBody({ record: result, atlas: ATLAS }), { quiet: true });
 
   sections.note();
   frag.appendChild(sourcesDisclosure(id, result));
@@ -1623,6 +1799,8 @@ async function renderDocument(id) {
   // after the separator, for all ~56 documents in the atlas.
   frag.appendChild(h('h2', {}, document_.name));
   frag.appendChild(h('p', { class: 'panel-subtitle' }, `${titleCase(document_.doc_type)} · ${fmtDate(document_.date)}`));
+  const documentSummary = summaryParagraph(document_, {});
+  if (documentSummary) frag.appendChild(documentSummary);
   frag.appendChild(h('p', {}, h('a', { href: document_.reference && document_.reference.url, target: '_blank', rel: 'noopener' }, 'Open document (new tab)')));
   sections.add('Volumes', document_.volumes && document_.volumes.length
     ? h('ul', { class: 'entity-list' }, document_.volumes.map((v) => h('li', {}, h('a', { href: v.url, target: '_blank', rel: 'noopener' }, v.title))))
@@ -1630,8 +1808,8 @@ async function renderDocument(id) {
   const owners = (document_.owner_ids || []).map((oid) => ({ id: oid, route: idRoute(oid), record: INDEX.get(oid) })).filter((o) => o.record);
   sections.add('Owners', owners.length
     ? h('ul', { class: 'entity-list' }, owners.map((o) => h('li', {}, linkTo(o.route, o.record.name))))
-    : null, { open: false });
-  sections.add('Cite', citeBody({ record: document_, atlas: ATLAS }), { open: false, quiet: true });
+    : null, { lists: 'owners' });
+  sections.add('Cite', citeBody({ record: document_, atlas: ATLAS }), { quiet: true });
   sections.note();
   return frag;
 }
@@ -1678,7 +1856,7 @@ async function renderSite(id, timelineState) {
     ['Cosmic-ray muon flux', siteQuantity(site.muon_flux, 'cm^-2 s^-1')],
     ['Altitude', siteQuantity(site.altitude != null ? site.altitude : site.altitude_m, 'm')],
   ].filter(([, v]) => v);
-  sections.add('Depth and altitude', keyValueList(quantRows), { open: false });
+  sections.add('Depth and altitude', keyValueList(quantRows));
 
   const facility = site.facility_id && ATLAS.facilities[site.facility_id];
   sections.add('Facility', facility ? linkTo(idRoute(facility.id), facility.name) : null);
@@ -1696,24 +1874,24 @@ async function renderSite(id, timelineState) {
       placement.role ? ` — ${titleCase(placement.role)}` : '',
       (placement.start || placement.end) ? ` (${fmtInterval(placement.start, placement.end)})` : '',
     ])))
-    : null);
+    : null, { lists: 'detectors' });
 
   const experimentIds = new Set();
   for (const { detector } of detectorsHere) {
     for (const eid of detector.experiment_ids || []) experimentIds.add(eid);
   }
   const experimentsHosted = [...experimentIds].map((eid) => ATLAS.experiments[eid]).filter(Boolean);
-  sections.add('Experiments hosted', recordLinks(experimentsHosted));
+  sections.add('Experiments hosted', recordLinks(experimentsHosted), { lists: 'experiments' });
 
   const acceleratorsHere = Object.values(ATLAS.accelerators || {}).filter((a) => a.site_id === id);
-  sections.add('Accelerators sited here', recordLinks(acceleratorsHere), { open: false });
+  sections.add('Accelerators sited here', recordLinks(acceleratorsHere), { lists: 'accelerators' });
 
   const beamlinesHere = Object.values(ATLAS.beamlines || {}).filter((b) => (b.near_detector_site_ids || []).includes(id)
     || (b.far_detector_site_ids || []).includes(id));
-  sections.add('Beamlines', recordLinks(beamlinesHere), { open: false });
+  sections.add('Beamlines', recordLinks(beamlinesHere));
 
   const documents = await documentsFor(id, site);
-  sections.add('Documents', documentLinks(documents), { open: false });
+  sections.add('Documents', documentLinks(documents));
 
   // ---- local map view hook (§4)
   const mapSection = await localMapLinks(site);
@@ -1727,6 +1905,38 @@ async function renderSite(id, timelineState) {
 }
 
 // ------------------------------------------------------------------ detector
+const DETECTOR_PHRASES = {
+  general_purpose_collider: 'General-purpose collider detector', spectrometer: 'Spectrometer',
+  magnetic_spectrometer: 'Magnetic spectrometer', forward_spectrometer: 'Forward spectrometer',
+  noble_liquid_tpc: 'Noble-liquid detector', lar_tpc: 'Liquid-argon detector', argon_tpc: 'Liquid-argon detector',
+  xenon_tpc: 'Liquid-xenon detector', scintillating_crystal: 'Scintillating-crystal detector',
+  tracking_calorimeter: 'Tracking calorimeter', liquid_scintillator: 'Liquid-scintillator detector',
+  germanium: 'Germanium detector', cryogenic_bolometer: 'Cryogenic bolometer',
+  cryogenic_phonon_detector: 'Cryogenic phonon detector', air_shower_array: 'Air-shower array',
+  gaseous_tpc: 'Gas time projection chamber', water_cherenkov: 'Water Cherenkov detector',
+  ice_cherenkov: 'Ice Cherenkov detector', sea_cherenkov: 'Sea-water Cherenkov telescope',
+  imaging_atmospheric_cherenkov: 'Imaging air Cherenkov telescope', radio: 'Radio detector',
+  emulsion: 'Nuclear emulsion detector', skipper_ccd: 'Skipper-CCD detector',
+  lumped_element_resonator: 'Resonant-circuit axion detector', haloscope: 'Axion haloscope',
+  helioscope: 'Axion helioscope', spherical_proportional_counter: 'Spherical proportional counter',
+  light_shining_through_wall: 'Light-shining-through-wall experiment',
+  laser_interferometer: 'Laser interferometer',
+};
+
+/** One readable phrase for what a detector is, or ''. */
+function detectorPhrase(detector) {
+  const wording = detector.technology || '';
+  const classes = detector.technology_classes || [];
+  const main = detector.technology_class || classes.find((c) => c !== 'other');
+  if (main === 'xenon_tpc') {
+    if (/two[- ]phase|dual[- ]phase/i.test(wording)) return 'Two-phase liquid-xenon detector';
+    if (/\bgas/i.test(wording)) return 'Xenon gas detector';
+  }
+  if (DETECTOR_PHRASES[main]) return DETECTOR_PHRASES[main];
+  // "Other" names nothing: a short description of its own does, else nothing is printed.
+  return wording.length <= 60 ? wording : '';
+}
+
 async function renderDetector(id, timelineState) {
   const detector = ATLAS.detectors[id];
   if (!detector) return emptyNote('Unknown detector.');
@@ -1736,15 +1946,18 @@ async function renderDetector(id, timelineState) {
   const frag = document.createDocumentFragment();
   const sections = panelSections(frag);
   frag.appendChild(h('h2', {}, detector.name));
-  const techLabel = [detector.technology, (detector.technology_classes || []).map(kindLabel).join(', ')]
-    .filter(Boolean).join(' · ');
-  if (techLabel) frag.appendChild(h('p', { class: 'panel-subtitle' }, techLabel));
+  // The line under the name says, in one phrase, what kind of thing it is. The fuller wording
+  // of its technology is read in the first section.
+  const phrase = detectorPhrase(detector);
+  const under = [phrase, detector.in_orbit ? 'In orbit' : ''].filter(Boolean).join(' · ');
+  if (under) frag.appendChild(h('p', { class: 'panel-subtitle' }, under));
   frag.appendChild(experimentBadge(detector, timelineState));
+  if (detector.in_orbit) frag.appendChild(orbitLine(detector));
   // ---- local map view hook (§4): the compact subtitle-area affordance
   const mapChip = await localMapChip(detector);
   if (mapChip) frag.appendChild(mapChip);
   // The detector line-up (js/views/detector-scale.js) draws this detector at true scale.
-  if (id === ICECUBE.id || SCALE_ROSTER.some((entry) => entry.id === id)) {
+  if (id === ICECUBE.id || lineupEntry(detector)) {
     frag.appendChild(h('p', { class: 'beam-section-links' }, [
       'See its size at true scale: ', linkTo({ type: 'view', slug: SCALE_VIEW_NAME }, SCALE_WORKING_TITLE),
     ]));
@@ -1753,14 +1966,15 @@ async function renderDetector(id, timelineState) {
   const detectorSummary = summaryParagraph(detector, t);
   sections.add('Overview', [
     detectorSummary,
-    keyValueList([['Aliases', (detector.aliases || []).join(', ')]]),
+    keyValueList([['Technology', detector.technology && detector.technology !== phrase ? detector.technology : null], ['Aliases', (detector.aliases || []).join(', ')]]),
   ], { missing: [!detectorSummary && 'Plain-language summary'] });
 
-  const specRows = Object.entries(detector.specs || {}).map(([k, v]) => [titleCase(k), quantityText(v)]);
-  sections.add('Specifications', keyValueList(specRows), { open: false });
+  const specRows = Object.entries(detector.specs || {}).map(([k, v]) => [(v && v.label) ? v.label[0].toUpperCase() + v.label.slice(1) : specLabel(k), quantityText(v)]);
+  sections.add('Specifications', keyValueList(specRows));
 
   const placements = detector.placements || [];
-  sections.add('Placements', placements.length
+  // Something in orbit has no site to be placed at: no section, and nothing "missing".
+  if (!detector.in_orbit) sections.add('Placements', placements.length
     ? h('ul', { class: 'entity-list' }, placements.map((p) => {
       const site = ATLAS.sites[p.site_id];
       return h('li', { class: 'entity-link-with-meta' }, [
@@ -1769,28 +1983,29 @@ async function renderDetector(id, timelineState) {
         (p.start || p.end) ? ` (${fmtInterval(p.start, p.end)})` : '',
       ]);
     }))
-    : null);
+    : null, { lists: 'placements' });
 
   const experimentsHere = (detector.experiment_ids || []).map((eid) => ATLAS.experiments[eid]).filter(Boolean);
-  sections.add('Experiments', recordLinks(experimentsHere));
+  sections.add('Experiments', recordLinks(experimentsHere), { lists: 'experiments' });
 
   const parent = detector.parent_detector_id && ATLAS.detectors[detector.parent_detector_id];
   const children = Object.values(ATLAS.detectors || {}).filter((d) => d.parent_detector_id === id);
   sections.groups('Parent and child detectors', [
     ['Parent', parent ? h('p', {}, linkTo(idRoute(parent.id), parent.name)) : null, 'Parent detector'],
     ['Child detectors', recordLinks(children)],
-  ], { open: false });
+  ]);
 
   const subsystems = (detector.subsystems || []).map(subsystemNode).filter(Boolean);
-  sections.add('Subsystems', subsystems.length ? h('ul', { class: 'entity-list' }, subsystems) : null, { open: false });
+  sections.add('Subsystems', subsystems.length ? h('ul', { class: 'entity-list' }, subsystems) : null, { lists: 'subsystems' });
 
   const documents = await documentsFor(id, detector);
-  sections.add('Documents', documentLinks(documents), { open: false });
+  sections.add('Documents', documentLinks(documents));
 
   // ---- local map view hook (§4)
   const mapSection = await localMapLinks(detector);
   if (mapSection) frag.appendChild(mapSection);
 
+  sections.add('Official links', officialLinks(detector));
   sections.note();
   frag.appendChild(sourcesDisclosure(id, detector));
   const focusSite = placements.map((p) => p.site_id).find(Boolean);
@@ -1826,8 +2041,8 @@ async function renderAccelerator(id, timelineState) {
     ]),
   ], { missing: [!acceleratorSummary && 'Plain-language summary'] });
 
-  const specRows = Object.entries(accelerator.specs || {}).map(([k, v]) => [titleCase(k), quantityText(v)]);
-  sections.add('Specifications', keyValueList(specRows), { open: false });
+  const specRows = Object.entries(accelerator.specs || {}).map(([k, v]) => [specLabel(k), quantityText(v)]);
+  sections.add('Specifications', keyValueList(specRows));
 
   const facility = accelerator.facility_id && ATLAS.facilities[accelerator.facility_id];
   const site = accelerator.site_id && ATLAS.sites[accelerator.site_id];
@@ -1843,13 +2058,13 @@ async function renderAccelerator(id, timelineState) {
   sections.groups('Accelerator chain', [
     ['Feeds', recordLinks(feeds), 'Accelerators it feeds'],
     ['Fed by', recordLinks(fedBy), 'Accelerators feeding it'],
-  ], { open: false });
+  ], { lists: 'chain' });
 
   const beamlinesHere = (accelerator.beamline_ids || []).map((bid) => ATLAS.beamlines[bid]).filter(Boolean);
-  sections.add('Beamlines', recordLinks(beamlinesHere));
+  sections.add('Beamlines', recordLinks(beamlinesHere), { lists: 'beamlines' });
 
   const servedExperiments = (accelerator.serves_experiment_ids || []).map((eid) => ATLAS.experiments[eid]).filter(Boolean);
-  sections.add('Experiments served', recordLinks(servedExperiments));
+  sections.add('Experiments served', recordLinks(servedExperiments), { lists: 'experiments' });
 
   // `intervals` is absent on the fixtures' accelerator/beamline records (only
   // the generated tree's build derives it) — state_segments still drives the
@@ -1857,16 +2072,17 @@ async function renderAccelerator(id, timelineState) {
   // human-readable timeline, not their status.
   const intervals = accelerator.intervals || [];
   sections.add('Timeline', intervals.length
-    ? h('ul', { class: 'entity-list' }, intervals.map((iv) => h('li', {}, intervalLine(iv))))
-    : null, { open: false });
+    ? h('ul', { class: 'entity-list' }, byStart(intervals).map((iv) => h('li', {}, stageLine(iv))))
+    : null, { lists: 'timeline' });
 
   const documents = await documentsFor(id, accelerator);
-  sections.add('Documents', documentLinks(documents), { open: false });
+  sections.add('Documents', documentLinks(documents), { lists: 'documents' });
 
   // ---- local map view hook (§4)
   const mapSection = await localMapLinks(accelerator);
   if (mapSection) frag.appendChild(mapSection);
 
+  sections.add('Official links', officialLinks(accelerator));
   sections.note();
   frag.appendChild(sourcesDisclosure(id, accelerator));
   if (accelerator.site_id) CALLBACKS.focusGlobe(accelerator.site_id);
@@ -1905,8 +2121,8 @@ async function renderBeamline(id, timelineState) {
     ]),
   ], { missing: [!beamlineSummary && 'Plain-language summary'] });
 
-  const specRows = Object.entries(beamline.specs || {}).map(([k, v]) => [titleCase(k), quantityText(v)]);
-  sections.add('Specifications', keyValueList(specRows), { open: false });
+  const specRows = Object.entries(beamline.specs || {}).map(([k, v]) => [specLabel(k), quantityText(v)]);
+  sections.add('Specifications', keyValueList(specRows));
 
   const facility = beamline.facility_id && ATLAS.facilities[beamline.facility_id];
   const accelerator = beamline.accelerator_id && ATLAS.accelerators[beamline.accelerator_id];
@@ -1934,15 +2150,15 @@ async function renderBeamline(id, timelineState) {
   ], { optional: ['Baselines'] });
 
   const beamlineExperiments = (beamline.experiment_ids || []).map((eid) => ATLAS.experiments[eid]).filter(Boolean);
-  sections.add('Experiments', recordLinks(beamlineExperiments));
+  sections.add('Experiments', recordLinks(beamlineExperiments), { lists: 'experiments' });
 
   const intervals = beamline.intervals || [];
   sections.add('Timeline', intervals.length
-    ? h('ul', { class: 'entity-list' }, intervals.map((iv) => h('li', {}, intervalLine(iv))))
-    : null, { open: false });
+    ? h('ul', { class: 'entity-list' }, byStart(intervals).map((iv) => h('li', {}, stageLine(iv))))
+    : null);
 
   const documents = await documentsFor(id, beamline);
-  sections.add('Documents', documentLinks(documents), { open: false });
+  sections.add('Documents', documentLinks(documents));
 
   // ---- local map view hook (§4)
   const mapSection = await localMapLinks(beamline);
@@ -2003,7 +2219,7 @@ function arrangePanel(container) {
   if (meta.childElementCount) heading.after(meta);
   let after = meta.childElementCount ? meta : heading;
   // A qualification of the status belongs with the badge, before the introduction.
-  const followUp = container.querySelector(':scope > .status-follow-up');
+  const followUp = container.querySelector(':scope > .status-follow-up, :scope > .status-context');
   if (followUp) { after.after(followUp); after = followUp; }
 
   // The summary: the panel's own, or the one that opens its first section.
@@ -2023,8 +2239,8 @@ function arrangePanel(container) {
       else if (title && /^(Overview|Summary)$/.test(title.textContent.trim())) title.textContent = 'At a glance';
     }
   }
-  // What a result found stays with the sentence that says it.
-  while (after.nextElementSibling && after.nextElementSibling.matches('.result-found')) after = after.nextElementSibling;
+  // Where a result was found, and what was, stay with the sentence that says it.
+  while (after.nextElementSibling && after.nextElementSibling.matches('.result-where, .result-companions, .result-found')) after = after.nextElementSibling;
   for (const line of [...container.children].filter((el) => el.matches(CONTEXT_SELECTOR))) {
     after.after(line);
     after = line;
@@ -2036,6 +2252,110 @@ function arrangePanel(container) {
   }
 }
 
+// ---- the record card (record-card.js, loaded the first time a record is opened) ----
+const CARD_TABLES = {
+  facility: 'facilities', experiment: 'experiments', collaboration: 'collaborations', site: 'sites',
+  detector: 'detectors', accelerator: 'accelerators', beamline: 'beamlines', topic: 'topics',
+};
+
+/** Fetches what a record's card needs and returns a function that draws it into the drawn
+ * panel, or null. A card fault is logged and the record is shown without it. */
+async function prepareCard(type, id, timelineState) {
+  try {
+    const [{ recordCard, activeLine }, results, documents, institutions, membership] = await Promise.all([
+      import('./record-card.js'), loader.getResults(), loader.getDocuments(),
+      type === 'institution' ? loader.getInstitutions() : null,
+      type === 'collaboration' ? loader.getMembership(id) : null,
+    ]);
+    const record = CARD_TABLES[type] ? ATLAS[CARD_TABLES[type]][id]
+      : type === 'result' ? results.byId.get(id)
+        : type === 'document' ? documents.byId.get(id)
+          : institutions && institutions[id];
+    if (!record) return null;
+    const find = (x) => INDEX.get(x);
+    let life = null;
+    let status = null;
+    if (type === 'result' || type === 'document') {
+      const owner = [...(record.experiment_ids || []), ...(record.owner_ids || [])].map(find)
+        .find((r) => r && (r.state_segments || []).length);
+      if (owner) life = { record: owner, date: record.date };
+      status = type === 'document' ? 'Published'
+        : { announcement: 'Announced', preprint: 'Preprint', publication: 'Published' }[record.date_kind];
+    } else if (type === 'topic') {
+      const family = topicFamily(ATLAS, id);
+      life = { rows: Object.values(ATLAS.experiments).filter((e) => (e.topic_ids || []).some((t) => family.has(t))), noun: 'Experiments' };
+    } else if (type === 'institution') {
+      life = { rows: (record.collaboration_ids || []).map(find).filter(Boolean), noun: 'Collaborations' };
+    }
+    if (life && life.rows) status = activeLine(life.rows, timelineState, life.noun);
+    return (panel) => {
+      try {
+        const sectionsOf = (name) => [...panel.querySelectorAll(`details.panel-section[data-lists~="${name}"]`)];
+        const card = recordCard(type, id, record, {
+          atlas: ATLAS, results: results.list, documents: documents.list, institutions, membership, timelineState, life,
+          recordOf: (x) => find(x) || record,
+          opener: {
+            has: (name) => sectionsOf(name).length > 0,
+            open: (name) => {
+              const all = sectionsOf(name);
+              for (const details of all) details.open = true;
+              const summary = all[0].querySelector(':scope > summary');
+              summary.focus({ preventScroll: true });
+              summary.scrollIntoView({ block: 'nearest' });
+            },
+          },
+        });
+        placeCard(panel, card, status);
+      } catch (error) {
+        console.error('record card', id, error);
+      }
+    };
+  } catch (error) {
+    console.error('record card', id, error);
+    return null;
+  }
+}
+
+// ---- entry links: walk in, ride down, ride the beam (entry-links.js, loaded with the first record) ----
+async function prepareEntryLinks(type, id) {
+  try {
+    const { entryLinks } = await import('./entry-links.js');
+    const links = await entryLinks(ATLAS, loader, type, id);
+    if (!links.length) return null;
+    return (panel) => {
+      let explore = panel.querySelector(':scope > .panel-explore');
+      if (!explore) {
+        explore = h('div', { class: 'panel-explore' }, [h('p', { class: 'panel-explore-title' }, 'Explore')]);
+        (panel.querySelector(':scope > .panel-lede') || panel.querySelector(':scope > h2')).after(explore);
+      }
+      const cta = viewCta(links, type === 'site' ? 'Go there' : 'See it for yourself');
+      cta.classList.add('entry-links');
+      explore.querySelector(':scope > .panel-explore-title').after(cta);
+    };
+  } catch (error) {
+    console.error('entry links', id, error);
+    return null;
+  }
+}
+
+/** Name; kind and status; the card; the sentence. A topic's question comes right after its name. */
+function placeCard(panel, card, status) {
+  const child = (selector) => panel.querySelector(`:scope > ${selector}`);
+  let meta = child('.panel-meta');
+  const question = child('.plain-question');
+  if (status) {
+    if (!meta) {
+      meta = h('div', { class: 'panel-meta' });
+      (question || child('h2')).after(meta);
+    }
+    meta.appendChild(h('p', { class: 'card-status' }, status));
+  }
+  const lede = child('.panel-lede');
+  if (question) (meta || question).after(card);
+  else if (lede) lede.before(card);
+  else (child('.status-follow-up, .status-context') || meta || child('h2')).after(card);
+}
+
 export async function render(route, timelineState = { year: new Date().getFullYear() }, { focus = true } = {}) {
   // Two renders can overlap (Next pressed twice in a tour, a fast pair of clicks): only the
   // latest one may write the panel, so a slow earlier record never lands on top of a later
@@ -2045,6 +2365,7 @@ export async function render(route, timelineState = { year: new Date().getFullYe
     container.innerHTML = '';
     container.classList.add('hidden');
     lastRenderedId = null;
+    placeTopicFigure(container, null); // physics plots: nothing left drawing in a closed panel
     // Return keyboard focus to whatever opened this panel — otherwise
     // closing it (the close button or Escape) drops focus to <body> and a
     // keyboard user loses their place entirely.
@@ -2061,6 +2382,10 @@ export async function render(route, timelineState = { year: new Date().getFullYe
   }
   const renderer = RENDERERS[route.type];
   container.classList.remove('hidden');
+  // The same record drawn again (the timeline moved) keeps the sections the reader opened.
+  const opened = container.dataset.record === id
+    ? [...container.querySelectorAll('details.panel-section[open][data-title]')].map((d) => d.dataset.title) : [];
+  delete container.dataset.record;
   container.setAttribute('aria-busy', 'true');
   container.innerHTML = '<p class="loading-note">Loading…</p>';
   if (!renderer) {
@@ -2070,7 +2395,14 @@ export async function render(route, timelineState = { year: new Date().getFullYe
     return;
   }
   try {
-    const frag = await renderer(id, timelineState);
+    // The record's own summary, numbers and links are not in atlas.json (loader.js, getDetails):
+    // nothing here is drawn without them. text.json, which almost every record reads next, sets
+    // off beside them; if it fails, the renderer that awaits it says so.
+    if (INDEX.has(id)) loader.getText().catch(() => {});
+    await loader.getDetails();
+    if (ticket !== renderTicket) return;
+    const [frag, addCard, addEntries] = await Promise.all([renderer(id, timelineState), prepareCard(route.type, id, timelineState),
+      prepareEntryLinks(route.type, id)]); // entry links
     if (ticket !== renderTicket) return;
     container.innerHTML = '';
     if (ownCloseButton) {
@@ -2082,6 +2414,14 @@ export async function render(route, timelineState = { year: new Date().getFullYe
     }
     container.appendChild(frag);
     arrangePanel(container);
+    if (addCard) addCard(container);
+    // Physics plots: the figure goes under the card (only now, so a stale render makes none).
+    placeTopicFigure(container, route.type === 'topic' ? id : null, timelineState, CALLBACKS.navigate);
+    if (addEntries) addEntries(container); // entry links: first inside Explore
+    container.dataset.record = id;
+    for (const details of container.querySelectorAll('details.panel-section[data-title]')) {
+      if (opened.includes(details.dataset.title)) details.open = true;
+    }
     // The summary toggle and the glossary terms; the glossary loads on its own, so the
     // panel is already readable (and focused) while it arrives.
     decorateSummaries(container);
@@ -2090,7 +2430,8 @@ export async function render(route, timelineState = { year: new Date().getFullYe
       heading.setAttribute('tabindex', '-1');
       // A guided tour keeps focus in its own card (`focus: false`): its Next button stays
       // where the reader's keyboard is while the record changes beside it.
-      if (focus) heading.focus({ preventScroll: true });
+      // Nor while a header menu is open: a late record must not close it.
+      if (focus && !headerPopupOpen()) heading.focus({ preventScroll: true });
     }
     if (route.type === 'collaboration') setCollaborationContext(id);
   } catch (error) {

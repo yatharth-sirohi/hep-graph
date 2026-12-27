@@ -1,0 +1,49 @@
+{
+  "date": "2009-08-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0908.2594, submission history",
+  "date_quote": "Submitted on 18 Aug 2009 (v1)",
+  "experiment_id": "experiment:meg",
+  "experiment_name": null,
+  "label": "MEG, first three months of data (2009)",
+  "paper": {
+    "arxiv": "0908.2594",
+    "doi": "10.1016/j.nuclphysb.2010.03.030",
+    "journal": "Nucl.Phys.B834:1-12,2010",
+    "title": "A limit for the mu -> e gamma decay from the MEG experiment"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "2.8 × 10−11",
+      "confidence": "verified",
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:0908.2594, abstract (PDF)",
+      "note": "The value of the paper's second version (March 2010); the first version, of August 2009, gave 3.0 × 10⁻¹¹. MEG's later papers do not reuse these data: 'The 2008 data [6] are not used in this analysis' (2011 paper).",
+      "panel": "main",
+      "quote": "limit on the branching ratio of BR(µ+ → e+ γ) ≤ 2.8 × 10−11 (90% C.L.)",
+      "run": "2008 run",
+      "series": "meg",
+      "side": "upper",
+      "unit": "",
+      "value": 2.8e-11,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MEG 2009",
+  "slug": "meg-2009-muon-egamma",
+  "sources": [
+    "src:plots-meg-2009"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

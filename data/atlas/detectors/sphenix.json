@@ -67,7 +67,7 @@
       "end": null,
       "label": "RHIC 25th and final run ends",
       "locator": "BNL Newsroom, \"A Smashing Success: Relativistic Heavy Ion Collider Wraps up Final Collisions\", 2026-02",
-      "note": "BNL, 13 April 2026: sPHENIX \"will be disassembled\" except its outer hadronic calorimeter, which is to be reused in ePIC; no source fetched reports that disassembly has started, so the status stays completed.",
+      "note": "BNL, 13 April 2026: sPHENIX \"will be disassembled\" except its outer hadronic calorimeter, which is to be reused in ePIC; no source consulted reports that disassembly has started, so the status stays completed.",
       "quote": "crashed into one another at nearly the speed of light inside the collider's two house-sized particle detectors, STAR and sPHENIX.",
       "sources": [
         "src:heavy-ions-rhic-final-collisions-2026",
@@ -106,9 +106,40 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:heavy-ions-sphenix-bnl-facility-page",
-    "src:heavy-ions-sphenix-construction-commissioning-2024"
+    "src:heavy-ions-sphenix-construction-commissioning-2024",
+    "src:sphenix-technical-design-report-2019"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "derived",
+      "dimension": "length",
+      "display": "5,400 mm (2,700 mm radius)",
+      "locator": "sPHENIX Technical Design Report (2019), Table 4.3",
+      "note": "Derived: twice the 2,700 mm outer radius of the outer hadronic calorimeter.",
+      "quote": "Inner radius (envelope) Outer radius (envelope) Length (envelope) ... 1820 2700 6316",
+      "sources": [
+        "src:sphenix-technical-design-report-2019"
+      ],
+      "unit": "mm",
+      "value": 5400,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6,316 mm",
+      "locator": "sPHENIX Technical Design Report (2019), Table 4.3",
+      "note": "Length of the outer hadronic calorimeter, the outer barrel of the detector.",
+      "quote": "Inner radius (envelope) Outer radius (envelope) Length (envelope) ... 1820 2700 6316",
+      "sources": [
+        "src:sphenix-technical-design-report-2019"
+      ],
+      "unit": "mm",
+      "value": 6316,
+      "verified_at": "2026-12-22"
+    },
     "total_mass": {
       "approx": false,
       "confidence": "verified",

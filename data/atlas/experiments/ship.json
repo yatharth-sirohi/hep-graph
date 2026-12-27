@@ -108,7 +108,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Protons on target planned, about 15 years",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "6×10²⁰",
+        "locator": "abstract",
+        "note": "A plan, not data taken.",
+        "quote": "It will collect $6\\times10^{20}$ protons on target over $\\sim$15 years of operation.",
+        "sources": [
+          "src:fixed-target-verify-ship-bdf-ecn3-arxiv-2606-11039"
+        ],
+        "unit": "",
+        "value": 6e+20,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "long_lived_particle",
   "lineage": [],
   "links": {

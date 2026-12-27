@@ -1,0 +1,88 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Phys. Rev. Lett. 61, 1263 (1988), title",
+    "quote": "Charged-Hadron Inclusive Cross Sections and Fractions",
+    "sources": [
+      "src:pep-4-tpc-charged-hadron-fractions-1988"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:pep-4-tpc"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1103/PhysRevLett.61.1263, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:pep-4-tpc-charged-hadron-fractions-1988"
+    ],
+    "value": "1988-09-12",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:pep-4-tpc"
+  ],
+  "experiment_ids": [
+    "experiment:pep-4-tpc"
+  ],
+  "facility_ids": [
+    "facility:slac"
+  ],
+  "hepdata": null,
+  "id": "result:pep-4-tpc-charged-hadron-fractions-1988",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:pep-4-tpc-charged-hadron-fractions-1988"
+      ],
+      "value": "https://doi.org/10.1103/PhysRevLett.61.1263",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Charged-Hadron Inclusive Cross Sections and Fractions in e+e− Annihilation at √s = 29 GeV",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:pep-4-tpc-charged-hadron-fractions-1988"
+    ],
+    "value": "https://doi.org/10.1103/PhysRevLett.61.1263",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1103/PhysRevLett.61.1263",
+    "url": "https://doi.org/10.1103/PhysRevLett.61.1263"
+  },
+  "publication_source_id": "src:pep-4-tpc-charged-hadron-fractions-1988",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:pep-4-tpc-charged-hadron-fractions-1988",
+    "src:pep-4-tpc-charged-hadron-fractions-1988-preprint"
+  ],
+  "summary": {
+    "plain": "The TPC experiment sorted the charged particles from electron-positron collisions into pions, kaons and protons, using how strongly each one ionised the detector gas, and measured how often each kind is produced at different momenta.",
+    "technical": "TPC/Two-Gamma at PEP: inclusive π±, K± and p/p̄ cross sections and particle fractions in e⁺e⁻ annihilation at √s = 29 GeV, with particle identification from simultaneous dE/dx and momentum measurements in the time projection chamber. The collaboration's preprint compares hadronisation models with the data and notes discrepancies at high momentum."
+  },
+  "title": "Charged-Hadron Inclusive Cross Sections and Fractions in e+e− Annihilation at √s = 29 GeV",
+  "topic_ids": [
+    "topic:qcd",
+    "topic:collider-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "Identified-hadron spectra of this kind test how quarks turn into hadrons, and they rely on the particle identification that the time projection chamber provides."
+}

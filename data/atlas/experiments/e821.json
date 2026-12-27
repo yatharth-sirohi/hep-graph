@@ -64,15 +64,95 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Storage ring diameter",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "14.2 m (7.112 m orbit radius)",
+        "locator": "arXiv:hep-ex/0602035, Section II.D (muon storage ring magnet)",
+        "note": "Derived: the quote gives the central orbit radius, 7.112 m; the diameter of the central orbit is twice that, 14.224 m.",
+        "quote": "The muon storage ring [18] is a superferric “C”-shaped magnet, 7.112 m in central orbit radius",
+        "sources": [
+          "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+        ],
+        "unit": "m",
+        "value": 14.224,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Storage ring magnetic field",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "locator": "arXiv:hep-ex/0602035, Section II.D (muon storage ring magnet)",
+        "note": "",
+        "quote": "The field is designed to be vertical and uniform at a central value of 1.4513 T.",
+        "sources": [
+          "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+        ],
+        "unit": "T",
+        "value": 1.4513,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Muon storage region diameter",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "locator": "arXiv:hep-ex/0602035, Section II.D (muon storage ring magnet)",
+        "note": "",
+        "quote": "The opening between the pole faces is 180 mm and the storage region is 90 mm in diameter.",
+        "sources": [
+          "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+        ],
+        "unit": "mm",
+        "value": 90,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Electron calorimeters around the ring",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "count",
+        "locator": "arXiv:hep-ex/0602035, Section II.H.1 (electromagnetic calorimeters)",
+        "note": "",
+        "quote": "Twenty-four electromagnetic calorimeters are placed symmetrically around the inside of the storage ring",
+        "sources": [
+          "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+        ],
+        "unit": "",
+        "value": 24,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "muon_precision",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "locator": "section at the head of the page",
+      "note": "The laboratory’s page on its muon g-2 work, covering the Brookhaven experiment and what followed it.",
+      "quote": "These include running a groundbreaking experiment to make precision measurements of this quantity, transporting a giant muon storage ring to Fermi National Accelerator Laboratory",
+      "sources": [
+        "src:e821-bnl-muon-g-2-page"
+      ],
+      "value": "https://www.bnl.gov/science/g-2/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "E821 (BNL muon g-2)",
   "notes": [
-    "Lineage: experiment:muon-g-2 (Fermilab E989) is the successor (it reuses this ring); that edge lives on the existing muon-g-2 record, which this stream does not own (listed for the integrator)."
+    "Fermilab’s Muon g-2 (experiment:muon-g-2) succeeded this experiment and reused its storage ring."
   ],
   "physics_goals": [
     {
@@ -90,8 +170,9 @@
   "schema": "hep-atlas/0.2",
   "secondary_kinds": [],
   "sources": [
-    "src:precision-2-e821-final-report-arxiv-hep-ex-0602035",
-    "src:muons-news-fnal-2025-final-result"
+    "src:e821-bnl-muon-g-2-page",
+    "src:muons-news-fnal-2025-final-result",
+    "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
   ],
   "status": "completed",
   "summary": {
@@ -102,5 +183,17 @@
     "topic:muon-precision-physics"
   ],
   "type": "experiment",
-  "unique_capabilities": []
+  "unique_capabilities": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:hep-ex/0602035, Sections I and II.A",
+      "note": "",
+      "quote": "A continuous superconducting magnet, having high field uniformity, is used instead of a lattice of discrete resistive magnets. … Starting in 1998, muons were injected directly into the ring, resulting in many more stored muons with much less background.",
+      "sources": [
+        "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+      ],
+      "value": "One continuous superconducting magnet and, from 1998, muons injected directly into the ring",
+      "verified_at": "2026-12-22"
+    }
+  ]
 }

@@ -1,0 +1,68 @@
+{
+  "date": "2008-03-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0803.4312, submission history",
+  "date_quote": "Submitted on 30 Mar 2008",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande, second-phase solar data (2008)",
+  "paper": {
+    "arxiv": "0803.4312",
+    "doi": "10.1103/PhysRevD.78.032002",
+    "journal": "Phys.Rev.D78:032002,2008",
+    "title": "Solar neutrino measurements in Super-Kamiokande-II"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "6.03",
+      "confidence": "verified",
+      "definition": "combined solar fit: SK-I and SK-II with SNO and radiochemical experiments",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:0803.4312, combined solar analysis",
+      "panel": "dm2-21",
+      "quote": "The best fit parameter set is tan2 θ = 0.40 and ∆m2 = 6.03 × 10−5 eV2 consistent with the SK-I global analysis.",
+      "series": "sk",
+      "tag": "with SNO and others",
+      "uncertainties": [],
+      "unit": "10^-5 eV^2",
+      "value": 6.03,
+      "verified_at": "2026-12-22",
+      "with_others": true
+    },
+    {
+      "as_written": "0.40",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives tan²θ₁₂.",
+        "rule": "sin2-from-tan2"
+      },
+      "definition": "combined solar fit: SK-I and SK-II with SNO and radiochemical experiments",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:0803.4312, combined solar analysis",
+      "note": "Converted from tan²θ₁₂ to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "The best fit parameter set is tan2 θ = 0.40 and ∆m2 = 6.03 × 10−5 eV2 consistent with the SK-I global analysis.",
+      "series": "sk",
+      "tag": "with SNO and others",
+      "uncertainties": [],
+      "unit": "",
+      "value": 0.285714285714,
+      "verified_at": "2026-12-22",
+      "with_others": true
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K solar 2008",
+  "slug": "super-kamiokande-2008-solar-mixing",
+  "sources": [
+    "src:plots-super-kamiokande-2008"
+  ],
+  "superseded_by": "super-kamiokande-2010-solar-mixing",
+  "type": "measurement"
+}

@@ -80,7 +80,7 @@
   "feature_type": "other",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM way/171900953 v5 (2026-10-08T06:07:50Z); extract: OSM API map call, bbox 16.485,-23.285,16.515,-23.258, fetched 2026-10-25T10:35:43Z",
+    "locator": "OSM way/171900953 v5 (2026-10-08T06:07:50Z); extract: OSM API map call, bbox 16.485,-23.285,16.515,-23.258, read 2026-10-25",
     "note": "OpenStreetMap trace (rank 11) caps confidence at approximate. The footprint's span is 29.7 m against a 24 m x 32 m reflector (28 m circular equivalent, Puhlhofer 2024), so it is the telescope structure, not a surveyed mirror outline.",
     "quote": "an single huge dish with about 600 m2 mirror area was added at the center of the array",
     "sources": [
@@ -136,10 +136,10 @@
     "website": null
   },
   "map_id": "map:hess-khomas-highland",
-  "method": "OpenStreetMap way 171900953 (building=yes, man_made=telescope, name='H.E.S.S. 2'), a closed 7-node polygon used verbatim, no simplification. Replaces the earlier point that re-used the array's published coordinate. Four distance checks measure its centroid to each corner telescope's centroid against 120 m / sqrt(2), the centre-to-corner distance of the published 120 m square with CT5 at its centre.",
+  "method": "OpenStreetMap way 171900953 (mapped as a telescope named 'H.E.S.S. 2'), a closed 7-node polygon used verbatim, no simplification. Replaces the earlier point that re-used the array's published coordinate. Four distance checks measure its centroid to each corner telescope's centroid against 120 m / sqrt(2), the centre-to-corner distance of the published 120 m square with CT5 at its centre.",
   "name": "H.E.S.S. CT5 telescope (28 m, centre of the array)",
   "notes": [
-    "The OSM tag on this way gives telescope:diameter=25m, but the Puhlhofer 2024 review states a reflector diameter of 28 m; the OSM tag is not used."
+    "The OSM tag on this way gives telescope diameter: 25m, but the Puhlhofer 2024 review states a reflector diameter of 28 m; the OSM tag is not used."
   ],
   "osm": {
     "elements": [

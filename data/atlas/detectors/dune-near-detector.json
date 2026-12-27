@@ -57,6 +57,51 @@
     "src:dune-fd-tdr-vol-1"
   ],
   "specs": {
+    "active_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3 m",
+      "locator": "arXiv:2103.13910, chapter 2 (ND-LAr)",
+      "note": "Active volume of the liquid-argon part (ND-LAr) only, as designed.",
+      "quote": "active volume dimensions were found to be 7 m wide (transverse to the beam), × 5 m deep (the direction nearly parallel to the beam) and × 3 m (high)",
+      "sources": [
+        "src:dune-nd-cdr"
+      ],
+      "unit": "m",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    },
+    "active_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5 m",
+      "locator": "arXiv:2103.13910, chapter 2 (ND-LAr)",
+      "note": "Active volume of the liquid-argon part (ND-LAr) only, as designed.",
+      "quote": "active volume dimensions were found to be 7 m wide (transverse to the beam), × 5 m deep (the direction nearly parallel to the beam) and × 3 m (high)",
+      "sources": [
+        "src:dune-nd-cdr"
+      ],
+      "unit": "m",
+      "value": 5,
+      "verified_at": "2026-12-22"
+    },
+    "active_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7 m",
+      "locator": "arXiv:2103.13910, chapter 2 (ND-LAr)",
+      "note": "Active volume of the liquid-argon part (ND-LAr) only, as designed.",
+      "quote": "active volume dimensions were found to be 7 m wide (transverse to the beam), × 5 m deep (the direction nearly parallel to the beam) and × 3 m (high)",
+      "sources": [
+        "src:dune-nd-cdr"
+      ],
+      "unit": "m",
+      "value": 7,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "locator": "ND CDR, §1.2 Overview of the Near Detector",
@@ -115,7 +160,7 @@
     }
   ],
   "summary": {
-    "plain": "A set of smaller detectors on the Fermilab site, right where the neutrino beam is made. Measuring the beam before it travels lets scientists work out what changed by the time it reaches South Dakota.",
+    "plain": "A planned set of smaller detectors at Fermilab, where the neutrino beam is made, to measure it first so scientists can work out what changed on the way to South Dakota.",
     "technical": "Composite near detector just downstream of the LBNF target: ND-LAr (modular ArgonCube LArTPC), a downstream muon spectrometer (TMS on day one, later ND-GAr) that can move off axis for DUNE-PRISM, and SAND, a magnetised on-axis beam monitor reusing the KLOE solenoid and calorimeter."
   },
   "technology": {

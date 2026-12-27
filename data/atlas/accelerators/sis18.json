@@ -31,7 +31,15 @@
   "is_collider": false,
   "kind": "synchrotron",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-sis18"
+      ],
+      "value": "https://www.gsi.de/en/work/accelerator_operations/accelerators/heavy_ion_synchrotron_sis18",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "SIS18 heavy-ion synchrotron",
   "notes": [
@@ -46,7 +54,8 @@
   "sources": [
     "src:hadron2-gsi-accelerator-facility-page",
     "src:hadron2-fair-accelerator-page",
-    "src:hadron2-gsi-history-page"
+    "src:hadron2-gsi-history-page",
+    "src:site-sis18"
   ],
   "specs": {
     "circumference": {
@@ -67,7 +76,7 @@
   },
   "status": "active",
   "summary": {
-    "plain": "SIS18 is GSI's 216-metre ring accelerator that boosts ions from every element up to about 90% of the speed of light. It feeds GSI's experiments and will serve as the injector for FAIR's new SIS100 ring.",
+    "plain": "A 216-metre ring at a German laboratory that speeds up atomic nuclei of every element to about 90 percent of the speed of light.",
     "technical": "SIS18: heavy-ion synchrotron (216 m circumference) commissioned in 1990, fed by the UNILAC, delivering ions to speeds of about 0.9c for GSI experiments (HADES) and, in future, injecting the SIS100."
   },
   "superseded_by": null,

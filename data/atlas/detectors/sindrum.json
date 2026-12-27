@@ -1,0 +1,104 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:sindrum"
+  ],
+  "id": "detector:sindrum",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1986",
+      "label": "operating",
+      "locator": "arXiv:1301.6113, section 3.1",
+      "note": "",
+      "quote": "PSI from 1983-86 to search for the process",
+      "sources": [
+        "src:lm-mu3e-research-proposal-2013"
+      ],
+      "start": "1983",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:1301.6113, section 3.1",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "PSI from 1983-86 to search for the process",
+      "sources": [
+        "src:lm-mu3e-research-proposal-2013"
+      ],
+      "start": "1986",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "SINDRUM spectrometer",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "note": "Placed at the PSI campus; the experimental area is not geolocated separately.",
+      "role": "main",
+      "site_id": "site:psi-villigen",
+      "sources": [
+        "src:lm-mu3e-research-proposal-2013"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-mu3e-research-proposal-2013"
+  ],
+  "specs": {
+    "magnetic_field": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "magnetic_field",
+      "display": "0.33 T",
+      "locator": "arXiv:1301.6113, section 3.1",
+      "note": "",
+      "quote": "magnetic field of 0.33 T",
+      "sources": [
+        "src:lm-mu3e-research-proposal-2013"
+      ],
+      "unit": "T",
+      "value": 0.33,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "Layers of wire chambers in a magnet around a small target where muons came to rest.",
+    "technical": "Solenoidal spectrometer (0.33 T) with five layers of multiwire proportional chambers."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:1301.6113, section 3.1",
+    "note": "",
+    "quote": "five layers of multiwire proportional chambers and a trigger hodoscope",
+    "sources": [
+      "src:lm-mu3e-research-proposal-2013"
+    ],
+    "value": "Hollow double-cone target in a solenoid, five layers of multiwire proportional chambers and a trigger hodoscope",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "magnetic_spectrometer",
+  "technology_classes": [
+    "magnetic_spectrometer"
+  ],
+  "type": "detector"
+}

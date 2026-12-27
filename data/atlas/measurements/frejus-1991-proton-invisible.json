@@ -1,0 +1,55 @@
+{
+  "date": "1991-10",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(91)91479-f, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1991,10]]",
+  "experiment_id": "experiment:frejus",
+  "experiment_name": null,
+  "label": "Fréjus (1991, neutrinos)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(91)91479-f",
+    "journal": "Physics Letters B 269 227-233 (1991)",
+    "title": "Lifetime limits on (B-L)-violating nucleon decay and di-nucleon decay modes from the Fréjus experiment"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "0.00012",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "Neutron to three muon neutrinos (PDG's n → 3ν listing)",
+      "key": "invisible",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, BERGER 91B; the paper is doi:10.1016/0370-2693(91)91479-f",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "invisible",
+      "quote": "but we do not repeat them here. LIMIT (1030 years) ... 3 BERGER >0.00012 n 90 7 11.2 91B ... The ﬁrst BERGER 91B limit is for n →",
+      "series": "soudan-frejus",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.2e+26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:frejus-bl-violating-nucleon-decay-limits-1991",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Fréjus 1991",
+  "slug": "frejus-1991-proton-invisible",
+  "sources": [
+    "src:plots-pdg-2026-proton-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

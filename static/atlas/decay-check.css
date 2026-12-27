@@ -1,0 +1,55 @@
+/* "Can this decay happen?" (js/views/decay-check.js). Tokens from atlas.css. */
+.dk-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1100px; min-width: 0; }
+.dk-page p { margin: 0; max-width: 80ch; }
+.dk-page h2 { margin: var(--space-2) 0; font-size: 1.1rem; }
+.dk-cases, .dk-actions, .dk-landmarks { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.dk-btn { min-height: 44px; min-width: 44px; }
+.dk-btn:disabled { opacity: 0.45; }
+.dk-stage { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.5fr); gap: var(--space-4); align-items: start; }
+@media (max-width: 900px) { .dk-stage { grid-template-columns: minmax(0, 1fr); } }
+.dk-controls, .dk-answer, .dk-flight, .dk-numbers { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.dk-field { display: flex; flex-direction: column; gap: var(--space-1, 4px); margin: 0; padding: 0; border: 0; min-width: 0; }
+.dk-field legend, .dk-field label { padding: 0; font-weight: 600; }
+.dk-page select, .dk-page input[type="number"] { min-height: 44px; padding: 0 var(--space-2); background: var(--panel); color: inherit; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; min-width: 0; max-width: 100%; }
+.dk-page input[type="range"] { min-height: 44px; width: 100%; margin: 0; }
+.dk-products { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-2); }
+.dk-product { display: flex; gap: var(--space-2); }
+.dk-product select { flex: 1 1 0; }
+#dk-add { align-self: flex-start; }
+.dk-verdict { font-size: 1.25rem; font-weight: 700; padding: var(--space-2) var(--space-3); border-left: 4px solid var(--teal); background: var(--panel); }
+.dk-verdict[data-allowed="false"] { border-left-color: var(--amber); }
+.dk-scroll { overflow-x: auto; }
+.dk-table { width: 100%; border-collapse: collapse; }
+.dk-table caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
+.dk-table th, .dk-table td { text-align: left; vertical-align: top; padding: 4px var(--space-2) 4px 0; border-bottom: 1px solid var(--line); }
+.dk-kept { color: var(--teal); white-space: nowrap; }
+.dk-broken { color: var(--amber); font-weight: 700; white-space: nowrap; }
+.dk-notes { display: flex; flex-direction: column; gap: var(--space-2); }
+.dk-flight dl { margin: 0; max-width: 640px; }
+.dk-flight dl div { display: flex; justify-content: space-between; gap: var(--space-3); padding: 2px 0; border-bottom: 1px solid var(--line); }
+.dk-flight dt { color: var(--muted); }
+.dk-flight dd { margin: 0; text-align: right; }
+.dk-num { font-variant-numeric: tabular-nums; }
+.dk-figure { margin: 0; max-width: 720px; }
+.dk-svg { display: block; width: 100%; height: auto; }
+.dk-svg text { fill: currentColor; font-family: var(--font-ui); }
+.dk-svg .dk-tick, .dk-svg .dk-small { font-size: 13px; }
+.dk-svg .dk-stamp { font-size: 15px; font-weight: 700; }
+.dk-svg .dk-key-you { fill: var(--amber); }
+.dk-axis { stroke: currentColor; stroke-width: 1; }
+.dk-grid { stroke: var(--line); stroke-width: 1; }
+.dk-curve { fill: none; stroke: var(--teal); stroke-width: 3; }
+.dk-mean { stroke: var(--teal); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.dk-you { stroke: var(--amber); stroke-width: 2; }
+.dk-dot { fill: var(--amber); }
+.dk-landmark { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 7 5; }
+#dk-values q { display: block; }
+.dk-locator { display: block; color: var(--muted); font-size: 0.85em; }
+.dk-numbers td, .dk-numbers th, .dk-numbers li { overflow-wrap: anywhere; }
+.dk-copy textarea { width: 100%; }
+/* On a phone each published value is a small block: three columns would split the numbers. */
+@media (max-width: 600px) {
+  #dk-values thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #dk-values tr { display: block; padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  #dk-values th, #dk-values td { display: block; border: 0; padding: 0; }
+}

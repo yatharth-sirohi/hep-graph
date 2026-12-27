@@ -1,0 +1,74 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders2-stcf-cdr-vol1-physics-detector-arxiv"
+    ],
+    "text": "The barrel muon detector in the conceptual design of the Super Tau-Charm Facility detector. It has not been built."
+  },
+  "detector_id": "detector:stcf",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The interaction point"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "from_spec": "length"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "185 cm",
+          "locator": "arXiv:2303.15790, Table 3.19, column \"Baseline design\", row \"Rin [cm]\"",
+          "note": "Inner radius of the barrel muon detector. The design's barrel is eight-sided; it is drawn round.",
+          "quote": "185\n291\n85\n480\n107",
+          "sources": [
+            "src:colliders2-stcf-cdr-vol1-physics-detector-arxiv"
+          ],
+          "unit": "cm",
+          "value": 185,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "291 cm",
+          "locator": "arXiv:2303.15790, Table 3.19, column \"Baseline design\", row \"Rout [cm]\"",
+          "note": "Outer radius, including the outer iron plate shielding. The design's barrel is eight-sided; it is drawn round.",
+          "quote": "185\n291\n85\n480\n107",
+          "sources": [
+            "src:colliders2-stcf-cdr-vol1-physics-detector-arxiv"
+          ],
+          "unit": "cm",
+          "value": 291,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "muon-barrel",
+      "name": "Muon detector barrel",
+      "role": "muon_system",
+      "shape": "tube",
+      "what": "The planned outermost part: layers of detectors between iron plates, which pick out muons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "End-cap muon detector",
+      "reason": "Its thickness is printed but not where it sits along the beam."
+    },
+    {
+      "name": "Inner tracker, drift chamber, particle identification, calorimeter and magnet",
+      "reason": "This outline shows the outermost barrel only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "stcf",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

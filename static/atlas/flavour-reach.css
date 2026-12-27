@@ -1,0 +1,67 @@
+/* "Three muon searches, one new physics" (js/views/flavour-reach.js). Tokens from atlas.css. */
+.fl-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.fl-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1200px; }
+.fl-page p { margin: 0; max-width: 80ch; }
+.fl-page p.fl-intro, .fl-page p.fl-status { max-width: 130ch; }
+.fl-page h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.fl-controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: stretch; }
+.fl-controls fieldset { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-2); margin: 0; min-width: 0; flex: 1 1 420px; }
+.fl-controls fieldset:nth-of-type(2) { flex-grow: 2; }
+.fl-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.fl-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-2); flex: 1 1 180px; min-width: 0; }
+.fl-control .fl-label { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--muted); }
+.fl-control input { min-height: 44px; min-width: 0; width: 100%; }
+.fl-control output { min-width: 5.5em; }
+.fl-inline { display: flex; align-items: center; gap: var(--space-2); }
+.fl-page select, .fl-page input[type="number"] { min-height: 44px; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+#fl-kappa-box { width: 6.5em; }
+.fl-btn { min-height: 44px; min-width: 44px; }
+.fl-num { font-variant-numeric: tabular-nums; }
+.fl-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.fl-panel { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2); min-width: 0; }
+.fl-svg { display: block; width: 100%; height: auto; }
+.fl-svg text { fill: currentColor; font-family: var(--font-ui); font-size: 11px; }
+.fl-svg .fl-head { font-size: 13px; font-weight: 700; }
+.fl-svg .fl-review { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.fl-grid { stroke: currentColor; stroke-width: 0.5; opacity: 0.22; }
+.fl-curve { fill: none; stroke-width: 2.5; }
+.fl-curve.fl-eg { stroke: var(--teal); }
+.fl-curve.fl-conv { stroke: var(--amber); stroke-dasharray: 9 4; }
+.fl-curve.fl-eee { stroke: currentColor; stroke-dasharray: 10 3 2 3; }
+.fl-curve.fl-extra { stroke-width: 1.2; }
+.fl-curve.fl-extra.fl-limit90 { stroke-dasharray: none; }
+.fl-curve.fl-extra.fl-design90 { stroke-dasharray: 5 3; }
+.fl-curve.fl-extra.fl-ses { stroke-dasharray: 1.5 3; }
+.fl-curve.fl-lead { stroke-width: 1; stroke-dasharray: none; }
+.fl-marker { stroke: currentColor; stroke-width: 1; stroke-dasharray: 3 3; }
+.fl-dot { stroke: none; }
+.fl-dot.fl-eg { fill: var(--teal); }
+.fl-dot.fl-conv { fill: var(--amber); }
+.fl-dot.fl-eee { fill: currentColor; }
+.fl-cross, .fl-paper { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.fl-words { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-2); }
+.fl-note, .fl-status, .fl-warn { font-size: var(--text-sm); }
+.fl-note, .fl-status { color: var(--muted); }
+.fl-warn { color: var(--amber); }
+.fl-verdict { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
+.fl-verdict ul { margin: 0; padding-left: 1.2em; max-width: 90ch; }
+.fl-scroll { overflow-x: auto; }
+.fl-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); }
+.fl-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.fl-table th, .fl-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.fl-left ul { margin: 0; padding-left: 1.2em; max-width: 80ch; }
+@media (max-width: 900px) {
+  .fl-panels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .fl-controls fieldset { flex-basis: 100%; }
+  .fl-panel { padding: var(--space-1); }
+  .fl-svg text { font-size: 12.5px; }
+  .fl-svg .fl-head { font-size: 14px; }
+  .fl-actions .fl-btn { flex: 1 1 100%; }
+  #fl-table, #fl-table caption, #fl-table tbody, #fl-table tr, #fl-table th, #fl-table td { display: block; }
+  #fl-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #fl-table tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  #fl-table th, #fl-table td { border: 0; padding: 1px 0; }
+  #fl-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+}

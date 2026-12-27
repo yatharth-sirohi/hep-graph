@@ -84,6 +84,51 @@
   ],
   "specs": {
     "active_mass": null,
+    "cryostat_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.9 m",
+      "locator": "arXiv:2007.06722, section 2.1 (Cryostat); y is vertical and z along the beam (section 2)",
+      "note": "Inside of the membrane cryostat.",
+      "quote": "with internal dimensions of 8.5 m in both the 𝑥 and 𝑧 directions, and 7.9 m in 𝑦.",
+      "sources": [
+        "src:rf04-protodune-sp-performance-arxiv"
+      ],
+      "unit": "m",
+      "value": 7.9,
+      "verified_at": "2026-12-22"
+    },
+    "cryostat_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8.5 m",
+      "locator": "arXiv:2007.06722, section 2.1 (Cryostat); y is vertical and z along the beam (section 2)",
+      "note": "Inside of the membrane cryostat.",
+      "quote": "with internal dimensions of 8.5 m in both the 𝑥 and 𝑧 directions, and 7.9 m in 𝑦.",
+      "sources": [
+        "src:rf04-protodune-sp-performance-arxiv"
+      ],
+      "unit": "m",
+      "value": 8.5,
+      "verified_at": "2026-12-22"
+    },
+    "cryostat_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8.5 m",
+      "locator": "arXiv:2007.06722, section 2.1 (Cryostat); y is vertical and z along the beam (section 2)",
+      "note": "Inside of the membrane cryostat.",
+      "quote": "with internal dimensions of 8.5 m in both the 𝑥 and 𝑧 directions, and 7.9 m in 𝑦.",
+      "sources": [
+        "src:rf04-protodune-sp-performance-arxiv"
+      ],
+      "unit": "m",
+      "value": 8.5,
+      "verified_at": "2026-12-22"
+    },
     "drift_field": {
       "approx": false,
       "confidence": "verified",
@@ -190,7 +235,7 @@
     }
   ],
   "summary": {
-    "plain": "A full-height prototype of the DUNE far detector, built at CERN and exposed to a test beam of known particles from 2018 to 2020. It showed that the design works before the real detectors were built in South Dakota.",
+    "plain": "A full-height prototype of the DUNE neutrino detector, tested at CERN with beams of known particles from 2018 to 2020, showing that the design works.",
     "technical": "Single-phase LArTPC prototype at the CERN Neutrino Platform (EHN1) with a 7.2 × 6.0 × 6.9 m³ active volume, 3.6 m drift at 500 V/cm, full-size DUNE APAs, photon detectors and a cosmic-ray tagger, in a 0.3-7 GeV/c tagged charged-particle beam. Operated from August 2018 to July 2020; decommissioning for ProtoDUNE-II began in November 2020."
   },
   "technology": {

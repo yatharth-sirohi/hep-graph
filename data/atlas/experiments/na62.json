@@ -118,7 +118,7 @@
       "confidence": "derived",
       "end": null,
       "label": "no SPS beam: Long Shutdown 3",
-      "note": "Derived, not an experiment-specific report: the SPS and the whole injector complex stopped on 31 August 2026 (CERN’s injector complex and Antimatter Factory took their final steps towards Long Shutdown 3 (LS3) this morning, as the last particle beams were extracted and the machines fell silent.) and the North Area, which hosts this experiment, is being consolidated during LS3 (\"the consolidation of the Super Proton Synchrotron (SPS) North Area\", CERN, 29 June 2026). No NA62/NA64 statement about its own last day of data taking was fetched, so the end is set to the date beams stopped and confidence is derived.",
+      "note": "Derived, not an experiment-specific report: the SPS and the whole injector complex stopped on 31 August 2026 (CERN’s injector complex and Antimatter Factory took their final steps towards Long Shutdown 3 (LS3) this morning, as the last particle beams were extracted and the machines fell silent.) and the North Area, which hosts this experiment, is being consolidated during LS3 (\"the consolidation of the Super Proton Synchrotron (SPS) North Area\", CERN, 29 June 2026). No NA62/NA64 statement about its own last day of data taking was read, so the end is set to the date beams stopped and confidence is derived.",
       "quote": "CERN’s injector complex and Antimatter Factory took their final steps towards Long Shutdown 3 (LS3) this morning, as the last particle beams were extracted and the machines fell silent.",
       "sources": [
         "src:currency-cern-all-accelerators-2026-08-31",
@@ -222,7 +222,8 @@
     "src:fixed-target-verify-na62-refined-arxiv-2607-16413",
     "src:na62-collaboration-organisational-structure",
     "src:na62-inspire-experiment-record",
-    "src:na62-cern-north-area-page"
+    "src:na62-cern-north-area-page",
+    "src:na62-heavy-neutral-lepton-limit-2020"
   ],
   "status": "shutdown",
   "summary": {
@@ -232,7 +233,8 @@
   "topic_ids": [
     "topic:rare-kaon-physics",
     "topic:cp-violation",
-    "topic:precision-and-rare-processes"
+    "topic:precision-and-rare-processes",
+    "topic:heavy-neutral-leptons"
   ],
   "type": "experiment",
   "unique_capabilities": [

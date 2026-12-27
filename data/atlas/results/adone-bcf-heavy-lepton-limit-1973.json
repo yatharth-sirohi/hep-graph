@@ -1,0 +1,101 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Nuovo Cimento A 17, 383 (1973), abstract",
+    "quote": "A further search for heavy leptons at the ADONE e+e− storage ring has revealed no events.",
+    "sources": [
+      "src:adone-bcf-heavy-lepton-limit-1973-quote"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:adone-bcf"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1007/BF02777944, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:adone-bcf-heavy-lepton-limit-1973"
+    ],
+    "value": "1973-09",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:adone-bcf"
+  ],
+  "experiment_ids": [
+    "experiment:adone-bcf"
+  ],
+  "facility_ids": [
+    "facility:infn-lnf-frascati"
+  ],
+  "hepdata": null,
+  "id": "result:adone-bcf-heavy-lepton-limit-1973",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "energy",
+    "display": "> 1.4 GeV (95% CL)",
+    "locator": "abstract",
+    "note": "95% CL lower limit on a heavy lepton universally coupled only to ordinary leptons",
+    "quote": "its mass must be heavier than 1.4 GeV",
+    "sources": [
+      "src:adone-bcf-heavy-lepton-limit-1973-quote"
+    ],
+    "unit": "GeV",
+    "value": 1.4,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:adone-bcf-heavy-lepton-limit-1973"
+      ],
+      "value": "https://doi.org/10.1007/BF02777944",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Limits of the mass of heavy leptons",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:adone-bcf-heavy-lepton-limit-1973"
+    ],
+    "value": "https://doi.org/10.1007/BF02777944",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1007/BF02777944",
+    "url": "https://doi.org/10.1007/BF02777944"
+  },
+  "publication_source_id": "src:adone-bcf-heavy-lepton-limit-1973",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:adone-bcf-heavy-lepton-limit-1973",
+    "src:adone-bcf-heavy-lepton-limit-1973-quote"
+  ],
+  "summary": {
+    "plain": "Physicists searched electron-positron collisions for a heavy cousin of the electron and muon. They found none. If such a particle coupled only to leptons (the family including electrons, muons and neutrinos), it had to be heavier than 1.4 billion electronvolts.",
+    "technical": "No events in a further heavy-lepton search at ADONE. At 95% confidence a heavy lepton universally coupled only to ordinary leptons must be heavier than 1.4 GeV; if it also couples to hadrons, heavier than 1 GeV."
+  },
+  "title": "Limits of the mass of heavy leptons",
+  "topic_ids": [
+    "topic:collider-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The search set lower limits on the mass of a possible new heavy lepton."
+}

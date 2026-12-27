@@ -1,0 +1,55 @@
+{
+  "date": "1997-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/S0370-2693(96)01583-3, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1997,1]]",
+  "experiment_id": "experiment:l3",
+  "experiment_name": null,
+  "label": "L3 at LEP (1997)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/S0370-2693(96)01583-3",
+    "journal": "Physics Letters B 391 474-480 (1997)",
+    "title": "Search for neutral B meson decays to two charged leptons"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "3.8",
+      "confidence": "approximate",
+      "conversion": {
+        "inputs": {
+          "factor": 10000
+        },
+        "note": "Printed as a plain fraction; stored in units of 10^-9.",
+        "rule": "scale"
+      },
+      "key": "bsmumu",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG listing s086 (2008), Γ(μ+μ−), entry ACCIARRI 97B; Phys. Lett. B391, 474",
+      "note": "The listing's text layer sets the exponent −5 apart from the number: 3.8 × 10^-5.",
+      "panel": "main",
+      "quote": "−5 93 ACCIARRI <3.8 × 10 90 97B L3",
+      "series": "lep",
+      "side": "upper",
+      "unit": "10^-9",
+      "value": 38000.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "L3 1997",
+  "slug": "l3-1997-bsmumu",
+  "sources": [
+    "src:plots-l3-1997"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

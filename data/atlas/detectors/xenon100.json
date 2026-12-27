@@ -169,6 +169,7 @@
       "confidence": "verified",
       "dimension": "mass",
       "display": "161 kg",
+      "label": "liquid xenon in all",
       "locator": "arXiv:1107.2155, Sec. 1",
       "note": "",
       "quote": "A total amount of 161 kg of LXe is necessary to",
@@ -178,12 +179,27 @@
       "unit": "kg",
       "value": 161,
       "verified_at": "2026-10-26"
+    },
+    "tpc_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "30.5 cm",
+      "locator": "arXiv:1107.2155, section on the time projection chamber",
+      "note": "Active liquid-xenon time projection chamber. The paper gives its radius (15.3 cm), not a diameter.",
+      "quote": "The almost cylindrical XENON100 TPC of 30.5 cm height and of 15.3 cm radius contains the 62 kg LXe target",
+      "sources": [
+        "src:xenon100-instrument-paper-2012"
+      ],
+      "unit": "cm",
+      "value": 30.5,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "XENON100 was a detector holding about 160 kg of liquid xenon in a tunnel at the Gran Sasso underground laboratory in Italy. It looked for flashes of light from dark matter particles hitting xenon atoms, found none, and for a time set the tightest limits then known.",
+    "plain": "A detector with about 160 kg of liquid xenon under an Italian mountain that found no dark matter but for a time set the tightest limits then known.",
     "technical": "Dual-phase xenon TPC: 62 kg active target inside a 99 kg LXe veto (161 kg total). Science runs of 11.2, 100.9 and 224.6 live days; the 477-live-day combination (Jan 2010 - Jan 2014, 48 kg yr) set a spin-independent limit with a minimum of 1.1e-45 cm^2 at 50 GeV/c^2. Successor of XENON10, predecessor of XENON1T."
   },
   "technology": {

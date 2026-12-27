@@ -1,0 +1,1392 @@
+{
+  "configuration": {
+    "sources": [
+      "src:atlas-detector-jinst-2008"
+    ],
+    "text": "ATLAS as described in its 2008 detector paper, as installed for the first collisions."
+  },
+  "detector_id": "detector:atlas",
+  "envelope": {
+    "axis": "z",
+    "dims": {
+      "d_out": {
+        "from_spec": "diameter"
+      },
+      "length": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "44 m",
+        "locator": "figure 1.1 text, page 4",
+        "note": "The 2008 detector paper gives 44 m; ATLAS web pages give 46 m. This model is drawn to the paper.",
+        "quote": "The dimensions of the detector are 25 m in height and 44 m in length.",
+        "sources": [
+          "src:atlas-detector-jinst-2008"
+        ],
+        "unit": "m",
+        "value": 44,
+        "verified_at": "2026-12-22"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [
+    {
+      "id": "solenoid-field",
+      "kind": "solenoid",
+      "peak": false,
+      "region": "solenoid",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "2 T",
+        "locator": "section 2.1, page 19",
+        "note": "",
+        "quote": "provides a 2 T axial magnetic field for the inner detector",
+        "sources": [
+          "src:atlas-detector-jinst-2008"
+        ],
+        "unit": "T",
+        "value": 2,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "id": "barrel-toroid-field",
+      "kind": "toroid",
+      "peak": false,
+      "region": "barrel-toroid",
+      "value": {
+        "approx": true,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "about 0.5 T",
+        "locator": "section 2.1, page 19",
+        "note": "",
+        "quote": "a toroidal magnetic field of approximately 0.5 T and 1 T for the muon detectors in the central and end-cap regions",
+        "sources": [
+          "src:atlas-detector-jinst-2008"
+        ],
+        "unit": "T",
+        "value": 0.5,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "frame": {
+    "origin": "The collision point, at the centre of the detector"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7100 mm",
+          "locator": "section 4.8, page 95",
+          "note": "",
+          "quote": "beam-pipe has a total length of 7100 mm, an inner radius of 29 mm and a nominal outer radius of 34.3 mm.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 7100,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "29 mm",
+          "locator": "section 4.8, page 95",
+          "note": "",
+          "quote": "beam-pipe has a total length of 7100 mm, an inner radius of 29 mm and a nominal outer radius of 34.3 mm.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 29,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "34.3 mm",
+          "locator": "section 4.8, page 95",
+          "note": "Table 1.2 gives 29 < R < 36 mm.",
+          "quote": "beam-pipe has a total length of 7100 mm, an inner radius of 29 mm and a nominal outer radius of 34.3 mm.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 34.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "beam-pipe",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-06",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "quote": "In May and June 2007, the two inner detector end-caps and the pixel detector together with the central VI section of the beam-pipe (see section 9.8) were lowered into the pit and installed",
+        "sources": [
+          "src:atlas-detector-jinst-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Beam pipe (central section)",
+      "role": "beam_pipe",
+      "shape": "tube",
+      "what": "The vacuum tube the beams travel in. Only the central section is drawn: a beryllium wall 0.8 mm thick, wrapped in layers used to heat it clean."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "400.5 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "0 < |z| < 400.5",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 400.5,
+          "verified_at": "2026-12-23"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50.5 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "50.5 < R < 122.5",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 50.5,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "122.5 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "50.5 < R < 122.5",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 122.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "pixel-barrel",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-06",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "quote": "In May and June 2007, the two inner detector end-caps and the pixel detector together with the central VI section of the beam-pipe (see section 9.8) were lowered into the pit and installed",
+        "sources": [
+          "src:atlas-detector-jinst-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Pixel detector, barrel",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Three layers of silicon pixels, closest to the collisions, record where each charged particle passed."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "88.8 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "88.8 < R < 149.6",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 88.8,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "149.6 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "88.8 < R < 149.6",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 149.6,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "495 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "495 < |z| < 650",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 495,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "650 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "495 < |z| < 650",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 650,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "pixel-endcaps",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-06",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "quote": "In May and June 2007, the two inner detector end-caps and the pixel detector together with the central VI section of the beam-pipe (see section 9.8) were lowered into the pit and installed",
+        "sources": [
+          "src:atlas-detector-jinst-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Pixel detector, end-cap disks",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "tracker",
+      "shape": "disk",
+      "what": "Small pixel disks record charged particles leaving towards the ends."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "749 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "0 < |z| < 749",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 749,
+          "verified_at": "2026-12-23"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "299 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "299 < R < 514",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 299,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "514 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "299 < R < 514",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 514,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "sct-barrel",
+      "installed": {
+        "confidence": "verified",
+        "date": "2006-08",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "quote": "the barrel section of the inner detector was lowered and installed inside the bore of the barrel cryostat in August 2006.",
+        "sources": [
+          "src:atlas-detector-jinst-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Silicon strip tracker (SCT), barrel",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Four layers of thin silicon strips follow the curved paths of charged particles."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "275 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "275 < R < 560",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 275,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "560 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "275 < R < 560",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 560,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "839 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "839 < |z| < 2735",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 839,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2735 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "839 < |z| < 2735",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 2735,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "sct-endcaps",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-06",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "note": "arXiv 0810.3184 says the end-caps went in in May 2007; the later month is shown.",
+        "quote": "In May and June 2007, the two inner detector end-caps and the pixel detector together with the central VI section of the beam-pipe (see section 9.8) were lowered into the pit and installed",
+        "sources": [
+          "src:atlas-detector-jinst-2008",
+          "src:atlas-status-startup-arxiv-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Silicon strip tracker (SCT), end-caps",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "tracker",
+      "shape": "disk",
+      "what": "Nine strip disks at each end follow charged particles leaving at small angles."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "712 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "0 < |z| < 712",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 712,
+          "verified_at": "2026-12-23"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "563 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "563 < R < 1066",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 563,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1066 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "563 < R < 1066",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 1066,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "trt-barrel",
+      "installed": {
+        "confidence": "verified",
+        "date": "2006-08",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "quote": "the barrel section of the inner detector was lowered and installed inside the bore of the barrel cryostat in August 2006.",
+        "sources": [
+          "src:atlas-detector-jinst-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Straw tracker (TRT), barrel",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Thin gas-filled straws add many points to each track and help tell electrons apart."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "644 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "644 < R < 1004",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 644,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1004 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "644 < R < 1004",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 1004,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "848 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "848 < |z| < 2710",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 848,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2710 mm",
+          "locator": "table 1.2, page 7",
+          "note": "",
+          "quote": "848 < |z| < 2710",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 2710,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "trt-endcaps",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-06",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "note": "arXiv 0810.3184 says the end-caps went in in May 2007; the later month is shown.",
+        "quote": "In May and June 2007, the two inner detector end-caps and the pixel detector together with the central VI section of the beam-pipe (see section 9.8) were lowered into the pit and installed",
+        "sources": [
+          "src:atlas-detector-jinst-2008",
+          "src:atlas-status-startup-arxiv-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Straw tracker (TRT), end-caps",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "tracker",
+      "shape": "disk",
+      "what": "Wheels of gas-filled straws add points to tracks towards the ends."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.46 m",
+          "locator": "section 2.1.1, page 20",
+          "note": "",
+          "quote": "The inner and outer diameters of the solenoid are 2.46 m and 2.56 m and its axial length is 5.8 m.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 2.46,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.56 m",
+          "locator": "section 2.1.1, page 20",
+          "note": "",
+          "quote": "The inner and outer diameters of the solenoid are 2.46 m and 2.56 m and its axial length is 5.8 m.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 2.56,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.8 m",
+          "locator": "section 2.1.1, page 20",
+          "note": "Section 1.2 says the solenoid field extends over 5.3 m, with a diameter of 2.5 m.",
+          "quote": "The inner and outer diameters of the solenoid are 2.46 m and 2.56 m and its axial length is 5.8 m.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 5.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "installed": {
+        "confidence": "derived",
+        "date": "2005-11",
+        "locator": "arXiv 0810.3184, caption of figure 2",
+        "note": "The solenoid shares the barrel calorimeter's vacuum vessel (JINST 3 S08003, section 9.3) and moved in with it. Section 9.6.2 there says October 2005; the later month is shown.",
+        "quote": "the barrel calorimeter being moved into position inside the toroid in November 2005",
+        "sources": [
+          "src:atlas-status-startup-arxiv-2008",
+          "src:atlas-detector-jinst-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Central solenoid",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A thin superconducting coil makes a field along the beam that bends charged particles in the inner detector."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.8 m",
+          "locator": "section 5.2.2, page 114",
+          "note": "",
+          "quote": "The length of each half-barrel is 3.2 m, their inner and outer diameters are 2.8 m and 4 m respectively",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 2.8,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4 m",
+          "locator": "section 5.2.2, page 114",
+          "note": "",
+          "quote": "The length of each half-barrel is 3.2 m, their inner and outer diameters are 2.8 m and 4 m respectively",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 4,
+          "verified_at": "2026-12-22"
+        },
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.2 m",
+          "locator": "section 5.2.2, page 114",
+          "note": "Printed as the length of each of the two half-barrels.",
+          "quote": "The length of each half-barrel is 3.2 m, their inner and outer diameters are 2.8 m and 4 m respectively",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 3.2,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "lar-barrel",
+      "installed": {
+        "confidence": "derived",
+        "date": "2005-11",
+        "locator": "arXiv 0810.3184, caption of figure 2",
+        "note": "JINST 3 S08003, section 9.6.2, says October 2005; the later month is shown.",
+        "quote": "the barrel calorimeter being moved into position inside the toroid in November 2005",
+        "sources": [
+          "src:atlas-status-startup-arxiv-2008",
+          "src:atlas-detector-jinst-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Liquid-argon EM calorimeter, barrel",
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "Lead plates in liquid argon stop electrons and photons and measure their energy."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "depth": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.17 m",
+          "locator": "figure 5.25 caption, page 135",
+          "note": "",
+          "quote": "The outer radius of the cylindrical cryostat vessel is 2.25 m and the length of the cryostat is 3.17 m.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 3.17,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.25 m",
+          "locator": "figure 5.25 caption, page 135",
+          "note": "",
+          "quote": "The outer radius of the cylindrical cryostat vessel is 2.25 m and the length of the cryostat is 3.17 m.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 2.25,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3560 mm",
+          "locator": "section 5.5, page 136",
+          "note": "This is where the trigger counters mounted on the front face of the cryostat sit.",
+          "quote": "installed on the front face of the end-cap calorimeter cryostats will be used to trigger on minimum-bias events. Each set of counters is segmented in eight units in φ and two units in η. They are located at |z| = 3560 mm",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 3560,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "endcap-calorimeters",
+      "installed": {
+        "confidence": "verified",
+        "date": "2006-05",
+        "locator": "JINST 3 S08003, section 9.6.3",
+        "note": "The month both end-caps were built; they were moved to their final places afterwards.",
+        "quote": "The second end-cap calorimeter was mechanically completed in May 2006.",
+        "sources": [
+          "src:atlas-detector-jinst-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "End-cap and forward calorimeters",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "hadron_calorimeter",
+      "shape": "disk",
+      "what": "Liquid argon calorimeters closing each end, drawn as the cold vessel that holds all three kinds. The beam pipe hole is not drawn."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.8 m",
+          "locator": "section 5.3, page 120",
+          "note": "",
+          "quote": "subdivided into a central barrel, 5.8 m in length",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 5.8,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.28 m",
+          "locator": "section 1.3.2, page 10",
+          "note": "",
+          "quote": "Radially, the tile calorimeter extends from an inner radius of 2.28 m to an outer radius of 4.25 m.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 2.28,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.25 m",
+          "locator": "section 1.3.2, page 10",
+          "note": "",
+          "quote": "Radially, the tile calorimeter extends from an inner radius of 2.28 m to an outer radius of 4.25 m.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 4.25,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tile-barrel",
+      "installed": {
+        "confidence": "derived",
+        "date": "2005-11",
+        "locator": "arXiv 0810.3184, caption of figure 2",
+        "note": "JINST 3 S08003, section 9.6.2, says October 2005; the later month is shown.",
+        "quote": "the barrel calorimeter being moved into position inside the toroid in November 2005",
+        "sources": [
+          "src:atlas-status-startup-arxiv-2008",
+          "src:atlas-detector-jinst-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Tile calorimeter, central barrel",
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Steel and plastic scintillator tiles stop protons and pions and measure their energy."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "8 coils",
+          "locator": "section 2.1.2, page 21",
+          "note": "",
+          "quote": "which consists of eight coils encased in individual racetrack-shaped",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        },
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "9.4 m",
+          "locator": "section 2.1.2, page 21",
+          "note": "",
+          "quote": "25.3 m in length, with inner and outer diameters of 9.4 m and 20.1 m, respectively.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 9.4,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20.1 m",
+          "locator": "section 2.1.2, page 21",
+          "note": "",
+          "quote": "25.3 m in length, with inner and outer diameters of 9.4 m and 20.1 m, respectively.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 20.1,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "25.3 m",
+          "locator": "section 2.1.2, page 21",
+          "note": "",
+          "quote": "25.3 m in length, with inner and outer diameters of 9.4 m and 20.1 m, respectively.",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 25.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "barrel-toroid",
+      "installed": {
+        "confidence": "verified",
+        "date": "2005-09",
+        "locator": "JINST 3 S08003, section 9.6.2",
+        "note": "arXiv 0810.3184 says the last coil was put in place in August 2005; the later month, when the structure was complete, is shown.",
+        "quote": "The last aluminium girder was put in place in September 2005, completing the mechanical assembly of the barrel toroid structure.",
+        "sources": [
+          "src:atlas-detector-jinst-2008",
+          "src:atlas-status-startup-arxiv-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Barrel toroid magnet",
+      "role": "magnet",
+      "shape": "toroid",
+      "what": "Eight huge coils make a field that circles the beam and bends muons."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4550 mm",
+          "locator": "table 6.3, page 174, column \"Location in R\"",
+          "note": "Radius of the BIS chambers (dimensions in mm).",
+          "quote": "in R 4550 4550 4620 4949 5373 6056 8095 8095 7139 4415 10569 10675 10675 9500",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 4550,
+          "verified_at": "2026-12-23"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4949 mm",
+          "locator": "table 6.3, page 174, column \"Location in R\"",
+          "note": "Radius of the BIL chambers (dimensions in mm).",
+          "quote": "in R 4550 4550 4620 4949 5373 6056 8095 8095 7139 4415 10569 10675 10675 9500",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 4949,
+          "verified_at": "2026-12-23"
+        },
+        "z_from": {
+          "bound": "muon-wheel-inner.-z0"
+        },
+        "z_to": {
+          "bound": "muon-wheel-inner.z0"
+        }
+      },
+      "ghost_reason": "No overall length printed. Drawn up to the inner end-cap wheel, 7 m from the middle; in figure 6.2 the real layer stops before it.",
+      "id": "muon-barrel-inner",
+      "name": "Muon chambers, inner barrel layer",
+      "role": "muon_system",
+      "shape": "tube",
+      "what": "The first of three layers of drift tubes measures each muon as it enters the toroid field."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "9660 mm",
+          "locator": "table 6.9, page 193, row \"Maximum |z|\"",
+          "note": "The reach of the trigger chambers, not of the drift tubes: two layers of them lie on both sides of this layer. This is the furthest, large sectors; the others reach 9147 mm (large) and 9362 mm (small sectors).",
+          "quote": "Maximum |z| 9147 9660 12267",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 9660,
+          "verified_at": "2026-12-25"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7139 mm",
+          "locator": "table 6.3, page 174, column \"Location in R\"",
+          "note": "Radius of the BML chambers (dimensions in mm).",
+          "quote": "in R 4550 4550 4620 4949 5373 6056 8095 8095 7139 4415 10569 10675 10675 9500",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 7139,
+          "verified_at": "2026-12-23"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8095 mm",
+          "locator": "table 6.3, page 174, column \"Location in R\"",
+          "note": "Radius of the BMS chambers (dimensions in mm).",
+          "quote": "in R 4550 4550 4620 4949 5373 6056 8095 8095 7139 4415 10569 10675 10675 9500",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 8095,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "muon-barrel-middle",
+      "name": "Muon chambers, middle barrel layer",
+      "role": "muon_system",
+      "shape": "tube",
+      "what": "The middle layer of drift tubes measures how far the toroid field has bent each muon. Its length here is how far the trigger chambers on both its sides reach."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12847 mm",
+          "locator": "table 6.9, page 193, row \"Maximum |z|\"",
+          "note": "The reach of the trigger chambers, not of the drift tubes: one layer of them lies close to this layer. This is the further one, in the small sectors; in the large sectors they reach 12267 mm.",
+          "quote": "Maximum |z| 9362 9362 12847",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 12847,
+          "verified_at": "2026-12-25"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "9500 mm",
+          "locator": "table 6.3, page 174, column \"Location in R\"",
+          "note": "Radius of the BOL chambers (dimensions in mm).",
+          "quote": "in R 4550 4550 4620 4949 5373 6056 8095 8095 7139 4415 10569 10675 10675 9500",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 9500,
+          "verified_at": "2026-12-23"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10569 mm",
+          "locator": "table 6.3, page 174, column \"Location in R\"",
+          "note": "Radius of the BOS chambers (dimensions in mm).",
+          "quote": "in R 4550 4550 4620 4949 5373 6056 8095 8095 7139 4415 10569 10675 10675 9500",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 10569,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "muon-barrel-outer",
+      "name": "Muon chambers, outer barrel layer",
+      "role": "muon_system",
+      "shape": "tube",
+      "what": "The outer layer of drift tubes gives the third point on each muon track. Its length is the reach of nearby trigger chambers, and its thickness the gap between two chamber radii."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "881 mm",
+          "locator": "section 6.4, page 182",
+          "note": "",
+          "quote": "occupy the radial space between 881 mm and 2081 mm",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 881,
+          "verified_at": "2026-12-23"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6190 mm",
+          "locator": "table 6.11, page 198",
+          "note": "Outer radial extent of the trigger chambers of the inner layer (dimensions in mm).",
+          "quote": "13440 14733 15153 1900 2526 2610 10682 11917 11917 I layer FI (small wheel) EI doublet doublet 6983 7370 2170 4700 4434 6190",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 6190,
+          "verified_at": "2026-12-23"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6983 mm",
+          "locator": "table 6.11, page 198",
+          "note": "Centre of the first trigger chambers, FI, the small wheel (dimensions in mm).",
+          "quote": "13440 14733 15153 1900 2526 2610 10682 11917 11917 I layer FI (small wheel) EI doublet doublet 6983 7370 2170 4700 4434 6190",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 6983,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7675 mm",
+          "locator": "table 6.4, page 174, column \"Location in |z|\"",
+          "note": "Large-sector chambers, EIL (dimensions in mm).",
+          "quote": "in |z| 7261 7675 10276 11322 13878 14294 21424 21840",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 7675,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "muon-wheel-inner",
+      "installed": {
+        "confidence": "verified",
+        "date": "2008-02",
+        "locator": "JINST 3 S08003, section 9.6.5",
+        "quote": "The muon end-cap small wheels were assembled to the shielding disks on the surface and installed in February 2008",
+        "sources": [
+          "src:atlas-detector-jinst-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Muon end-cap wheel, inner",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "muon_system",
+      "shape": "disk",
+      "what": "The first wheel of chambers beyond the calorimeters, also called the small wheel near the beam pipe. Drawn as one block from the first chambers to the last."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1900 mm",
+          "locator": "table 6.11, page 198",
+          "note": "Inner radial extent of the first trigger wheel, M1 (dimensions in mm).",
+          "quote": "13440 14733 15153 1900 2526 2610 10682 11917 11917 I layer FI (small wheel) EI doublet doublet 6983 7370 2170 4700 4434 6190",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 1900,
+          "verified_at": "2026-12-23"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "11917 mm",
+          "locator": "table 6.11, page 198",
+          "note": "Outer radial extent of trigger wheels M2 and M3 (dimensions in mm).",
+          "quote": "13440 14733 15153 1900 2526 2610 10682 11917 11917 I layer FI (small wheel) EI doublet doublet 6983 7370 2170 4700 4434 6190",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 11917,
+          "verified_at": "2026-12-23"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13440 mm",
+          "locator": "table 6.11, page 198",
+          "note": "Centre of the first trigger wheel, M1 (dimensions in mm).",
+          "quote": "13440 14733 15153 1900 2526 2610 10682 11917 11917 I layer FI (small wheel) EI doublet doublet 6983 7370 2170 4700 4434 6190",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 13440,
+          "verified_at": "2026-12-23"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15153 mm",
+          "locator": "table 6.11, page 198",
+          "note": "Centre of the last trigger wheel, M3 (dimensions in mm).",
+          "quote": "13440 14733 15153 1900 2526 2610 10682 11917 11917 I layer FI (small wheel) EI doublet doublet 6983 7370 2170 4700 4434 6190",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 15153,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "muon-wheel-middle",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-09",
+        "locator": "arXiv 0810.3184, caption of figure 2",
+        "note": "The caption of a picture dates the finished wheels; the text of the same paper calls them the big end-cap wheels.",
+        "quote": "the two large endcap muon wheels after completion of the installation in September 2007.",
+        "sources": [
+          "src:atlas-status-startup-arxiv-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Muon end-cap wheel, middle (big wheel)",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "muon_system",
+      "shape": "disk",
+      "what": "Thin wheels of trigger and drift-tube chambers with gaps between them, drawn as one block from the first to the last. They measure muons after the end-cap toroid has bent them."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_out": {
+          "bound": "envelope.r1"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "21424 mm",
+          "locator": "table 6.4, page 174, column \"Location in |z|\"",
+          "note": "Small-sector chambers, EOS (dimensions in mm).",
+          "quote": "in |z| 7261 7675 10276 11322 13878 14294 21424 21840",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 21424,
+          "verified_at": "2026-12-23"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "21840 mm",
+          "locator": "table 6.4, page 174, column \"Location in |z|\"",
+          "note": "Large-sector chambers, EOL (dimensions in mm).",
+          "quote": "in |z| 7261 7675 10276 11322 13878 14294 21424 21840",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 21840,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "ghost_reason": "No exact radius is printed for this wheel. Drawn to the edge of the whole detector, so somewhat too wide.",
+      "id": "muon-wheel-outer",
+      "name": "Muon end-cap wheel, outer",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "muon_system",
+      "shape": "disk",
+      "what": "The last wheel of drift tubes, near the two ends of the detector. The beam pipe hole is not drawn."
+    }
+  ],
+  "level": "layered",
+  "muon_loss": {
+    "approx": true,
+    "confidence": "verified",
+    "dimension": "energy",
+    "display": "about 3 GeV",
+    "locator": "section 6.1, page 164",
+    "note": "",
+    "quote": "(∼ 3 GeV, due to energy loss in the calorimeters)",
+    "sources": [
+      "src:atlas-detector-jinst-2008"
+    ],
+    "unit": "GeV",
+    "value": 3,
+    "verified_at": "2026-12-22"
+  },
+  "not_drawn": [
+    {
+      "name": "Beam pipe outside the central section",
+      "reason": "Six more steel sections make the pipe 38 m long in all. Their diameters are printed (60 to 120 mm), but not where each begins and ends."
+    },
+    {
+      "name": "Tile calorimeter, extended barrels",
+      "reason": "Their radii and length are published, but not where along the beam they sit. Neither the 2008 detector paper nor the Run 3 detector paper (arXiv:2305.16623) prints it."
+    },
+    {
+      "name": "End-cap toroid magnets",
+      "reason": "Their diameters and length are published, but not where along the beam they sit. Neither the 2008 detector paper nor the Run 3 detector paper (arXiv:2305.16623) prints it."
+    },
+    {
+      "name": "Electromagnetic end-cap calorimeter",
+      "reason": "Its radii and thickness are published, but not its place inside the end-cap vessel, which is drawn. Neither the 2008 detector paper nor the Run 3 detector paper (arXiv:2305.16623) prints it."
+    },
+    {
+      "name": "Hadronic end-cap calorimeter",
+      "reason": "Radii and depth are published, but not its place inside the end-cap vessel, which is drawn. Neither the 2008 detector paper nor the Run 3 detector paper (arXiv:2305.16623) prints it."
+    },
+    {
+      "name": "Forward calorimeter",
+      "reason": "No radius is printed. It sits inside the end-cap vessel, which is drawn."
+    },
+    {
+      "name": "Liquid-argon presampler",
+      "reason": "A thin layer in front of the barrel calorimeter; no radius is given."
+    },
+    {
+      "name": "Extra end-cap muon chambers (EE)",
+      "reason": "Installed later than the rest; this model shows the detector as first built."
+    },
+    {
+      "name": "Muon trigger chambers in the barrel",
+      "reason": "Thin chambers mounted on the drift tube layers; not drawn separately."
+    },
+    {
+      "name": "Forward detectors (LUCID, ALFA, ZDC)",
+      "reason": "LUCID, about 17 m out, is a vessel about 1.5 m long and at most 31 cm across (figure 7.2), tiny beside the detector. ZDC and ALFA are far beyond its ends."
+    },
+    {
+      "name": "Shielding",
+      "reason": "Blocks of many shapes. Among them, a steel disk 8.72 m across carries the inner wheel; we found no printed thickness or position for it."
+    },
+    {
+      "name": "Support feet and services",
+      "reason": "Structure and cables, with no overall size."
+    },
+    {
+      "name": "Trigger and data acquisition",
+      "reason": "Electronics, not a part with a size of its own."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "atlas",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

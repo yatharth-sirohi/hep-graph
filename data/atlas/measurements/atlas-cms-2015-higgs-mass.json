@@ -1,0 +1,131 @@
+{
+  "date": "2015-03-26",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1503.07589, submission history",
+  "date_quote": "Submitted on 26 Mar 2015",
+  "experiment_id": null,
+  "experiment_name": "ATLAS and CMS",
+  "experiment_page_ids": [
+    "experiment:atlas",
+    "experiment:cms"
+  ],
+  "label": "ATLAS and CMS, Run 1 combination (2015)",
+  "paper": {
+    "arxiv": "1503.07589",
+    "doi": "10.1103/PhysRevLett.114.191803",
+    "journal": null,
+    "title": "Combined Measurement of the Higgs Boson Mass in $pp$ Collisions at $\\sqrt{s}=7$ and 8 TeV with the ATLAS and CMS Experiments"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "125.09",
+      "confidence": "verified",
+      "definition": "γγ and four-lepton decays combined, both experiments",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:1503.07589, abstract",
+      "panel": "main",
+      "priority": 3,
+      "quote": "The combined measured mass of the Higgs boson is $m_{H} = 125.09\\pm0.21\\,\\mathrm{(stat.)}\\pm0.11\\,\\mathrm{(syst.)}~\\mathrm{GeV}$",
+      "series": "combined",
+      "uncertainties": [
+        {
+          "as_written": "0.21",
+          "minus": 0.21,
+          "plus": 0.21,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.11",
+          "minus": 0.11,
+          "plus": 0.11,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.09,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "125.07",
+      "channel": "diphoton",
+      "confidence": "verified",
+      "definition": "H → γγ only, both experiments, 7 and 8 TeV",
+      "key": "mh-photons",
+      "kind": "value",
+      "locator": "arXiv:1503.07589, equation (4)",
+      "panel": "main",
+      "quote": "125.07 ± 0.29 GeV = 125.07 ± 0.25 (stat.) ± 0.14 (syst.) GeV",
+      "series": "combined",
+      "uncertainties": [
+        {
+          "as_written": "0.29",
+          "minus": 0.29,
+          "plus": 0.29,
+          "type": "total"
+        },
+        {
+          "as_written": "0.25",
+          "minus": 0.25,
+          "plus": 0.25,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.14",
+          "minus": 0.14,
+          "plus": 0.14,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.07,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "125.15",
+      "channel": "four-lepton",
+      "confidence": "verified",
+      "definition": "H → ZZ → 4ℓ only, both experiments, 7 and 8 TeV",
+      "key": "mh-leptons",
+      "kind": "value",
+      "locator": "arXiv:1503.07589, equation (5)",
+      "panel": "main",
+      "quote": "125.15 ± 0.40 GeV = 125.15 ± 0.37 (stat.) ± 0.15 (syst.) GeV",
+      "series": "combined",
+      "uncertainties": [
+        {
+          "as_written": "0.40",
+          "minus": 0.4,
+          "plus": 0.4,
+          "type": "total"
+        },
+        {
+          "as_written": "0.37",
+          "minus": 0.37,
+          "plus": 0.37,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.15",
+          "minus": 0.15,
+          "plus": 0.15,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.15,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS+CMS 2015",
+  "slug": "atlas-cms-2015-higgs-mass",
+  "sources": [
+    "src:plots-atlas-cms-2015"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,75 @@
+{
+  "configuration": {
+    "sources": [
+      "src:dm-ice17-first-data-2014"
+    ],
+    "text": "One part, not the whole detector: one of the two NaI(Tl) crystals, which are the same size. Each sits with its light sensors in its own steel pressure vessel in the ice."
+  },
+  "detector_id": "detector:dm-ice17",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "14.0 cm",
+          "locator": "arXiv:1401.4804, section II.A",
+          "note": "Diameter of each crystal.",
+          "quote": "Each cylindrical crystal measures 14.0 cm in diameter and 15.0 cm in length.",
+          "sources": [
+            "src:dm-ice17-first-data-2014"
+          ],
+          "unit": "cm",
+          "value": 14.0,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.0 cm",
+          "locator": "arXiv:1401.4804, section II.A",
+          "note": "Length of each crystal.",
+          "quote": "Each cylindrical crystal measures 14.0 cm in diameter and 15.0 cm in length.",
+          "sources": [
+            "src:dm-ice17-first-data-2014"
+          ],
+          "unit": "cm",
+          "value": 15.0,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystal",
+      "name": "One sodium iodide crystal",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Gives off a flash of light when a particle deposits energy in it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Stainless steel pressure vessel",
+      "reason": "Its size is not given in the paper."
+    },
+    {
+      "name": "Light guides and photomultiplier tubes",
+      "reason": "This outline shows the crystal only."
+    },
+    {
+      "name": "The second crystal and its vessel",
+      "reason": "The crystal is the same size; how far apart the two hang is not drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "dm-ice17",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

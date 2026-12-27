@@ -1,0 +1,115 @@
+{
+  "configuration": {
+    "sources": [
+      "src:astro-neutrino-p-one-straw-site-characterization-2021"
+    ],
+    "text": "One part of P-ONE, not the whole detector: STRAW, two mooring lines that tested the site. STRAW-b, P-ONE-1 and the planned P-ONE lines are not drawn."
+  },
+  "detector_id": "detector:p-one",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The sea surface above the middle of the two lines"
+  },
+  "layers": [
+    {
+      "dims": {
+        "floor_depth": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2,660 m",
+          "locator": "arXiv:2108.04961, figure 1 caption",
+          "note": "Depth of the sea floor.",
+          "quote": "The two STRAW mooring lines are located in the Cascadia Basin at a depth of 2660 m.",
+          "sources": [
+            "src:astro-neutrino-p-one-straw-site-characterization-2021"
+          ],
+          "unit": "m",
+          "value": 2660,
+          "verified_at": "2026-12-22"
+        },
+        "height_first": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 m",
+          "locator": "arXiv:2108.04961, section 2",
+          "note": "Lowest modules, above the sea floor.",
+          "quote": "along each mooring line at 30 m, 50 m, 70 m, and 110 m above the seafloor.",
+          "sources": [
+            "src:astro-neutrino-p-one-straw-site-characterization-2021"
+          ],
+          "unit": "m",
+          "value": 30,
+          "verified_at": "2026-12-22"
+        },
+        "height_last": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "110 m",
+          "locator": "arXiv:2108.04961, section 2",
+          "note": "Highest modules, above the sea floor.",
+          "quote": "along each mooring line at 30 m, 50 m, 70 m, and 110 m above the seafloor.",
+          "sources": [
+            "src:astro-neutrino-p-one-straw-site-characterization-2021"
+          ],
+          "unit": "m",
+          "value": 110,
+          "verified_at": "2026-12-22"
+        },
+        "spacing": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "37 m",
+          "locator": "arXiv:2108.04961, section 2",
+          "note": "",
+          "quote": "STRAW consists of two 150 m long mooring lines spaced 37 m apart",
+          "sources": [
+            "src:astro-neutrino-p-one-straw-site-characterization-2021"
+          ],
+          "unit": "m",
+          "value": 37,
+          "verified_at": "2026-12-22"
+        },
+        "strings": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "2 lines",
+          "locator": "arXiv:2108.04961, section 2",
+          "note": "",
+          "quote": "STRAW consists of two 150 m long mooring lines spaced 37 m apart",
+          "sources": [
+            "src:astro-neutrino-p-one-straw-site-characterization-2021"
+          ],
+          "unit": "",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "straw",
+      "name": "STRAW mooring lines",
+      "role": "photodetectors",
+      "shape": "string_array",
+      "what": "Two lines anchored to the sea floor carry light flashers and light sensors, to measure how clear and how dark the water is."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "STRAW-b and P-ONE-1",
+      "reason": "Separate pathfinder lines; only STRAW is drawn."
+    },
+    {
+      "name": "Cables, floats and anchors",
+      "reason": "This outline shows only the instrumented part of the lines."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "p-one",
+  "template": "string-array",
+  "type": "detector_model"
+}

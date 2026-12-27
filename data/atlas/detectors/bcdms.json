@@ -1,0 +1,100 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:bcdms"
+  ],
+  "id": "detector:bcdms",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": {
+        "approx": true,
+        "date": "1989",
+        "note": "The source says only \"in the 1980s\"."
+      },
+      "label": "operating",
+      "locator": "arXiv:hep-ex/9703014, section on muon experiments",
+      "note": "The source is not a primary record of the run.",
+      "quote": "In the 1980’s the high-intensity 280 GeV CERN muon beam served simultaneously the experiment of the BCDMS",
+      "sources": [
+        "src:lm-dis-unpolarised-review-1997"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1980",
+        "note": "The source says only \"in the 1980s\"."
+      },
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:hep-ex/9703014, section on muon experiments",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "In the 1980’s the high-intensity 280 GeV CERN muon beam served simultaneously the experiment of the BCDMS",
+      "sources": [
+        "src:lm-dis-unpolarised-review-1997"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1989",
+        "note": "The source says only \"in the 1980s\"."
+      },
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "BCDMS spectrometer",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "note": "Placed in the CERN North Area; the hall is not geolocated separately.",
+      "role": "main",
+      "site_id": "site:cern-prevessin-north-area",
+      "sources": [
+        "src:lm-dis-unpolarised-review-1997"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-dis-unpolarised-review-1997"
+  ],
+  "specs": {},
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A row of ring-shaped iron magnets with the targets running down the middle.",
+    "technical": "Segmented toroidal iron spectrometer interleaved with multiwire proportional chambers and trigger hodoscopes."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/9703014",
+    "note": "",
+    "quote": "consisted of a series of segmented toroids",
+    "sources": [
+      "src:lm-dis-unpolarised-review-1997"
+    ],
+    "value": "Chain of iron toroid magnets with wire chambers and trigger counters, with targets 40 m long in total in the central bore",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "magnetic_spectrometer",
+  "technology_classes": [
+    "magnetic_spectrometer"
+  ],
+  "type": "detector"
+}

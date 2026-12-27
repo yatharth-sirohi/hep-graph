@@ -1,0 +1,54 @@
+{
+  "date": "2010-12-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1012.3266, submission history",
+  "date_quote": "Submitted on 15 Dec 2010",
+  "experiment_id": "experiment:cuoricino",
+  "experiment_name": null,
+  "label": "CUORICINO, final result (2010)",
+  "paper": {
+    "arxiv": "1012.3266",
+    "doi": "10.1016/j.astropartphys.2011.02.002",
+    "journal": null,
+    "title": "130Te Neutrinoless Double-Beta Decay with CUORICINO"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "2.8",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+24
+        },
+        "note": "The paper prints the power of ten in a form kept here as a factor.",
+        "rule": "scale"
+      },
+      "key": "te130",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:1012.3266, abstract",
+      "panel": "main",
+      "quote": "a lower bound on the 130Te 0nDBD half-life of 2.8 10^{24} years at 90% C.L.",
+      "series": "te130",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.8e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:cuoricino-130te-final-limit-2010",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CUORICINO 2010",
+  "slug": "cuoricino-2010-double-beta",
+  "sources": [
+    "src:cuoricino-1012-3266"
+  ],
+  "superseded_by": "cuore-2017-double-beta",
+  "type": "measurement"
+}

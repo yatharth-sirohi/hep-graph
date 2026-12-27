@@ -1,0 +1,47 @@
+{
+  "date": "1984-04-16",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.52.1384, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1984,4,16]]",
+  "experiment_id": "experiment:ccfr",
+  "experiment_name": null,
+  "label": "CCFR muon neutrino disappearance (1984)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.52.1384",
+    "journal": "Physical Review Letters 52 1384-1388 (1984)",
+    "title": "Limits on Muon-Neutrino Oscillations in the Mass Range  30  <   Δ     m    2     <  1000        eV    2     /     c    4"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Muon neutrino disappearance search, 1984",
+      "draw": false,
+      "key": "muon",
+      "kind": "curve",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "doi:10.1103/PhysRevLett.52.1384, title",
+      "panel": "muon",
+      "quote": "Limits on Muon-Neutrino Oscillations in the Mass Range",
+      "series": "accelerator",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper could not be opened for reading here (no arXiv copy), so only its title is used, and the title states no limit."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CCFR 1984",
+  "slug": "ccfr-1984-sterile",
+  "sources": [
+    "src:plots-ccfr-1984"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

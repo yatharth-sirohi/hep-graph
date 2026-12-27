@@ -1,0 +1,50 @@
+{
+  "date": "2021-11-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2111.10431, submission history",
+  "date_quote": "Submitted on 19 Nov 2021 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS inclusive jets at 13 TeV (2021)",
+  "paper": {
+    "arxiv": "2111.10431",
+    "doi": "10.1007/JHEP02(2022)142",
+    "journal": null,
+    "title": "Measurement and QCD analysis of double-differential inclusive jet cross sections in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1166",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:2111.10431, note added (addendum)",
+      "panel": "main",
+      "quote": "an improved value of αS (mZ ) = 0.1166 ± 0.0017 has been extracted. This result supersedes the number in the above abstract",
+      "run": "jets, 13 TeV",
+      "series": "hadron",
+      "uncertainties": [
+        {
+          "as_written": "0.0017",
+          "minus": 0.0017,
+          "plus": 0.0017,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1166,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS jets 13 TeV",
+  "slug": "cms-2021-strong-coupling",
+  "sources": [
+    "src:plots-cms-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

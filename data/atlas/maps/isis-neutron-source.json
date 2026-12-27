@@ -51,7 +51,7 @@
   ],
   "summary": {
     "plain": "The Rutherford Appleton Laboratory campus in Oxfordshire, drawn to scale with the two buildings that house ISIS Target Station 1 and Target Station 2. The 163-metre proton synchrotron and the KARMEN neutrino detector site could not be placed from public sources.",
-    "technical": "One local map for facility:isis-neutron-source. Drawn from OpenStreetMap: the RAL campus polygon (way 69870055), building R55 (Target Station 1 experimental hall, building:part way 1454005510) and building R80 (Target Station 2, way 750266080); the R55/R80 identification is ISIS's own safety page. The synchrotron (163 m, IPAC 2014) and detector:karmen (17.7 m from the target, 100 degrees to the beam) are listed as unlocated."
+    "technical": "One local map for ISIS Neutron and Muon Source. Drawn from OpenStreetMap: the RAL campus polygon (way 69870055), building R55 (Target Station 1 experimental hall, building:part way 1454005510) and building R80 (Target Station 2, way 750266080); the R55/R80 identification is ISIS's own safety page. The synchrotron (163 m, IPAC 2014) and the KARMEN detector (17.7 m from the target, 100 degrees to the beam) are listed as unlocated."
   },
   "type": "map",
   "unlocated": [
@@ -70,7 +70,7 @@
     {
       "backlog": "Needs the surveyed positions of the ISIS target and proton beam axis in site coordinates (an ISIS/RAL civil drawing or a KARMEN technical paper with a site plan), then the sourced 17.7 m / 100 degree offset places the detector. Until then the KARMEN bunker cannot be located.",
       "entity_id": "detector:karmen",
-      "reason": "KARMEN sat 17.7 m from the ISIS target at 100 degrees to the proton beam (KARMEN detector description). The ISIS target and beam direction have no sourced coordinates, the site point is campus-grade (1500 m), and the KARMEN bunker was a 1990-2001 installation that no fetched source or OSM element places; a position derived from the campus point would be invented geometry.",
+      "reason": "KARMEN sat 17.7 m from the ISIS target at 100 degrees to the proton beam (KARMEN detector description). The ISIS target and beam direction have no sourced coordinates, the site point is campus-grade (1500 m), and the KARMEN bunker was a 1990-2001 installation that no source consulted or OSM element places; a position derived from the campus point would be invented geometry.",
       "sources": [
         "src:karmen-prd-2002-numubar-nuebar-limits"
       ],

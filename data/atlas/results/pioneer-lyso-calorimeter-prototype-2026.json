@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2607.09226, abstract",
+    "quote": "The array demonstrated an energy resolution better than 2 % for energies above 40 MeV and a time resolution better than 140 ps at 30 MeV.",
+    "sources": [
+      "src:pioneer-lyso-calorimeter-prototype-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:pioneer"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2607.09226, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 10 Jul 2026 (v1)",
+    "sources": [
+      "src:pioneer-lyso-calorimeter-prototype-2026"
+    ],
+    "value": "2026-07-10",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:pioneer"
+  ],
+  "experiment_ids": [
+    "experiment:pioneer"
+  ],
+  "facility_ids": [
+    "facility:psi"
+  ],
+  "hepdata": null,
+  "id": "result:pioneer-lyso-calorimeter-prototype-2026",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2607.09226, abstract",
+    "note": "",
+    "quote": "The array demonstrated an energy resolution better than 2 % for energies above 40 MeV and a time resolution better than 140 ps at 30 MeV.",
+    "sources": [
+      "src:pioneer-lyso-calorimeter-prototype-2026"
+    ],
+    "value": "Energy resolution better than 2% above 40 MeV and time resolution better than 140 ps at 30 MeV for a six-crystal LYSO prototype.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:pioneer-lyso-calorimeter-prototype-2026"
+      ],
+      "value": "https://arxiv.org/abs/2607.09226",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Energy, time, and position resolution measurements of an array of large tapered LYSO crystals",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:pioneer-lyso-calorimeter-prototype-2026"
+    ],
+    "value": "https://arxiv.org/abs/2607.09226",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2607.09226",
+    "url": "https://arxiv.org/abs/2607.09226"
+  },
+  "publication_source_id": "src:pioneer-lyso-calorimeter-prototype-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:pioneer-lyso-calorimeter-prototype-2026"
+  ],
+  "summary": {
+    "plain": "PIONEER tested six large crystals, a slice of its planned energy-measuring detector, with a positron beam at the Paul Scherrer Institute. The measured precision in energy, timing and position satisfied the detector's key design requirements.",
+    "technical": "Six tapered LYSO crystals (a sector of the planned 19 radiation length calorimeter), 20 to 80 MeV positrons at PSI: energy resolution better than 2% above 40 MeV, time resolution better than 140 ps at 30 MeV, central position resolution 5.06 mm (x) and 5.20 mm (y) at 70 MeV after removing local biases."
+  },
+  "title": "Energy, time, and position resolution measurements of an array of large tapered LYSO crystals",
+  "topic_ids": [
+    "topic:flavor-physics",
+    "topic:muon-precision-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper states the measured properties satisfy the key design parameters of the PIONEER calorimeter for measuring rare pion decays."
+}

@@ -41,7 +41,7 @@
       "confidence": "derived",
       "end": null,
       "label": "no SPS beam: Long Shutdown 3",
-      "note": "Derived, not an experiment-specific report: the SPS and the whole injector complex stopped on 31 August 2026 (CERN’s injector complex and Antimatter Factory took their final steps towards Long Shutdown 3 (LS3) this morning, as the last particle beams were extracted and the machines fell silent.) and the North Area, which hosts this experiment, is being consolidated during LS3 (\"the consolidation of the Super Proton Synchrotron (SPS) North Area\", CERN, 29 June 2026). No NA62/NA64 statement about its own last day of data taking was fetched, so the end is set to the date beams stopped and confidence is derived.",
+      "note": "Derived, not an experiment-specific report: the SPS and the whole injector complex stopped on 31 August 2026 (CERN’s injector complex and Antimatter Factory took their final steps towards Long Shutdown 3 (LS3) this morning, as the last particle beams were extracted and the machines fell silent.) and the North Area, which hosts this experiment, is being consolidated during LS3 (\"the consolidation of the Super Proton Synchrotron (SPS) North Area\", CERN, 29 June 2026). No NA62/NA64 statement about its own last day of data taking was read, so the end is set to the date beams stopped and confidence is derived.",
       "quote": "CERN’s injector complex and Antimatter Factory took their final steps towards Long Shutdown 3 (LS3) this morning, as the last particle beams were extracted and the machines fell silent.",
       "sources": [
         "src:currency-cern-all-accelerators-2026-08-31",
@@ -96,6 +96,21 @@
       "unit": "ns",
       "value": 0.065,
       "verified_at": "2026-09-17"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "150 m",
+      "locator": "arXiv:1703.08501, Figure 2 caption",
+      "note": "Length along the beam of the region holding the main elements that detect the kaon decay products.",
+      "quote": "detection of the K + decay products are located along a 150 m long region starting 121 m downstream of the kaon production target",
+      "sources": [
+        "src:na62-detector-jinst-2017"
+      ],
+      "unit": "m",
+      "value": 150,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "shutdown",
@@ -117,7 +132,7 @@
     }
   ],
   "summary": {
-    "plain": "The NA62 detector is a long chain of instruments in an underground hall at CERN, built to spot a positive kaon turning into a pion and two invisible neutrinos. A precise beam tracker, a ring-shaped light detector and a calorimeter work together to reject almost everything else.",
+    "plain": "A long chain of instruments in an underground hall at CERN, built to spot a charged kaon, a short-lived particle, turning into a pion and two invisible neutrinos.",
     "technical": "Decay-in-flight spectrometer in the ECN3 cavern: GigaTracker beam-timing spectrometer (65 ps track time resolution, up to 2.0 MHz/mm² flux), RICH counter, LKr electromagnetic calorimeter, straw trackers and hermetic photon/particle veto systems, built 2009-2014 and operating since 2015."
   },
   "technology": {

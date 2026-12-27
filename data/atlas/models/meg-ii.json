@@ -1,0 +1,90 @@
+{
+  "configuration": {
+    "sources": [
+      "src:rf07-meg-ii-design-arxiv-1801-04688"
+    ],
+    "text": "One part of MEG II, not the whole detector: its positron drift chamber. MEG II as designed in 2018; the magnet and the liquid-xenon photon detector are not shown."
+  },
+  "detector_id": "detector:meg-ii",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the drift chamber"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.91 m",
+          "locator": "arXiv:1801.04688, section on the cylindrical drift chamber",
+          "note": "Drift chamber, not the whole detector.",
+          "quote": "a 1.91 m long cylinder, inner radius of 17 cm and outer radius of 29 cm.",
+          "sources": [
+            "src:rf07-meg-ii-design-arxiv-1801-04688"
+          ],
+          "unit": "m",
+          "value": 1.91,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17 cm",
+          "locator": "arXiv:1801.04688, section on the cylindrical drift chamber",
+          "note": "Drift chamber mechanical structure, inner radius.",
+          "quote": "a 1.91 m long cylinder, inner radius of 17 cm and outer radius of 29 cm.",
+          "sources": [
+            "src:rf07-meg-ii-design-arxiv-1801-04688"
+          ],
+          "unit": "cm",
+          "value": 17,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "29 cm",
+          "locator": "arXiv:1801.04688, section on the cylindrical drift chamber",
+          "note": "Drift chamber mechanical structure, outer radius.",
+          "quote": "a 1.91 m long cylinder, inner radius of 17 cm and outer radius of 29 cm.",
+          "sources": [
+            "src:rf07-meg-ii-design-arxiv-1801-04688"
+          ],
+          "unit": "cm",
+          "value": 29,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "drift-chamber",
+      "name": "Cylindrical drift chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A gas volume strung with fine wires that follows the path of the positron from a muon decay."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "COBRA magnet",
+      "reason": "No size of the whole magnet is sourced here."
+    },
+    {
+      "name": "Liquid-xenon photon detector",
+      "reason": "Only the drift chamber is drawn."
+    },
+    {
+      "name": "Timing counters",
+      "reason": "Only the drift chamber is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "meg-ii",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

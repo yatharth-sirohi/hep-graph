@@ -10,17 +10,31 @@
   "id": "detector:ktev",
   "intervals": [
     {
+      "confidence": "verified",
+      "end": "1999",
+      "label": "operating",
+      "locator": "arXiv:1011.0127, abstract",
+      "note": "Data were taken in 1996, 1997 and 1999.",
+      "quote": "the full dataset of K to pipi decays collected by the KTeV experiment at Fermi National Accelerator Laboratory during 1996, 1997, and 1999",
+      "sources": [
+        "src:ktev-cp-cpt-full-dataset-2010"
+      ],
+      "start": "1996",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
       "confidence": "uncertain",
       "end": null,
-      "label": "operating",
-      "locator": "src:ktev-design-report-1992, FERMILAB-DESIGN-1992-01, January 1992",
-      "note": "See experiment:ktev intervals for the same run-date caveats.",
+      "label": "completed",
+      "locator": "arXiv:1011.0127, abstract",
+      "note": "The last kaon data the collaboration analysed are from 1999 (arXiv:1011.0127); no source consulted gives the day the experiment ended.",
       "sources": [
-        "src:ktev-design-report-1992"
+        "src:ktev-cp-cpt-full-dataset-2010"
       ],
-      "start": "1992-01",
+      "start": "2000",
       "status": "completed",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "links": {
@@ -46,13 +60,14 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:ktev-design-report-1992",
-    "src:ktev-1999-cp-violation-conference"
+    "src:ktev-1999-cp-violation-conference",
+    "src:ktev-epsilon-prime-arxiv-2003"
   ],
   "specs": {},
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "The KTeV detector combined a calorimeter, tracking chambers and veto systems to catch neutral kaons decaying, at Fermilab in the 1990s.",
+    "plain": "A detector at Fermilab in the 1990s that combined particle trackers, energy measurement and veto systems to catch the decays of neutral particles called kaons.",
     "technical": "Fixed-target neutral-kaon spectrometer (E799-II/E832) with CsI electromagnetic calorimetry, drift-chamber tracking, a transition-radiation detector system and hermetic photon/charged-particle vetoes."
   },
   "technology": {

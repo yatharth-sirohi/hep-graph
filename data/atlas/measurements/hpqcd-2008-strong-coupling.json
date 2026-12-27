@@ -1,0 +1,50 @@
+{
+  "date": "2008-07-10",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0807.1687, submission history",
+  "date_quote": "Submitted on 10 Jul 2008 (v1)",
+  "experiment_id": null,
+  "experiment_name": "HPQCD",
+  "label": "HPQCD, lattice (2008)",
+  "paper": {
+    "arxiv": "0807.1687",
+    "doi": "10.1103/PhysRevD.78.114507",
+    "journal": "Phys.Rev.D78:114507,2008",
+    "title": "Update: Accurate Determinations of alpha_s from Realistic Lattice QCD"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1183",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:0807.1687, abstract",
+      "note": "The 2010 paper updates this Wilson-loop value to 0.1184(6), next to the heavy-quark value drawn for 2010.",
+      "panel": "main",
+      "quote": "Our final result is alpha_V(7.5GeV,nf=3) = 0.2120(28), which is equivalent to alpha_msbar(M_Z,n_f=5)= 0.1183(8).",
+      "series": "lattice",
+      "uncertainties": [
+        {
+          "as_written": "(8)",
+          "minus": 0.0008,
+          "plus": 0.0008,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1183,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "HPQCD 2008",
+  "slug": "hpqcd-2008-strong-coupling",
+  "sources": [
+    "src:plots-hpqcd-2008"
+  ],
+  "superseded_by": "hpqcd-2010-strong-coupling",
+  "type": "measurement"
+}

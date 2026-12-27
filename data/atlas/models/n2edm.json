@@ -1,0 +1,49 @@
+{
+  "configuration": {
+    "sources": [
+      "src:precision-2-n2edm-design-arxiv-2101-08730"
+    ],
+    "text": "The magnetically shielded room of n2EDM, as described in the 2021 design paper."
+  },
+  "detector_id": "detector:n2edm",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the shielded room"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "shielded-room",
+      "name": "Magnetically shielded room",
+      "role": "shielding",
+      "shape": "box",
+      "what": "A cube-shaped room of mu-metal and aluminium walls that keeps outside magnetic and radio-frequency fields away from the neutrons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Neutron storage chambers and vacuum vessel",
+      "reason": "They sit inside the room; this outline shows the room only."
+    },
+    {
+      "name": "Active compensation coils",
+      "reason": "They surround the room on their own frame; this outline shows the room only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "n2edm",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

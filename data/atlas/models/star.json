@@ -1,0 +1,342 @@
+{
+  "configuration": {
+    "sources": [
+      "src:heavy-ions-star-tpc-paper",
+      "src:star-neutral-mesons-thesis-2009",
+      "src:star-mtd-cosmic-rays-2014",
+      "src:star-event-plane-detector-2020"
+    ],
+    "text": "STAR after the Event Plane Detector was added in 2018: the time projection chamber, barrel calorimeter, magnet and those end disks."
+  },
+  "detector_id": "detector:star",
+  "envelope": {
+    "axis": "z",
+    "dims": {
+      "length": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "6.85 m",
+        "locator": "arXiv:1402.1078, section 3.1",
+        "note": "Length of the flux-return bars.",
+        "quote": "The 6.85 m long flux-return bars,\nalso called “backlegs,” are trapezoidal in cross-section and 57 cm thick at\na radius of 363 cm.",
+        "sources": [
+          "src:star-mtd-cosmic-rays-2014"
+        ],
+        "unit": "m",
+        "value": 6.85,
+        "verified_at": "2026-12-22"
+      },
+      "r_out": {
+        "approx": true,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "about 363 cm",
+        "locator": "arXiv:1402.1078, section 3.1",
+        "note": "The paper gives the 57 cm thick return bars 'at a radius of 363 cm' without saying which face; it is drawn as the outer radius. The record's 4 m by 4.2 m is the time projection chamber alone.",
+        "quote": "The 6.85 m long flux-return bars,\nalso called “backlegs,” are trapezoidal in cross-section and 57 cm thick at\na radius of 363 cm.",
+        "sources": [
+          "src:star-mtd-cosmic-rays-2014"
+        ],
+        "unit": "cm",
+        "value": 363,
+        "verified_at": "2026-12-22"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [
+    {
+      "id": "central",
+      "kind": "solenoid",
+      "peak": false,
+      "region": "magnet",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "0.5 T",
+        "locator": "arXiv:nucl-ex/0301015, section 1",
+        "note": "",
+        "quote": "It sits in a large solenoidal magnet\nthat operates at 0.5 T",
+        "sources": [
+          "src:heavy-ions-star-tpc-paper"
+        ],
+        "unit": "T",
+        "value": 0.5,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "frame": {
+    "origin": "The collision point, at the middle of the time projection chamber"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.2 m",
+          "locator": "arXiv:nucl-ex/0301015, section 1",
+          "note": "",
+          "quote": "The TPC is 4.2 m long and 4 m in diameter.",
+          "sources": [
+            "src:heavy-ions-star-tpc-paper"
+          ],
+          "unit": "m",
+          "value": 4.2,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50 cm",
+          "locator": "arXiv:nucl-ex/0301015, table of TPC dimensions",
+          "note": "Inner radius of the drift volume.",
+          "quote": "Inner Diameter of the Drift Volume\n\n100 cm\n\n50 cm radius",
+          "sources": [
+            "src:heavy-ions-star-tpc-paper"
+          ],
+          "unit": "cm",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "200 cm",
+          "locator": "arXiv:nucl-ex/0301015, table of TPC dimensions",
+          "note": "Outer radius of the drift volume.",
+          "quote": "Outer Diameter of the Drift Volume\n\n400 cm\n\n200 cm radius",
+          "sources": [
+            "src:heavy-ions-star-tpc-paper"
+          ],
+          "unit": "cm",
+          "value": 200,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tpc",
+      "name": "Time projection chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A large volume of gas. Charged particles leave trails of ionisation that drift to the ends and are recorded."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "293 cm",
+          "locator": "arXiv:0909.3006, section 3.1",
+          "note": "Length of each of the two half-barrels, which meet in the middle.",
+          "quote": "Each half-barrel has a length of 293 cm, an inner radius\nof 223 cm, and an outer radius of 263 cm.",
+          "sources": [
+            "src:star-neutral-mesons-thesis-2009"
+          ],
+          "unit": "cm",
+          "value": 293,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "223 cm",
+          "locator": "arXiv:0909.3006, section 3.1",
+          "note": "",
+          "quote": "Each half-barrel has a length of 293 cm, an inner radius\nof 223 cm, and an outer radius of 263 cm.",
+          "sources": [
+            "src:star-neutral-mesons-thesis-2009"
+          ],
+          "unit": "cm",
+          "value": 223,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "263 cm",
+          "locator": "arXiv:0909.3006, section 3.1",
+          "note": "",
+          "quote": "Each half-barrel has a length of 293 cm, an inner radius\nof 223 cm, and an outer radius of 263 cm.",
+          "sources": [
+            "src:star-neutral-mesons-thesis-2009"
+          ],
+          "unit": "cm",
+          "value": 263,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "bemc",
+      "name": "Barrel electromagnetic calorimeter",
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "Lead and scintillator towers around the chamber stop electrons and photons and measure their energy."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.27 m",
+          "locator": "arXiv:0909.3006, section 2.2",
+          "note": "Inside diameter of the magnet.",
+          "quote": "The inner dimensions of the magnet are\n5.8 m in length and 5.27 m in diameter.",
+          "sources": [
+            "src:star-neutral-mesons-thesis-2009"
+          ],
+          "unit": "m",
+          "value": 5.27,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.85 m",
+          "locator": "arXiv:1402.1078, section 3.1",
+          "note": "Length of the flux-return bars. The pole tips at the ends are not drawn.",
+          "quote": "The 6.85 m long flux-return bars,\nalso called “backlegs,” are trapezoidal in cross-section and 57 cm thick at\na radius of 363 cm.",
+          "sources": [
+            "src:star-mtd-cosmic-rays-2014"
+          ],
+          "unit": "m",
+          "value": 6.85,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 363 cm",
+          "locator": "arXiv:1402.1078, section 3.1",
+          "note": "The paper gives the 57 cm thick return bars 'at a radius of 363 cm' without saying which face; it is drawn as the outer radius.",
+          "quote": "The 6.85 m long flux-return bars,\nalso called “backlegs,” are trapezoidal in cross-section and 57 cm thick at\na radius of 363 cm.",
+          "sources": [
+            "src:star-mtd-cosmic-rays-2014"
+          ],
+          "unit": "cm",
+          "value": 363,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "magnet",
+      "name": "Solenoid magnet and steel return bars",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A coil makes a 0.5 T field along the beam; thirty steel bars outside it carry the flux back and stop most hadrons."
+    },
+    {
+      "axis": "z",
+      "beyond_envelope": "The disks stand outside the magnet, past the ends of the return bars.",
+      "dims": {
+        "depth": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.2 cm",
+          "locator": "arXiv:1912.05243, abstract",
+          "note": "Thickness of the scintillator.",
+          "quote": "two highly-segmented disks\nof 1.2-cm-thick scintillator",
+          "sources": [
+            "src:star-event-plane-detector-2020"
+          ],
+          "unit": "cm",
+          "value": 1.2,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.6 cm",
+          "locator": "arXiv:1912.05243, section 2",
+          "note": "",
+          "quote": "chosen geometry of a disk of radius 0.9 m, with an inner\nhole of radius 4.6 cm.",
+          "sources": [
+            "src:star-event-plane-detector-2020"
+          ],
+          "unit": "cm",
+          "value": 4.6,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.9 m",
+          "locator": "arXiv:1912.05243, section 2",
+          "note": "",
+          "quote": "chosen geometry of a disk of radius 0.9 m, with an inner\nhole of radius 4.6 cm.",
+          "sources": [
+            "src:star-event-plane-detector-2020"
+          ],
+          "unit": "m",
+          "value": 0.9,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.75 m",
+          "locator": "arXiv:1912.05243, section 2",
+          "note": "Where each disk sits, on either side.",
+          "quote": "systems in STAR dictated that the EPD sit at z = ±3.75 m",
+          "sources": [
+            "src:star-event-plane-detector-2020"
+          ],
+          "unit": "m",
+          "value": 3.75,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "epd",
+      "name": "Event Plane Detector",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "detector_units",
+      "shape": "disk",
+      "what": "Two disks of scintillator tiles, one at each end, record charged particles flying close to the beam direction."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Beam pipe",
+      "reason": "A radius is printed, 4 cm, but not its length or wall."
+    },
+    {
+      "name": "Time-of-flight barrel",
+      "reason": "It stands at a radius of about 220 cm, but its thickness and length are not printed."
+    },
+    {
+      "name": "Muon Telescope Detector",
+      "reason": "Its modules, 87 by 52 cm, hang outside the magnet at a radius of about 400 cm. The papers read do not print where each one sits or how thick it is."
+    },
+    {
+      "name": "Endcap electromagnetic calorimeter",
+      "reason": "It closes the west end only. The papers read here do not print its radii."
+    },
+    {
+      "name": "Pole tips and far forward detectors",
+      "reason": "No size is printed for the pole tips. The small counters and calorimeters farther along the beam are left out."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "star",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

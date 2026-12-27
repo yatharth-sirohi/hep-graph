@@ -50,7 +50,7 @@
       "confidence": "approximate",
       "end": "2004",
       "locator": "Courier article",
-      "note": "ATHENA ran at the AD from its first physics season; the experimental zone is inside the AD hall, a campus-grade site (the 2000 hall layout is not documented in a fetched source).",
+      "note": "ATHENA ran at the AD from its first physics season; the experimental zone is inside the AD hall, a campus-grade site (the 2000 hall layout is not documented in a source consulted).",
       "quote": "This is the motivation behind CERN’s new AD, which supplies antiprotons to several experiments – ATRAP (son of TRAP at LEAR), ATHENA and ASACUSA.",
       "role": "main",
       "site_id": "site:cern-antiproton-decelerator-hall",
@@ -65,7 +65,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:precision-2-cern-atrap-page",
-    "src:precision-2-cern-courier-ad-2000"
+    "src:precision-2-cern-courier-ad-2000",
+    "src:athena-cold-antihydrogen-overview-2004"
   ],
   "specs": {},
   "status": "completed",

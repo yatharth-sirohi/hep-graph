@@ -1,0 +1,138 @@
+{
+  "date": "2002-03-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0203018, submission history",
+  "date_quote": "Submitted on 12 Mar 2002 (v1)",
+  "experiment_id": "experiment:nutev",
+  "experiment_name": null,
+  "label": "NuTeV muon to electron neutrino search (2002)",
+  "paper": {
+    "arxiv": "hep-ex/0203018",
+    "doi": "10.1103/PhysRevLett.89.011804",
+    "journal": "Phys.Rev.Lett.89:011804,2002",
+    "title": "A Search for Muon-neutrino to Electron-neutrino and Muon-antineutrino to Electron-antineutrino Oscillations at NuTeV"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "1.1 × 10−3",
+      "as_written_y": [
+        "1000",
+        null
+      ],
+      "channel": "antineutrino",
+      "confidence": "verified",
+      "definition": "Antineutrinos, large mass splittings",
+      "excluded": "right",
+      "key": "appearance-large-dm2",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0203018, abstract (antineutrino mode)",
+      "note": "The paper gives this limit for mass splittings much greater than 1000 eV²; the bar starts at 1000 eV².",
+      "panel": "appearance",
+      "quote": "For the case of sin2 2α = 1, ∆m2 > 2.6 eV2 is excluded, and for ∆m2 ≫ 1000 eV2 , sin2 2α > 1.1 × 10−3",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.0011,
+      "y": [
+        1000,
+        null
+      ]
+    },
+    {
+      "as_written_x": "1",
+      "as_written_y": "2.6",
+      "channel": "antineutrino",
+      "confidence": "verified",
+      "definition": "Antineutrinos, at maximal mixing",
+      "excluded": "above",
+      "key": "appearance-maximal-mixing",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0203018, abstract (antineutrino mode)",
+      "note": "The paper says sin²2α = 1, which is maximal mixing, that is sin²2θ = 1.",
+      "panel": "appearance",
+      "quote": "For the case of sin2 2α = 1, ∆m2 > 2.6 eV2 is excluded, and for ∆m2 ≫ 1000 eV2 , sin2 2α > 1.1 × 10−3",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 1,
+      "y": 2.6
+    },
+    {
+      "as_written_x": "1.6 × 10−3",
+      "as_written_y": [
+        "1000",
+        null
+      ],
+      "channel": "neutrino",
+      "confidence": "verified",
+      "definition": "Neutrinos, large mass splittings",
+      "excluded": "right",
+      "key": "appearance-neutrino-large-dm2",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0203018, results, neutrino mode",
+      "note": "The paper gives this limit for mass splittings much greater than 1000 eV²; the bar starts at 1000 eV².",
+      "panel": "appearance",
+      "quote": "For sin2 2α = 1, ∆m2 > 2.4 eV2 is excluded, and for ∆m2 ≫ 1000 eV2 , sin2 2α > 1.6 × 10−3",
+      "series": "exclusions",
+      "tag": "neutrinos",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.0016,
+      "y": [
+        1000,
+        null
+      ]
+    },
+    {
+      "as_written_x": "1",
+      "as_written_y": "2.4",
+      "channel": "neutrino",
+      "confidence": "verified",
+      "definition": "Neutrinos, at maximal mixing",
+      "excluded": "above",
+      "key": "appearance-neutrino-maximal-mixing",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0203018, results, neutrino mode",
+      "note": "The paper says sin²2α = 1, which is maximal mixing, that is sin²2θ = 1.",
+      "panel": "appearance",
+      "quote": "For sin2 2α = 1, ∆m2 > 2.4 eV2 is excluded, and for ∆m2 ≫ 1000 eV2 , sin2 2α > 1.6 × 10−3",
+      "series": "exclusions",
+      "tag": "neutrinos",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 1,
+      "y": 2.4
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NuTeV 2002",
+  "slug": "nutev-2002-sterile",
+  "sources": [
+    "src:plots-nutev-2002"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

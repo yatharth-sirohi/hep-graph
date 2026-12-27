@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1902.04005, abstract",
+    "quote": "The resulting limit further tightens the constraints on the diffuse flux of ultra-high-energy neutrinos",
+    "sources": [
+      "src:astro-neutrino-anita-arxiv-anita4-2019"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:anita"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1902.04005, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. D 99, 122001 (2019).",
+    "quote": "Submitted on 11 Feb 2019",
+    "sources": [
+      "src:astro-neutrino-anita-arxiv-anita4-2019"
+    ],
+    "value": "2019-02-11",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:anita"
+  ],
+  "experiment_ids": [
+    "experiment:anita"
+  ],
+  "facility_ids": [
+    "facility:mcmurdo-ldb"
+  ],
+  "hepdata": null,
+  "id": "result:anita-iv-uhe-neutrino-limit-2019",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1902.04005, abstract",
+    "note": "",
+    "quote": "Each analysis found one event in the signal region, consistent with the background estimate for each analysis.",
+    "sources": [
+      "src:astro-neutrino-anita-arxiv-anita4-2019"
+    ],
+    "value": "One event in each of two blind analyses, consistent with background; flux limit tightened above 10^19.5 eV.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:astro-neutrino-anita-arxiv-anita4-2019"
+      ],
+      "value": "https://arxiv.org/abs/1902.04005",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Constraints on the ultra-high energy cosmic neutrino flux from the fourth flight of ANITA",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:astro-neutrino-anita-arxiv-anita4-2019"
+    ],
+    "value": "https://arxiv.org/abs/1902.04005",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1902.04005",
+    "doi": "10.1103/PhysRevD.99.122001",
+    "url": "https://arxiv.org/abs/1902.04005"
+  },
+  "publication_source_id": "src:astro-neutrino-anita-arxiv-anita4-2019",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:astro-neutrino-anita-arxiv-anita4-2019"
+  ],
+  "summary": {
+    "plain": "A balloon carrying radio antennas over Antarctica searched the ice for radio pulses from extremely energetic neutrinos. The fourth flight saw no more than the expected background, so scientists set a tighter upper limit on how many such neutrinos arrive.",
+    "technical": "ANITA-IV (28 days of flight, December 2016) ran two blind searches for Askaryan emission. Backgrounds were 0.64 (+0.69/-0.45) and 0.34 (+0.66/-0.16) events, with efficiencies 82±2% and 71±6%; each found one event, consistent with background. The resulting diffuse-flux limit tightens constraints above 10^19.5 eV."
+  },
+  "title": "Constraints on the ultra-high energy cosmic neutrino flux from the fourth flight of ANITA",
+  "topic_ids": [
+    "topic:high-energy-astrophysical-neutrinos",
+    "topic:cosmic-rays"
+  ],
+  "type": "result",
+  "why_it_matters": "It tightens the constraints on the flux of ultra-high-energy neutrinos at the highest energies, above about 3×10^19 eV."
+}

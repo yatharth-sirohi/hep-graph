@@ -1,0 +1,48 @@
+{
+  "date": "1995-05-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1088/0954-3899/21/5/008, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1995,5,1]]",
+  "experiment_id": null,
+  "experiment_name": "Munich (Hiddemann)",
+  "label": "Munich atomic tritium (1995)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1088/0954-3899/21/5/008",
+    "journal": "Journal of Physics G: Nuclear and Particle Physics 21 639-650 (1995)",
+    "title": "Limits on neutrino masses from the tritium beta spectrum"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "92",
+      "confidence": "verified",
+      "definition": "Atomic tritium embedded in a metal oxide",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row HIDDEMANN 95 (seventh value of the column); paper: J. Phys. G21, 639",
+      "panel": "direct",
+      "quote": "< 4.35 < 12.4 < 92 ... 12 BELESEV 95 13 CHING 95 14 HIDDEMANN 95",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 92,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Munich 1995",
+  "slug": "hiddemann-1995-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-2026-electron-neutrino-mass"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

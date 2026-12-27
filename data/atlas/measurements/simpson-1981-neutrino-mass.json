@@ -1,0 +1,48 @@
+{
+  "date": "1981-02-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevD.23.649, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1981,2,1]]",
+  "experiment_id": null,
+  "experiment_name": "Guelph (Simpson)",
+  "label": "Simpson, tritium inside a silicon detector (1981)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevD.23.649",
+    "journal": "Physical Review D 23 649-662 (1981)",
+    "title": "Measurement of the  β  -energy spectrum of     H      3       to determine the antineutrino mass"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "65",
+      "confidence": "verified",
+      "definition": "Tritium implanted in a silicon detector",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row SIMPSON 81; paper: Phys. Rev. D23, 649",
+      "panel": "direct",
+      "quote": "< 65 95 SIMPSON 81",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 65,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Simpson 1981",
+  "slug": "simpson-1981-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-1988-electron-neutrino-mass"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

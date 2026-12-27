@@ -16,11 +16,24 @@ STYLESHEETS = [
     ROOT / "static" / "atlas" / "atlas.css",
     ROOT / "static" / "atlas" / "globe.css",
     ROOT / "static" / "atlas" / "views.css",
+    ROOT / "static" / "atlas" / "plots.css",
     ROOT / "static" / "atlas" / "research.css",
     ROOT / "static" / "atlas" / "tours.css",
     ROOT / "static" / "atlas" / "phone.css",
     ROOT / "static" / "atlas" / "export.css",
     ROOT / "static" / "atlas" / "classroom.css",
+    ROOT / "static" / "atlas" / "bend.css",
+    ROOT / "static" / "atlas" / "z-peak.css",
+    ROOT / "static" / "atlas" / "half-life-to-mass.css",
+    ROOT / "static" / "atlas" / "muon-wiggle.css",
+    ROOT / "static" / "atlas" / "double-beta-reach.css",
+    ROOT / "static" / "atlas" / "recoils.css",
+    ROOT / "static" / "atlas" / "count-to-rate.css",
+    ROOT / "static" / "atlas" / "flavour-reach.css",
+    ROOT / "static" / "atlas" / "g-2-inputs.css",
+    ROOT / "static" / "atlas" / "sterile-consistency.css",
+    ROOT / "static" / "atlas" / "combine.css",
+    ROOT / "static" / "atlas" / "cosmic-ray-count.css",
 ]
 
 
@@ -403,7 +416,7 @@ def test_embed_mode_hides_the_chrome_and_keeps_the_open_link() -> None:
     css = _strip_comments(CLASSROOM_CSS.read_text(encoding="utf-8"))
     hidden = css[css.index("html.is-embed .atlas-header .brand"):]
     hidden = hidden[: hidden.index("}")]
-    for selector in (".search-wrap", "#mode-buttons", "#start-card", "#filters-btn"):
+    for selector in (".search-wrap", "#mode-buttons", "#start-card", "#filters-btn", "#start-here-link", "#browse-btn", "#menu-btn"):
         assert selector in hidden, f"embed mode must hide {selector}"
     # The footer goes but for one line: coverage is partial, and an embedded figure must not read as the whole field.
     assert ".atlas-footer" not in hidden, "the footer is not hidden whole in embed mode"
@@ -412,3 +425,19 @@ def test_embed_mode_hides_the_chrome_and_keeps_the_open_link() -> None:
     assert "display: inline-flex" in note[: note.index("}")], "the coverage note is shown in embed mode"
     assert "html.is-embed:not(.embed-timeline) .timeline-bar" in css
     assert ".embed-open" in css and "html.is-embed .embed-open" in css
+
+
+def test_the_map_credit_outranks_leaflets_own_white_strip() -> None:
+    """Leaflet's `.leaflet-container .leaflet-control-attribution` loads later: only a rule with more
+    classes keeps the credit that OpenStreetMap asks for readable."""
+    folder = CLASSROOM_CSS.parent
+    for name in ("atlas.css", "classroom.css"):
+        css = _strip_comments((folder / name).read_text(encoding="utf-8"))
+        assert ".map-canvas.leaflet-container .leaflet-control-attribution" in css, name
+
+
+def test_a_phones_map_title_steps_aside_for_the_proton_and_tags_wrap() -> None:
+    folder = CLASSROOM_CSS.parent
+    assert re.search(r"\.proton-open \.map-stage-title,[^{]*\{\s*display: none", _strip_comments((folder / "proton.css").read_text(encoding="utf-8")))
+    phone = _strip_comments((folder / "phone.css").read_text(encoding="utf-8"))
+    assert re.search(r"\.result-tag,\s*\.result-tag\.result-significance \{[^}]*white-space: normal", phone)

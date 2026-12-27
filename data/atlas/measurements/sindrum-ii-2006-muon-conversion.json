@@ -1,0 +1,48 @@
+{
+  "date": "2006-08",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1140/epjc/s2006-02582-x, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2006,8]]",
+  "experiment_id": null,
+  "experiment_name": "SINDRUM II",
+  "label": "SINDRUM II on gold (2006)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1140/epjc/s2006-02582-x",
+    "journal": "The European Physical Journal C 47 337-346 (2006)",
+    "title": "A search for μ-e conversion in muonic gold"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "7 × 10−13",
+      "confidence": "verified",
+      "definition": "per muon captured by gold",
+      "key": "gold",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "Particle Data Group 2024 muon listing, limits on μ−→e− conversion, gold, row BERTL 06",
+      "panel": "others",
+      "quote": "σ(µ− Au → e − Au) / σ(µ− Au → capture) ... <7 × 10−13\n\n90\n\nBERTL",
+      "series": "gold",
+      "side": "upper",
+      "unit": "",
+      "value": 7e-13,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SINDRUM II 2006",
+  "slug": "sindrum-ii-2006-muon-conversion",
+  "sources": [
+    "src:plots-pdg-muon-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

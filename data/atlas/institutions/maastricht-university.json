@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "UM",
+    "Universiteit Maastricht"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 50.84833,
+    "locator": "ROR organization record https://ror.org/02jz4aj89, locations[0]",
+    "lon": 5.68889,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-02jz4aj89"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "NL"
+  ],
+  "country": "NL",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02jz4aj89"
+  },
+  "facility_id": null,
+  "id": "institution:maastricht-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-02jz4aj89"
+      ],
+      "value": "https://www.maastrichtuniversity.nl",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Maastricht University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Maastricht",
+    "country": "NL",
+    "region": "Limburg"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-02jz4aj89"
+  ],
+  "summary": {
+    "plain": "A university in Maastricht, The Netherlands.",
+    "technical": "University (ROR https://ror.org/02jz4aj89); established 1976."
+  },
+  "type": "institution"
+}

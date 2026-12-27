@@ -1,0 +1,97 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1301.6310, abstract",
+    "quote": "For the first time a single trapped \\pbar is used to measure the \\pbar magnetic moment",
+    "sources": [
+      "src:atrap-antiproton-magnetic-moment-2013"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:atrap"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1301.6310, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 110, 130801 (2013).",
+    "quote": "Submitted on 27 Jan 2013 (v1)",
+    "sources": [
+      "src:atrap-antiproton-magnetic-moment-2013"
+    ],
+    "value": "2013-01-27",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:atrap"
+  ],
+  "experiment_ids": [
+    "experiment:atrap"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:atrap-antiproton-magnetic-moment-2013",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1301.6310, abstract",
+    "note": "",
+    "quote": "$\\mu_{\\pbar}/\\mu_N = -2.792\\,845 \\pm 0.000\\,012$",
+    "sources": [
+      "src:atrap-antiproton-magnetic-moment-2013"
+    ],
+    "value": "mu_pbar/mu_N = -2.792845 +- 0.000012 (4.4 ppm)",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:atrap-antiproton-magnetic-moment-2013"
+      ],
+      "value": "https://arxiv.org/abs/1301.6310",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "One-Particle Measurement of the Antiproton Magnetic Moment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:atrap-antiproton-magnetic-moment-2013"
+    ],
+    "value": "https://arxiv.org/abs/1301.6310",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1301.6310",
+    "url": "https://arxiv.org/abs/1301.6310"
+  },
+  "publication_source_id": "src:atrap-antiproton-magnetic-moment-2013",
+  "published": null,
+  "result_type": "precision_measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:atrap-antiproton-magnetic-moment-2013"
+  ],
+  "summary": {
+    "plain": "ATRAP held a single antiproton in an electromagnetic trap and measured the strength of its tiny magnet 680 times more precisely than before. It matched the proton's in size and was opposite in sign, as a basic symmetry of physics predicts.",
+    "technical": "One-particle Penning-trap measurement: mu_pbar/mu_N = -2.792845 +- 0.000012 (4.4 ppm), 680 times more precise than before; mu_pbar/mu_p = -1.000000 +- 0.000005 using the same method and electrodes, consistent with CPT."
+  },
+  "title": "One-Particle Measurement of the Antiproton Magnetic Moment",
+  "topic_ids": [
+    "topic:antimatter"
+  ],
+  "type": "result",
+  "why_it_matters": "It tests CPT symmetry, which relates the properties of matter and antimatter."
+}

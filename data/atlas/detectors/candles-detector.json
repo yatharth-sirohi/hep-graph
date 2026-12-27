@@ -119,6 +119,36 @@
       "value": 62,
       "verified_at": "2026-10-26"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3 m",
+      "locator": "arXiv:2008.09288, section II, detector setup",
+      "note": "Stainless-steel water tank; inside or outside not stated.",
+      "quote": "The LS vessel and PMTs were installed in a stainless-steel water tank of 3 m in diameter and 4 m in height.",
+      "sources": [
+        "src:candles-2008-09288"
+      ],
+      "unit": "m",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4 m",
+      "locator": "arXiv:2008.09288, section II, detector setup",
+      "note": "Stainless-steel water tank.",
+      "quote": "The LS vessel and PMTs were installed in a stainless-steel water tank of 3 m in diameter and 4 m in height.",
+      "sources": [
+        "src:candles-2008-09288"
+      ],
+      "unit": "m",
+      "value": 4,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",
@@ -138,7 +168,7 @@
   "status": "active",
   "subsystems": [],
   "summary": {
-    "plain": "A tank of liquid scintillator holding 96 cubes of calcium fluoride crystal, watched by 62 photomultiplier tubes. The liquid vetoes radiation from outside while the crystals both host the decay and flash when it happens.",
+    "plain": "A tank of liquid that flashes when particles hit, holding 96 crystal cubes in which scientists watch for a rare nuclear decay while the liquid screens out outside radiation.",
     "technical": "96 CaF2 modules (10 cm cubes, 3.18 kg each) with wavelength-shifter layers in six layers of 16 in an acrylic LS vessel (1.4 m diameter and height), in a 3 m x 4 m water tank; 62 PMTs (20, 13 and 10 inch); cancellation coils for the Earth's field; pulse-shape discrimination of internal backgrounds."
   },
   "technology": {

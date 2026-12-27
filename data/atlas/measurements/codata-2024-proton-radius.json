@@ -1,0 +1,50 @@
+{
+  "date": "2024-08-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2409.03787, submission history",
+  "date_quote": "Submitted on 30 Aug 2024",
+  "experiment_id": null,
+  "experiment_name": "CODATA",
+  "label": "CODATA 2022 recommended value",
+  "paper": {
+    "arxiv": "2409.03787",
+    "doi": null,
+    "journal": null,
+    "title": "CODATA Recommended Values of the Fundamental Physical Constants: 2022"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.840 75",
+      "confidence": "verified",
+      "definition": "combination",
+      "key": "radius",
+      "kind": "value",
+      "locator": "arXiv:2409.03787, Table XVI, complete adjustment",
+      "panel": "main",
+      "quote": "0.840 75(64) [7.6 × 10−4 ]",
+      "series": "codata",
+      "uncertainties": [
+        {
+          "as_written": "(64)",
+          "minus": 0.00064,
+          "plus": 0.00064,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.84075,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CODATA 2022",
+  "slug": "codata-2024-proton-radius",
+  "sources": [
+    "src:plots-codata-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

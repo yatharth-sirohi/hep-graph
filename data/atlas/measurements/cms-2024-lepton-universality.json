@@ -1,0 +1,50 @@
+{
+  "date": "2024-01-13",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2401.07090, submission history",
+  "date_quote": "Submitted on 13 Jan 2024 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, 2018 data (2024)",
+  "paper": {
+    "arxiv": "2401.07090",
+    "doi": "10.1088/1361-6633/ad4e65",
+    "journal": null,
+    "title": "Test of lepton flavor universality in B$^{\\pm}$ $\\to$ K$^{\\pm}\\mu^+\\mu^-$ and B$^{\\pm}$ $\\to$ K$^{\\pm}$e$^+$e$^-$ decays in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+  },
+  "plot": "lepton-universality",
+  "points": [
+    {
+      "as_written": "0.78",
+      "confidence": "verified",
+      "definition": "B⁺ → K⁺, q² from 1.1 to 6.0 GeV²/c⁴",
+      "key": "rk",
+      "kind": "value",
+      "locator": "arXiv:2401.07090, abstract",
+      "panel": "rk",
+      "quote": "The ratio $R$(K) is measured in the range 1.1 $\\lt$ $q^2$ $\\lt$ 6.0 GeV$^2$, where $q$ is the invariant mass of the lepton pair, and is found to be $R$(K) = 0.78 $^{+0.47}_{-0.23}$",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.47}_{-0.23}",
+          "minus": 0.23,
+          "plus": 0.47,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.78,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2024",
+  "slug": "cms-2024-lepton-universality",
+  "sources": [
+    "src:plots-cms-2024-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

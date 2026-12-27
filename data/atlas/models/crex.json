@@ -1,0 +1,93 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-crex-ca48-weak-form-factor-arxiv-2022"
+    ],
+    "text": "One part, not the whole detector: the fused-silica tile of one of the two Cherenkov detectors, one in each spectrometer arm."
+  },
+  "detector_id": "detector:crex",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the tile"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.5 cm",
+          "locator": "arXiv:2205.11593, description of the apparatus",
+          "note": "Second side of the tile. The paper does not say which way the tile is turned.",
+          "quote": "by a single Cherenkov detector in each HRS arm consisting of a 16 cm × 3.5 cm × 0.5 cm fused-silica tile.",
+          "sources": [
+            "src:hadron2-crex-ca48-weak-form-factor-arxiv-2022"
+          ],
+          "unit": "cm",
+          "value": 3.5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.5 cm",
+          "locator": "arXiv:2205.11593, description of the apparatus",
+          "note": "Thinnest side of the tile. The paper does not say which way the tile is turned.",
+          "quote": "by a single Cherenkov detector in each HRS arm consisting of a 16 cm × 3.5 cm × 0.5 cm fused-silica tile.",
+          "sources": [
+            "src:hadron2-crex-ca48-weak-form-factor-arxiv-2022"
+          ],
+          "unit": "cm",
+          "value": 0.5,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "16 cm",
+          "locator": "arXiv:2205.11593, description of the apparatus",
+          "note": "Longest side of the tile. The paper does not say which way the tile is turned.",
+          "quote": "by a single Cherenkov detector in each HRS arm consisting of a 16 cm × 3.5 cm × 0.5 cm fused-silica tile.",
+          "sources": [
+            "src:hadron2-crex-ca48-weak-form-factor-arxiv-2022"
+          ],
+          "unit": "cm",
+          "value": 16,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "cherenkov-tile",
+      "name": "One Cherenkov detector tile",
+      "role": "detector_units",
+      "shape": "box",
+      "what": "Gives off light when a scattered electron passes; a photomultiplier tube records it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The two High-Resolution Spectrometers",
+      "reason": "Their sizes are not given in the paper."
+    },
+    {
+      "name": "Calcium-48 target and collimators",
+      "reason": "This outline shows the tile only."
+    },
+    {
+      "name": "Photomultiplier tube",
+      "reason": "Its size is not given."
+    },
+    {
+      "name": "The second tile",
+      "reason": "The same as this one."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "crex",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

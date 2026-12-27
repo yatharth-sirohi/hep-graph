@@ -1,0 +1,58 @@
+{
+  "date": "2021-10-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2110.14406, submission history",
+  "date_quote": "Submitted on 27 Oct 2021",
+  "experiment_id": null,
+  "experiment_name": "GrAHal",
+  "label": "GrAHal test run (2021)",
+  "paper": {
+    "arxiv": "2110.14406",
+    "doi": null,
+    "journal": null,
+    "title": "The Grenoble Axion Haloscope platform (GrAHal): development plan and first results"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": "26.37",
+      "as_written_y": "2.2 × 10−13",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2110.14406, conclusions",
+      "panel": "main",
+      "quote": "constrains axion-diphoton coupling to gaγγ ≤ 2.2 × 10−13 GeV−1 (gaγγ ≤ 22 × gKSV Z ) around 6.375 GHz (axion mass of 26.37 µeV) with 95% confidence",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": 2.637e-05,
+      "y": 2.2e-13
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "GrAHal 2021",
+  "slug": "grahal-2021-axion",
+  "sources": [
+    "src:plots-grahal-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

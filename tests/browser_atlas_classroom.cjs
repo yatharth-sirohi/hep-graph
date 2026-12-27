@@ -11,6 +11,7 @@ const playwright = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { openMenu } = require("./browser_support/atlas_shell.cjs");
 
 const BROWSER_NAME = (process.env.HEP_BROWSER || "chromium").toLowerCase();
 const ENGINES = { chromium: playwright.chromium, firefox: playwright.firefox, webkit: playwright.webkit };
@@ -142,7 +143,7 @@ async function waitForPanel(page, heading) {
     const context = await newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
     await page.goto(url("?theme=projector"));
-    await page.locator("#theme-btn").waitFor();
+    await openMenu(page);
     assert.equal(await rootTheme(page), "projector", "?theme=projector sets the theme before anything else runs");
     const button = page.locator("#theme-btn");
     assert.equal(await button.getAttribute("aria-pressed"), "true");
@@ -168,7 +169,7 @@ async function waitForPanel(page, heading) {
     assert.equal(look.beam, "1.5");
     assert.equal(look.caption, "16px");
     assert.equal(look.borders, "2px");
-    for (const selector of [".atlas-title", ".tool-btn", "#data-version-label", ".footer-link"]) {
+    for (const selector of [".atlas-title", ".tool-btn", "#data-version-label", "#menu-popover .footer-link", ".atlas-footer .footer-link"]) {
       const ratio = await contrastOf(page, selector);
       assert.ok(ratio >= 7, `${selector} is ${ratio.toFixed(2)}:1 in projector mode; body text needs 7:1`);
     }
@@ -190,18 +191,18 @@ async function waitForPanel(page, heading) {
 
     // Remembered: a bare address opens in projector mode; a link's own ?theme= wins over it.
     await page.goto(url());
-    await page.locator("#theme-btn").waitFor();
+    await page.locator("#theme-btn").waitFor({ state: "attached" });
     assert.equal(await rootTheme(page), "projector", "the remembered choice applies on a later visit");
     // Let the app finish loading before leaving the page: an aborted fetch is a console error.
     await page.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0);
     await page.goto(url("?theme=standard"));
-    await page.locator("#theme-btn").waitFor();
+    await page.locator("#theme-btn").waitFor({ state: "attached" });
     assert.equal(await rootTheme(page), null, "?theme=standard beats the remembered projector choice");
     assert.equal(await stored(page, "hep-atlas.theme"), "projector", "and does not overwrite it");
     await context.close();
   });
 
-  await record("Projector theme on a phone: the toggle is in the Views & filters sheet, and a record stays readable", async () => {
+  await record("Projector theme on a phone: the toggle is in the Menu sheet, and a record stays readable", async () => {
     const context = await newContext({ viewport: { width: 390, height: 844 }, ...MOBILE });
     const page = await context.newPage();
     await page.goto(url());
@@ -242,6 +243,9 @@ async function waitForPanel(page, heading) {
       await page.locator("#key-popover:not([hidden])").waitFor();
       await scan("Key popover");
       await page.keyboard.press("Escape");
+      await openMenu(page);
+      await scan("Menu");
+      await page.keyboard.press("Escape");
       await page.goto(url("?theme=projector#/experiment/k2k"));
       await waitForPanel(page, "K2K");
       if (GENERATED) {
@@ -264,13 +268,13 @@ async function waitForPanel(page, heading) {
     await waitForPanel(page, "T2K");
     assert.equal(await page.evaluate(() => document.documentElement.classList.contains("is-embed")), true);
     for (const selector of [".search-wrap", "#mode-buttons", "#filters-btn", "#theme-btn", ".timeline-bar", "#start-card",
-      "#start-here-link", "#share-link", ".atlas-footer .data-version-label", '.atlas-footer a[href$="about.html"]']) {
+      "#start-here-link", "#browse-btn", "#menu-btn", "#share-link", "#data-version-label", 'a[href$="about.html"]']) {
       assert.equal(await page.locator(selector).isVisible(), false, `${selector} is hidden in embed mode`);
     }
     // The footer goes, but not its honesty: coverage is partial, in one line, linking out of the frame.
     const coverage = page.locator(".atlas-footer .footer-coverage");
     assert.equal(await coverage.isVisible(), true, "the partial-coverage note stays in embed mode");
-    assert.match(await coverage.innerText(), /coverage: partial/i);
+    assert.match(await coverage.innerText(), /partial coverage/i);
     assert.equal(await coverage.getAttribute("target"), "_blank", "the coverage report opens beside the frame, not inside it");
     const footerHeight = await page.locator(".atlas-footer").evaluate((el) => el.getBoundingClientRect().height);
     assert.ok(footerHeight > 0 && footerHeight < 40, `one line, not a footer: ${footerHeight}px`);
@@ -279,9 +283,8 @@ async function waitForPanel(page, heading) {
     }
     const href = await page.locator("#embed-open").getAttribute("href");
     const target = new URL(href, base);
-    assert.equal(target.pathname.replace(/\/$/, ""), "/atlas");
     assert.equal(target.searchParams.has("embed"), false, "the full-size link drops embed");
-    assert.equal(target.hash, "#/experiment/t2k", "and keeps the view");
+    assert.equal(target.pathname, "/atlas/experiment/t2k", "and keeps the view");
     assert.equal(await page.locator("#embed-open").getAttribute("target"), "_blank");
     assert.match(page.url(), /embed=1/, "the address keeps embed=1 through navigation");
     // Navigating inside the embed keeps it, and the link follows the view.
@@ -349,8 +352,10 @@ async function waitForPanel(page, heading) {
     await record("Glossary popover: a term opens with the keyboard, shifts nothing, shows its source, and Escape closes it", async () => {
       const context = await newContext({ viewport: { width: 1440, height: 900 } });
       const page = await context.newPage();
-      await page.goto(url("#/experiment/k2k"));
-      await waitForPanel(page, "K2K");
+      // The plain sentences say it without jargon; T2K's technical one says "long-baseline".
+      await page.addInitScript(() => localStorage.setItem("hep-atlas.summary", "technical"));
+      await page.goto(url("#/experiment/t2k"));
+      await waitForPanel(page, "T2K");
       const term = page.locator('#detail-panel .gloss-term[data-gloss="baseline"]');
       await term.waitFor({ timeout: 15000 });
       assert.equal(await page.locator('#detail-panel .gloss-term[data-gloss="baseline"]').count(), 1, "only the first use of a term is marked");
@@ -390,7 +395,7 @@ async function waitForPanel(page, heading) {
       await popover.waitFor({ state: "hidden" });
       assert.equal(await term.getAttribute("aria-expanded"), "false");
       assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.dataset.gloss), "baseline", "focus is back on the term");
-      assert.match(page.url(), /#\/experiment\/k2k/, "the record is still open");
+      assert.match(new URL(page.url()).pathname, /^\/atlas\/experiment\/t2k/, "the record is still open");
       assert.equal(await page.locator("#detail-panel h2").isVisible(), true);
 
       // Space opens it again; Tab walks its controls and leaves it, back on the term's reading order.
@@ -418,8 +423,10 @@ async function waitForPanel(page, heading) {
     await record("Glossary popover on a phone: opens by tap inside the screen with no horizontal scroll", async () => {
       const context = await newContext({ viewport: { width: 390, height: 844 }, ...MOBILE });
       const page = await context.newPage();
-      await page.goto(url("#/experiment/k2k"));
-      await waitForPanel(page, "K2K");
+      // The plain sentences say it without jargon; T2K's technical one says "long-baseline".
+      await page.addInitScript(() => localStorage.setItem("hep-atlas.summary", "technical"));
+      await page.goto(url("#/experiment/t2k"));
+      await waitForPanel(page, "T2K");
       const term = page.locator('#detail-panel .gloss-term[data-gloss="baseline"]');
       await term.waitFor({ timeout: 15000 });
       await term.tap();

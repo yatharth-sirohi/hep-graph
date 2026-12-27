@@ -1,0 +1,41 @@
+{
+  "date": "2017-03-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1703.03328, submission history",
+  "date_quote": "Submitted on 9 Mar 2017 (v1)",
+  "experiment_id": "experiment:nova",
+  "experiment_name": null,
+  "label": "NOvA, electron-neutrino appearance (2017)",
+  "paper": {
+    "arxiv": "1703.03328",
+    "doi": "10.1103/PhysRevLett.118.231801",
+    "journal": "Phys. Rev. Lett. 118, 231801 (2017)",
+    "title": "Constraints on Oscillation Parameters from $\\nu_e$ Appearance and $\\nu_\\mu$ Disappearance in NOvA"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1703.03328, results section",
+      "panel": "theta23",
+      "quote": "There are two degenerate best fit points, both in the normal hierarchy, sin2 θ23 = 0.404, δCP = 1.48π and sin2 θ23 = 0.623",
+      "series": "nova",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "Its best fits, sin²θ₂₃ = 0.404 and 0.623, lean on the disappearance result already drawn and have no uncertainty."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NOvA νe 2017",
+  "slug": "nova-2017-appearance-mixing",
+  "sources": [
+    "src:plots-nova-2017-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -50,9 +50,27 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:hadron2-clas12-detector-nim-2020"
+    "src:hadron2-clas12-detector-nim-2020",
+    "src:clas12-spectrometer-nim-2020-accepted",
+    "src:clas12-torus-quench-analysis-2014"
   ],
-  "specs": {},
+  "specs": {
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "13 m",
+      "locator": "section 1, caption of the CLAS12 overview figure",
+      "note": "Whole CLAS12 detector in its operating configuration.",
+      "quote": "detector extends for 13 m along the beamline.",
+      "sources": [
+        "src:clas12-spectrometer-nim-2020-accepted"
+      ],
+      "unit": "m",
+      "value": 13,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "active",
   "subsystems": [
     {

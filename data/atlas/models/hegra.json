@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-gr-hegra-iact-performance-arxiv-1997"
+    ],
+    "text": "One part of HEGRA, not the whole detector: four telescopes of the stereoscopic system. They stand at the corners of a square (not drawn as one). Other telescopes and arrays are not drawn."
+  },
+  "detector_id": "detector:hegra",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the square, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "roughly 100 m",
+          "locator": "arXiv:astro-ph/9704098, section on the HEGRA IACT array",
+          "note": "Side of the square.",
+          "quote": "Four telescopes are arranged in the corners of a square with roughly 100 m side length",
+          "sources": [
+            "src:c2-gr-hegra-iact-performance-arxiv-1997"
+          ],
+          "unit": "m",
+          "value": 100,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "4",
+          "locator": "arXiv:astro-ph/9704098, section on the HEGRA IACT array",
+          "note": "The corner telescopes of the system.",
+          "quote": "Four telescopes are arranged in the corners of a square with roughly 100 m side length",
+          "sources": [
+            "src:c2-gr-hegra-iact-performance-arxiv-1997"
+          ],
+          "unit": "",
+          "value": 4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "stations",
+      "name": "Four corner telescopes",
+      "role": "photodetectors",
+      "shape": "surface_array",
+      "unit_word": "telescopes",
+      "what": "Mirrors with cameras that see the faint light from showers in the air from several sides at once."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Central telescope and the first telescope",
+      "reason": "The system has a fifth telescope in the middle of the square, and HEGRA has six in all."
+    },
+    {
+      "name": "Scintillator, AIROBICC and Geiger tower arrays",
+      "reason": "No spacing is sourced here for them."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "hegra",
+  "template": "surface-array",
+  "type": "detector_model"
+}

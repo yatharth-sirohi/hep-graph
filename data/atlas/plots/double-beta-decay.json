@@ -1,0 +1,84 @@
+{
+  "aliases": [
+    "neutrinoless double beta decay",
+    "0vbb",
+    "majorana neutrino",
+    "half-life limit"
+  ],
+  "default_panel": "main",
+  "description": "The lower limits on the half-life of neutrinoless double-beta decay, isotope by isotope and year by year, each one cited.",
+  "order": 2,
+  "panels": [
+    {
+      "id": "main",
+      "lede": "If this decay exists, neutrinos are their own antiparticles. Nobody has seen it, so each mark says how rare it must at least be.",
+      "left_out": [
+        "The effective neutrino mass is not drawn: turning a half-life into it needs a nuclear calculation with a large spread.",
+        "Isotopes cannot be compared directly with one another."
+      ],
+      "read": "Higher is better; each step up is ten times longer. The arrows point up because the true half-life, if any, is longer. Compare only marks of one nucleus: different nuclei decay at different rates, and ‘Other isotopes’ mixes several. A mark with a bar is a claimed signal that later searches did not see.",
+      "series": [
+        {
+          "id": "ge76",
+          "label": "⁷⁶Ge",
+          "style": 0
+        },
+        {
+          "id": "xe136",
+          "label": "¹³⁶Xe",
+          "style": 1
+        },
+        {
+          "id": "te130",
+          "label": "¹³⁰Te",
+          "style": 2
+        },
+        {
+          "id": "mo100",
+          "label": "¹⁰⁰Mo",
+          "style": 3
+        },
+        {
+          "id": "se82",
+          "label": "⁸²Se",
+          "style": 4
+        },
+        {
+          "id": "ca48",
+          "label": "⁴⁸Ca",
+          "style": 5
+        },
+        {
+          "id": "other",
+          "label": "Other isotopes",
+          "style": 6
+        }
+      ],
+      "short": "Half-life",
+      "title": "Half-life limit",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "compact": "Half-life at least (years)",
+        "domain": null,
+        "kind": "log",
+        "label": "Half-life at least (years)",
+        "offset": 0,
+        "unit": "yr"
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "double-beta-decay",
+  "status": "published",
+  "title": "The search for neutrinoless double-beta decay",
+  "topics": [
+    {
+      "panel": "main",
+      "topic_id": "topic:neutrinoless-double-beta-decay"
+    }
+  ],
+  "type": "plot"
+}

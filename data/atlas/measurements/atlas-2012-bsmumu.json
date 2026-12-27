@@ -1,0 +1,54 @@
+{
+  "date": "2012-04-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1204.0735, submission history",
+  "date_quote": "Submitted on 3 Apr 2012 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, 2.4 fb⁻¹ (2012)",
+  "paper": {
+    "arxiv": "1204.0735",
+    "doi": "10.1016/j.physletb.2012.06.013",
+    "journal": null,
+    "title": "Search for the decay Bs0 -> mu mu with the ATLAS detector"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "2.2",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "note": "Printed as a plain fraction; stored in units of 10^-9.",
+        "rule": "scale"
+      },
+      "key": "bsmumu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1204.0735, abstract",
+      "panel": "main",
+      "quote": "BR(Bs0 -> mu mu) < 2.2 (1.9) x10^(-8) at 95% (90%) confidence level",
+      "series": "atlas",
+      "side": "upper",
+      "unit": "10^-9",
+      "value": 22.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2012",
+  "slug": "atlas-2012-bsmumu",
+  "sources": [
+    "src:plots-atlas-2012-bs"
+  ],
+  "superseded_by": "atlas-2016-bsmumu",
+  "type": "measurement"
+}

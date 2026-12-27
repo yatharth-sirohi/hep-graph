@@ -76,18 +76,50 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:reno-discovery-2012",
-    "src:reactor-solar-verify-reno-final-2024"
+    "src:reactor-solar-verify-reno-final-2024",
+    "src:geo-reactors-reno-proposal-2010"
   ],
-  "specs": {},
+  "specs": {
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8.4 m",
+      "locator": "arXiv:1003.1391, section 3.4.2 (Structure)",
+      "note": "Inside size of the veto vessel, the outermost vessel of each detector, as designed.",
+      "quote": "The inner diameter and height of the veto vessel are 8.4 m and 8.8 m, respectively.",
+      "sources": [
+        "src:geo-reactors-reno-proposal-2010"
+      ],
+      "unit": "m",
+      "value": 8.4,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8.8 m",
+      "locator": "arXiv:1003.1391, section 3.4.2 (Structure)",
+      "note": "Inside size of the veto vessel, the outermost vessel of each detector, as designed.",
+      "quote": "The inner diameter and height of the veto vessel are 8.4 m and 8.8 m, respectively.",
+      "sources": [
+        "src:geo-reactors-reno-proposal-2010"
+      ],
+      "unit": "m",
+      "value": 8.8,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "Two identical tank-like detectors near and far from South Korea's Hanbit nuclear reactors, watching for antineutrinos. Data taking ran from 2011 to 2023.",
+    "plain": "Two identical detectors, near to and far from South Korean nuclear reactors, that watched for the reactors' antimatter neutrinos from 2011 to 2023.",
     "technical": "Two identical Gd-doped liquid-scintillator antineutrino detectors at 294 m and 1383 m from the Hanbit reactor array; per-detector target mass is not sourced. Data taking ran 2011-08 to 2023-03 (3800 live days)."
   },
   "technology": {
     "confidence": "verified",
-    "note": "The 2012 discovery paper does not itself state the detectors' liquid-scintillator technology in the abstract text consulted; classified as liquid_scintillator based on the well-established RENO/Daya-Bay-family detector design referenced generally across reactor-neutrino experiments, but no per-detector target mass was found in a source consulted.",
+    "note": "The 2012 discovery paper does not itself state the detectors' liquid-scintillator technology in the abstract text consulted; classified as liquid scintillator based on the well-established RENO/Daya-Bay-family detector design referenced generally across reactor-neutrino experiments, but no per-detector target mass was found in a source consulted.",
     "quote": "detected by two identical detectors",
     "sources": [
       "src:reno-discovery-2012"

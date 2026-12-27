@@ -16,6 +16,8 @@ from pathlib import Path
 
 import pytest
 
+from atlas_records import whole_atlas
+
 ROOT = Path(__file__).resolve().parent.parent
 JS = ROOT / "static" / "atlas" / "js"
 NODE = shutil.which("node")
@@ -40,7 +42,7 @@ def test_cern_chain_follows_the_dated_feed_links() -> None:
 
     result = build(ROOT / "data" / "atlas", ROOT / "static" / "atlas" / "generated", check=True)
     payload = {
-        "atlas": json.loads(result.files["atlas.json"]),
+        "atlas": whole_atlas(result.files),
         "bundle": json.loads(result.files["geometry/cern.json"]),
     }
     run = subprocess.run(

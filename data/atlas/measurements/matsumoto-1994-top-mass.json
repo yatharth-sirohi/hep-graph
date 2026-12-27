@@ -1,0 +1,52 @@
+{
+  "date": "1994-11-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ph/9411388, submission history",
+  "date_quote": "Submitted on 24 Nov 1994",
+  "experiment_id": null,
+  "experiment_name": "Matsumoto",
+  "label": "Fit to LEP and SLC data (1994)",
+  "paper": {
+    "arxiv": "hep-ph/9411388",
+    "doi": "10.1142/S0217732395002696",
+    "journal": null,
+    "title": "Constraints on the electroweak universal parameters and the top and Higgs masses from updated LEP/SLC data"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": [
+        "133",
+        "190"
+      ],
+      "confidence": "verified",
+      "definition": "range estimated from electroweak measurements, for one choice of the coupling constants",
+      "hi": 190,
+      "key": "mt",
+      "kind": "interval",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "lo": 133,
+      "locator": "arXiv:hep-ph/9411388, abstract",
+      "note": "Published after CDF’s evidence for the top quark. The range comes from electroweak data, not from CDF’s mass.",
+      "panel": "early",
+      "quote": "Within the SM, we find the 90\\,\\%CL constraints; $133\\gev<m_t<190\\gev$",
+      "series": "indirect",
+      "unit": "GeV",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LEP and SLC fit",
+  "slug": "matsumoto-1994-top-mass",
+  "sources": [
+    "src:plots-matsumoto-1994"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

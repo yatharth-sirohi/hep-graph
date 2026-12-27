@@ -1,0 +1,81 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cbm-physics-program-arxiv-2026"
+    ],
+    "text": "One part, not the whole detector: the planned Forward Spectator Detector, a flat wall of scintillator pads 12 m downstream of the target. The rest of CBM is not shown."
+  },
+  "detector_id": "detector:cbm",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the pad wall"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "110 cm",
+          "locator": "arXiv:2606.16395, section 2.5",
+          "note": "Planned Forward Spectator Detector: its active area and the thickness of its scintillator pads. The paper does not name the two sides; they are read as width by height.",
+          "quote": "It covers an active area of 132 × 110 cm2 and consists of 356 plastic-scintillator pads",
+          "sources": [
+            "src:cbm-physics-program-arxiv-2026"
+          ],
+          "unit": "cm",
+          "value": 110,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:2606.16395, section 2.5",
+          "note": "Planned Forward Spectator Detector: its active area and the thickness of its scintillator pads.",
+          "quote": "2 cm thick and read out by a photomultiplier tube",
+          "sources": [
+            "src:cbm-physics-program-arxiv-2026"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "132 cm",
+          "locator": "arXiv:2606.16395, section 2.5",
+          "note": "Planned Forward Spectator Detector: its active area and the thickness of its scintillator pads. The paper does not name the two sides; they are read as width by height.",
+          "quote": "It covers an active area of 132 × 110 cm2 and consists of 356 plastic-scintillator pads",
+          "sources": [
+            "src:cbm-physics-program-arxiv-2026"
+          ],
+          "unit": "cm",
+          "value": 132,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "forward-spectator",
+      "name": "Forward Spectator Detector",
+      "role": "detector_units",
+      "shape": "box",
+      "what": "A wall of scintillator pads that records fragments of the colliding nuclei that fly on close to the beam."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnet, trackers, particle identification and muon chambers",
+      "reason": "The papers read give no set of sizes that belongs to the whole experiment."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cbm",
+  "template": "forward-spectrometer",
+  "type": "detector_model"
+}

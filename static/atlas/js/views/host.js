@@ -13,6 +13,7 @@
 //                       picture; views.onExportChange(cb) tells export.js when either changes
 
 import { getView, parseViewSlug } from './registry.js';
+import { headerPopupOpen } from '../header-menus.js';
 
 function h(tag, attrs = {}, children = []) {
   const el = document.createElement(tag);
@@ -122,6 +123,40 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       undergroundPair: state.undergroundPair,
       collisionEnergyGeV: state.collisionEnergy,
       wimpProbe: state.wimpProbe,
+      modelView: state.modelView,
+      tourKey: state.tourKey, // set while a tour step is what put this view on screen
+      fireView: state.fire,
+      shaftDepth: state.shaftDepth,
+      rideStop: state.rideStop,
+      designView: state.designView,
+      findView: state.findView,
+      seesCase: state.seesCase,
+      discovery: state.discovery,
+      bend: state.bend,
+      decay: state.decay,
+      supernova: state.supernova,
+      oneSecond: state.oneSecond,
+      setLimit: state.setLimit,
+      agreeView: state.agreeView,
+      frontier: state.frontier,
+      baseline: state.baseline,
+      nearFar: state.nearFar,
+      zPeak: state.zPeak,
+      halfLifeMass: state.halfLifeMass,
+      wiggle: state.wiggle,
+      tritium: state.tritium,
+      dbReach: state.dbReach,
+      recoils: state.recoils,
+      countRate: state.countRate,
+      flavour: state.flavour,
+      g2: state.g2,
+      cpCounts: state.cpCounts,
+      sterile: state.sterile,
+      edm: state.edm,
+      tof: state.tof,
+      solar: state.solar,
+      combineView: state.combineView,
+      cosmicCount: state.cosmicCount,
       atlas,
       index,
       loader,
@@ -150,6 +185,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
     }
 
     const ticket = ++serial;
+    const askedFrom = document.activeElement;
     await destroyCurrent();
     resetFrame();
     const view = getView(name);
@@ -160,14 +196,20 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
     }
     dom.title.textContent = view.title;
     const parent = view.parent ? view.parent(arg, atlas) : null;
+    // A view left while it was still loading goes on to the end of its mount before it can be
+    // destroyed. Until then it writes on a spare page: the real one is another view's now.
+    let mounted = false;
+    const left = () => ticket !== serial && !mounted;
+    const spare = h('div', {}, [h('div', {}), h('details', {}, h('div', {}))]);
     const host = {
-      body: dom.body,
-      method: dom.methodBody,
-      setTitle: (text) => { dom.title.textContent = text; },
-      setSubtitle: (value) => { dom.subtitle.replaceChildren(value == null ? '' : value); },
-      setBack,
-      announce: (text) => { dom.status.textContent = ''; window.setTimeout(() => { dom.status.textContent = text; }, 30); },
+      get body() { return left() ? spare.firstChild : dom.body; },
+      get method() { return left() ? spare.lastChild.firstChild : dom.methodBody; },
+      setTitle: (text) => { if (!left()) dom.title.textContent = text; },
+      setSubtitle: (value) => { if (!left()) dom.subtitle.replaceChildren(value == null ? '' : value); },
+      setBack: (spec) => { if (!left()) setBack(spec); },
+      announce: (text) => { if (left()) return; dom.status.textContent = ''; window.setTimeout(() => { dom.status.textContent = text; }, 30); },
       fail: (message, options = {}) => {
+        if (left()) return;
         if (current && current.host === host) current.failed = true;
         showError(message, options.retry);
         changed();
@@ -194,7 +236,8 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
 
     let module;
     try {
-      module = await view.load();
+      // With the parts of the records the first screen goes without (loader.js, getDetails).
+      [module] = await Promise.all([view.load(), loader.getDetails()]);
     } catch (error) {
       if (ticket !== serial) return;
       current.failed = true;
@@ -214,6 +257,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
         if (controller && typeof controller.destroy === 'function') controller.destroy();
         return;
       }
+      mounted = true;
       current.controller = controller || null;
       current.settled = true;
       if (controller && typeof controller.update === 'function' && current.latest) controller.update(current.latest);
@@ -226,8 +270,12 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       changed();
       return;
     }
-    // Focus moves to the heading on arrival (and never again for a year change).
-    if (ticket === serial && !dom.root.contains(document.activeElement)) {
+    // Focus moves to the heading on arrival (and never again for a year change), unless the reader
+    // has put it somewhere else while the view was opening (search, a link), or a tour's card has it,
+    // or a header menu is open: taking focus would close it.
+    const at = document.activeElement;
+    const readerMoved = at && at !== document.body && (at !== askedFrom || !!at.closest('#tour-card'));
+    if (ticket === serial && !readerMoved && !headerPopupOpen() && !dom.root.contains(at)) {
       dom.title.focus({ preventScroll: true });
     }
   }
@@ -292,12 +340,18 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
 
   /** The figure to draw into the picture: `{ figures, layout, notes, release }` (see setExporter).
    * Throws when the view has none, or it is not drawn yet. */
-  async function exportFigure(requested) {
+  async function exportFigure(requested, options) {
     const state = exportState(null, requested);
     if (!state.ready) throw new Error(state.reason);
-    const made = current.exporter ? await (state.choice ? current.exporter(state.choice) : current.exporter()) : { figures: markedFigures() };
+    // `options.poster` ({width, height}) asks a view that draws its own pixels for them at that size.
+    let made = { figures: markedFigures() };
+    if (current.exporter) {
+      made = await (options ? current.exporter(state.choice, options)
+        : state.choice ? current.exporter(state.choice) : current.exporter());
+    }
     const figures = ((made && made.figures) || []).filter((svg) => svg && svg.isConnected);
-    if (!figures.length) {
+    const poster = made?.poster || null;
+    if (!figures.length && !poster?.picture) {
       made?.release?.();
       throw new Error('The figure has not been drawn yet. Try again in a moment.');
     }
@@ -306,6 +360,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       layout: (made && made.layout) || 'column',
       notes: (made && made.notes) || [],
       release: (made && made.release) || (() => {}),
+      poster,
     };
   }
 

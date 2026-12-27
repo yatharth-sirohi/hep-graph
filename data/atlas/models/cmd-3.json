@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cmd-3-cmd2m-upgrade-2001"
+    ],
+    "text": "The iron yoke as designed in 2001 for CMD-2M, the planned upgrade of CMD-2 for VEPP-2000, where CMD-3 runs. The paper does not use the name CMD-3, and built sizes were not found."
+  },
+  "detector_id": "detector:cmd-3",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the yoke"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "yoke",
+      "name": "Iron flux-return yoke",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "The iron around the detector that carries the magnetic field back; scintillator muon counters sit outside it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Muon counters outside the yoke",
+      "reason": "Their outer size is not given."
+    },
+    {
+      "name": "Octagonal shape",
+      "reason": "The yoke is drawn as a cylinder."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cmd-3",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

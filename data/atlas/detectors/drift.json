@@ -14,7 +14,7 @@
       "end": null,
       "label": "DRIFT operation at Boulby",
       "locator": "arXiv:1110.0222, Sec. 1",
-      "note": "Open interval. The latest paper read (arXiv:1701.00171, a 2016-17 analysis) reports data; no source read states that DRIFT-IId has stopped or is still running in 2026.",
+      "note": "Open interval. The latest paper read (arXiv:1701.00171, a 2016-17 analysis) reports data; no source consulted states that DRIFT-IId has stopped or is still running in 2026.",
       "quote": "The DRIFT experiment has been operational at the Boulby Underground Laboratory in the UK since 2001",
       "sources": [
         "src:drift-experiments-status-2011"
@@ -82,12 +82,57 @@
       "unit": "m^3",
       "value": 0.8,
       "verified_at": "2026-10-26"
+    },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1.5 m",
+      "locator": "arXiv:1307.5525, section on the detector",
+      "note": "Steel vacuum vessel; the neutron shield around it is not included.",
+      "quote": "DRIFT-II comprises a 1.5 m by 1.5 m by 1.5 m stainless steel vessel",
+      "sources": [
+        "src:drift-long-term-backgrounds-2014"
+      ],
+      "unit": "m",
+      "value": 1.5,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1.5 m",
+      "locator": "arXiv:1307.5525, section on the detector",
+      "note": "Steel vacuum vessel; the neutron shield around it is not included.",
+      "quote": "DRIFT-II comprises a 1.5 m by 1.5 m by 1.5 m stainless steel vessel",
+      "sources": [
+        "src:drift-long-term-backgrounds-2014"
+      ],
+      "unit": "m",
+      "value": 1.5,
+      "verified_at": "2026-12-22"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1.5 m",
+      "locator": "arXiv:1307.5525, section on the detector",
+      "note": "Steel vacuum vessel; the neutron shield around it is not included.",
+      "quote": "DRIFT-II comprises a 1.5 m by 1.5 m by 1.5 m stainless steel vessel",
+      "sources": [
+        "src:drift-long-term-backgrounds-2014"
+      ],
+      "unit": "m",
+      "value": 1.5,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "active",
   "subsystems": [],
   "summary": {
-    "plain": "DRIFT is a family of detectors in the Boulby mine that use low-pressure gas to trace the direction of the atom a dark matter particle would knock, which could show whether it comes from the direction our Solar System moves through the Galaxy. It has run since 2001.",
+    "plain": "Gas detectors in a British mine, run since 2001, that trace which way a struck atom moved, which could show whether dark matter arrives from our direction of travel.",
     "technical": "Directional Recoil Identification From Tracks: low-pressure negative-ion CS2 (with CF4) time projection chambers (DRIFT-I, DRIFT-IIa-d, 0.8 m^3 fiducial) at Boulby, 1100 m rock (2800 m.w.e.). DRIFT-IId spin-dependent WIMP-proton limits: 0.5 pb at 100 GeV/c^2 (47.4 live days, 2010) improved to 0.28 pb (54.7 live days, 2017)."
   },
   "technology": {

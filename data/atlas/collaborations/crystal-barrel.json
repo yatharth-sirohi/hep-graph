@@ -1,0 +1,76 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "none: searched the sources cited for the experiment",
+    "note": "No source consulted states when the collaboration formed.",
+    "sources": [
+      "src:lm-crystal-barrel-review-1997"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:cern",
+  "host_site_id": null,
+  "id": "collaboration:crystal-barrel",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1996",
+      "label": "collaboration",
+      "locator": "arXiv:hep-ex/9708025, section 2",
+      "note": "",
+      "quote": "The experiment started data taking in late 1989 and was completed in autumn 1996",
+      "sources": [
+        "src:lm-crystal-barrel-review-1997"
+      ],
+      "start": "1989",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:hep-ex/9708025, section 2",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "The experiment started data taking in late 1989 and was completed in autumn 1996",
+      "sources": [
+        "src:lm-crystal-barrel-review-1997"
+      ],
+      "start": "1996",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": null,
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "Crystal Barrel Collaboration",
+  "notes": [
+    "Member institutions and leadership are not recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-crystal-barrel-review-1997"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who ran the Crystal Barrel experiment.",
+    "technical": "Collaboration of the Crystal Barrel experiment; no roster has been researched."
+  },
+  "type": "collaboration"
+}

@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "CCTVal",
+    "Centro Científico Tecnológico de Valparaíso"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": -33.036,
+    "locator": "ROR organization record https://ror.org/00m0k5p91, locations[0]",
+    "lon": -71.62963,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-00m0k5p91"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CL"
+  ],
+  "country": "CL",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/00m0k5p91"
+  },
+  "facility_id": null,
+  "id": "institution:valparaiso-scientific-and-technological-center",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-00m0k5p91"
+      ],
+      "value": "https://cctval.cl",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Valparaíso Scientific and Technological Center",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Valparaíso",
+    "country": "CL",
+    "region": "Valparaiso"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-00m0k5p91"
+  ],
+  "summary": {
+    "plain": "A university in Valparaíso, Chile.",
+    "technical": "University (ROR https://ror.org/00m0k5p91); established 2009."
+  },
+  "type": "institution"
+}

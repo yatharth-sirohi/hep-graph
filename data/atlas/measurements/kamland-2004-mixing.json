@@ -1,0 +1,71 @@
+{
+  "date": "2004-06-13",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0406035, submission history",
+  "date_quote": "Submitted on 13 Jun 2004 (v1)",
+  "experiment_id": "experiment:kamland",
+  "experiment_name": null,
+  "label": "KamLAND, spectral distortion (2004)",
+  "paper": {
+    "arxiv": "hep-ex/0406035",
+    "doi": "10.1103/PhysRevLett.94.081801",
+    "journal": "Phys.Rev.Lett.94:081801,2005",
+    "title": "Measurement of Neutrino Oscillation with KamLAND: Evidence of Spectral Distortion"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "7.9",
+      "confidence": "verified",
+      "definition": "two-flavour, KamLAND data alone",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0406035, abstract",
+      "panel": "dm2-21",
+      "quote": "A two-neutrino oscillation analysis of the KamLAND data gives \\DeltaMSq = 7.9$^{+0.6}_{-0.5}\\times10^{-5}$ eV$^2$.",
+      "series": "kamland",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.6}_{-0.5}",
+          "minus": 0.5,
+          "plus": 0.6,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 7.9,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.46",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives tan²θ₁₂.",
+        "rule": "sin2-from-tan2"
+      },
+      "definition": "two-flavour, KamLAND data alone; the paper says tan²θ is very uncertain",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0406035, rate and shape analysis",
+      "note": "Converted from tan²θ₁₂ to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "the best-fit for the rate-and-shape −5 analysis is ∆m2 = 7.9+0.6 eV2 and tan2 θ = 0.46",
+      "series": "kamland",
+      "uncertainties": [],
+      "unit": "",
+      "value": 0.315068493151,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND 2004",
+  "slug": "kamland-2004-mixing",
+  "sources": [
+    "src:plots-kamland-2004"
+  ],
+  "superseded_by": "kamland-2008-mixing",
+  "type": "measurement"
+}

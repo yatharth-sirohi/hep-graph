@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "UWinnipeg",
+    "Université de winnipeg"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 49.8844,
+    "locator": "ROR organization record https://ror.org/02gdzyx04, locations[0]",
+    "lon": -97.14704,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-02gdzyx04"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CA"
+  ],
+  "country": "CA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02gdzyx04"
+  },
+  "facility_id": null,
+  "id": "institution:the-university-of-winnipeg",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-02gdzyx04"
+      ],
+      "value": "https://www.uwinnipeg.ca",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "The University of Winnipeg",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Winnipeg",
+    "country": "CA",
+    "region": "Manitoba"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-02gdzyx04"
+  ],
+  "summary": {
+    "plain": "A university in Winnipeg, Canada.",
+    "technical": "University (ROR https://ror.org/02gdzyx04); established 1871."
+  },
+  "type": "institution"
+}

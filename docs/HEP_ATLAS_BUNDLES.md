@@ -27,7 +27,8 @@ Rules that hold for every bundle:
   500 000 bytes gzipped (raised from 1.5 MB raw for the A26 coverage wave) and
   prints a per-type size table; the pilot budget is 400 KB for
   `atlas.json` + `manifest.json` together.  A `geometry/<slug>.json` bundle
-  fails the build above 2 000 000 bytes (A25).
+  fails the build above 2 000 000 bytes (A25), a `plots/` file (A33) above
+  120 000 bytes and `plots/index.json` above 40 000.
 
 ## Caching (closes P2-2 / part of P1-2 in `REVIEW_performance.md`)
 
@@ -137,11 +138,17 @@ Loaded first, on every page view.
   },
   "timeline": {"min_month": 210, "max_month": 920, "min_year": 1967, "max_year": 2026},
   "bundles": {
-    "atlas.json": {"bytes": 23456, "sha256": "…"},
-    "memberships/demo.json": {"bytes": 1234, "sha256": "…"}
+    "atlas.json": {"bytes": 23456},
+    "memberships/demo.json": {"bytes": 1234}
   }
 }
 ```
+
+`bundles` lists every other generated file with its size; the page asks it whether a
+bundle exists before fetching one (`loader.isBundleListed`). It carries no per-file hash:
+the manifest is part of the first screen's download, and a hash for each of several hundred
+files was most of its size while nothing read them. `version` covers all the content, and the
+server sends each file's own hash as its ETag.
 
 `version` is the first 16 hex characters of the SHA-256 of every generated
 file's content except `manifest.json` itself, so it changes exactly when the
@@ -167,7 +174,8 @@ Loaded first.  One key per entity type, each an object keyed by id.
 
 `institutions`, `results`, `documents`, `sources` and people are **not** in
 `atlas.json`; they have their own bundles.  Long text is not here either
-(see `text.json`); `summary.plain` stays.
+(see `text.json`), nor are the fields that nothing on the first screen reads
+(see `details.json`).
 
 A record, using `experiment:demo` (abridged, real fixture output):
 
@@ -177,7 +185,6 @@ A record, using `experiment:demo` (abridged, real fixture output):
   "type": "experiment",
   "name": "Demo Experiment",
   "aliases": ["DEMO", "Demo Neutrino Experiment"],
-  "summary": {"plain": "A fictional long-baseline neutrino experiment used to test the atlas."},
   "kind": "accelerator_neutrino",
   "secondary_kinds": ["atmospheric_neutrino"],
   "collaboration_ids": ["collaboration:demo"],
@@ -192,12 +199,7 @@ A record, using `experiment:demo` (abridged, real fixture output):
   ],
   "state_segments": [[660, 671, "proposed", "possible"], [816, 920, "active", "certain"]],
   "status": "active",
-  "key_specs": [
-    {"label": "Baseline",
-     "quantity": {"value": 1285, "unit": "km", "dimension": "length", "display": "~1300 km", "approx": true}}
-  ],
   "lineage": [],
-  "external": {"inspire_experiment": 1234567, "greybook": "DEMO", "wikidata": null},
   "site_ids": ["site:demo-far-cavern"],
   "detector_ids": ["detector:demo-far-detector"],
   "result_ids": ["result:demo-oscillation-observation-2020"],
@@ -212,6 +214,8 @@ A record, using `experiment:demo` (abridged, real fixture output):
   `"certain"` or `"possible"` (hatched).
 * `status` is the derived state at the build date, which A10 requires to equal
   the authored `status`.
+* `detector.experiment_ids` holds ids only. An authored `{id, note, sources}` entry is
+  reduced to its id; the note and sources are in `provenance.json`.
 * Derived inverse lists, added per A1:
   `facility`: `site_ids`, `accelerator_ids`, `beamline_ids`, `institution_id`,
   `experiment_ids`, `document_ids`;
@@ -225,11 +229,43 @@ A record, using `experiment:demo` (abridged, real fixture output):
   `collaboration`: `experiment_ids`, `document_ids`;
   `site`: `document_ids`.
 
+## `details.json`
+
+`{entity_id: {field: value}}`: the fields of `schema.DETAIL_FIELDS`, taken out of the
+`atlas.json` records.  They are the plain summary, `specs`, `key_specs`, `technology`,
+`subsystems`, `links`, `external`, `energy_regime`, `operator_text` and `observables`.
+A record has here exactly the listed fields it has at all, with the values and shapes the
+stripping rules give; the two files together are the whole record.  (`specs` inside an
+interval stays with the interval.)
+
+```json
+{
+  "experiment:demo": {
+    "summary": {"plain": "A fictional long-baseline neutrino experiment used to test the atlas."},
+    "key_specs": [
+      {"label": "Baseline",
+       "quantity": {"value": 1285, "unit": "km", "dimension": "length", "display": "~1300 km", "approx": true}}
+    ],
+    "external": {"inspire_experiment": 1234567, "greybook": "DEMO", "wikidata": null}
+  }
+}
+```
+
+Loaded with the first record panel, view, local map or use of the search box.  `loader.getDetails()` fetches it once
+and writes the fields back onto the records in memory, so code that draws a record reads them
+as if they had always been there.  Whatever draws one of these fields **awaits `getDetails()`
+first** (`panels.render`, `views/host.js`, the local map and the search's `load` in `app.js`, and the facility sheet do): before
+that a missing field means "not fetched", not "not recorded".  A script or test that needs
+whole records reads both files and merges them.
+
+To add a field: list it in `DETAIL_FIELDS`, and run `tests/browser_atlas_first_load.cjs`, which
+fails when anything reads a listed field before the file has arrived.
+
 ## `provenance.json`
 
 Loaded on first panel open.  `{entity_id: {json_pointer: record}}`, where the
 record is `{"sources", "verified_at", "confidence", "note", "quote",
-"locator"}` with `null` for anything the author did not give.
+"locator"}`. Anything the author did not give is left out.
 
 ## `text.json`
 
@@ -248,7 +284,23 @@ fields of `schema.LONG_TEXT_FIELDS`:
 }
 ```
 
+## `pages.json`
+
+Read by the server, not the browser. `{"pages": {"<type>/<slug>":
+[title, description]}}`, one row per record, local map, view and tour, and the pages the
+layer models (A32) and published plots (A33) name. `hepgraph/atlas/pages.py`
+builds it and turns it into each page's HTML head and `/sitemap.xml`
+(docs/HEP_ATLAS_ARCHITECTURE.md §6a).
+
+`"share": {"<type>/<slug>": title}` gives the link-preview title (`og:title`) where it is
+not the page's title: cut to 60 characters, or told apart from a page of the same name.
+Every description is 160 characters at most.
+
 ## `results.json`
+
+Not part of the first screen.  Loaded by the first thing that reads it: a record panel,
+the Results list, the search box, a view, or an address that names a result or opens on
+the list (and at start on a page without WebGL, whose tables list the results).
 
 ```json
 {"result:demo-oscillation-observation-2020": {
@@ -293,6 +345,9 @@ their own arXiv link before this was added.
 
 ## `documents.json`
 
+Not part of the first screen.  Loaded with the first record panel or when the Documents
+list is opened.
+
 `{document_id: stripped record}` — `doc_type`, `date`, `owner_ids`,
 `reference`, `volumes`, `source_id`, `name`, `summary.plain`.
 
@@ -325,8 +380,10 @@ pointers that cite it (record-level citations use the pointer `"/sources"`).
 
 `{institution_id: stripped record}` with `coordinates`, `place`, `country`,
 `countries`, `kind`, `external`, `facility_id`, `parent_institution_id`,
-`name`, `aliases`, `summary.plain`, and the derived
-`collaboration_ids` this institution is a member of.
+`name`, `aliases`, `summary.plain`, and two derived fields: the
+`collaboration_ids` this institution is a member of, and `rosters`, how each is
+known: `{collaboration_id: ["paper" | "list", date]}` (`paper`: printed on a
+collaboration paper of that date; `list`: on the collaboration's own list).
 
 ## `memberships/<collaboration-slug>.json`
 
@@ -448,7 +505,7 @@ campus has been researched, so the frontend can rely on the key.
 
 ## `geometry/<map-slug>.json` (A25)
 
-Lazy, one per map, loaded only when a `#/map/<slug>` route opens.  The build
+Lazy, one per map, loaded only when a `/atlas/map/<slug>` route opens.  The build
 fails when one exceeds 2 MB.
 
 ```json
@@ -553,7 +610,228 @@ needs no other bundle).
 `provenance.json` or the sources' `cited_by`: a tour walks through entities, it
 does not cite them. Rules: `docs/HEP_ATLAS_ONTOLOGY.md` A28.
 
+## `models/<detector-slug>.json` and `models/index.json` (A32)
+
+Lazy: a model is fetched when it opens, the index by the gallery and the pickers.
+Built by `hepgraph/atlas/models.py` from `data/atlas/models/`; with no model
+records there is no `models/` file. The page asks the manifest whether a detector
+has a model (`models/<slug>.json` in `bundles`); nothing is added to the detector
+record. Everything is in metres and already added up: the viewer converts nothing.
+`version` is the data version. Floats are rounded to 6 decimals.
+
+```json
+{
+  "schema": "hep-atlas/0.2", "slug": "cms", "detector_id": "detector:cms", "name": "CMS",
+  "template": "collider-barrel", "level": "layered",
+  "configuration": {}, "frame": {"origin": "…", "floor_y": -7.3, "floor_sourced": false},
+  "bounds": {"min": [-7.3, -7.3, -12.85], "max": [7.3, 7.3, 12.85]},
+  "size_text": "21.6 m long, 14.6 m across",
+  "layers": [{
+    "id": "solenoid", "name": "Superconducting solenoid", "role": "magnet", "what": "…",
+    "ghost": false, "ghost_reason": null, "drawn_note": null, "beyond_envelope": null,
+    "geom": {"kind": "tube", "axis": "z", "r0": 3.15, "r1": 3.462, "z0": -6.25, "z1": 6.25,
+             "at": [0, 0, 0], "mirror": false},
+    "facts": [{"label": "Inner diameter",
+               "quantity": {"display": "6.3 m", "quote": "…", "locator": "…", "sources": ["src:…"],
+                            "confidence": "verified"}}],
+    "material": null
+  }],
+  "field": [], "not_drawn": [],
+  "fire": {"ok": true}, "envelope": null, "size_note": null, "muon_loss": null,
+  "text": "…generated description…", "version": "…"
+}
+```
+
+`draws` (only when the model says it) is `whole`, `outer_structure`,
+`main_volume` or `part`, in the bundle and in the model's index row; a lone
+`support` layer that is a whole outline then carries `role_words`, said instead of
+its role's label. A `strings` or `ground_units` geom may carry `unit_word`.
+
+`envelope` is `{geom, facts}` or null, and `size_note` is what the notes of the
+envelope's written-out numbers say (a disagreement with the Atlas record), or
+null. `muon_loss` is `{gev, quantity}` or null. A `field` entry is `{id, region,
+kind, peak, quantity}` with `value` (T) or `integral` (T m). `not_drawn` is
+`[{name, reason}]`. A fact's quantity also carries `value` and `unit` as printed,
+and `note` when there is one; a size printed as a label on a drawing has no
+`quote`.
+
+`bounds` covers the drawn layers only; `size_text` comes from the envelope, or,
+without one, from the sourced numbers of an array or the sizes of the parts
+(never counting a wall that is only drawn).
+`facts` lists each dimension that is not a bound once, then the beam hole and the
+`at` positions; a `from_spec` fact copies the detector's quantity and adds
+`"from_spec": "<key>"`. The fields of each `geom` are listed at the top of
+`static/atlas/js/model3d/shapes.js`. `geom.kind` is `tube`,
+`box`, `sphere`, `cone`, `planes`, `toroid`, `dipole`, `strings`, `ground_units`
+or `surface_units`. The index is
+
+```json
+{"schema": "hep-atlas/0.2", "version": "…", "models": {"cms": {
+  "name": "CMS", "template": "collider-barrel", "level": "layered", "size_text": "…",
+  "bounds": {}, "layer_count": 9, "sourced_count": 8, "fire": {"ok": true, "reason": null}}}}
+```
+
+`models/shaft-ride.json` (the muon waypoints of the shaft ride, from
+`data/atlas/models/shaft-ride.json`, `type: "flux_waypoints"`) is built by the
+same module.
+
+`models/discovery-higgs.json` (A36) is `data/atlas/models/discovery-higgs.json` as
+authored: the sourced `facts` and reported `stages` of "Watch a discovery grow"
+(`views/discovery.js`). `models/discovery-oscillation.json` is the same for neutrino
+oscillation; no page reads it yet. Like the other files that are not detector models they are not
+in `models/index.json`.
+
+`models/bend.json` (A43) is `data/atlas/models/bend.json` with every model reference
+replaced by the sourced value that model's record holds (the value node, with
+`from_model` added): the `formulas`, the three `detectors` (`field`, `groups` of
+measured points, `published` resolutions) and the ALICE `reasons` of
+`/atlas/view/bend` (`views/bend.js`). It is not in `models/index.json`.
+
+`models/decay-check.json` (A47) is `data/atlas/models/decay-check.json` as
+authored, the particle values of `/atlas/view/decay-check`; also not in
+`models/index.json`.
+
+`models/find-particle.json` (A42) is `data/atlas/models/find-particle.json` as
+authored. Its events are not a bundle: `events.path` names
+`static/atlas/events/*.bin.gz` (layout in `scripts/atlas_dimuon.py`), which only
+`/atlas/view/find-particle` fetches and unpacks.
+
+`models/baseline-map.json` (A44, `baseline_map.py`) is
+`data/atlas/models/baseline-map.json` as authored, read by `views/baseline.js`;
+it is not in `models/index.json`.
+
+`models/z-peak.json` (A53) is `data/atlas/models/z-peak.json` as authored, read
+by `views/z-peak-model.js`. It is not in `models/index.json`.
+
+`models/muon-wiggle.json` (A54) is `data/atlas/models/muon-wiggle.json` as
+authored: the sourced values of `/atlas/view/muon-wiggle`
+(`views/muon-wiggle.js`). It is not in `models/index.json`.
+
+`models/double-beta-reach.json` (A51) is `data/atlas/models/double-beta-reach.json`
+as authored: the sourced `constants`, `isotopes`, counting `window`, `method`,
+published `cases` and `comparisons` of `/atlas/view/double-beta-reach`
+(`views/double-beta-reach.js`), which also reads the double-beta-decay plot's bundle
+for the observed limits. It is not in `models/index.json`.
+
+`models/recoils.json` (A56, `recoil_facts.py`) is `data/atlas/models/recoils.json` plus
+`curve` (the points of the published limit it names, with sources and locator), the lazy
+bundle of `/atlas/view/recoils` (`views/recoils.js`). It is not in `models/index.json`.
+
+`models/count-to-rate.json` (A59) is `data/atlas/models/count-to-rate.json` as
+authored: the `cases`, `controls`, `methods`, `papers` and `fc_table` of
+`/atlas/view/count-to-rate` (`views/count-to-rate.js`). It is not in
+`models/index.json`.
+
+`models/flavour-reach.json` (A60) is `data/atlas/models/flavour-reach.json` as
+authored, for `/atlas/view/flavour-reach` (`views/flavour-reach.js`): `facts`,
+`nuclei`, the current `limits`, the design `aims`, the review's `published` scales
+and `statements`. It is not in `models/index.json`.
+
+`models/g-2-inputs.json` (A55) is `data/atlas/models/g-2-inputs.json` as authored,
+read by `views/g-2-inputs-model.js`. It is not in `models/index.json`.
+
+`models/sterile-consistency.json` (A62) is `data/atlas/models/sterile-consistency.json`
+as authored, read by `views/sterile-consistency-model.js` together with the three
+panel bundles of the sterile-neutrinos plot. It is not in `models/index.json`.
+
+`models/solar-neutrinos-three.json` (A67) is
+`data/atlas/models/solar-neutrinos-three.json` as authored, read by
+`views/solar-neutrinos-three-model.js`. It is not in `models/index.json`.
+
+`models/cosmic-ray-count.json` (A64) is `data/atlas/models/cosmic-ray-count.json` as
+authored: the sourced `facts`, the paper's counts per energy `bins` and the `presets`
+of `/atlas/view/cosmic-ray-count`. It is not in `models/index.json`.
+
+`models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
+`/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
+`length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as
+`[east, north]` metres from the site: the geometry record's outline, moved as a
+whole so that it passes through the site; `shift_m` says how far; `outline_m`,
+`outline_sources`, `outline_locator`) and `earth` (`name`, `mean_radius`,
+`centre: {lat, lon}`). Each length is `{m, display, quote, locator, sources,
+confidence, note?}`.
+
+`models/seminar-kits.json` (A50) is `data/atlas/models/seminar-kits.json` as
+authored: the ready-made lists of `/atlas/view/kit/<id>` (`views/kit.js`). It is
+not in `models/index.json`.
+
+## `plots/<plot>.json` and `plots/index.json` (A33)
+
+Lazy, one per **published** plot, built by `hepgraph/atlas/plots.py` from
+`data/atlas/plots/`, `data/atlas/measurements/` and, for `wimp-si`,
+`data/atlas/limits/`; with no plot records there is no `plots/` file.
+`build --with-drafts` also writes draft plots, for local work only: it cannot be
+combined with `--check`, and its output is never committed. The build fails when
+a plot file exceeds 120 000 bytes or the index 40 000 bytes.
+
+A plot with **one panel** is the one file below. A plot with **several panels**
+is split, so that a page loads only the panel it draws (the caps apply per file):
+`plots/<plot>.json` holds the definition, the captions and the panel list, each
+panel with `"bundle": "plots/<plot>--<panel>.json"` and `"counts": {"points",
+"not_drawn"}` in place of its points, and `"papers": {}`; each
+`plots/<plot>--<panel>.json` is `{"schema", "plot", "panel": {…one panel as
+below…}, "papers": {…only that panel's…}, "version"}`.
+
+```json
+{
+  "schema": "hep-atlas/0.2", "plot": "neutrino-mixing", "title": "…", "description": "…",
+  "default_panel": "dm2-32", "full_page": null,
+  "panels": [{"id": "theta13", "x": {}, "y": {}, "series": [], "lede": "", "read": "", "left_out": [],
+    "points": [{"id": "daya-bay-2016-mixing#theta13", "year": 2016.79,
+                "bar": [0.0808, 0.0874], "bar_from": "quadrature", "…": "the authored fields, but see below"}],
+    "not_drawn": []}],
+  "papers": {"daya-bay-2016-mixing": {"label": "…", "experiment_id": "…", "experiment_text": "Daya Bay",
+              "paper": {}, "date": "2016-10-16", "date_kind": "preprint",
+              "sources": ["src:plots-daya-bay-2016"]}},
+  "version": "…"
+}
+```
+
+`year` is the decimal year at the middle of the date's precision. `bar` is the
+drawn uncertainty: the published `total`, else the published parts added in
+quadrature, each side apart; `bar_from` is `total`, `quadrature`, `interval` or
+`none`. Source titles and links are copied in, so the view never loads
+`sources.json`.
+
+So that every sourced point fits under the cap, a file does not repeat what the
+page can work out from the rest of it. `pack` in `hepgraph/atlas/plots.py` leaves
+these out and `filledBundle` in `plot-model.js` (`unpack` in Python) puts them
+back; a field that differs is written, and a field that is absent and not in this
+list is empty:
+
+| left out | filled in with |
+|---|---|
+| point `from`, `key` | the two halves of `id` (`<from>#<key>`) |
+| point `unit` | the panel's `y.unit` |
+| point `confidence` | `verified` |
+| point `bar_from` | `none` |
+| point `sources` | all of its paper's |
+| paper `role` | `data` |
+| paper `date_kind` | `preprint` |
+| source `title`, `url` | the paper's own title and arXiv page; a source that needs neither is its id alone |
+
+What the page never reads stays in the records under `data/atlas/`: of a point
+`panel`, `verified_at`, `includes_quote`, `includes_locator`, `level.method`, and of a `conversion` all but
+the rule and the inputs `factor` and `mass`; of a row that is not drawn also its
+kind, level, side, note, definition and stored numbers (its printed number, quote
+and `why_not` are kept); of a paper `date_quote`, `date_locator` and
+`result_text`; of a source `publisher`. A view that comes to need one of these
+takes it off the lists above `pack`. An authored field that is on no list is
+written.
+
+The index, which leaves out `wimp-si`, is
+
+```json
+{"version": "…",
+ "plots": [{"slug": "…", "title": "…", "description": "…", "panels": [{"id": "…", "title": "…"}]}],
+ "experiments": {"experiment:daya-bay": ["neutrino-mixing/theta13"]},
+ "results": {"result:…": ["neutrino-mixing/theta13"]}}
+```
+
 ## `search.json`
+
+Not part of the first screen.  Loaded the first time the search box takes focus
+(`js/search.js`), together with `results.json`, which ranks a record by its topics.
 
 ```json
 {"schema": "hep-atlas/0.2",
@@ -567,7 +845,7 @@ Sorted by `(type, id)`.
 
 A28 adds `tour` entries (`["tour", "tour:higgs-hunt", "The Higgs hunt", [], "Guided tour · 8 steps · <summary>"]`):
 a tour is matched by its name and the words of its summary, and opens the player
-(`#/tour/<slug>`).
+(`/atlas/tour/<slug>`).
 
 A25 adds `map` entries, whose subtitle is `"Local map · <facility name>"`:
 

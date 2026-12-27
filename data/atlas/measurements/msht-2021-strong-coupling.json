@@ -1,0 +1,49 @@
+{
+  "date": "2021-06-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2106.10289, submission history",
+  "date_quote": "Submitted on 18 Jun 2021 (v1)",
+  "experiment_id": null,
+  "experiment_name": "MSHT",
+  "label": "MSHT20 parton fit (2021)",
+  "paper": {
+    "arxiv": "2106.10289",
+    "doi": "10.1140/epjc/s10052-021-09533-7",
+    "journal": "Eur. Phys. J. C 81, 744 (2021)",
+    "title": "An investigation of the $\\alpha_S$ and heavy quark mass dependence in the MSHT20 global PDF analysis"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1174",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:2106.10289, abstract",
+      "panel": "main",
+      "quote": "We find that the best fit values are $\\alpha_S(M_Z^2)=0.1203\\pm 0.0015$ and $0.1174\\pm 0.0013$ at NLO and NNLO respectively.",
+      "series": "pdf",
+      "uncertainties": [
+        {
+          "as_written": "0.0013",
+          "minus": 0.0013,
+          "plus": 0.0013,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1174,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MSHT20 2021",
+  "slug": "msht-2021-strong-coupling",
+  "sources": [
+    "src:plots-msht-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

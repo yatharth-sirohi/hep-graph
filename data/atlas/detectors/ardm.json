@@ -192,12 +192,42 @@
       "unit": "m.w.e.",
       "value": 2500,
       "verified_at": "2026-10-26"
+    },
+    "diameter": {
+      "approx": false,
+      "confidence": "derived",
+      "dimension": "length",
+      "display": "242.4 cm (neutron shield)",
+      "locator": "arXiv:1612.06375, Sec. 2.5.2",
+      "note": "Derived: twice the 121.2 cm outer radius of the eight-sided neutron shield.",
+      "quote": "The tangential outer and inner radius of the assembled ring are 121.2 cm and 71.2 cm respectively",
+      "sources": [
+        "src:ardm-detector-paper-2017"
+      ],
+      "unit": "cm",
+      "value": 242.4,
+      "verified_at": "2026-12-22"
+    },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "505 cm (neutron shield)",
+      "locator": "arXiv:1612.06375, Sec. 2.5.2",
+      "note": "Polyethylene neutron shield around the detector vessel, an eight-sided cylinder.",
+      "quote": "This shield structure has a shape of an equilateral octagon cylinder with a total height of 505 cm.",
+      "sources": [
+        "src:ardm-detector-paper-2017"
+      ],
+      "unit": "cm",
+      "value": 505,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "ArDM was a ton-scale liquid argon detector built at CERN, then installed in the Canfranc underground laboratory in the Spanish Pyrenees, to search for WIMP dark matter. It took liquid-argon data from 2015 and finished dual-phase running by about 2020. Its papers report detector performance and backgrounds, not a WIMP limit.",
+    "plain": "A tonne-scale tank of liquid argon in an underground laboratory in the Spanish Pyrenees, built to search for dark matter; its published papers report performance and background studies, not a dark matter limit.",
     "technical": "Double-phase liquid argon TPC (scintillation S1 plus ionisation S2 read out through PMT arrays) with an 850 kg active target in a vessel filled with nearly 2 t of LAr; installed in Hall A of LSC (about 2500 m w.e.) in 2013. Run I (2015) was single phase: attenuation length of the argon scintillation light close to 0.5 m, 39Ar activity and Rn-222 emanation measured, and a pulse-shape rejection power for electron recoils above 10^8 estimated with a Cf-252 source (50% nuclear-recoil acceptance, >50 photons). A dual-phase run finished by early 2020. The cryostat is reused by DArTinArDM (Exp-13-2019)."
   },
   "technology": {

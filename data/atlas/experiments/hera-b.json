@@ -99,12 +99,20 @@
   "kind": "fixed_target",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "The host laboratory's page on a finished experiment.",
+      "sources": [
+        "src:site-herab"
+      ],
+      "value": "https://particle-physics.desy.de/research/previous_desy_experiments/hera_b/index_eng.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "HERA-B",
   "notes": [
-    "Hall: the West Hall of HERA (arXiv:1605.03459); Placed at the DESY Hamburg campus site (campus-grade): the East and West halls of the HERA ring have no coordinate in any fetched source (OpenStreetMap names only the North hall and a building \"HERA West 50\", whose position does not fit the ring geometry), so no hall point is asserted.",
-    "The stated purpose was the study of CP violation in the B-Bbar system; the sources fetched report cross-section measurements, not a CP-violation result, and the record does not claim one.",
+    "Hall: the West Hall of HERA (arXiv:1605.03459); Placed at the DESY Hamburg campus site (campus-grade): the East and West halls of the HERA ring have no coordinate in any source consulted (OpenStreetMap names only the North hall and a building \"HERA West 50\", whose position does not fit the ring geometry), so no hall point is asserted.",
+    "The stated purpose was the study of CP violation in the B-Bbar system; the sources consulted report cross-section measurements, not a CP-violation result, and the record does not claim one.",
     "No collaboration website was reachable (www-hera-b.desy.de did not respond); links.website is null.",
     "INSPIRE experiment id not looked up: inspirehep.net is off-limits to coverage streams (STREAM_RULES); external.inspire_experiment left null for the integrator."
   ],
@@ -126,11 +134,12 @@
   "sources": [
     "src:hadron2-heavy-quarkonium-wg-arxiv-2004",
     "src:hadron2-hera-review-rare-processes-arxiv-2016",
-    "src:hadron2-herab-jpsi-arxiv-2005"
+    "src:hadron2-herab-jpsi-arxiv-2005",
+    "src:site-herab"
   ],
   "status": "completed",
   "summary": {
-    "plain": "HERA-B was an experiment at DESY that placed thin wires in the halo of HERA's 920 GeV proton beam so that protons struck the wires and produced B mesons and J/psi particles, built to study the matter-antimatter asymmetry (CP violation) in B meson decays. It ran from 2000 to 2003.",
+    "plain": "HERA-B, at DESY in Germany, tried to study why matter and antimatter behave differently, using particles called B mesons. Thin wires placed at the edge of a proton beam produced them; it ran from 2000 to 2003.",
     "technical": "HERA-B: fixed-target forward spectrometer in the HERA West hall using wire targets (carbon, titanium, tungsten) in the halo of the 920 GeV/c proton beam; vertex detector, tracking, RICH, calorimeter and muon systems with a dilepton trigger; commissioning run 2000, main data in the 2002-2003 HERA running period; measured the b-bbar and J/psi production cross sections but did not reach its CP-violation goal."
   },
   "superseded_by": null,

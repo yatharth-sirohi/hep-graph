@@ -47,11 +47,11 @@
   "id": "experiment:lz",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "2015",
       "label": "proposal",
-      "locator": "INSPIRE experiment record 1262631, fields date_proposed / date_approved",
-      "note": "INSPIRE gives date_proposed 2014 and date_approved 2015. The LZ Conceptual Design Report (submitted to DOE for CD-1) appeared in September 2015.",
+      "locator": "INSPIRE experiment record 1262631, proposal date / approval date fields",
+      "note": "INSPIRE gives proposal date 2014 and approval date 2015. The LZ Conceptual Design Report (submitted to DOE for CD-1) appeared in September 2015. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:lz-inspire-experiment"
       ],
@@ -63,7 +63,7 @@
       "confidence": "approximate",
       "end": "2018-12",
       "label": "DOE project approval",
-      "locator": "INSPIRE experiment record 1262631, field date_approved",
+      "locator": "INSPIRE experiment record 1262631, approval date field",
       "note": "End is set where sourced underground assembly begins. No official page consulted (checked 2026-09-16) gives the DOE CD-1/CD-2/CD-3 dates, so the individual Critical Decision milestones between 2015 and 2018 are not recorded.",
       "sources": [
         "src:lz-inspire-experiment",

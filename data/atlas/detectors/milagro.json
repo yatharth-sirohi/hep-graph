@@ -19,7 +19,7 @@
       },
       "label": "construction",
       "locator": "arXiv:astro-ph/0110513, section III",
-      "note": "The start of construction is not given in any source fetched; the pond was completed in early 1999.",
+      "note": "The start of construction is not given in any source consulted; the pond was completed in early 1999.",
       "quote": "The construction of the Milagro pond was completed in early 1999, and operations began in mid 1999.",
       "sources": [
         "src:c2-gr-milagro-status-arxiv-2001"
@@ -137,6 +137,21 @@
       "unit": "",
       "value": 723,
       "verified_at": "2026-10-26"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8 m",
+      "locator": "arXiv:astro-ph/0110513, introduction",
+      "note": "Depth of the central water pond.",
+      "quote": "The core of the detector is a 60m x 80m x 8m pond",
+      "sources": [
+        "src:c2-gr-milagro-status-arxiv-2001"
+      ],
+      "unit": "m",
+      "value": 8,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

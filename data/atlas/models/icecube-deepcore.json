@@ -1,0 +1,96 @@
+{
+  "configuration": {
+    "sources": [
+      "src:icecube-detector-paper-jinst-2017",
+      "src:icecube-official-detector-page"
+    ],
+    "text": "The dense lower part of the eight DeepCore strings, as described in the 2017 instrumentation paper."
+  },
+  "detector_id": "detector:icecube-deepcore",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The ice surface above the centre of the strings"
+  },
+  "layers": [
+    {
+      "dims": {
+        "depth_bottom": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2,450 m",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "",
+          "quote": "The eight specialized DeepCore strings have a DOM-to-DOM spacing of 7 m for the bottom 50 DOMs, deployed at depths of 2100 m to 2450 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 2450,
+          "verified_at": "2026-12-22"
+        },
+        "depth_top": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2,100 m",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "The Atlas's detector record gives 1,450 m, the top of the whole IceCube array (collaboration web page). This drawing uses the paper's depth for the dense lower sensors.",
+          "quote": "The eight specialized DeepCore strings have a DOM-to-DOM spacing of 7 m for the bottom 50 DOMs, deployed at depths of 2100 m to 2450 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 2100,
+          "verified_at": "2026-12-22"
+        },
+        "spacing": {
+          "from_spec": "string_spacing"
+        },
+        "strings": {
+          "from_spec": "string_count"
+        },
+        "units_per_string": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "50 sensors",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "",
+          "quote": "The eight specialized DeepCore strings have a DOM-to-DOM spacing of 7 m for the bottom 50 DOMs, deployed at depths of 2100 m to 2450 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "strings",
+      "name": "DeepCore, dense lower strings",
+      "role": "photodetectors",
+      "shape": "string_array",
+      "what": "Eight closely spaced strings of light sensors in very clear ice, to see neutrinos of lower energy than the rest of IceCube can."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "DeepCore veto cap",
+      "reason": "Ten more sensors sit higher up on each string. The paper gives only bounds on their depths."
+    },
+    {
+      "name": "The seven central IceCube strings",
+      "reason": "DeepCore also uses them; they belong to the main array and are not drawn here."
+    },
+    {
+      "name": "Real string positions",
+      "reason": "The strings are drawn as a regular grid at the average spacing."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "icecube-deepcore",
+  "template": "string-array",
+  "type": "detector_model"
+}

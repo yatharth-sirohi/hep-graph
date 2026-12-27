@@ -1,0 +1,55 @@
+{
+  "date": "2003-06-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0306033, submission history",
+  "date_quote": "Submitted on 16 Jun 2003",
+  "experiment_id": null,
+  "experiment_name": "ALEPH, DELPHI, L3 and OPAL",
+  "experiment_page_ids": [
+    "experiment:aleph",
+    "experiment:delphi",
+    "experiment:l3",
+    "experiment:opal"
+  ],
+  "label": "ALEPH, DELPHI, L3 and OPAL search (2003)",
+  "paper": {
+    "arxiv": "hep-ex/0306033",
+    "doi": "10.1016/S0370-2693(03)00614-2",
+    "journal": null,
+    "title": "Search for the Standard Model Higgs Boson at LEP"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "114.4",
+      "confidence": "verified",
+      "definition": "Lower limit from a search, not a measurement",
+      "draw": false,
+      "key": "mh",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:hep-ex/0306033, abstract",
+      "panel": "main",
+      "quote": "A lower bound of 114.4 GeV/c2 is established, at the 95% confidence level, on the mass of the Standard Model Higgs boson.",
+      "series": "lep",
+      "side": "lower",
+      "unit": "GeV",
+      "verified_at": "2026-12-22",
+      "why_not": "A lower limit on a particle not yet found: it would squeeze the axis."
+    }
+  ],
+  "result_id": "result:lep-higgs-exclusion-2003",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LEP 2003",
+  "slug": "lep-2003-higgs-mass",
+  "sources": [
+    "src:lep-arxiv-higgs-search-2003"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

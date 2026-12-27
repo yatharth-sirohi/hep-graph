@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:ccm-2105-14020"
+    ],
+    "text": "The cryostat as described for the CCM120 stage in the 2021 first-results paper."
+  },
+  "detector_id": "detector:ccm-detector",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the cryostat"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "height"
+        }
+      },
+      "id": "cryostat",
+      "name": "CCM liquid-argon cryostat",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "An upright tank of liquid argon. Phototubes inside catch the flashes of light that particles make in the argon."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Concrete and polyethylene shielding",
+      "reason": "This outline shows the cryostat only."
+    },
+    {
+      "name": "Photomultiplier tubes and reflector foils",
+      "reason": "This outline shows the cryostat only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "ccm-detector",
+  "template": "lar-box",
+  "type": "detector_model"
+}

@@ -1,0 +1,90 @@
+{
+  "configuration": {
+    "sources": [
+      "src:na45-ceres-tpc-paper-2008"
+    ],
+    "text": "One part of CERES, not the whole detector: the time projection chamber used in the 1999 and 2000 runs. The rest of the spectrometer is not shown."
+  },
+  "detector_id": "detector:na45-ceres",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the time projection chamber"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 m",
+          "locator": "arXiv:0802.1443, section on the mechanical layout",
+          "note": "Time projection chamber only, not the whole spectrometer.",
+          "quote": "The active length of the TPC is 2 m.",
+          "sources": [
+            "src:na45-ceres-tpc-paper-2008"
+          ],
+          "unit": "m",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "486 mm",
+          "locator": "arXiv:0802.1443, section on the mechanical layout",
+          "note": "Time projection chamber only, not the whole spectrometer.",
+          "quote": "It is enclosed by the inner high voltage cylinder at r = 486 mm, the 16 readout chambers at r ≈ 1.3 m",
+          "sources": [
+            "src:na45-ceres-tpc-paper-2008"
+          ],
+          "unit": "mm",
+          "value": 486,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 1.3 m",
+          "locator": "arXiv:0802.1443, section on the mechanical layout",
+          "note": "Radius of the readout chambers around the time projection chamber.",
+          "quote": "It is enclosed by the inner high voltage cylinder at r = 486 mm, the 16 readout chambers at r ≈ 1.3 m",
+          "sources": [
+            "src:na45-ceres-tpc-paper-2008"
+          ],
+          "unit": "m",
+          "value": 1.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tpc",
+      "name": "Time projection chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A gas volume around the beam line that records the paths of charged particles; a magnetic field bends them so that their momentum can be measured."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Target and silicon drift detectors",
+      "reason": "This model shows only the time projection chamber."
+    },
+    {
+      "name": "Two ring imaging Cherenkov counters",
+      "reason": "This model shows only the time projection chamber."
+    },
+    {
+      "name": "Two magnet coils around the chamber",
+      "reason": "This model shows only the time projection chamber."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "na45-ceres",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

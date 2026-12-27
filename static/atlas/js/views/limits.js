@@ -1,14 +1,15 @@
 // limits.js — "WIMP exclusion plot": the published limits on the spin-independent
 // WIMP–nucleon cross section, against WIMP mass, on logarithmic axes.
 //
-//   #/view/limits/<plot-slug>        today: wimp-si
+//   /atlas/view/limits/<plot-slug>   today: wimp-si
 //
 // Published curves and diamonds are data: every curve is a table fetched from
 // HEPData (CC0) and stored in data/atlas/limits/<slug>.json (A29), served as
 // limits/<plot>.json. A curve is the points of the table's limit column joined by
 // straight segments; nothing is smoothed, fitted or interpolated. A paper with no
-// HEPData table is drawn as the single minimum its abstract publishes, as a hollow
-// diamond that says so. Every curve is cited under the figure (record, table, DOI,
+// HEPData table is drawn as the one number its text publishes (its minimum, or its limit
+// at a mass it names), as a hollow diamond that says so. The colour is the experiment's;
+// its older curves are dashed, and every series is named on the plot. Every curve is cited under the figure (record, table, DOI,
 // arXiv id, confidence level, the exact columns and units), and the figure's numbers
 // are in tables. The optional labelled triangle is a hypothetical multiplier of
 // one exact table limit, never a published measurement. Mounted by host.js through registry.js.
@@ -17,6 +18,7 @@ import { readableText } from '../tex.js';
 import { LIMIT_PROBE_SLUG, comparisonDomain } from './limit-probe-model.js';
 import { createLimitProbe } from './limit-probe.js';
 import { PLOTS, WORKING_TITLE, plotFor } from './limits-rows.js';
+import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -70,16 +72,26 @@ const unitText = (unit) => UNIT_TEXT[unit] || unit;
 let uid = 0;
 
 // ------------------------------------------------------------------- the model
-/** The bundle's rows as the figure draws them: a series per curve or marker, in the bundle's order. */
+/** The bundle's rows as the figure draws them: a series per curve or marker, in the bundle's order.
+ * An experiment has one colour; a curve is dashed once a newer one of the same experiment covers its masses. */
 function buildModel(bundle) {
+  const experiments = [...new Set(bundle.curves.map((row) => row.experiment_id))];
+  const middle = (row) => row.points[Math.floor(row.points.length / 2)][0];
+  const covers = (row, mass) => row.points[0][0] <= mass && mass <= row.points[row.points.length - 1][0];
+  const replacedBy = (old) => bundle.curves.slice(bundle.curves.indexOf(old) + 1)
+    .filter((row) => row.type !== 'limit_marker' && row.experiment_id === old.experiment_id && covers(row, middle(old))).length;
   const series = bundle.curves.map((row, index) => {
     const isMarker = row.type === 'limit_marker';
     const points = isMarker ? [[row.point.x, row.point.y]] : row.points;
     let lowest = points[0];
     for (const point of points) if (point[1] < lowest[1]) lowest = point;
+    const older = isMarker ? 0 : replacedBy(row);
+    const isMinimum = !isMarker || /\(min\.\)$/.test(row.short_label || '');
     return {
-      row, index, isMarker, points, lowest, slug: row.slug, label: row.label,
-      short: row.short_label || row.label, className: `lm-s${index % 6}`,
+      row, index, isMarker, isMinimum, points, lowest, slug: row.slug, label: row.label,
+      short: row.short_label || row.label, className: `lm-s${experiments.indexOf(row.experiment_id) % 6}${older ? ` is-older-${Math.min(older, 2)}` : ''}`,
+      // What the number is, for the read-out, the tables and the keyboard.
+      kind: !isMarker ? '90% CL upper limit' : isMinimum ? 'published minimum' : 'published value at this mass',
     };
   });
   const xs = series.flatMap((one) => one.points.map((p) => p[0]));
@@ -93,13 +105,63 @@ function buildModel(bundle) {
 }
 
 // ------------------------------------------------------------------- the figure
+const LABEL_LINE = 17;
+
+/** Where each series' name goes. A curve that reaches the right edge is named there; a curve that
+ * stops short is named at its end. The diamonds sit close together near the minimum of every
+ * experiment, so their names are stacked above them, in the excluded region where nothing else is
+ * drawn, each with a thin line to its diamond. */
+function placeLabels(series, { lx, ly, area, compact, projected }) {
+  const line = projected ? LABEL_LINE + 6 : LABEL_LINE;
+  const letter = projected ? 10.5 : 7.6;
+  const out = [];
+  const markers = [];
+  for (const one of series) {
+    // A phone has no room for six diamonds' names: the chips under the plot name them.
+    if (one.isMarker && compact) continue;
+    if (one.isMarker) {
+      markers.push({ one, x: lx(one.points[0][0]), y: ly(one.points[0][1]) });
+      continue;
+    }
+    const last = one.points[one.points.length - 1];
+    const [x, y] = [lx(last[0]), ly(last[1])];
+    if (x > area.left + (area.right - area.left) * 0.8) out.push({ one, x: area.right - 6, y: y - 11, anchor: 'end' });
+    else {
+      // Below and left of its end, where a falling curve leaves room; a phone has room for the year only.
+      const text = compact ? one.short.replace(/^(.*?\d{4}).*$/, '$1') : one.short;
+      out.push({ one, text, x: Math.max(area.left + 6, x - 12 - text.length * letter), y: Math.min(y + (compact ? 30 : line), area.bottom - 8), anchor: 'start' });
+    }
+  }
+  // A diamond with room round it carries its name beside it.
+  const near = (a, b) => a !== b && Math.abs(a.x - b.x) < 180 && Math.abs(a.y - b.y) < line + 4;
+  const crowded = markers.filter((m) => markers.some((other) => near(m, other)));
+  const beside = markers.filter((m) => !crowded.includes(m)).map((m) => ({ one: m.one, x: m.x + 12, y: m.y + 4, anchor: 'start' }));
+  out.push(...beside);
+  if (crowded.length) {
+    crowded.sort((a, b) => a.x - b.x || a.y - b.y); // leftmost on top: the lines do not cross
+    const left = Math.max(...crowded.map((m) => m.x)) + (compact ? 14 : 44);
+    // On a phone the names are a little smaller and go right under the ones beside a diamond.
+    const step = compact ? 14 : line;
+    const base = compact ? Math.max(area.top + 14, ...beside.map((label) => label.y + step + 1))
+      : Math.max(area.top + 14, Math.min(...crowded.map((m) => m.y)) - 62 - (crowded.length - 1) * step);
+    crowded.forEach((m, i) => {
+      const y = base + i * step;
+      const text = compact ? m.one.short.replace(/ \(min\.\)$/, '') : m.one.short;
+      out.push({ one: m.one, x: left, y, text, small: compact, anchor: 'start', leader: `M${(left - 5).toFixed(1)},${(y - 4).toFixed(1)}L${m.x.toFixed(1)},${(m.y - 7).toFixed(1)}` });
+    });
+  }
+  return out;
+}
+
 function drawPlot(model, bundle, width, comparison = null) {
   const domain = comparisonDomain(model.domain, comparison);
   const id = `lm${++uid}`;
   const compact = width < 560;
-  const margin = { left: compact ? 56 : 74, right: compact ? 10 : 18, top: 14, bottom: compact ? 48 : 54 };
   const W = width;
-  const H = compact ? 400 : 500;
+  // In Projector mode a wide plot is read from the back of a room (views.css sets the larger type).
+  const projected = W >= 1000 && document.documentElement.getAttribute('data-theme') === 'projector';
+  const margin = { left: compact ? 70 : (projected ? 104 : 74), right: compact ? 10 : 18, top: 14, bottom: compact ? 48 : (projected ? 64 : 54) };
+  const H = compact ? 480 : (projected ? 640 : 500);
   const pw = W - margin.left - margin.right;
   const ph = H - margin.top - margin.bottom;
   const lx = (v) => margin.left + ((Math.log10(v) - Math.log10(domain.x0)) / (Math.log10(domain.x1) - Math.log10(domain.x0))) * pw;
@@ -110,7 +172,7 @@ function drawPlot(model, bundle, width, comparison = null) {
 
   const svg = s('svg', {
     // A group, not an image: the points inside it are focusable (an image's children are presentational).
-    class: 'lm-svg', viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'group',
+    class: projected ? 'lm-svg is-projected' : 'lm-svg', viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'group',
     'aria-labelledby': `${id}-t ${id}-d`, focusable: 'false',
   });
   const curveNames = model.series.filter((one) => !one.isMarker).map((one) => one.label).join('; ');
@@ -121,7 +183,7 @@ function drawPlot(model, bundle, width, comparison = null) {
       `A log–log plot. The horizontal axis is ${bundle.x.label.toLowerCase()} in ${xUnit}, from ${massText(domain.x0)} to ${massText(domain.x1)}; `
       + `the vertical axis is the ${bundle.y.label.toLowerCase()} in ${yUnit}, from ${sci(domain.y0, 1)} to ${sci(domain.y1, 1)}. `
       + `Each line is the 90% confidence-level upper limit published for one result (${curveNames}); the region above a line is excluded. `
-      + (markerNames ? `Hollow diamonds mark the one published minimum of a result whose curve is not in HEPData (${markerNames}). ` : '')
+      + (markerNames ? `Hollow diamonds mark the one number published by a result whose curve is not in HEPData (${markerNames}). ` : '')
       + 'The same numbers are in the tables under the figure.'
       + (comparison ? ` Interpretation exercise: a circle marks the published LZ limit at ${comparison.massGeV} GeV/c², ${sci(comparison.limitCm2)} cm²; a triangle marks a hypothetical cross section ${sci(comparison.modelCm2)} cm² at the same mass, ${comparison.factor} times this limit. The triangle is not a measurement.` : '')),
   );
@@ -157,7 +219,7 @@ function drawPlot(model, bundle, width, comparison = null) {
     s('rect', { class: 'lm-frame', x: margin.left, y: margin.top, width: pw, height: ph }),
     s('text', { class: 'lm-axis-title', x: fx(margin.left + pw / 2), y: H - 10, 'text-anchor': 'middle', text: `${bundle.x.label} (${xUnit})` }),
     s('text', {
-      class: 'lm-axis-title', transform: `translate(14 ${fx(margin.top + ph / 2)}) rotate(-90)`, 'text-anchor': 'middle',
+      class: 'lm-axis-title', transform: `translate(${compact ? 12 : 14} ${fx(margin.top + ph / 2)}) rotate(-90)`, 'text-anchor': 'middle',
       text: compact ? `SI cross section (${yUnit})` : `${bundle.y.label} (${yUnit})`,
     }),
   );
@@ -197,15 +259,10 @@ function drawPlot(model, bundle, width, comparison = null) {
   svg.append(layer);
 
   // ---- direct labels: at the line end for a curve, beside the diamond for a marker
-  for (const one of model.series) {
-    const text = one.short;
-    if (one.isMarker) {
-      const [x, y] = [lx(one.points[0][0]), ly(one.points[0][1])];
-      labels.append(s('text', { class: `lm-label ${one.className}`, x: fx(x + 12), y: fx(y + 4), 'text-anchor': 'start', 'data-slug': one.slug, text }));
-    } else {
-      const last = one.points[one.points.length - 1];
-      labels.append(s('text', { class: `lm-label ${one.className}`, x: fx(margin.left + pw - 6), y: fx(ly(last[1]) - 11), 'text-anchor': 'end', 'data-slug': one.slug, text }));
-    }
+  const area = { left: margin.left, right: margin.left + pw, top: margin.top + 26, bottom: margin.top + ph };
+  for (const at of placeLabels(model.series, { lx, ly, area, compact, projected })) {
+    if (at.leader) labels.append(s('path', { class: `lm-leader ${at.one.className}`, 'data-slug': at.one.slug, d: at.leader }));
+    labels.append(s('text', { class: `lm-label ${at.one.className}${at.small ? ' is-small' : ''}`, x: fx(at.x), y: fx(at.y), 'text-anchor': at.anchor, 'data-slug': at.one.slug, text: at.text || at.one.short }));
   }
   svg.append(labels);
   svg.append(s('text', { class: 'lm-region-note', x: margin.left + 10, y: margin.top + 20, text: compact ? 'Excluded at 90% CL: above each line' : 'Excluded at 90% CL: the region above each line' }));
@@ -296,7 +353,7 @@ export async function mount(ctx) {
 
   const model = buildModel(bundle);
   const link = (route, text) => {
-    const a = h('a', { class: 'entity-link', href: `#/${route.type}/${route.slug}` }, text);
+    const a = h('a', { class: 'entity-link', href: routeHref(route) }, text);
     a.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -327,16 +384,14 @@ export async function mount(ctx) {
   host.setSubtitle(bundle.title);
 
   // ---- the lede
-  const lede = h('p', { class: 'lm-lede' }, [
-    'A dark-matter search can constrain a model without detecting a WIMP. At each mass, a model whose spin-independent cross section on a nucleon is ',
-    h('strong', {}, 'above'), ' the published upper-limit line is excluded at 90% confidence under that result’s assumptions. A point below the line is not excluded by that result; this is not a detection. ',
-    'Lower upper limits exclude smaller cross sections under the stated assumptions. The lines are the numbers the collaborations published; nothing here is fitted or smoothed.',
-  ]);
+  const lede = h('p', { class: 'lm-lede' }, 'No experiment has found a WIMP. Each line shows what one search has ruled out: everything above it.');
+  // What a limit means in full stands in "How to read it", under the plot.
+  const meaning = 'A dark-matter search can constrain a model without detecting a WIMP. At each mass, a model whose spin-independent cross section on a nucleon is above the published upper-limit line is excluded at 90% confidence under that result’s assumptions. A point below the line is not excluded by that result; this is not a detection. The lines are the numbers the collaborations published; nothing here is fitted or smoothed. ';
 
   // ---- the legend (also the way to pick one series out of the others)
   const legend = h('div', { class: 'lm-legend', role: 'group', 'aria-label': 'Curves: press one to pick it out' },
-    model.series.map((one) => h('button', { type: 'button', class: 'lm-chip', 'aria-pressed': 'false', 'data-slug': one.slug }, [
-      swatchOf(one), h('span', { class: 'lm-chip-label' }, one.label),
+    model.series.map((one) => h('button', { type: 'button', class: 'lm-chip', 'aria-pressed': 'false', 'data-slug': one.slug, title: one.label }, [
+      swatchOf(one), h('span', { class: 'lm-chip-label' }, one.short),
     ])));
   const plotWrap = h('div', { class: 'lm-plot' });
   const readout = h('p', { class: 'lm-readout', 'aria-live': 'off' },
@@ -344,11 +399,12 @@ export async function mount(ctx) {
   const probeKey = h('p', { class:'lm-probe-key' }, '○ Selected published LZ limit · △ Hypothetical model point (exercise only)');
   probeKey.hidden = true;
   const figure = h('figure', { class: 'lm-figure' }, [
-    legend, plotWrap, readout, probeKey,
+    plotWrap, legend, readout, probeKey,
     h('figcaption', { class: 'lm-caption' }, [
       h('strong', {}, 'How to read it. '),
-      'Both axes are logarithmic. The region above a line is excluded at 90% confidence by that result; a lower curve excludes more. ',
-      'Hollow diamonds are not curves: each marks the one minimum a paper states in its abstract, for papers whose limit curve is not on HEPData.',
+      meaning,
+      'Both axes are logarithmic. The region above a line is excluded at 90% confidence by that result; a lower curve excludes more. Each experiment has one colour; a dashed curve is one that the same experiment has since improved on. ',
+      'Hollow diamonds are not curves: each marks the one number a paper states, for papers whose limit curve is not on HEPData. That is the lowest point of its limit, except where the name gives another mass.',
     ]),
   ]);
 
@@ -357,7 +413,7 @@ export async function mount(ctx) {
     h('dt', {}, one.isMarker ? one.label : `${one.label}: lowest point`),
     h('dd', {}, [
       h('span', { class: 'lm-stat-value' }, `${sci(one.lowest[1])} ${unitText(bundle.y.unit)}`),
-      h('span', { class: 'lm-stat-note' }, `at ${massText(one.lowest[0])} ${unitText(bundle.x.unit)}${one.isMarker ? ' · the number its abstract states' : ` · of ${one.points.length} published points`}`),
+      h('span', { class: 'lm-stat-note' }, `at ${massText(one.lowest[0])} ${unitText(bundle.x.unit)}${one.isMarker ? (one.isMinimum ? ' · the lowest point, as its paper states it' : ' · as its paper states it, not the lowest point of its limit') : ` · of ${one.points.length} published points`}`),
     ]),
   ])));
 
@@ -375,8 +431,8 @@ export async function mount(ctx) {
     rows.push(['Confidence level', row.confidence_level.display]);
     if (one.isMarker) {
       rows.push(['Why a diamond', row.hepdata_note]);
-      rows.push(['What the abstract says', h('blockquote', { class: 'lm-quote' }, `“${row.quote}”`)]);
-      rows.push(['Where', `${row.locator}. Taken from the Atlas record named above; not re-fetched for this page.`]);
+      rows.push(['What the paper says', h('blockquote', { class: 'lm-quote' }, `“${row.quote}”`)]);
+      rows.push(['Where', `${row.locator}. Taken from the Atlas record named above; not read again for this page.`]);
       rows.push(['The point', `${massText(row.point.x)} ${unitText(row.columns.x.unit)}, ${sci(row.point.y)} ${unitText(row.columns.y.unit)}`]);
     } else {
       const hd = row.hepdata;
@@ -405,7 +461,7 @@ export async function mount(ctx) {
         h('caption', {}, `${one.label}: ${one.row.quantity}`),
         h('thead', {}, h('tr', {}, [
           h('th', { scope: 'col' }, `${bundle.x.label} (${unitText(bundle.x.unit)})`),
-          h('th', { scope: 'col' }, `${one.isMarker ? 'Published minimum' : one.row.columns.y.name} (${unitText(bundle.y.unit)})`),
+          h('th', { scope: 'col' }, `${!one.isMarker ? one.row.columns.y.name : one.isMinimum ? 'Published minimum' : 'Published value'} (${unitText(bundle.y.unit)})`),
         ])),
         h('tbody', {}, one.points.map(([x, y]) => h('tr', {}, [h('td', { class: 'lm-num' }, String(x)), h('td', { class: 'lm-num' }, String(y))]))),
       ])),
@@ -444,13 +500,13 @@ export async function mount(ctx) {
   let frame = 0;
   const describe = (entry) => {
     const { one, point } = entry;
-    return `${one.label}: ${massText(point[0])} ${unitText(bundle.x.unit)}, ${sci(point[1])} ${unitText(bundle.y.unit)} (${one.isMarker ? 'published minimum' : '90% CL upper limit'}).`;
+    return `${one.label}: ${massText(point[0])} ${unitText(bundle.x.unit)}, ${sci(point[1])} ${unitText(bundle.y.unit)} (${one.kind}).`;
   };
   const applyFocus = () => {
     figure.dataset.focus = focused || '';
     for (const chip of legend.querySelectorAll('.lm-chip')) chip.setAttribute('aria-pressed', chip.dataset.slug === focused ? 'true' : 'false');
     // Picking one series out dims the others (the legend's chips, the lines and the labels).
-    for (const el of figure.querySelectorAll('.lm-series, .lm-label')) {
+    for (const el of figure.querySelectorAll('.lm-series, .lm-label, .lm-leader')) {
       el.classList.toggle('is-dim', !!focused && el.dataset.slug !== focused);
     }
   };
@@ -569,7 +625,7 @@ function fillMethod(el, { bundle, model }) {
     const row = one.row;
     return h('tr', {}, [
       h('th', { scope: 'row' }, one.label),
-      h('td', {}, one.isMarker ? 'a published minimum (no HEPData table)' : `HEPData ins${row.hepdata.inspire_id}, “${row.hepdata.table}”`),
+      h('td', {}, one.isMarker ? `a ${one.kind} (no HEPData table)` : `HEPData ins${row.hepdata.inspire_id}, “${row.hepdata.table}”`),
       h('td', {}, one.isMarker ? 'the quoted value' : `${row.columns.x.name}, ${row.columns.y.name}`),
       h('td', { class: 'lm-num' }, one.isMarker ? '1' : `${row.points.length} of ${row.hepdata.rows}`),
       h('td', {}, one.isMarker ? 'not applicable' : `${row.hepdata.retrieved}; sha-256 ${row.hepdata.table_sha256.slice(0, 12)}…`),
@@ -597,15 +653,15 @@ function fillMethod(el, { bundle, model }) {
     ]),
     h('h3', {}, 'Units'),
     h('p', {}, [
-      'HEPData’s column headers carry names but no units. The units are fixed by a check on every curve: the number its abstract quotes, with its unit (cm² at a stated mass in GeV/c²), equals the table’s lowest value in the plotted column at that mass. ',
-      ...curves.map((one) => `${one.label}: the abstract’s ${sci(one.row.units_check.value, 2)} cm² at ${massText(one.row.units_check.mass)} GeV/c² is the table’s ${sci(one.lowest[1], 4)} at ${massText(one.lowest[0])}. `),
+      'HEPData’s column headers carry names but no units. The units are fixed by a check on every curve: the number its paper quotes, with its unit (cm² at a stated mass in GeV/c²), equals the table’s lowest value in the plotted column at that mass. ',
+      ...curves.map((one) => `${one.label}: the paper’s ${sci(one.row.units_check.value, 2)} cm² at ${massText(one.row.units_check.mass)} GeV/c² is the table’s ${sci(one.lowest[1], 4)} at ${massText(one.lowest[0])}. `),
     ]),
     h('h3', {}, 'Thinning'),
     h('p', {}, `No curve is thinned: the longest has ${maxPoints} points, under the 300 the Atlas keeps. A longer table would be thinned, its data file would say so (thinned: true, with the table’s own row count), and this section would state it.`),
     h('h3', {}, 'What is not drawn, and why'),
     h('ul', { class: 'bs-method-list' }, [
       h('li', {}, markers.length
-        ? `${markers.map((one) => one.short.replace(/ \(min\.\)$/, '')).join(' and ')}: no limit curve is drawn because none is in HEPData (searched on 2026-10-26 by arXiv number, title, DOI and collaboration). The diamonds are the one number each abstract states, taken from the Atlas’s own records. They are not curves, and they do not say that nothing better was published.`
+        ? `${markers.map((one) => one.short.replace(/ \([^)]*\)$/, '')).join(', ')}: no limit curve is drawn because none was found in HEPData. Each entry under “Where each line comes from” says when and how it was searched for. The diamonds are the one number each paper states. They are not curves, and they do not say that nothing better was published.`
         : 'Every result with a published curve is drawn.'),
       h('li', {}, 'The neutrino “fog” (the floor where solar, atmospheric and supernova neutrinos begin to mimic a WIMP) is not drawn. It would be drawn only from a published curve obtained the same way, from a HEPData table with its record and DOI; no such table is in HEPData, so the Atlas leaves it out rather than redraw it from a figure.'),
       h('li', {}, 'Other limits (spin-dependent, other detectors, other runs of the same experiments) are not on this plot: it shows what the Atlas has sourced, which is a part of the field and not all of it.'),

@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:argus-lbl-major-detectors-1985"
+    ],
+    "text": "One part, not the whole detector: the MAC solenoid magnet, as listed in 1985."
+  },
+  "detector_id": "detector:mac",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the solenoid"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1 m",
+          "locator": "LBL-91 Supplement (1985), page headed MAC, Magnets",
+          "note": "Solenoid coil, not the whole detector.",
+          "quote": "Diameter = 1 m, length = 2.3 m",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.3 m",
+          "locator": "LBL-91 Supplement (1985), page headed MAC, Magnets",
+          "note": "Solenoid coil, not the whole detector.",
+          "quote": "Diameter = 1 m, length = 2.3 m",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 2.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Solenoid magnet",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "The aluminium coil around the central tracking chambers that makes their magnetic field."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Calorimeters, iron toroids and muon chambers",
+      "reason": "No printed size for the whole detector was found, so only this part is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "mac",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

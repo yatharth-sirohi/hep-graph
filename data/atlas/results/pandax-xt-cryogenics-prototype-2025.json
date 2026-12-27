@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2512.23974, abstract",
+    "quote": "The cryogenics system with two cooling towers has achieved about 1900 W cooling power at 178 K.",
+    "sources": [
+      "src:pandax-xt-cryogenics-prototype-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:pandax-4t"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2512.23974, submission history",
+    "note": "arXiv v1 submission date. Published as JINST 21 (2026) P06023.",
+    "quote": "Submitted on 30 Dec 2025 (v1)",
+    "sources": [
+      "src:pandax-xt-cryogenics-prototype-2025"
+    ],
+    "value": "2025-12-30",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:pandax-xt"
+  ],
+  "experiment_ids": [
+    "experiment:pandax-xt"
+  ],
+  "facility_ids": [
+    "facility:cjpl"
+  ],
+  "hepdata": null,
+  "id": "result:pandax-xt-cryogenics-prototype-2025",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2512.23974, abstract",
+    "note": "",
+    "quote": "has achieved about 1900 W cooling power at 178 K",
+    "sources": [
+      "src:pandax-xt-cryogenics-prototype-2025"
+    ],
+    "value": "Prototype cryogenics system reached about 1900 W of cooling power at 178 K with two cooling towers.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:pandax-xt-cryogenics-prototype-2025"
+      ],
+      "value": "https://arxiv.org/abs/2512.23974",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Design, construction, and testing of the PandaX-xT cryogenics system",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:pandax-xt-cryogenics-prototype-2025"
+    ],
+    "value": "https://arxiv.org/abs/2512.23974",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2512.23974",
+    "doi": "10.1088/1748-0221/21/06/P06023",
+    "url": "https://arxiv.org/abs/2512.23974"
+  },
+  "publication_source_id": "src:pandax-xt-cryogenics-prototype-2025",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:pandax-xt-cryogenics-prototype-2025"
+  ],
+  "summary": {
+    "plain": "A prototype cooling system for PandaX-xT, a proposed giant liquid xenon detector, held a one-tonne test vessel at a stable pressure for a month.",
+    "technical": "Cryogenics prototype for PandaX-xT: two cooling towers with AL600 Gifford-McMahon cryocoolers and an emergency liquid-nitrogen coil. About 1900 W cooling power at 178 K; more than 1500 W emergency cooling from the coil; with a 1-tonne liquid xenon prototype detector, vapour pressure fluctuations below 1 kPa over one month at about 210 kPa."
+  },
+  "title": "Design, construction, and testing of the PandaX-xT cryogenics system",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says the system is developed to handle a large mass of liquid xenon efficiently and safely; the planned detector uses about 43 tonnes."
+}

@@ -59,11 +59,11 @@
   "id": "experiment:totem",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "1999-11-18",
       "label": "proposed",
-      "locator": "INSPIRE experiment record 1110567, field date_proposed",
-      "note": "End = date_approved.",
+      "locator": "INSPIRE experiment record 1110567, proposal date field",
+      "note": "End = approval date. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:colliders-lhc-totem-inspire-experiment-record"
       ],
@@ -75,8 +75,8 @@
       "confidence": "approximate",
       "end": "2009-11-28",
       "label": "approved / construction",
-      "locator": "INSPIRE experiment record 1110567, fields date_approved and date_started",
-      "note": "No distinct construction-start date was found; the interval runs from approval to the INSPIRE record's date_started (first data).",
+      "locator": "INSPIRE experiment record 1110567, approval date and start date fields",
+      "note": "No distinct construction-start date was found; the interval runs from approval to the INSPIRE record's start date (first data).",
       "sources": [
         "src:colliders-lhc-totem-inspire-experiment-record"
       ],
@@ -85,7 +85,7 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": {
         "approx": true,
         "date": "2013",
@@ -93,8 +93,8 @@
       },
       "kind": "run",
       "label": "operating",
-      "locator": "INSPIRE experiment record 1110567, field date_started",
-      "note": "date_started (2009-11-28) is 5 days after the LHC-wide first collisions (2009-11-23), plausibly reflecting when TOTEM's own Roman Pots began recording data.",
+      "locator": "INSPIRE experiment record 1110567, start date field",
+      "note": "Start date (2009-11-28) is 5 days after the LHC-wide first collisions (2009-11-23), plausibly reflecting when TOTEM's own Roman Pots began recording data. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:colliders-lhc-totem-inspire-experiment-record"
       ],
@@ -278,7 +278,7 @@
   ],
   "status": "shutdown",
   "summary": {
-    "plain": "TOTEM sits around CMS's collision point and measures protons that barely miss each other, letting physicists work out the total chance that two protons collide at all -- one of the most basic numbers in particle physics.",
+    "plain": "TOTEM sits around CMS's collision point at CERN to work out the total chance that two protons collide at all, one of particle physics' most basic numbers. It does this by measuring protons that barely miss each other.",
     "technical": "Forward-physics experiment sharing LHC interaction point 5 with CMS: 26 Roman Pot detectors plus T1/T2 forward tracking telescopes, ~3000 kg of equipment spread over ~0.5 km, measuring total, elastic and diffractive pp cross sections via the luminosity-independent method. Proposed August 1997, approved November 1999, first data November 2009; ran combined measurements with CMS from 2015."
   },
   "topic_ids": [

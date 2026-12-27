@@ -7,9 +7,9 @@
     "missing_fields": [
       "collaboration formation date",
       "collaboration leadership (person records owned elsewhere)",
-      "precise Hadron Hall coordinate (campus-level geocoder approximation only; no official building-level point was fetchable)",
+      "precise Hadron Hall coordinate (campus-level geocoder approximation only; no official building-level point was readable)",
       "dated Phase-I construction-start statement (interval start anchored to the 2018 TDR as an approximate lower bound, not a stated construction-start date)",
-      "results (none exist yet; Phase-I is still under construction/commissioning per every source fetched)"
+      "results (none exist yet; Phase-I is still under construction/commissioning per every source consulted)"
     ],
     "name": "COMET",
     "notes": "Records exist for the experiment, detector, collaboration and Phase-I TDR document, and for site:j-parc-hadron-hall (also used by the KOTO record). Sensitivity goal (3.1x10^-15 design, 7x10^-15 90% C.L. upper limit) sourced from the Phase-I TDR (arXiv:1812.09018).",
@@ -62,11 +62,11 @@
     "missing_fields": [
       "collaboration formation date",
       "collaboration leadership (person records owned elsewhere)",
-      "precise Mu2e Hall coordinate (campus-level geocoder approximation only; mu2e.fnal.gov returned HTTP 403 to every fetch)",
-      "results (none exist yet; every fetched status source describes Mu2e as under construction, with initial data collection most recently planned for 2027)"
+      "precise Mu2e Hall coordinate (campus-level geocoder approximation only; mu2e.fnal.gov returned HTTP 403 to every attempt to read it)",
+      "results (none exist yet; every status source consulted describes Mu2e as under construction, with initial data collection most recently planned for 2027)"
     ],
     "name": "Mu2e",
-    "notes": "Full-depth records except results, of which there are none yet: site:fermilab-mu2e-hall, experiment, detector (82-foot solenoid system, sourced), collaboration and the TDR document (document:mu2e-tdr). Sensitivity figures differ across sources: 2.87x10^-17 (Technical Design Report) is the key_specs value (changed 2026-10-29 from 2.5x10^-17, which only the INSPIRE experiment record stated), and 3x10^-17 (2022 status proceedings) is noted as a staged-plan figure.",
+    "notes": "Full-depth records except results, of which there are none yet: site:fermilab-mu2e-hall, experiment, detector (82-foot solenoid system, sourced), collaboration and the TDR document (document:mu2e-tdr). Sensitivity figures differ across sources: 2.87x10^-17 (Technical Design Report) is the key figures value (changed 2026-10-29 from 2.5x10^-17, which only the INSPIRE experiment record stated), and 3x10^-17 (2022 status proceedings) is noted as a staged-plan figure.",
     "owner": "muons",
     "priority": 1,
     "researched": "full",
@@ -100,8 +100,7 @@
       "collaboration formation date",
       "collaboration leadership (person records owned elsewhere)",
       "precise MC-1 building coordinate (campus-level geocoder approximation only; fnal.gov and muon.fnal.gov paths returned HTTP 403/404)",
-      "33-month interval gap (2014-08 to 2017-04, ring installation and magnetic-field-mapping period) not covered by a sourced interval; it is left open rather than filled with an invented status",
-      "BNL E821 lineage is recorded only as a sourced prose note, not as a link; the record for experiment:bnl-e821 does not exist in the Atlas yet"
+      "33-month interval gap (2014-08 to 2017-04, ring installation and magnetic-field-mapping period) not covered by a sourced interval; it is left open rather than filled with an invented status"
     ],
     "name": "Muon g-2",
     "notes": "FLAGSHIP depth achieved: site:fermilab-mc-1-muon-campus, experiment, detector (14.224 m / 1.45 T storage ring, both quoted from the collaboration's own paper), collaboration, 3 results (2021 0.46 ppm, 2023 0.20 ppm, 2025 127 ppb final measurements, all verbatim collaboration titles) and the TDR document (document:muon-g-2-tdr) all written.",

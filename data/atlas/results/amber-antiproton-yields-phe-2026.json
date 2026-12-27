@@ -1,0 +1,90 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2612.10020, abstract",
+    "quote": "We report a measurement of the double-differential prompt antiproton yields in $\\mathrm{p}-^4\\mathrm{He}$ collisions at a beam momentum of $190\\,\\mathrm{GeV}/c$ ($\\sqrt{s}=18.9\\,\\mathrm{GeV}$), performed with the AMBER spectrometer at the CERN SPS M2 beam line.",
+    "sources": [
+      "src:amber-antiproton-yields-phe-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:amber"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2612.10020, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 6 Dec 2026",
+    "sources": [
+      "src:amber-antiproton-yields-phe-2026"
+    ],
+    "value": "2026-12-06",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:amber"
+  ],
+  "experiment_ids": [
+    "experiment:amber"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:amber-antiproton-yields-phe-2026",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:amber-antiproton-yields-phe-2026"
+      ],
+      "value": "https://arxiv.org/abs/2612.10020",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Measurement of the antiproton yields from $190\\,\\mathrm{GeV}/c$ proton collisions in a liquid $^4$He target with the AMBER experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:amber-antiproton-yields-phe-2026"
+    ],
+    "value": "https://arxiv.org/abs/2612.10020",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2612.10020",
+    "url": "https://arxiv.org/abs/2612.10020"
+  },
+  "publication_source_id": "src:amber-antiproton-yields-phe-2026",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:amber-antiproton-yields-phe-2026"
+  ],
+  "summary": {
+    "plain": "AMBER fired a proton beam at a liquid-helium target and counted the antiprotons produced at different speeds and angles. This helps predict how many antiprotons cosmic rays make naturally, a background for searches for dark matter.",
+    "technical": "Double-differential prompt antiproton yields in p-4He collisions at 190 GeV/c (sqrt(s) = 18.9 GeV), measured with the AMBER spectrometer on the CERN SPS M2 beam line, for antiproton laboratory momenta of 13 to 60 GeV/c and transverse momenta of 0 to 2.5 GeV/c. Beam protons are tagged with CEDAR counters and final-state hadrons identified with a RICH detector."
+  },
+  "title": "Measurement of the antiproton yields from $190\\,\\mathrm{GeV}/c$ proton collisions in a liquid $^4$He target with the AMBER experiment",
+  "topic_ids": [
+    "topic:hadron-structure",
+    "topic:antimatter",
+    "topic:cosmic-rays",
+    "topic:indirect-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The yields give new input for calculations of the secondary cosmic-ray antiproton flux and constrain hadron interaction models used in indirect dark matter searches."
+}

@@ -40,14 +40,14 @@
   "key_value": null,
   "key_value_text": {
     "confidence": "verified",
-    "locator": "Nature 512, 383-386 (2014), main text",
-    "note": "",
-    "quote": "The solar pp neutrino interaction rate measured by Borexino is 144 ± 13 (stat.) ± 10 (syst.) c.p.d. per 100 t.",
+    "locator": "arXiv:1507.02432, Results and Implications (collaboration proceedings on the Nature 2014 analysis)",
+    "note": "The Nature article page shows only a preview of the text; the collaboration proceedings give the same rate and uncertainties.",
+    "quote": "The solar pp neutrino interaction rate measured by Borexino is ... 144 ± 13(stat) ± 10(syst) cpd/100 t",
     "sources": [
-      "src:borexino-pp-first-detection-2014"
+      "src:borexino-pp-proceedings-2015"
     ],
     "value": "pp neutrino interaction rate 144 ± 13 (stat) ± 10 (syst) counts per day per 100 t",
-    "verified_at": "2026-10-25"
+    "verified_at": "2026-12-22"
   },
   "links": {
     "website": null
@@ -66,8 +66,8 @@
   "schema": "hep-atlas/0.2",
   "significance": {
     "confidence": "verified",
-    "locator": "Nature 512, 383-386 (2014), main text",
-    "note": "",
+    "locator": "Nature 512, 383-386 (2014), main text (full text, not the public preview)",
+    "note": "The sentence is in the main text of the Nature article, which is behind a paywall; the public preview page does not show it.",
     "quote": "The absence of pp solar neutrinos is excluded with a statistical significance of 10σ",
     "sources": [
       "src:borexino-pp-first-detection-2014"
@@ -76,7 +76,8 @@
     "verified_at": "2026-10-25"
   },
   "sources": [
-    "src:borexino-pp-first-detection-2014"
+    "src:borexino-pp-first-detection-2014",
+    "src:borexino-pp-proceedings-2015"
   ],
   "summary": {
     "plain": "Borexino reported spectral observations of the Sun's most abundant neutrinos, the pp neutrinos from the very first step of the fusion chain that powers it, which the paper says had hitherto eluded direct detection.",

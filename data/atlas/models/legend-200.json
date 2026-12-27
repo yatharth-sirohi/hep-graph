@@ -1,0 +1,48 @@
+{
+  "configuration": {
+    "sources": [
+      "src:legend-200-gerda-experiment-paper-2012",
+      "src:legend-200-first-0vbb-search-2025"
+    ],
+    "text": "LEGEND-200 at Gran Sasso, in the water tank built for GERDA. The cylinder is drawn without its conical roof."
+  },
+  "detector_id": "detector:legend-200",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "tank",
+      "name": "Shield and muon veto water tank",
+      "role": "shielding",
+      "shape": "tube",
+      "what": "Water around the argon cryostat that blocks outside radiation; light sensors in it spot passing cosmic muons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Liquid argon cryostat and germanium detectors",
+      "reason": "This outline shows the water tank only."
+    },
+    {
+      "name": "Conical roof and clean room above",
+      "reason": "This outline shows the cylinder of the tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "legend-200",
+  "template": "water-tank",
+  "type": "detector_model"
+}

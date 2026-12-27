@@ -1,0 +1,56 @@
+{
+  "date": "2019-08-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1908.01848, submission history",
+  "date_quote": "Submitted on 5 Aug 2019 (v1)",
+  "experiment_id": "experiment:belle",
+  "experiment_name": null,
+  "label": "Belle, K mesons (2019)",
+  "paper": {
+    "arxiv": "1908.01848",
+    "doi": "10.1007/JHEP03(2021)105",
+    "journal": null,
+    "title": "Test of lepton flavor universality and search for lepton flavor violation in $B \\to K \\ell\\ell$ decays"
+  },
+  "plot": "lepton-universality",
+  "points": [
+    {
+      "as_written": "1.03",
+      "confidence": "verified",
+      "definition": "B⁰ and B⁺ → K, q² from 1.0 to 6.0 GeV²/c⁴",
+      "key": "rk",
+      "kind": "value",
+      "locator": "arXiv:1908.01848, abstract",
+      "panel": "rk",
+      "quote": "The $R_{K}$ value for $q^{2} \\in (1.0, 6.0) GeV^{2}/c^{4}$ is $1.03^{+0.28}_{-0.24} \\pm 0.01$.",
+      "series": "belle",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.28}_{-0.24}",
+          "minus": 0.24,
+          "plus": 0.28,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.01",
+          "minus": 0.01,
+          "plus": 0.01,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 1.03,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Belle 2019",
+  "slug": "belle-2019-k-universality",
+  "sources": [
+    "src:plots-belle-2019-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

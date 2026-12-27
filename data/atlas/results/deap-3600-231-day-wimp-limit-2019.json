@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1902.04048, abstract",
+    "quote": "No candidate signal events are observed in the WIMP-search region of interest, which results in the leading limit on the WIMP-nucleon spin-independent cross section on a LAr target",
+    "sources": [
+      "src:deap-3600-231-day-wimp-limit-2019"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:deap-3600"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1902.04048, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. D 100, 022004 (2019).",
+    "quote": "Submitted on 11 Feb 2019 (v1)",
+    "sources": [
+      "src:deap-3600-231-day-wimp-limit-2019"
+    ],
+    "value": "2019-02-11",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:deap-3600"
+  ],
+  "experiment_ids": [
+    "experiment:deap-3600"
+  ],
+  "facility_ids": [
+    "facility:snolab"
+  ],
+  "hepdata": null,
+  "id": "result:deap-3600-231-day-wimp-limit-2019",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "cross_section",
+    "display": "< 3.9 × 10⁻⁴⁵ cm² (90% CL, at 100 GeV/c²)",
+    "locator": "arXiv:1902.04048, abstract",
+    "note": "90% C.L. upper limit on spin-independent WIMP-nucleon cross section at 100 GeV/c^2",
+    "quote": "on a LAr target of $3.9\\times10^{-45}$ cm$^{2}$",
+    "sources": [
+      "src:deap-3600-231-day-wimp-limit-2019"
+    ],
+    "unit": "cm^2",
+    "value": 3.9e-45,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:deap-3600-231-day-wimp-limit-2019"
+      ],
+      "value": "https://arxiv.org/abs/1902.04048",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for dark matter with a 231-day exposure of liquid argon using DEAP-3600 at SNOLAB",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:deap-3600-231-day-wimp-limit-2019"
+    ],
+    "value": "https://arxiv.org/abs/1902.04048",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1902.04048",
+    "doi": "10.1103/PhysRevD.100.022004",
+    "url": "https://arxiv.org/abs/1902.04048"
+  },
+  "publication_source_id": "src:deap-3600-231-day-wimp-limit-2019",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:deap-3600-231-day-wimp-limit-2019"
+  ],
+  "summary": {
+    "plain": "DEAP-3600 watched about three tonnes of liquid argon for 231 days for flashes from dark matter hitting argon nuclei. No candidate events appeared, giving what was then the strongest limit obtained with an argon target.",
+    "technical": "758 tonne day exposure (231 live days, first year) with 3279 kg of LAr at SNOLAB. No candidates in the WIMP region of interest; spin-independent WIMP-nucleon limit of 3.9e-45 cm^2 (1.5e-44 cm^2) at 100 GeV/c^2 (1 TeV/c^2), 90% C.L. Pulse-shape discrimination against electron backgrounds."
+  },
+  "title": "Search for dark matter with a 231-day exposure of liquid argon using DEAP-3600 at SNOLAB",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "At the time it was the leading spin-independent limit on a liquid argon target, and the analysis showed what the authors call the best pulse-shape discrimination in liquid argon at threshold."
+}

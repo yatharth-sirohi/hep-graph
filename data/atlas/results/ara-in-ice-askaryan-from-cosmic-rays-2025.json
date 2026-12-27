@@ -1,0 +1,109 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2510.21104, abstract",
+    "quote": "We present the first experimental evidence for in-ice Askaryan radiation -- coherent charge-excess radio emission -- from high-energy particle cascades developing in the Antarctic ice sheet.",
+    "sources": [
+      "src:ara-in-ice-askaryan-from-cosmic-rays-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:ara"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2510.21104, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 136, 151003 (2026).",
+    "quote": "Submitted on 24 Oct 2025 (v1)",
+    "sources": [
+      "src:ara-in-ice-askaryan-from-cosmic-rays-2025"
+    ],
+    "value": "2025-10-24",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:ara"
+  ],
+  "experiment_ids": [
+    "experiment:ara"
+  ],
+  "facility_ids": [
+    "facility:amundsen-scott-south-pole-station"
+  ],
+  "hepdata": null,
+  "id": "result:ara-in-ice-askaryan-from-cosmic-rays-2025",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "abstract",
+    "note": "",
+    "quote": "In 208 days of data recorded with the phased-array instrument of the Askaryan Radio Array, a previous analysis has incidentally identified 13 events ... inconsistent with the estimation of the combined background from thermal noise events and on-surface events at the level of $5.1\\,\\sigma$",
+    "sources": [
+      "src:ara-in-ice-askaryan-from-cosmic-rays-2025"
+    ],
+    "value": "13 events in 208 days of data, inconsistent with the background at 5.1σ",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ara-in-ice-askaryan-from-cosmic-rays-2025"
+      ],
+      "value": "https://arxiv.org/abs/2510.21104",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Observation of In-ice Askaryan Radiation from High-Energy Cosmic Rays",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:ara-in-ice-askaryan-from-cosmic-rays-2025"
+    ],
+    "value": "https://arxiv.org/abs/2510.21104",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2510.21104",
+    "doi": "10.1103/xwqy-yzrk",
+    "url": "https://arxiv.org/abs/2510.21104"
+  },
+  "publication_source_id": "src:ara-in-ice-askaryan-from-cosmic-rays-2025",
+  "published": null,
+  "result_type": "evidence",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "locator": "arXiv:2510.21104, abstract",
+    "note": "",
+    "quote": "the event rate is inconsistent with the estimation of the combined background from thermal noise events and on-surface events at the level of $5.1\\,σ$",
+    "sources": [
+      "src:ara-in-ice-askaryan-from-cosmic-rays-2025"
+    ],
+    "value": "5.1σ against thermal and on-surface background",
+    "verified_at": "2026-12-22"
+  },
+  "sources": [
+    "src:ara-in-ice-askaryan-from-cosmic-rays-2025"
+  ],
+  "summary": {
+    "plain": "Antennas in the South Pole ice recorded short radio pulses coming from below the surface. Their properties match showers started by cosmic rays that plunge into the ice, which the team called the first experimental evidence of the radio signal these instruments hope to see from neutrinos.",
+    "technical": "Reanalysis of 13 impulsive events from 208 days of ARA phased-array data. Rate, arrival directions, signal shape, spectrum and polarization match in-ice Askaryan emission from air-shower cores striking the ice. The rate is inconsistent with the combined thermal-noise and on-surface background at 5.1 sigma."
+  },
+  "title": "Observation of In-ice Askaryan Radiation from High-Energy Cosmic Rays",
+  "topic_ids": [
+    "topic:high-energy-astrophysical-neutrinos",
+    "topic:cosmic-rays"
+  ],
+  "type": "result",
+  "why_it_matters": "Askaryan emission is the signal ARA is built to detect from ultra-high-energy neutrinos; this is evidence for it from natural particle cascades in the ice."
+}

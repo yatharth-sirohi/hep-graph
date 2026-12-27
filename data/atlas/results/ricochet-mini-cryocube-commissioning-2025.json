@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2507.22751, abstract",
+    "quote": "This article presents a description of the Ricochet experimental installation and the detector performance achieved during its commissioning",
+    "sources": [
+      "src:cevns-ricochet-commissioning-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:ricochet"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2507.22751, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. D 112, 112019 (2025).",
+    "quote": "Submitted on 30 Jul 2025",
+    "sources": [
+      "src:cevns-ricochet-commissioning-2025"
+    ],
+    "value": "2025-07-30",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:ricochet-cryocube"
+  ],
+  "experiment_ids": [
+    "experiment:ricochet"
+  ],
+  "facility_ids": [
+    "facility:ill-grenoble"
+  ],
+  "hepdata": null,
+  "id": "result:ricochet-mini-cryocube-commissioning-2025",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "energy",
+    "display": "40 eV (electron equivalent)",
+    "locator": "arXiv:2507.22751, abstract",
+    "note": "Ionization-channel baseline resolution, electron-equivalent energy.",
+    "quote": "A baseline resolution of 40 eV electron equivalent was achieved for the ionization channel",
+    "sources": [
+      "src:cevns-ricochet-commissioning-2025"
+    ],
+    "unit": "eV",
+    "value": 40,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:cevns-ricochet-commissioning-2025"
+      ],
+      "value": "https://arxiv.org/abs/2507.22751",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Characterization of mini-CryoCube detectors from the Ricochet experiment commissioning at the Institut Laue-Langevin",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:cevns-ricochet-commissioning-2025"
+    ],
+    "value": "https://arxiv.org/abs/2507.22751",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2507.22751",
+    "doi": "10.1103/7xy6-jq3c",
+    "url": "https://arxiv.org/abs/2507.22751"
+  },
+  "publication_source_id": "src:cevns-ricochet-commissioning-2025",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:cevns-ricochet-commissioning-2025"
+  ],
+  "summary": {
+    "plain": "Ricochet switched on its installation at a research reactor in Grenoble with three small ultra-cold germanium detectors, and measured their noise and background rates with the reactor on and off. It is a test of readiness, not yet a neutrino measurement.",
+    "technical": "Mini-CryoCube of three 42 g Ge cryogenic calorimeters at ILL. Ionization baseline resolution 40 eVee after setup improvements; phonon resolutions 50-80 eV. Reactor-on nuclear-recoil background, after muon-veto rejection, below 9 events/(kg day keV) at 90% C.L. in 2-7 keV; sensitivity limited by surface-event contamination."
+  },
+  "title": "Characterization of mini-CryoCube detectors from the Ricochet experiment commissioning at the Institut Laue-Langevin",
+  "topic_ids": [
+    "topic:cevns",
+    "topic:reactor-neutrinos"
+  ],
+  "type": "result",
+  "why_it_matters": "It characterises the installation and backgrounds on which the planned coherent neutrino scattering measurement depends."
+}

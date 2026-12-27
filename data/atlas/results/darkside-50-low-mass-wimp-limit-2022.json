@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2207.11966, abstract",
+    "quote": "A 90% C.L. exclusion limit for the spin-independent cross section of 3 GeV/c$^2$ mass WIMP on nucleons is set at 6$\\times$10$^{-43}$ cm$^2$",
+    "sources": [
+      "src:dm-noble-liquid-darkside-50-lowmass-2023"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:darkside"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2207.11966, submission history",
+    "note": "arXiv v1 submission date. Published as Phys.Rev.D 107 (2023) 6, 063001.",
+    "quote": "Submitted on 25 Jul 2022 (v1)",
+    "sources": [
+      "src:dm-noble-liquid-darkside-50-lowmass-2023"
+    ],
+    "value": "2022-07-25",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:darkside-50"
+  ],
+  "experiment_ids": [
+    "experiment:darkside-50"
+  ],
+  "facility_ids": [
+    "facility:lngs"
+  ],
+  "hepdata": null,
+  "id": "result:darkside-50-low-mass-wimp-limit-2022",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "cross_section",
+    "display": "< 6 × 10⁻⁴³ cm² (90% CL, at 3 GeV/c²)",
+    "locator": "arXiv:2207.11966, abstract",
+    "note": "90% C.L. upper limit on the spin-independent WIMP-nucleon cross section at 3 GeV/c^2",
+    "quote": "is set at 6$\\times$10$^{-43}$ cm$^2$",
+    "sources": [
+      "src:dm-noble-liquid-darkside-50-lowmass-2023"
+    ],
+    "unit": "cm^2",
+    "value": 6e-43,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:dm-noble-liquid-darkside-50-lowmass-2023"
+      ],
+      "value": "https://arxiv.org/abs/2207.11966",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for low-mass dark matter WIMPs with 12 ton-day exposure of DarkSide-50",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:dm-noble-liquid-darkside-50-lowmass-2023"
+    ],
+    "value": "https://arxiv.org/abs/2207.11966",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2207.11966",
+    "doi": "10.1103/PhysRevD.107.063001",
+    "url": "https://arxiv.org/abs/2207.11966"
+  },
+  "publication_source_id": "src:dm-noble-liquid-darkside-50-lowmass-2023",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:dm-noble-liquid-darkside-50-lowmass-2023"
+  ],
+  "summary": {
+    "plain": "DarkSide-50 searched all its data taken with specially low-radioactivity argon for dark matter particles lighter than about ten proton masses. Better calibration and background modelling gave a limit, at about three proton masses, roughly ten times stronger than its previous one.",
+    "technical": "Entire low-radioactivity-argon dataset at LNGS (12 ton day), background modelled down to 0.06 keVer. 90% C.L. spin-independent WIMP-nucleon limit of 6e-43 cm^2 at 3 GeV/c^2, new exclusion in the range 1.2 to 3.6 GeV/c^2."
+  },
+  "title": "Search for low-mass dark matter WIMPs with 12 ton-day exposure of DarkSide-50",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "It extended the excluded region for spin-independent interactions beyond earlier constraints for WIMP masses between 1.2 and 3.6 GeV/c^2."
+}

@@ -25,7 +25,7 @@
       "kind": "lifecycle",
       "label": "Super-Kamiokande Collaboration",
       "locator": "Super-Kamiokande history page",
-      "note": "Collaboration interval assumed to track the detector's operating interval; no separate collaboration-formation announcement was fetched.",
+      "note": "Collaboration interval assumed to track the detector's operating interval; no separate collaboration-formation announcement was read.",
       "quote": "Super-Kamiokande began operation at midnight on April 1, 1996.",
       "sources": [
         "src:sk-history-page"
@@ -67,6 +67,7 @@
       "confidence": "approximate",
       "locator": "Super-Kamiokande collaboration page",
       "note": "Stated as 'about 60 institutions'.",
+      "qualifier": "about",
       "quote": "The Super-Kamiokande is operated by an international collaboration of about 240 people and about 60 institutions from Japan, the United States, Korea, China, Poland, Spain, Canada, United Kingdom, Italy, France and Vietnam.",
       "sources": [
         "src:sk-collaboration-page",
@@ -79,6 +80,7 @@
       "confidence": "approximate",
       "locator": "Super-Kamiokande collaboration page",
       "note": "Stated as 'about 240 people'.",
+      "qualifier": "about",
       "quote": "an international collaboration of about 240 people",
       "sources": [
         "src:sk-collaboration-page",
@@ -102,7 +104,7 @@
   ],
   "status": "active",
   "summary": {
-    "plain": "The international team of about 240 physicists from roughly 60 institutions in 11 countries who run the Super-Kamiokande detector.",
+    "plain": "The team of about 240 physicists from 11 countries who run Super-Kamiokande, the huge water tank in Japan that gave the first solid evidence that neutrinos change type.",
     "technical": "International collaboration operating Super-Kamiokande since April 1996; about 240 members from ~60 institutions in 11 countries (Japan, US, Korea, China, Poland, Spain, Canada, UK, Italy, France, Vietnam) per the collaboration's own page."
   },
   "type": "collaboration"

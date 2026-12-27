@@ -73,6 +73,21 @@
   "links": {
     "website": null
   },
+  "muon_flux": {
+    "approx": true,
+    "confidence": "verified",
+    "dimension": "muon_flux",
+    "display": "1.48 × 10⁻⁷ cm⁻² s⁻¹ (simulated)",
+    "locator": "arXiv:2403.08619, section on the muon flux at the detector site (Fig. 8)",
+    "note": "Total muon flux at the detector site, simulated by the Super-Kamiokande collaboration with the MUSIC muon transport code through the mountain; it corresponds to 2.4 Hz through the detector. Not a measurement.",
+    "quote": "The integrated muon flux is estimated to be 1.48 × 10−7 cm−2 s−1 , corresponding to an event rate of 2.4 Hz.",
+    "sources": [
+      "src:ug-sk-muon-polarization-2024"
+    ],
+    "unit": "cm^-2 s^-1",
+    "value": 1.48e-07,
+    "verified_at": "2026-12-22"
+  },
   "name": "Mozumi mine, Kamioka — Super-Kamiokande cavern",
   "notes": [],
   "place": {
@@ -85,10 +100,11 @@
   "sources": [
     "src:sk-nim-2003",
     "src:sk-outline-page",
-    "src:icrr-kamioka-observatory-page"
+    "src:icrr-kamioka-observatory-page",
+    "src:ug-sk-muon-polarization-2024"
   ],
   "summary": {
-    "plain": "A cavern a kilometre inside a mountain in the Mozumi mine near Hida, Gifu. It holds the Super-Kamiokande water tank, reached by a horizontal tunnel from the valley.",
+    "plain": "A cavern a kilometre inside a Japanese mountain, reached by a horizontal tunnel from the valley, that holds the Super-Kamiokande neutrino detector's water tank.",
     "technical": "Underground site under the peak of Mt. Ikenoyama with 1000 m of rock (2700 m.w.e.) mean overburden; geodetic position from the GPS survey reported in the Super-Kamiokande detector paper."
   },
   "type": "site"

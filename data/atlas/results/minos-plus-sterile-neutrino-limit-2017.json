@@ -1,0 +1,101 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1710.06488, abstract",
+    "quote": "yields no evidence for sterile neutrino mixing using a 3+1 model",
+    "sources": [
+      "src:minos-plus-sterile-neutrino-limit-2017"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:minos"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1710.06488, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 122, 091803 (2019).",
+    "quote": "Submitted on 17 Oct 2017 (v1)",
+    "sources": [
+      "src:minos-plus-sterile-neutrino-limit-2017"
+    ],
+    "value": "2017-10-17",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:minos-far-detector",
+    "detector:minos-near-detector"
+  ],
+  "experiment_ids": [
+    "experiment:minos-plus"
+  ],
+  "facility_ids": [
+    "facility:fermilab",
+    "facility:soudan-underground-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:minos-plus-sterile-neutrino-limit-2017",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1710.06488, abstract",
+    "note": "",
+    "quote": "The most stringent limit to date is set on the mixing parameter",
+    "sources": [
+      "src:minos-plus-sterile-neutrino-limit-2017"
+    ],
+    "value": "Most stringent limit at the time (2017) on sin^2 theta_24 for most values of Dm^2_41 > 10^-4 eV^2",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:minos-plus-sterile-neutrino-limit-2017"
+      ],
+      "value": "https://arxiv.org/abs/1710.06488",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for sterile neutrinos in MINOS and MINOS+ using a two-detector fit",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:minos-plus-sterile-neutrino-limit-2017"
+    ],
+    "value": "https://arxiv.org/abs/1710.06488",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1710.06488",
+    "doi": "10.1103/PhysRevLett.122.091803",
+    "url": "https://arxiv.org/abs/1710.06488"
+  },
+  "publication_source_id": "src:minos-plus-sterile-neutrino-limit-2017",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:minos-plus-sterile-neutrino-limit-2017"
+  ],
+  "summary": {
+    "plain": "Two detectors, about 1 km and 735 km from the neutrino source at Fermilab, checked whether muon neutrinos disappear into a hypothetical extra 'sterile' neutrino. No sign of one was found, and tight limits were set on how strongly it could mix.",
+    "technical": "Muon-neutrino disappearance with combined MINOS and MINOS+ exposure of 16.36e20 protons on target; simultaneous two-detector fit to charged-current and neutral-current energy spectra in a 3+1 model. No evidence for sterile mixing; the most stringent limit at the time (2017) on sin^2 theta_24 for most Dm^2_41 > 1e-4 eV^2."
+  },
+  "title": "Search for sterile neutrinos in MINOS and MINOS+ using a two-detector fit",
+  "topic_ids": [
+    "topic:sterile-neutrinos",
+    "topic:neutrino-oscillations"
+  ],
+  "type": "result",
+  "why_it_matters": "It set the then most stringent limit on the sterile-neutrino mixing parameter sin^2 theta_24 over most of the mass-splitting range probed."
+}

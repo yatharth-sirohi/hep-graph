@@ -1,0 +1,48 @@
+{
+  "date": "2017-04-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1704.07928, submission history",
+  "date_quote": "Submitted on 25 Apr 2017",
+  "experiment_id": null,
+  "experiment_name": "JILA eEDM",
+  "label": "JILA, trapped hafnium fluoride ions (2017)",
+  "paper": {
+    "arxiv": "1704.07928",
+    "doi": "10.1103/PhysRevLett.119.153001",
+    "journal": "Phys. Rev. Lett. 119, 153001 (2017)",
+    "title": "A precision measurement of the electron's electric dipole moment using trapped molecular ions"
+  },
+  "plot": "electric-dipole-moment",
+  "points": [
+    {
+      "as_written": "1.3 \\times 10^{-28}",
+      "confidence": "verified",
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1704.07928, abstract",
+      "panel": "electron",
+      "quote": "an upper bound of $|d_e| < 1.3 \\times 10^{-28}\\,e\\,{\\rm cm}$ (90% confidence)",
+      "run": "data published in 2017",
+      "series": "hff",
+      "side": "upper",
+      "unit": "e cm",
+      "value": 1.3e-28,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "JILA 2017",
+  "slug": "jila-2017-edm",
+  "sources": [
+    "src:plots-jila-2017"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

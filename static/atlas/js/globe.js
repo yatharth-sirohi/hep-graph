@@ -14,7 +14,7 @@
 // DOM nodes than are actually going to be visible.
 
 import {
-  facilityShape, statusAtMonth, statusInRange, statusColor, timelineAbsenceReason, DIMMED_STATUSES,
+  facilityShape, statusAtMonth, statusInRange, statusColor, timelineAbsenceReason, DIMMED_STATUSES, frameFor, CAMERA_FOV_DEG,
 } from './model.js';
 import * as filtersModule from './filters.js';
 import { buildGlyph, cssToken, withAlpha } from './globeicons.js';
@@ -53,6 +53,10 @@ const FACILITY_CLUSTER_ALTITUDE = 0.6;
 // "medium zoom: experiments/sites"); at or above it only facility-tier
 // markers (individual or clustered) are drawn.
 const SITE_VISIBLE_ALTITUDE = 1.3;
+// Below this altitude facilities and beams are named at rest. At or above it a name
+// appears only for the marker that is hovered, keyboard-focused or selected (cluster
+// numbers always show). It equals SITE_VISIBLE_ALTITUDE, so names arrive with the sites.
+export const LABEL_ALTITUDE = SITE_VISIBLE_ALTITUDE;
 // At or below this altitude, clustering is disabled outright — every
 // facility/institution renders as its own marker, however close together.
 // This is what makes cluster expansion *terminate*: whatever altitude an
@@ -87,6 +91,7 @@ const DECLUTTER_DELAY_MS = 120;
 // atmosphere glow, its name would only add noise. Beyond the horizon itself the
 // marker is not drawn at all.
 const LIMB_LABEL_FRACTION = 0.9;
+const EDGE_CLEAR_PX = 24;
 // Optional scenery loaded during initialization (see loadBorders, loadEarthTexture).
 const BORDERS_URL = '/atlas/vendor/countries-borders-110m.json';
 const BORDER_COLOR = 'rgba(176, 216, 204, 0.34)';
@@ -197,6 +202,42 @@ function greatCircleDeg(aLat, aLon, bLat, bLon) {
 }
 
 // ---- beam helpers --------------------------------------------------------------
+/** What a beam is called in a few letters: "CNGS", "NuMI", "K2K", else its name without "beamline". */
+export function beamShortName(beamline) {
+  const short = (beamline.aliases || []).find((name) => name.length <= 6) || (/\(([A-Z0-9]{2,6})\)/.exec(beamline.name) || [])[1];
+  return short || beamline.name.replace(/\s*\(.*?\)/g, '').replace(/\s+beam(line)?s?$/i, '');
+}
+
+/** The beamlines that belong to what is open, or null when nothing is (every beam is then drawn).
+ * `experimentIds` are a result's experiments. */
+export function relatedBeams(id, experimentIds, atlas) {
+  if (!id) return null;
+  const beamlines = Object.values(atlas.beamlines || {});
+  const experiments = new Set(experimentIds);
+  const [type] = id.split(':');
+  const record = type === 'topic' ? (atlas.topics || {})[id] : (atlas[`${type}s`] || atlas[type === 'facility' ? 'facilities' : ''] || {})[id];
+  if (type === 'experiment') experiments.add(id);
+  if (type === 'collaboration') for (const e of (record && record.experiment_ids) || []) experiments.add(e);
+  if (type === 'detector') for (const e of Object.values(atlas.experiments || {})) if ((e.detector_ids || []).includes(id)) experiments.add(e.id);
+  if (type === 'topic') {
+    const below = new Set([id]);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const t of Object.values(atlas.topics || {})) if (below.has(t.parent_id) && !below.has(t.id)) { below.add(t.id); grew = true; }
+    }
+    for (const e of Object.values(atlas.experiments || {})) if ((e.topic_ids || []).some((t) => below.has(t))) experiments.add(e.id);
+  }
+  const sites = (b) => [...(b.near_detector_site_ids || []), ...(b.far_detector_site_ids || []),
+    ...(b.baselines || []).flatMap((row) => [row.from_site_id, row.to_site_id])];
+  return new Set(beamlines.filter((b) => b.id === id
+    || b.accelerator_id === id
+    || (type === 'facility' && b.facility_id === id)
+    || (type === 'site' && sites(b).includes(id))
+    || (b.experiment_ids || []).some((e) => experiments.has(e))
+    || [...experiments].some((e) => (((atlas.experiments || {})[e] || {}).beamline_ids || []).includes(b.id)))
+    .map((b) => b.id));
+}
+
 // A baseline row is `{ from_site_id, to_site_id, distance: { value, unit, display,
 // approx }, status? }`. The globe never invents a distance: the label formats the
 // recorded value (the full `display`, with its uncertainty, is in the panel and the
@@ -276,24 +317,24 @@ export function shortDetectorName(record) {
   return candidates[0] || stripParen(record.name);
 }
 
+/** The name a narrow screen uses: a long one gives way to the record's shortest alias
+ * ("Deutsches Elektronen-Synchrotron" -> "DESY") rather than being cut off. */
+export function phoneName(record) {
+  const name = stripParen((record && record.name) || '');
+  if (name.length <= 14) return name;
+  const short = ((record && record.aliases) || []).map(stripParen)
+    .filter((alias) => alias.length >= 3 && alias.length <= 14)
+    .sort((a, b) => a.length - b.length)[0];
+  return short || name;
+}
+
 function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   }[c]));
 }
 
-// ---- fitting the camera to a set of places ---------------------------------
-// Opening a topic mutes every marker but the ones it is about; the camera should
-// go where they are. `fitView` answers where: the centre of the set and an
-// altitude that shows all of it. A set that spans most of the globe cannot be
-// shown whole at any altitude the overview uses, and flying in on part of it
-// would hide the rest, so the view then only turns to its densest region (the
-// most points within FIT_DENSE_RADIUS_DEG) and stays at overview height.
-const FIT_MAX_ALTITUDE = 2.4; // the opening overview
-const FIT_MIN_ALTITUDE = FOCUS_ALTITUDE;
-const FIT_OVERVIEW_ALTITUDE = 2;
-const FIT_DENSE_RADIUS_DEG = 25;
-
+// The centre of a set of `{lat, lon}` places (a beam's ends).
 function unitVector(lat, lon) {
   const rad = Math.PI / 180;
   return [Math.cos(lat * rad) * Math.cos(lon * rad), Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad)];
@@ -311,31 +352,6 @@ function centreOf(points) {
   if (norm < 1e-9) return { lat: points[0].lat, lon: points[0].lon };
   const deg = 180 / Math.PI;
   return { lat: Math.asin(sum[2] / norm) * deg, lon: Math.atan2(sum[1], sum[0]) * deg };
-}
-
-// The camera altitude whose visible cap (half-angle acos(1 / (1 + altitude)))
-// covers `spreadDeg` around the centre with a margin.
-function altitudeForSpread(spreadDeg) {
-  const half = clamp(spreadDeg * 1.3 + 6, 10, 85) * (Math.PI / 180);
-  return clamp(1 / Math.cos(half) - 1, FIT_MIN_ALTITUDE, FIT_MAX_ALTITUDE);
-}
-
-/** `{ lat, lon, altitude, whole }` for a set of `{lat, lon}` places: the view
- * that shows all of them, or, when they span most of the globe (`whole` false),
- * the overview turned to their densest region. null for an empty set. */
-export function fitView(points) {
-  if (!points || !points.length) return null;
-  const centre = centreOf(points);
-  const spread = Math.max(...points.map((p) => greatCircleDeg(centre.lat, centre.lon, p.lat, p.lon)));
-  const half = clamp(spread * 1.3 + 6, 10, 85);
-  const needed = 1 / Math.cos(half * (Math.PI / 180)) - 1;
-  if (needed <= FIT_MAX_ALTITUDE) return { ...centre, altitude: altitudeForSpread(spread), whole: true };
-  let best = null;
-  for (const anchor of points) {
-    const near = points.filter((p) => greatCircleDeg(anchor.lat, anchor.lon, p.lat, p.lon) <= FIT_DENSE_RADIUS_DEG);
-    if (!best || near.length > best.length) best = near;
-  }
-  return { ...centreOf(best), altitude: FIT_OVERVIEW_ALTITUDE, whole: false };
 }
 
 function angularDistDeg(aLat, aLon, bLat, bLon) {
@@ -436,6 +452,97 @@ function coordsOf(record) {
   return { lat, lon, approximate: !!(c && c.approximate) };
 }
 
+// ---- drawing only when something changes ---------------------------------------
+// globe.gl draws the whole scene on every animation frame for as long as its loop
+// runs, whether or not anything moved: most of a core on a machine without a
+// graphics card, heat and battery on a laptop or a phone. The schedule below keeps
+// the loop for the times there is something to draw.
+/** How long the globe goes on drawing after the last change: longer than the library's
+ * own transitions (a marker gliding to a new place takes 1 s, the opening spin 1.2 s). */
+export const REST_AFTER_MS = 2000;
+// A raised arc shows a little beyond the horizon, and its line and glow have a width.
+const FLOW_LIMB_MARGIN_DEG = 15;
+const FLOW_EDGE_MARGIN_PX = 40;
+
+/**
+ * When the globe's drawing loop runs:
+ *   - never while the stage is covered (`cover(true)`: a full-page view or a local map
+ *     holds it) or the tab is hidden (`hide(true)`);
+ *   - otherwise for `restAfterMs` after the last `wake()`, which is called for every
+ *     change: data, camera, size, input on the stage;
+ *   - and for as long as `movesByItself()` is true (the opening auto-rotation, a
+ *     flowing beam in view): it is asked again every `restAfterMs`.
+ * `pause` and `resume` stop and start the loop, which is running when this is made.
+ * `clock` is `{ now(), later(fn, ms), cancel(id) }`; a test passes its own.
+ */
+export function createDrawSchedule({
+  pause, resume, movesByItself, restAfterMs = REST_AFTER_MS, clock,
+}) {
+  let covered = false;
+  let hidden = false;
+  let drawing = true;
+  let restAt = clock.now() + restAfterMs;
+  let timer = null;
+  function stop() {
+    if (timer !== null) clock.cancel(timer);
+    timer = null;
+    if (!drawing) return;
+    drawing = false;
+    pause();
+  }
+  function rest() {
+    timer = null;
+    const left = restAt - clock.now();
+    if (left > 0) timer = clock.later(rest, left);
+    else if (movesByItself()) timer = clock.later(rest, restAfterMs);
+    else stop();
+  }
+  function wake() {
+    restAt = clock.now() + restAfterMs;
+    if (covered || hidden) return;
+    if (!drawing) {
+      drawing = true;
+      resume();
+    }
+    if (timer === null) timer = clock.later(rest, restAfterMs);
+  }
+  timer = clock.later(rest, restAfterMs);
+  return {
+    wake,
+    cover(on) {
+      covered = !!on;
+      if (covered) stop(); else wake();
+    },
+    hide(on) {
+      hidden = !!on;
+      if (hidden) stop(); else wake();
+    },
+    drawing: () => drawing,
+  };
+}
+
+/**
+ * True when a flowing beam arc (`arcs`: what the globe draws) can be seen: an end of it is
+ * on the side of the globe that faces the camera (`pov`: lat, lng, altitude in globe
+ * radii), and the box round its ends and its top meets the stage (`size`: width and
+ * height in px). `project(lat, lng, altitude)` gives a point's place on the stage.
+ */
+export function beamFlowInView(arcs, pov, size, project) {
+  const horizonDeg = (Math.acos(1 / (1 + pov.altitude)) * 180) / Math.PI + FLOW_LIMB_MARGIN_DEG;
+  return arcs.some((arc) => {
+    if (!arc.beamline || !arc.flow) return false;
+    const ends = [[arc.startLat, arc.startLng, 0], [arc.endLat, arc.endLng, 0]];
+    if (!ends.some(([lat, lng]) => greatCircleDeg(pov.lat, pov.lng, lat, lng) < horizonDeg)) return false;
+    if (arc.mid) ends.push([arc.mid.lat, arc.mid.lng, arc.apex || 0]);
+    const at = ends.map((point) => project(...point)).filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y));
+    if (at.length < ends.length) return true; // no place on the stage to judge by: draw
+    const xs = at.map((p) => p.x);
+    const ys = at.map((p) => p.y);
+    return Math.max(...xs) >= -FLOW_EDGE_MARGIN_PX && Math.min(...xs) <= size.width + FLOW_EDGE_MARGIN_PX
+      && Math.max(...ys) >= -FLOW_EDGE_MARGIN_PX && Math.min(...ys) <= size.height + FLOW_EDGE_MARGIN_PX;
+  });
+}
+
 /**
  * Creates the globe inside `container`.
  * `atlas` is the parsed atlas.json. `index` maps any id -> its record.
@@ -445,7 +552,7 @@ function coordsOf(record) {
  * visible, so a selected marker is not parked underneath one.
  */
 export function createGlobe(container, {
-  atlas, index, onSelect, coverElements = [],
+  atlas, index, onSelect, coverElements = [], sideElements = [],
 }) {
   const Globe = window.Globe;
   // `animateIn` scales and spins the globe into place over ~1 s at start-up
@@ -522,6 +629,46 @@ export function createGlobe(container, {
   controls.autoRotateSpeed = 0.28;
   controls.enableDamping = true;
 
+  // The drawing loop runs only while there is something to draw (createDrawSchedule).
+  // A wake-up loses nothing: OrbitControls takes pointer, wheel and touch events itself,
+  // loop or no loop, and applies them on the next frame, which the wake-up asks for in
+  // the same task as the event. The pointer is traced for hover and click on a drawn
+  // frame, so its moving over the stage is a change too.
+  const drawSchedule = createDrawSchedule({
+    pause: () => globe.pauseAnimation(),
+    resume: () => globe.resumeAnimation(),
+    movesByItself: () => controls.autoRotate || (!reducedMotion() && beamFlowInView(
+      globe.arcsData(), globe.pointOfView(), { width: container.clientWidth, height: container.clientHeight },
+      (lat, lng, altitude) => globe.getScreenCoords(lat, lng, altitude),
+    )),
+    clock: {
+      now: () => performance.now(),
+      later: (fn, ms) => window.setTimeout(fn, ms),
+      cancel: (id) => window.clearTimeout(id),
+    },
+  });
+  // Every call that hands the globe something (data, a camera position, a size, an
+  // offset) is a change to draw; a call with nothing in it, or one that only converts
+  // coordinates, is a question.
+  for (const name of Object.keys(globe)) {
+    const method = globe[name];
+    if (typeof method !== 'function' || /^(_|get[A-Z]|to[A-Z])/.test(name)) continue;
+    globe[name] = (...args) => {
+      if (args.length) drawSchedule.wake();
+      return method.apply(globe, args);
+    };
+  }
+  controls.addEventListener('change', drawSchedule.wake); // a drag's coast, a flight
+  for (const type of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown', 'focusin']) {
+    container.addEventListener(type, drawSchedule.wake, { capture: true, passive: true });
+  }
+  // The browser took the graphics context away (a phone short of memory) and gave it back:
+  // the picture is gone until it is drawn again.
+  globe.renderer().domElement.addEventListener('webglcontextrestored', drawSchedule.wake);
+  const onVisibility = () => drawSchedule.hide(document.hidden);
+  document.addEventListener('visibilitychange', onVisibility);
+  onVisibility();
+
   // Auto-rotation is an idle attract mode, and it ends for good the first time
   // the person does anything: drag, wheel/pinch zoom, select something, or move
   // keyboard focus onto a marker. It never resumes — a globe that starts turning
@@ -530,6 +677,7 @@ export function createGlobe(container, {
   function stopAutoRotate() {
     if (!controls.autoRotate) return;
     controls.autoRotate = false;
+    drawSchedule.wake();
     // With damping on, OrbitControls keeps the last rotation steps as momentum
     // and keeps applying them for a second or so after auto-rotation is off —
     // enough to nudge the camera off a facility it has just flown to (more so
@@ -904,6 +1052,7 @@ export function createGlobe(container, {
           toName,
           distanceDisplay: baseline.distance ? baseline.distance.display || distanceText : '',
           nameText: `${source} → ${far}`,
+          beamName: beamShortName(beamline),
           distanceText,
         });
       });
@@ -931,8 +1080,8 @@ export function createGlobe(container, {
 
   /** The beam arc's state for the current timeline selection: null when its
    * beamline had not yet begun then (the arc is not drawn), else the status it is
-   * drawn in. A beam that has ended stays on the globe as a completed one — CNGS
-   * and K2K are history, not absent — while a baseline row's own status wins over
+   * drawn in. A beam that ended before the selected year is drawn, as a completed
+   * one, only while it (or an experiment of it) is open, while a baseline row's own status wins over
    * its beamline's: the Hyper-K arm is under construction while the beamline it
    * hangs from is running. */
   function beamStatus(arc) {
@@ -943,6 +1092,8 @@ export function createGlobe(container, {
       if (present) {
         status = present.status;
       } else if (timelineAbsenceReason(beamline.state_segments, filterTimelineState()) === 'ended') {
+        // A beam that ended before the selected year is drawn only when it is what is open.
+        if (!selection.beamlineIds.has(beamline.id)) return null;
         status = ENDED_STATUSES.has(beamline.status) ? beamline.status : 'completed';
       } else {
         // Not yet built in the selected year: drawn only for the beam a panel is
@@ -1077,7 +1228,7 @@ export function createGlobe(container, {
     pill.setAttribute('role', 'button');
     pill.setAttribute('tabindex', '0');
     const phrase = arc.statusPhrase ? `, ${arc.statusPhrase}` : '';
-    const text = `${arc.nameText}${arc.distanceText ? ` · ${arc.distanceText}` : ''}${arc.statusPhrase ? ` · ${arc.statusPhrase}` : ''}`;
+    const text = `${arc.beamName}: ${arc.nameText}${arc.distanceText ? ` · ${arc.distanceText}` : ''}${arc.statusPhrase ? ` · ${arc.statusPhrase}` : ''}`;
     const aria = `${arc.beamline.name}: ${arc.fromName} to ${arc.toName}`
       + `${arc.distanceDisplay ? `, ${arc.distanceDisplay} baseline` : ''}${phrase}. Press Enter to open the beamline.`;
     pill.setAttribute('aria-label', aria);
@@ -1089,7 +1240,7 @@ export function createGlobe(container, {
     long.textContent = text;
     const short = document.createElement('span');
     short.className = 'bl-short';
-    short.textContent = arc.distanceText || arc.nameText;
+    short.textContent = [arc.beamName, arc.distanceText].filter(Boolean).join(' · ');
     pill.appendChild(long);
     pill.appendChild(short);
     const leader = document.createElement('span');
@@ -1150,6 +1301,11 @@ export function createGlobe(container, {
       return;
     }
     const result = segmentsPresence(segments);
+    if (!result && filtersModule.asksForEnded(segments, filterState, filterTimelineState())) {
+      el.classList.remove('is-absent', 'is-possible');
+      el.classList.add('is-dimmed');
+      return;
+    }
     if (!result) {
       el.classList.add('is-absent');
       el.classList.remove('is-dimmed', 'is-possible');
@@ -1193,7 +1349,8 @@ export function createGlobe(container, {
     // stay as (hidden) single markers, which is what they are on their own.
     const absentInSelection = (f) => !!timelineMode
       && !!(f.record.state_segments && f.record.state_segments.length)
-      && !segmentsPresence(f.record.state_segments);
+      && !segmentsPresence(f.record.state_segments)
+      && !filtersModule.asksForEnded(f.record.state_segments, filterState, filterTimelineState());
     const presentFacilities = clusterableFacilities.filter((f) => !absentInSelection(f));
     const absentFacilities = clusterableFacilities.filter(absentInSelection);
     const facilityClustered = (currentAltitude >= FACILITY_CLUSTER_ALTITUDE && currentAltitude > MIN_CLUSTER_ALTITUDE)
@@ -1261,6 +1418,9 @@ export function createGlobe(container, {
           tier: 'facility',
         });
         markerEls.set(record.id, el);
+        // phone.js ranks captions by the same weight, and names a place shortly.
+        el.dataset.weight = String((record.experiment_ids || []).length);
+        el.dataset.short = phoneName(record);
         // `weight` ranks captions in declutterLabels: a facility that hosts more
         // experiments keeps its name when two would collide.
         markerMeta.set(record.id, {
@@ -1380,6 +1540,24 @@ export function createGlobe(container, {
       }
     }
 
+    // ---- an institution open outside collaboration mode: one marker of its own ----
+    if (selection.point && !htmlLayer.some((d) => isSelectedMarker(d.id))) {
+      const id = `focus:${selection.id}`;
+      const el = makeMarkerElement({
+        id,
+        name: selection.point.name,
+        route: { type: 'institution', slug: selection.id.split(':')[1] },
+        size: 9,
+        shape: 'circle',
+        color: cssToken('--institution', '#a3b0ff'),
+        hollow: false,
+        tier: 'institution',
+      });
+      markerEls.set(id, el);
+      markerMeta.set(id, { segments: null, tier: 'institution', weight: 0 });
+      htmlLayer.push({ id, lat: selection.point.lat, lng: selection.point.lon, altitude: 0.015, el });
+    }
+
     // ---- captions carry over a rebuild ------------------------------------
     // A rebuild replaces every marker element. Starting the new ones with the
     // caption decisions of the last declutter pass (and unknown facilities
@@ -1435,8 +1613,13 @@ export function createGlobe(container, {
     beamEls.clear();
     const beamLayer = [];
     for (const arc of beamArcs) {
+      // With a record, a topic or a tour step open, only its own beams are drawn: a long bright
+      // line that has nothing to do with it is otherwise the loudest thing on the map.
+      if (selection.relatedBeams && !selection.relatedBeams.has(arc.beamline.id)) continue;
       const status = beamStatus(arc);
       if (status == null) continue; // the beamline did not exist in the selected year
+      if (!selection.beamlineIds.has(arc.beamline.id)
+        && !filtersModule.beamlineMatches(arc.beamline, filterState, tls, atlas, topicIndex)) continue;
       placeBeamArc(arc);
       styleBeamArc(arc, status);
       if (!arc.quiet) arcs.push(arc.glow); // under the beam itself
@@ -1527,6 +1710,8 @@ export function createGlobe(container, {
   let declutterFollowUps = 0;
   let lastPassView = '';
   const DECLUTTER_MAX_FOLLOW_UPS = 30;
+  const CROWD_LIMB_FRACTION = 0.7; // of the angle to the horizon
+  const GREAT_LAB_EXPERIMENTS = 10; // a facility hosting this many is always worth a name
   function viewKey() {
     const pov = globe.pointOfView();
     return `${pov.lat.toFixed(3)},${pov.lng.toFixed(3)},${pov.altitude.toFixed(4)}|${insetKey}|${container.clientWidth}x${container.clientHeight}|${readLabelPx()}`;
@@ -1536,6 +1721,7 @@ export function createGlobe(container, {
     armDeclutter(delay);
   }
   function armDeclutter(delay) {
+    drawSchedule.wake(); // the pass measures markers where a drawn frame has put them
     if (declutterTimer) {
       declutterAgain = true;
       return;
@@ -1621,12 +1807,12 @@ export function createGlobe(container, {
    * placed and every selection ring; a first pass also keeps clear of the other
    * facilities' glyphs, a second gives that up before giving up the caption. */
   function placeCaption({
-    cx, cy, radius, w, h, preferAbove, stage, placed, rings, glyphs,
+    cx, cy, radius, w, h, preferAbove, stage, placed, rings, glyphs, strict = false,
   }) {
     const inStage = (r) => r.left >= stage.left + 2 && r.right <= stage.right - 2
       && r.top >= stage.top + 2 && r.bottom <= stage.bottom - 2;
     const offsets = captionOffsets(radius, w, h, preferAbove);
-    for (const clearOfGlyphs of [true, false]) {
+    for (const clearOfGlyphs of strict ? [true] : [true, false]) {
       for (let i = 0; i < offsets.length; i += 1) {
         let [dx, dy] = offsets[i];
         let box = boxAt(cx + dx, cy + dy, w, h);
@@ -1663,6 +1849,7 @@ export function createGlobe(container, {
     const stage = container.getBoundingClientRect();
     if (!stage.width || !stage.height) return { pending };
     const items = [];
+    const hide = new Map(); // element -> true/false (marker) or { hidden, ... } (beam)
     const pov = globe.pointOfView();
     const horizonDeg = (Math.acos(1 / (1 + pov.altitude)) * 180) / Math.PI;
     const limbDeg = LIMB_LABEL_FRACTION * horizonDeg;
@@ -1683,13 +1870,17 @@ export function createGlobe(container, {
       const selected = el.classList.contains('is-selected');
       const hovered = el.matches(':hover') || el === document.activeElement;
       const cluster = !!meta.cluster;
-      const labelled = selected || hovered || cluster || meta.tier === 'facility';
+      const labelled = selected || hovered || cluster || (meta.tier === 'facility' && pov.altitude < LABEL_ALTITUDE);
+      // A facility that is not named at this height has its caption hidden; hover and
+      // keyboard focus still show it (atlas.css).
+      if (!labelled && meta.tier === 'facility') hide.set(el, true);
       const label = labelled ? el.querySelector('.atlas-marker-label') : null;
       const nearLimb = !!meta.pos
         && greatCircleDeg(pov.lat, pov.lng, meta.pos.lat, meta.pos.lng) > limbDeg;
       items.push({
         type: 'marker',
         nearLimb,
+        limb: meta.pos ? greatCircleDeg(pov.lat, pov.lng, meta.pos.lat, meta.pos.lng) / horizonDeg : 0,
         el, selected, hovered, cluster, meta, glyph: padded(glyph),
         cx: glyph.left + glyph.width / 2,
         cy: glyph.top + glyph.height / 2,
@@ -1749,19 +1940,31 @@ export function createGlobe(container, {
       || (b.meta.weight || 0) - (a.meta.weight || 0)
       || (a.name < b.name ? -1 : 1)
     ));
-    // A caption also keeps clear of the glyph of any facility or cluster that
-    // outranks its own marker (a lesser facility's pin may sit under it; the
-    // caption never covers a more important one).
+    // Toward the limb the globe turns away and symbols that are apart on the ground are
+    // drawn on top of one another. There the lesser of two is put away until the globe is
+    // turned (is-crowded): rings before symbols, then the place that hosts more.
     const markerItems = items.filter((it) => it.type === 'marker');
-    const obstacles = markerItems.filter((it) => it.cluster || it.meta.tier === 'facility' || it.selected);
+    // With a topic open, a lit place never gives way to a dimmed one.
+    const standing = (it) => (it.selected || it.hovered ? 0
+      : (it.cluster ? 1 : it.meta.tier === 'facility' ? 2 : 3)
+        + (highlightSet && !it.el.classList.contains('is-highlighted') ? 3 : 0));
+    const kept = [];
+    const crowded = new Set();
+    for (const it of markerItems.slice().sort((a, b) => standing(a) - standing(b)
+      || (b.meta.weight || 0) - (a.meta.weight || 0) || (a.name < b.name ? -1 : 1))) {
+      const covered = standing(it) > 0 && kept.some((other) => Math.max(it.limb, other.limb) > CROWD_LIMB_FRACTION
+        && Math.hypot(it.cx - other.cx, it.cy - other.cy) < 0.8 * (it.half + other.half));
+      if (covered) crowded.add(it); else kept.push(it);
+    }
+    // A caption keeps clear of every facility symbol and ring on screen but its own.
+    const obstacles = kept.filter((it) => it.cluster || it.meta.tier === 'facility' || it.selected);
     const glyphBoxes = obstacles.map((o) => o.glyph);
     const rings = markerItems.filter((it) => it.selected).map((it) => ({
       cx: it.cx, cy: it.cy, r: it.half + RING_REACH,
     }));
-    const orderIndex = new Map(order.map((it, i) => [it, i]));
     const placed = [];
-    const hide = new Map(); // element -> true/false (marker) or { hidden, ... } (beam)
     const moves = new Map(); // element -> placement of a selected caption
+    const shifted = new Map(); // element -> placement of another caption away from its usual place
     // LABEL_BUDGET (spec §70) caps how many captions are on screen at once;
     // clusters, the selection and the hovered marker are always inside it.
     let budgetLeft = LABEL_BUDGET;
@@ -1774,6 +1977,10 @@ export function createGlobe(container, {
         const idle = !it.selected && !it.hovered;
         // While a beam is the subject, the other beams' labels stay out of its way
         // (hover or focus still brings one up).
+        // High up, a beam is named only on hover, focus or selection. Its pill then stays
+        // focusable but unseen (is-resting, globe.css), so the keyboard still reaches it.
+        decision.resting = idle && pov.altitude >= LABEL_ALTITUDE;
+        if (decision.resting) continue;
         if (idle && (it.lengthPx < Math.max(BEAM_LABEL_MIN_PX, it.shortW * 0.9) || budgetLeft <= 0 || beamIsSubject)) continue;
         // The full name when the arc is long enough to carry it (or the beam is the
         // one a panel is open for), else the distance alone: a short label is tried
@@ -1808,7 +2015,7 @@ export function createGlobe(container, {
         }
         continue;
       }
-      if (!it.label) continue;
+      if (!it.label || crowded.has(it)) continue;
       if (it.selected) {
         // Selected captions (an experiment selects every site and facility it
         // uses) never overlap: each takes the first free place around its ring,
@@ -1840,14 +2047,27 @@ export function createGlobe(container, {
         continue;
       }
       if (budgetLeft <= 0 || it.nearLimb) { hide.set(it.el, true); continue; }
-      // A caption running past the stage edge would be cut off mid-word.
-      const clipped = it.label.left < stage.left || it.label.right > stage.right
-        || it.label.top < stage.top || it.label.bottom > stage.bottom;
-      const blocked = clipped
-        || placed.some((r) => overlaps(it.label, r))
-        || obstacles.some((o) => orderIndex.get(o) < orderIndex.get(it) && overlaps(it.label, o.glyph));
-      hide.set(it.el, blocked);
-      if (!blocked) { placed.push(it.label); budgetLeft -= 1; }
+      // Below the symbol, else above or beside it, wherever it is clear; else not at all.
+      const spot = placeCaption({
+        cx: it.cx,
+        cy: it.cy,
+        radius: it.half,
+        w: it.labelSize.w,
+        h: it.labelSize.h,
+        preferAbove: false,
+        stage,
+        placed,
+        rings,
+        glyphs: glyphBoxes.filter((g) => g !== it.glyph),
+        strict: true,
+      });
+      // (index 0 is the usual place; 1 to 7 are above, the sides and the corners. Further
+      // out, joined by a line, only for a great laboratory: CERN is not left unnamed.)
+      if (!spot || (spot.index > 7 && (it.meta.weight || 0) < GREAT_LAB_EXPERIMENTS)) { hide.set(it.el, true); continue; }
+      hide.set(it.el, false);
+      if (spot.moved) shifted.set(it.el, spot);
+      placed.push(spot.box);
+      budgetLeft -= 1;
     }
 
     // ---- writes ------------------------------------------------------------
@@ -1855,13 +2075,27 @@ export function createGlobe(container, {
       labelHidden.set(el.dataset.id, hidden);
       if (el.classList.contains('is-label-hidden') !== hidden) el.classList.toggle('is-label-hidden', hidden);
     }
+    for (const it of markerItems) {
+      it.el.classList.toggle('is-crowded', crowded.has(it));
+      if (it.selected) { it.el.classList.remove('is-label-moved'); continue; }
+      const spot = shifted.get(it.el);
+      it.el.classList.toggle('is-label-moved', !!spot);
+      if (spot) {
+        it.el.style.setProperty('--label-x', `${spot.dx.toFixed(1)}px`);
+        it.el.style.setProperty('--label-y', `${spot.dy.toFixed(1)}px`);
+      }
+      const leader = it.el.querySelector('.atlas-marker-leader');
+      if (spot && spot.index > 7) applyLeader(it.el, leader, spot, it.half, it.cx, it.cy);
+      else it.el.classList.remove('has-label-offset');
+    }
     for (const [el, { it, spot }] of moves) {
       el.style.setProperty('--label-x', `${spot.dx.toFixed(1)}px`);
       el.style.setProperty('--label-y', `${spot.dy.toFixed(1)}px`);
       applyLeader(el, it.leader, spot, it.half + RING_REACH - 3, it.cx, it.cy);
     }
-    for (const { it, hidden, short, spot } of beamDecisions) {
+    for (const { it, hidden, short, spot, resting } of beamDecisions) {
       const { outer, pill, leader } = it.parts;
+      outer.classList.toggle('is-resting', !!resting);
       labelHidden.set(it.name, hidden);
       if (outer.classList.contains('is-label-hidden') !== hidden) outer.classList.toggle('is-label-hidden', hidden);
       if (outer.classList.contains('is-short') !== short) outer.classList.toggle('is-short', short);
@@ -1931,8 +2165,9 @@ export function createGlobe(container, {
    * and nowhere to fly. A facility's marker sits on its primary site, so a
    * site that hosts a facility highlights that facility's marker too: it is
    * the glyph a person can actually see there. */
-  function resolveSelection(id) {
+  function resolveSelection(id, point = null) {
     const out = {
+      point,
       id, markerIds: new Set(), beamlineIds: new Set(), institutionId: null, anchor: null, altitude: FOCUS_ALTITUDE,
     };
     if (!id) return out;
@@ -2004,7 +2239,9 @@ export function createGlobe(container, {
       case 'institution': {
         out.institutionId = id;
         const member = institutionEntities.find((m) => m.record.institution_id === id);
-        out.anchor = member ? { lat: member.lat, lon: member.lon } : null;
+        out.anchor = member ? { lat: member.lat, lon: member.lon } : point && { lat: point.lat, lon: point.lon };
+        // Its own marker, drawn where no collaboration's roster already draws one.
+        if (point) out.markerIds.add(`focus:${id}`);
         break;
       }
       default:
@@ -2056,25 +2293,50 @@ export function createGlobe(container, {
     );
   }
 
-  /** Flies the camera to the places the current highlight (a topic's
-   * facilities and sites) is about: all of them in view, or the densest region
-   * when they span most of the globe (see fitView). Instant under
-   * prefers-reduced-motion. */
-  function fitHighlight() {
-    if (!highlightSet || !highlightSet.size) return;
+  /** The part of the stage a fitted view may use, as fitView wants it: clear of a
+   * phone's sheet, with room round the edges for a glyph and its caption. */
+  function freeBox() {
+    const width = container.clientWidth - coveredLeft();
+    const height = container.clientHeight;
+    const free = height - coveredBottom();
+    // A ring stands above the place it is drawn for: on a large stage there is room to spare.
+    const edge = container.clientWidth >= 900 ? 64 : 40;
+    return {
+      height,
+      halfW: width / 2 - Math.min(edge, width * 0.12),
+      halfH: free / 2 - Math.min(edge, free * 0.2),
+    };
+  }
+
+  function highlightPoints() {
     const points = [];
-    for (const id of highlightSet) {
+    for (const id of highlightSet || []) {
       const at = atlas.sites && atlas.sites[id] ? siteCoords(id) : facilityAnchor(id);
       if (at) points.push({ lat: at.lat, lon: at.lon });
     }
-    const view = fitView(points);
-    if (!view) return;
+    return points;
+  }
+
+  /** Flies the camera to the places the current highlight (a topic's
+   * facilities and sites) is about: all of them on the free stage, or a whole-Earth
+   * view when they span too much of the globe (see frameFor). Framed again when the
+   * stage changes size (the record's panel opening). Instant under
+   * prefers-reduced-motion. */
+  function fitHighlight() {
+    const points = highlightPoints();
+    if (!points.length) return;
+    const view = frameFor(points, freeBox());
     stopAutoRotate();
     endViewRequest(true);
+    viewRequest = {
+      view, offset: { x: 0, y: 0 }, clearOf: null, held: true, altitude: view.altitude, points,
+    };
+    if (reducedMotion()) currentAltitude = view.altitude;
     globe.pointOfView(
-      { lat: view.lat, lng: view.lon, altitude: view.altitude },
+      { lat: view.lat, lng: view.lng, altitude: view.altitude },
       reducedMotion() ? 0 : FOCUS_FLIGHT_MS,
     );
+    if (reducedMotion()) rebuildVisibleLayer();
   }
 
   // ---- a panel laid over the bottom of the stage ---------------------------
@@ -2102,6 +2364,22 @@ export function createGlobe(container, {
     // left on screen.
     return Math.min(covered, stage.height * 0.7);
   }
+  /** How many px of the stage's left side a panel lies over (the lists, the Start card on a
+   * laptop or projector), so that the globe can stand clear of it. A view asked to clear
+   * that very element (showView's `clearOf`) accounts for it itself. */
+  function coveredLeft() {
+    const stage = container.getBoundingClientRect();
+    let covered = 0;
+    for (const el of sideElements) {
+      if (!el || el.getClientRects().length === 0) continue;
+      if (viewRequest && viewRequest.clearOf === el) continue;
+      const box = el.getBoundingClientRect();
+      const beside = box.width < stage.width * 0.7 && box.left <= stage.left + 80
+        && Math.min(box.bottom, stage.bottom) - Math.max(box.top, stage.top) > stage.height * 0.4;
+      if (beside) covered = Math.max(covered, box.right - stage.left);
+    }
+    return Math.max(0, Math.min(covered, stage.width * 0.5));
+  }
   // While a phone's sheet leaves the globe a strip this short, the markers are
   // reduced to their glyphs: a world of captions and cluster counts in a 150 px strip
   // is a pile of overprinted numbers (the sheet itself names what is selected).
@@ -2112,11 +2390,12 @@ export function createGlobe(container, {
   }
   function applyViewInset(width, height) {
     const inset = Math.round(coveredBottom());
+    const side = Math.round(coveredLeft());
     // globe.gl's own `globeOffset` moves the picture by this many pixels (right, down)
     // and keeps doing so through resizes and the library's own start-up digest, which
     // clear a view window set on the camera directly. A bottom sheet moves the picture
     // up by half of what it covers, so its subject sits mid-way in what is left.
-    const shiftX = Math.round(framing.x);
+    const shiftX = Math.round(framing.x + side / 2);
     const shiftY = Math.round(framing.y - inset / 2);
     const key = `${width}x${height}:${shiftX},${shiftY}`;
     if (key === insetKey) return;
@@ -2203,6 +2482,20 @@ export function createGlobe(container, {
   }
   function reframe(animate) {
     if (!viewRequest) return;
+    if (viewRequest.points) {
+      if (!viewRequest.held) return;
+      const next = frameFor(viewRequest.points, freeBox());
+      const was = viewRequest.view;
+      if (Math.abs(next.altitude - was.altitude) < 0.01 && Math.abs(next.lat - was.lat) < 0.5
+        && Math.abs(next.lng - was.lng) < 0.5) return;
+      viewRequest.view = next;
+      globe.pointOfView({ lat: next.lat, lng: next.lng, altitude: next.altitude }, reducedMotion() ? 0 : FOCUS_FLIGHT_MS);
+      if (reducedMotion()) {
+        currentAltitude = next.altitude;
+        rebuildVisibleLayer();
+      }
+      return;
+    }
     const { view, offset, clearOf } = viewRequest;
     const shift = clearanceShift(clearOf);
     moveFraming({ x: shift.x + offset.x, y: shift.y + offset.y }, animate ? 450 : 0);
@@ -2223,6 +2516,17 @@ export function createGlobe(container, {
   }
   controls.addEventListener('start', () => { if (viewRequest) viewRequest.held = false; });
 
+  /** The overview height; on a narrow screen far enough out that the globe's edge, and
+   * the middle of any symbol on it, is EDGE_CLEAR_PX inside the stage. */
+  function openingAltitude() {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    if (!width || !height || width >= 600) return 2.4;
+    const focal = height / 2 / Math.tan((CAMERA_FOV_DEG / 2) * (Math.PI / 180));
+    const radius = width / 2 - EDGE_CLEAR_PX;
+    return clamp(Math.sqrt(1 + (focal / radius) ** 2) - 1, 2.4, 4.2);
+  }
+
   // --- public API -------------------------------------------------------
   const api = {
     ready() {
@@ -2230,7 +2534,7 @@ export function createGlobe(container, {
       // of motion prefers-reduced-motion asks us to skip, and it also left
       // marker screen positions a moving target for a second or two after
       // load. Frame a stable default view instantly instead.
-      currentAltitude = 2.4;
+      currentAltitude = openingAltitude();
       globe.pointOfView({ lat: 20, lng: 10, altitude: currentAltitude }, 0);
       facilityEntities = buildFacilityEntities();
       siteEntities = buildSiteEntities();
@@ -2272,7 +2576,8 @@ export function createGlobe(container, {
       const dx = Number(offset && offset.x);
       const dy = Number(offset && offset.y);
       const extra = { x: Number.isFinite(dx) ? dx : 0, y: Number.isFinite(dy) ? dy : 0 };
-      if (viewRequest && viewRequest.clearOf && viewRequest.clearOf !== clearOf && resizeObserver) {
+      if (viewRequest && viewRequest.clearOf && viewRequest.clearOf !== clearOf && resizeObserver
+        && !sideElements.includes(viewRequest.clearOf)) {
         resizeObserver.unobserve(viewRequest.clearOf);
       }
       viewRequest = {
@@ -2326,6 +2631,7 @@ export function createGlobe(container, {
     },
     setHighlight(idSet) {
       highlightSet = idSet;
+      if (viewRequest && viewRequest.points) viewRequest = null; // a fit belongs to its highlight
       for (const [id, el] of markerEls) {
         const lit = isHighlighted(id);
         el.classList.toggle('is-highlighted', lit);
@@ -2333,6 +2639,11 @@ export function createGlobe(container, {
       }
     },
     fitHighlight,
+    overviewAltitude: openingAltitude,
+    /** True while the last showView still stands: nothing else has moved the camera since. */
+    viewHeld() {
+      return !!(viewRequest && viewRequest.held);
+    },
     async setCollaboration(collaborationId, membership) {
       institutionCollaborationId = collaborationId;
       const collaboration = index.get(collaborationId);
@@ -2370,13 +2681,23 @@ export function createGlobe(container, {
      * collaboration mode where setCollaboration() owns the camera — flies there.
      * Selecting what is already selected does nothing, so re-rendering the panel
      * (a filter or a timeline move) never yanks the camera back. */
-    select(id, { fly = true } = {}) {
+    select(id, { fly = true, point = null, experimentIds = [] } = {}) {
       const next = id || null;
       if (next === selection.id) return;
-      selection = resolveSelection(next);
+      selection = resolveSelection(next, point);
+      selection.relatedBeams = relatedBeams(next, experimentIds || [], atlas);
       if (next) stopAutoRotate();
       rebuildVisibleLayer();
       if (next && fly) flyToSelection();
+    },
+    /** Stop drawing while the globe is off screen (a full-page view or a local map holds
+     * the stage), and start again when it is back. */
+    setPaused(paused) {
+      drawSchedule.cover(paused);
+    },
+    /** True while the drawing loop runs (a test hook: tests/browser_atlas_idle.cjs). */
+    isDrawing() {
+      return drawSchedule.drawing();
     },
     resize() {
       const width = container.clientWidth;
@@ -2393,6 +2714,10 @@ export function createGlobe(container, {
       if (readLabelPx() !== builtLabelPx && markerEls.size) rebuildVisibleLayer();
       if (resized && viewRequest) reframe(false); // a stage of another size: the same view, re-aimed
       scheduleDeclutter(DECLUTTER_DELAY_MS);
+    },
+    /** The pixels the picture is moved by (right, down), for the browser checks. */
+    viewShift() {
+      return globe.globeOffset();
     },
     /** True when no marker rebuild and no caption declutter is waiting to run, so what is
      * on screen is the final layout for the camera where it is (export.js waits for this
@@ -2426,6 +2751,8 @@ export function createGlobe(container, {
       }
     },
     destroy() {
+      document.removeEventListener('visibilitychange', onVisibility);
+      drawSchedule.cover(true);
       if (resizeObserver) resizeObserver.disconnect();
       if (typeof globe._destructor === 'function') globe._destructor();
     },
@@ -2452,7 +2779,10 @@ export function createGlobe(container, {
     resizeObserver.observe(container);
     // A bottom sheet appearing or changing height does not resize the stage,
     // but it does change what is visible of it.
-    for (const el of coverElements) if (el) resizeObserver.observe(el);
+    for (const el of [...coverElements, ...sideElements]) if (el) resizeObserver.observe(el);
   }
+  // A test hook (tests/browser_atlas.cjs, the label checks): the camera can be put at an
+  // exact altitude. Nothing in the app reads it.
+  container.atlasGlobe = api;
   return api;
 }

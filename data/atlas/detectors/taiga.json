@@ -64,7 +64,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:c2-cr-taiga-2022",
-    "src:c2-cr-taiga-lecture"
+    "src:c2-cr-taiga-lecture",
+    "src:taiga-hiscore-transients-2021"
   ],
   "specs": {
     "station_count": {
@@ -81,6 +82,21 @@
       "unit": "",
       "value": 120,
       "verified_at": "2026-10-26"
+    },
+    "station_spacing": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 106 m",
+      "locator": "arXiv:2109.09637, section on the TAIGA-HiSCORE array",
+      "note": "Between HiSCORE stations. A second HiSCORE paper (arXiv:2211.12197) says approximately 106 m.",
+      "quote": "form an array with distance between two stations is 106 m",
+      "sources": [
+        "src:taiga-hiscore-transients-2021"
+      ],
+      "unit": "m",
+      "value": 106,
+      "verified_at": "2026-12-22"
     },
     "telescope_count": {
       "approx": false,

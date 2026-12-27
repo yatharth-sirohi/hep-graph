@@ -82,7 +82,7 @@ export function statusStyle(status) {
 // for a measured one.
 const REPRESENTATION_STYLES = {
   surveyed: { opacity: 1, badge: null, label: 'Surveyed', hint: 'coordinates published by the laboratory or a technical paper' },
-  georeferenced: { opacity: 0.95, badge: null, label: 'Georeferenced', hint: 'traced from imagery or GIS by a third party, or from a georeferenced official plan' },
+  georeferenced: { opacity: 0.95, badge: null, label: 'Placed from map data', hint: 'traced from imagery or map data by a third party, or from an official plan tied to the ground' },
   derived: { opacity: 0.7, badge: 'derived', label: 'Derived', hint: 'computed from sourced parameters — lighter outline, badged "derived"' },
   inferred_direction: { opacity: 0.85, badge: 'inferred direction', label: 'Inferred direction', hint: 'a bearing, not a structure — dotted, badged, and labelled' },
 };
@@ -164,7 +164,7 @@ export function casingOptions(feature, { ghost = false } = {}) {
   };
 }
 
-/** "±15 m · georeferenced" — the accuracy/representation string that §4
+/** "placed from map data, to within 15 m" — the accuracy/representation string that §4
  *  requires in every tooltip and every list row. */
 export function accuracyText(feature) {
   const r = representationStyle(feature.representation);
@@ -173,7 +173,9 @@ export function accuracyText(feature) {
       ? 'no positional accuracy — an inferred bearing, not a structure'
       : `accuracy not recorded · ${r.label.toLowerCase()}`;
   }
-  return `±${feature.accuracy_m} m · ${r.label.toLowerCase()}`;
+  const how = { surveyed: 'surveyed', georeferenced: 'placed from map data', derived: 'computed from sourced figures' }[feature.representation]
+    || r.label.toLowerCase();
+  return `${how}, to within ${feature.accuracy_m} m`;
 }
 
 /** Rows for the legend, as plain data so the view can render them as text.

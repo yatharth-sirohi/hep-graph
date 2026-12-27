@@ -133,7 +133,7 @@
       "dimension": "mass",
       "display": "~3300 kg",
       "locator": "Astropart. Phys. 108 (2019) 1-23, Sec. 3.2",
-      "note": "This matches the 'approximately 3.3 tonne' figure quoted in the 2026 status paper (arXiv:2603.27372); consistent, not a conflict, with the 3600 kg design total_mass.",
+      "note": "This matches the 'approximately 3.3 tonne' figure quoted in the 2026 status paper (arXiv:2603.27372); consistent, not a conflict, with the 3600 kg design total mass.",
       "quote": "A final fill level corresponding to approximately 3300 kg LAr was chosen and has been stably maintained since completing the second fill in November 2016.",
       "sources": [
         "src:dm-noble-liquid-deap-3600-detector-paper",
@@ -211,6 +211,36 @@
       "value": "2 km of rock overburden (6000 m.w.e.) at SNOLAB; the detector sits inside a 7.8 m diameter shield tank of ultra-pure water instrumented with 48 PMTs that serve as a muon veto.",
       "verified_at": "2026-10-25"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.8 m",
+      "locator": "arXiv:1712.01982, section 7 (Detector Infrastructure)",
+      "note": "Water shield tank around the steel shell.",
+      "quote": "The steel shell is surrounded by a cylindrical water shield tank with a diameter and height of 7.8 m made from curved galvanized steel panels.",
+      "sources": [
+        "src:dm-noble-liquid-deap-3600-detector-paper"
+      ],
+      "unit": "m",
+      "value": 7.8,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.8 m",
+      "locator": "arXiv:1712.01982, section 7 (Detector Infrastructure)",
+      "note": "Water shield tank around the steel shell.",
+      "quote": "The steel shell is surrounded by a cylindrical water shield tank with a diameter and height of 7.8 m made from curved galvanized steel panels.",
+      "sources": [
+        "src:dm-noble-liquid-deap-3600-detector-paper"
+      ],
+      "unit": "m",
+      "value": 7.8,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "locator": "Astropart. Phys. 108 (2019) 1-23, Introduction",
@@ -227,6 +257,7 @@
       "confidence": "verified",
       "dimension": "mass",
       "display": "3600 kg",
+      "label": "liquid argon it can hold",
       "locator": "Astropart. Phys. 108 (2019) 1-23, Sec. 1.1 and Table 1",
       "note": "Design capacity; gives the experiment its name.",
       "quote": "The cryostat consists of a 5-cm-thick spherical acrylic vessel (AV), 85 cm in inner radius which can contain 3600 kg of LAr.",
@@ -257,7 +288,7 @@
     }
   ],
   "summary": {
-    "plain": "A sphere of 3.6 tonnes of liquid argon watched by 255 light sensors, 2 km underground in Canada. It looks for the faint flash of light a dark matter particle would make if it bumped into an argon atom, using only that light (no electric charge signal) to tell signal from background.",
+    "plain": "A sphere of 3.6 tonnes of liquid argon, 2 km underground in Canada, watching for the faint flash a dark matter particle would make by bumping into an atom.",
     "technical": "Single-phase LAr scintillation detector: 85 cm radius, 5 cm thick acrylic vessel, TPB-coated for VUV-to-visible wavelength shifting, holding a 3600 kg design/~3300 kg maintained fill (1000 kg, 55 cm-radius fiducial volume), read out by 255 8-inch Hamamatsu R5912-HQE PMTs. No drift field or charge readout; particle identification relies entirely on pulse-shape discrimination of the scintillation pulse. Located 2 km underground (6000 m.w.e.) at SNOLAB."
   },
   "technology": {

@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2411.11237, abstract",
+    "quote": "An upper limit on the branching fraction for the decay was set to be $2.2\\times10^{-9}$ at the 90% confidence level (C.L.)",
+    "sources": [
+      "src:koto-klpi0nunu-limit-2024"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:koto"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2411.11237, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 134, 081802 (2025).",
+    "quote": "Submitted on 18 Nov 2024 (v1)",
+    "sources": [
+      "src:koto-klpi0nunu-limit-2024"
+    ],
+    "value": "2024-11-18",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:koto"
+  ],
+  "experiment_ids": [
+    "experiment:koto"
+  ],
+  "facility_ids": [
+    "facility:j-parc"
+  ],
+  "hepdata": null,
+  "id": "result:koto-klpi0nunu-limit-2024",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2411.11237, abstract",
+    "note": "",
+    "quote": "An upper limit on the branching fraction for the decay was set to be $2.2\\times10^{-9}$ at the 90% confidence level (C.L.)",
+    "sources": [
+      "src:koto-klpi0nunu-limit-2024"
+    ],
+    "value": "B(K_L -> pi0 nu nubar) < 2.2 x 10^-9 at 90% C.L.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:koto-klpi0nunu-limit-2024"
+      ],
+      "value": "https://arxiv.org/abs/2411.11237",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for the $K_{L} \\to \\pi^{0} \\nu \\bar{\\nu}$ Decay at the J-PARC KOTO Experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:koto-klpi0nunu-limit-2024"
+    ],
+    "value": "https://arxiv.org/abs/2411.11237",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2411.11237",
+    "doi": "10.1103/PhysRevLett.134.081802",
+    "url": "https://arxiv.org/abs/2411.11237"
+  },
+  "publication_source_id": "src:koto-klpi0nunu-limit-2024",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:koto-klpi0nunu-limit-2024"
+  ],
+  "summary": {
+    "plain": "KOTO looked for a long-lived neutral kaon decaying into a neutral pion and two unseen neutrinos, using data from 2021. No such events appeared, so the decay happens less than about twice in a billion kaon decays.",
+    "technical": "2021 data, single event sensitivity (9.33 +- 0.06 stat +- 0.84 syst) x 10^-10, expected background 0.252 +- 0.055 (stat) +0.052 -0.067 (syst); no events in the signal region. B(K_L -> pi0 nu nubar) < 2.2 x 10^-9 (90% C.L.), 1.4 times better than KOTO's previous limit. Also B(K_L -> pi0 X0) < 1.6 x 10^-9 for m_X = 135 MeV/c^2."
+  },
+  "title": "Search for the $K_{L} \\to \\pi^{0} \\nu \\bar{\\nu}$ Decay at the J-PARC KOTO Experiment",
+  "topic_ids": [
+    "topic:rare-kaon-physics",
+    "topic:cp-violation"
+  ],
+  "type": "result",
+  "why_it_matters": "The limit improved KOTO's previous one by a factor of 1.4 on a decay that directly violates CP symmetry (the matter-antimatter mirror symmetry) and, according to the paper, is sensitive to physics beyond the Standard Model."
+}

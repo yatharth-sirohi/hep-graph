@@ -49,14 +49,14 @@
   ],
   "summary": {
     "plain": "The Wright Laboratory building at 272 Whitney Avenue in New Haven, Connecticut, drawn to scale. The HAYSTAC axion detector operates inside it, but no source says in which room, so it is not placed.",
-    "technical": "One local map for facility:yale-wright-lab. Single OpenStreetMap footprint (way 228473354, 2590 m2, 78 m span, last edited 2024-06-02), tied to the laboratory by its official navigation address. detector:haystac is unlocated (room not stated). Other OSM buildings named Wright Laboratory West, Electron Accelerator Laboratory and Wright Annex are not drawn: no official source ties them to the laboratory."
+    "technical": "One local map for Yale Wright Laboratory. Single OpenStreetMap footprint (way 228473354, 2590 m2, 78 m span, last edited 2024-06-02), tied to the laboratory by its official navigation address. The HAYSTAC detector is unlocated (room not stated). Other OSM buildings named Wright Laboratory West, Electron Accelerator Laboratory and Wright Annex are not drawn: no official source ties them to the laboratory."
   },
   "type": "map",
   "unlocated": [
     {
       "backlog": "Find a HAYSTAC paper, thesis or Wright Lab floor plan that names the room (or building wing) housing the haloscope's dilution refrigerator and magnet, then place a point inside this footprint; also find an official Wright Lab building list to decide whether the OSM 'Wright Laboratory West' / 'Electron Accelerator Laboratory' / 'Wright Annex' buildings belong to the laboratory.",
       "entity_id": "detector:haystac",
-      "reason": "HAYSTAC is sourced only as 'built and is in operation at Yale University's Wright laboratory' (official HAYSTAC page): the building is drawn, but no fetched source gives the room or position of the haloscope inside it.",
+      "reason": "HAYSTAC is sourced only as 'built and is in operation at Yale University's Wright laboratory' (official HAYSTAC page): the building is drawn, but no source consulted gives the room or position of the haloscope inside it.",
       "sources": [
         "src:axions-haystac-official-page",
         "src:geo-yale-wright-lab-contact"

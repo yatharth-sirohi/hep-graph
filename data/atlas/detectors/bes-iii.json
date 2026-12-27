@@ -43,7 +43,7 @@
       "end": null,
       "label": "BEPCII upgrade shutdown",
       "locator": "Geng et al., IPAC'26 WEP1606, abstract",
-      "note": "The collider has been shut down for its upgrade since 1 July 2024 and was in commissioning in 2026 (design luminosity reported achieved 28 April 2026); no fetched source states whether BESIII physics data taking has resumed, so the experiment is recorded as in shutdown. The collaboration remains active (new results and a September 2026 workshop on its website).",
+      "note": "The collider has been shut down for its upgrade since 1 July 2024 and was in commissioning in 2026 (design luminosity reported achieved 28 April 2026); no source consulted states whether BESIII physics data taking has resumed, so the experiment is recorded as in shutdown. The collaboration remains active (new results and a September 2026 workshop on its website).",
       "quote": "The upgrade of Beijing Electron and Positron Collider-II (BEPCII) has begun since the shutdown of BEPCII on July 1st in 2024.",
       "sources": [
         "src:colliders2-bepcii-upgrade-commissioning-ipac26"
@@ -74,7 +74,7 @@
       "confidence": "approximate",
       "end": null,
       "locator": "IHEP history page (timeline)",
-      "note": "Campus-grade placement: no fetched source locates the BES hall or interaction region; the marker is the IHEP Beijing campus point.",
+      "note": "Campus-grade placement: no source consulted locates the BES hall or interaction region; the marker is the IHEP Beijing campus point.",
       "quote": "In July 2008, the first collisions took place at BEPCII, the upgraded BEPC, and were observed by the new BESIII detector.",
       "role": "main",
       "site_id": "site:ihep-beijing-campus",
@@ -88,9 +88,40 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:colliders2-besiii-brief-introduction",
-    "src:colliders2-besiii-detector-nim-arxiv"
+    "src:colliders2-besiii-detector-nim-arxiv",
+    "src:bes-iii-cas-facility-page"
   ],
   "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "9 m",
+      "locator": "Facility page on BESIII, first paragraph",
+      "note": "The whole BESIII spectrometer.",
+      "quote": "It has a total length of 11 meters, a width of 6.5 meters, a height of 9 meters, and a total weight of approximately 800 tons.",
+      "sources": [
+        "src:bes-iii-cas-facility-page"
+      ],
+      "unit": "m",
+      "value": 9,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "11 m",
+      "locator": "Facility page on BESIII, first paragraph",
+      "note": "The whole BESIII spectrometer.",
+      "quote": "It has a total length of 11 meters, a width of 6.5 meters, a height of 9 meters, and a total weight of approximately 800 tons.",
+      "sources": [
+        "src:bes-iii-cas-facility-page"
+      ],
+      "unit": "m",
+      "value": 11,
+      "verified_at": "2026-12-22"
+    },
     "solenoid_field": {
       "approx": false,
       "confidence": "verified",
@@ -105,12 +136,27 @@
       "unit": "T",
       "value": 1.0,
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6.5 m",
+      "locator": "Facility page on BESIII, first paragraph",
+      "note": "The whole BESIII spectrometer.",
+      "quote": "It has a total length of 11 meters, a width of 6.5 meters, a height of 9 meters, and a total weight of approximately 800 tons.",
+      "sources": [
+        "src:bes-iii-cas-facility-page"
+      ],
+      "unit": "m",
+      "value": 6.5,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "shutdown",
   "subsystems": [],
   "summary": {
-    "plain": "The BESIII detector: a layered cylinder around the collision point with a helium drift chamber, scintillator timing counters, a crystal calorimeter and muon counters inside a 1-tesla superconducting magnet, covering 93% of all directions.",
+    "plain": "A layered cylinder around a collision point that covers 93% of all directions, tracking and measuring particles inside a powerful magnet.",
     "technical": "BESIII: helium-based multilayer drift chamber (MDC), plastic-scintillator TOF, CsI(Tl) electromagnetic calorimeter, all inside a superconducting solenoid (1.0 T; 0.9 T in 2012), octagonal steel flux-return yoke with resistive plate counter muon modules; 93% acceptance over 4π; momentum resolution 0.5% at 1 GeV/c; end-cap TOF upgraded in 2015 with MRPCs."
   },
   "technology": {

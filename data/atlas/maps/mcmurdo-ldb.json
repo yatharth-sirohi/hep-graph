@@ -52,14 +52,14 @@
   ],
   "summary": {
     "plain": "Williams Field, the Ross Ice Shelf airfield where NASA's long-duration balloon facility launches balloons, and McMurdo Station about 10 kilometres to the west, drawn to scale from OpenStreetMap. The balloon camp's own buildings are not mapped in any source found.",
-    "technical": "One local map for facility:mcmurdo-ldb. OpenStreetMap: the Williams Field aerodrome polygon (way 821080729, source ADD, ICAO NZWD, 5.4 km2) as a timeless context outline at the place of site:mcmurdo-ldb-launch-site, and the McMurdo Station place node (515065315). The facility is placed at Williams Field by a NASA balloon-team diary. The LDB camp buildings and detector:anita's launch pads are unlocated; ANITA has no ground position."
+    "technical": "One local map for McMurdo Long Duration Balloon Facility. OpenStreetMap: the Williams Field aerodrome polygon (way 821080729, source ADD, ICAO NZWD, 5.4 km2) as a timeless context outline at the place of the launch site, and the McMurdo Station place node (515065315). The facility is placed at Williams Field by a NASA balloon-team diary. The LDB camp buildings and the ANITA payload's launch pads are unlocated; ANITA has no ground position."
   },
   "type": "map",
   "unlocated": [
     {
       "backlog": "Find a CSBF/NASA LDB site plan, a USAP/NSF facilities map or a published coordinate for the LDB camp (the Big Barn, the payload assembly buildings and the launch area) and draw those against surveyed control points; OSM 'LDB Junction' (node 1027266821, 166.8824 E, 77.8476 S) is a named road junction on the ice road, not the camp, and was not used.",
       "entity_id": "facility:mcmurdo-ldb",
-      "reason": "The LDB camp itself (payload assembly buildings and launch area) is not mapped: the fetched NASA diary says only that the balloon facility is at Williams (Willy) Field, and NASA's CSBF page says 'LDB Camp, McMurdo Station'. OpenStreetMap has the airfield outline but none of the camp's buildings, and the facility's exact pad moved between campaigns, so no shape is drawn for it.",
+      "reason": "The LDB camp itself (payload assembly buildings and launch area) is not mapped: the NASA diary consulted says only that the balloon facility is at Williams (Willy) Field, and NASA's CSBF page says 'LDB Camp, McMurdo Station'. OpenStreetMap has the airfield outline but none of the camp's buildings, and the facility's exact pad moved between campaigns, so no shape is drawn for it.",
       "sources": [
         "src:geo-mcmurdo-nasa-tiger-diary",
         "src:astro-neutrino-anita-csbf-nasa-antarctica-payloads"

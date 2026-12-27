@@ -5,8 +5,8 @@
     "experiment_id": "experiment:babar",
     "facility": "SLAC",
     "missing_fields": [
-      "collaboration institution_count (member_count and country_count sourced from INSPIRE; institution count not stated by any source fetched)",
-      "key_specs quantities (detector paper abstract gave qualitative technology description only, no numeric dimensions/fields)",
+      "collaboration institution_count (member_count and country_count sourced from INSPIRE; institution count not stated by any source consulted)",
+      "Key figures (detector paper abstract gave qualitative technology description only, no numeric dimensions/fields)",
       "official website link (no live BaBar or PEP-II URL could be confirmed, so none is given rather than an unverified address)",
       "documents (TDR/CDR) - full-depth extra, not attempted (non-flagship)",
       "results - full-depth extra, not attempted (non-flagship)",
@@ -47,11 +47,11 @@
     "missing_fields": [
       "precise D0 collision-hall coordinates (no source consulted gives a hall-specific position; the site is a campus-precision point)",
       "collaboration formation date (no source states one separately from the 1983-09-09 INSPIRE proposal date, used as a lower bound)",
-      "key_specs quantities beyond total_mass (no numeric solenoid field or dimensions sourced)",
+      "Key figures beyond total_mass (no numeric solenoid field or dimensions sourced)",
       "documents (TDR/CDR) - full-depth extra, not attempted (non-flagship)"
     ],
     "name": "D0",
-    "notes": "Mandatory bar complete plus the optional 1995 top-quark bonus: experiment/detector/collaboration/site (site:fermilab-d0-collision-hall, created by this owner) with a 7-interval sourced history (proposed 1983-09-09 to completed 2011-09-30/12) and one result (result:d0-top-quark-observation-1995, PRL 74, 2632, result_type observation per the paper's own title). Flags a real conflict: INSPIRE's own date_completed=2001 field is contradicted by its own description text (\"the DZero experiment ran from 2001 to 2011\"); the 2011 date is used. INSPIRE experiment recid 1109214. Reuses facility:fermilab and accelerator:fermilab-tevatron (fermilab-dune, pre-existing).",
+    "notes": "Mandatory bar complete plus the optional 1995 top-quark bonus: experiment/detector/collaboration/site (site:fermilab-d0-collision-hall, created by this owner) with a 7-interval sourced history (proposed 1983-09-09 to completed 2011-09-30/12) and one result (result:d0-top-quark-observation-1995, PRL 74, 2632, result_type observation per the paper's own title). Flags a real conflict: INSPIRE's own completion date of 2001 is contradicted by its own description text (\"the DZero experiment ran from 2001 to 2011\"); the 2011 date is used. INSPIRE experiment recid 1109214. Reuses facility:fermilab and accelerator:fermilab-tevatron (fermilab-dune, pre-existing).",
     "owner": "colliders-historical",
     "priority": 2,
     "researched": "partial",
@@ -65,7 +65,7 @@
     "facility": "SLAC",
     "missing_fields": [
       "collaboration membership/institution/country counts (no source consulted states any of them)",
-      "key_specs quantities (only a qualitative technology description sourced, no numeric dimensions/fields)",
+      "Key figures (only a qualitative technology description sourced, no numeric dimensions/fields)",
       "documents (TDR/CDR) - full-depth extra, not attempted (non-flagship)",
       "results - full-depth extra, not attempted (non-flagship)"
     ],
@@ -85,7 +85,7 @@
     "missing_fields": [
       "collaboration membership/institution/country counts (no source consulted states any of them)",
       "day-precision shutdown date (H1's own site only says \"ended June 2007\"; ZEUS's INSPIRE record gives the shared HERA shutdown as 2007-06-30 but that is not asserted as H1's own sourced day)",
-      "key_specs / detector technical specs (no detector paper or TDR consulted)",
+      "Key figures / detector technical specs (no detector paper or TDR consulted)",
       "documents (TDR/CDR) - full-depth extra, not attempted (non-flagship)",
       "results - full-depth extra, not attempted (non-flagship)"
     ],
@@ -104,7 +104,7 @@
     "facility": "DESY / HERA",
     "missing_fields": [
       "collaboration institution_count/country_count (only member_count ≈450 sourced, from the collaboration's own site)",
-      "key_specs quantities (only a qualitative technology description sourced, no numeric dimensions/fields)",
+      "Key figures (only a qualitative technology description sourced, no numeric dimensions/fields)",
       "documents (TDR/CDR) - full-depth extra, not attempted (non-flagship)",
       "results - full-depth extra, not attempted (non-flagship)"
     ],

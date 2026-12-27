@@ -1,0 +1,50 @@
+{
+  "date": "1999-02",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/S0370-2693(98)01579-2, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1999,2]]",
+  "experiment_id": "experiment:gallex-gno",
+  "experiment_name": null,
+  "label": "GALLEX, four data-taking periods (1999)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/S0370-2693(98)01579-2",
+    "journal": "Physics Letters B 447 127-133 (1999)",
+    "title": "GALLEX solar neutrino observations: results for GALLEX IV"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "77.5",
+      "confidence": "verified",
+      "key": "rate",
+      "kind": "value",
+      "locator": "Phys. Lett. B 447, 127, as quoted in arXiv:1001.2731, abstract",
+      "note": "The 1999 paper could not be opened; the value is as the 2010 reanalysis quotes it.",
+      "panel": "counting",
+      "quote": "the old value of (77.5 + 7.5 -7.8) SNU (PLB 447 (1999) 127-133)",
+      "series": "gallex",
+      "uncertainties": [
+        {
+          "as_written": "+ 7.5 -7.8",
+          "minus": 7.8,
+          "plus": 7.5,
+          "type": "total"
+        }
+      ],
+      "unit": "SNU",
+      "value": 77.5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "GALLEX 1999",
+  "slug": "gallex-1999-solar-gallium",
+  "sources": [
+    "src:plots-gallex-2010"
+  ],
+  "superseded_by": "gallex-2010-solar-gallium",
+  "type": "measurement"
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2020-01-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2001.11041, submission history",
+  "date_quote": "Submitted on 29 Jan 2020 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Boito and Mateu",
+  "label": "Boito and Mateu, quarkonium sum rules (2020)",
+  "paper": {
+    "arxiv": "2001.11041",
+    "doi": "10.1007/JHEP03(2020)094",
+    "journal": null,
+    "title": "Precise determination of $\\alpha_s$ from relativistic quarkonium sum rules"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1170",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:2001.11041, abstract",
+      "note": "The paper’s main result combines experimental and lattice information on charm correlators.",
+      "panel": "main",
+      "quote": "we obtain $\\alpha_s(m_Z)=0.1170\\pm 0.0014$, which is the main result of this article.",
+      "series": "quarkonia",
+      "uncertainties": [
+        {
+          "as_written": "0.0014",
+          "minus": 0.0014,
+          "plus": 0.0014,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.117,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Boito, Mateu 2020",
+  "slug": "boito-mateu-2020-strong-coupling",
+  "sources": [
+    "src:plots-boito-mateu-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

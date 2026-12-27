@@ -1,0 +1,1210 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cms-jinst-2008-detector-paper"
+    ],
+    "text": "CMS as described in its 2008 detector paper, before the pixel tracker was replaced."
+  },
+  "detector_id": "detector:cms",
+  "envelope": {
+    "axis": "z",
+    "dims": {
+      "d_out": {
+        "from_spec": "diameter"
+      },
+      "length": {
+        "from_spec": "length"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [
+    {
+      "id": "solenoid-field",
+      "kind": "solenoid",
+      "peak": false,
+      "region": "solenoid",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "3.8 T",
+        "locator": "arXiv:1405.6569, section 2",
+        "note": "The 2008 detector paper gives the design value, 4 T.",
+        "quote": "The tracker is immersed in a co-axial magnetic field of 3.8 T provided by the CMS solenoid.",
+        "sources": [
+          "src:cms-tracker-performance-arxiv-2014"
+        ],
+        "unit": "T",
+        "value": 3.8,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "frame": {
+    "origin": "The collision point, at the centre of the detector"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "53 cm",
+          "locator": "section 3.2, page 34",
+          "note": "",
+          "quote": "The 53-cm-long BPix layers will be located at mean radii of 4.4, 7.3 and 10.2 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 53,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.4 cm",
+          "locator": "section 3.2, page 34",
+          "note": "Mean radius of the innermost of the three layers.",
+          "quote": "The 53-cm-long BPix layers will be located at mean radii of 4.4, 7.3 and 10.2 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 4.4,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10.2 cm",
+          "locator": "section 3.2, page 34",
+          "note": "Mean radius of the outermost of the three layers.",
+          "quote": "The 53-cm-long BPix layers will be located at mean radii of 4.4, 7.3 and 10.2 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 10.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "pixel-barrel",
+      "installed": {
+        "confidence": "verified",
+        "date": "2008-08",
+        "locator": "arXiv 0911.4845, section 3.2",
+        "note": "A CMS tracker paper (arXiv 0911.5434) says the pixel tracker was installed in July 2008; the later month is shown.",
+        "quote": "The silicon pixel tracking system and the endcaps of the ECAL were the last components to be installed, in August 2008.",
+        "sources": [
+          "src:cms-commissioning-craft-arxiv-2009"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Pixel tracker, barrel",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Three layers of tiny silicon pixels, closest to the collisions, record where each charged particle passed."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 6 cm",
+          "locator": "section 3.2, page 34",
+          "note": "",
+          "quote": "The FPix disks extending from ≈6 to 15 cm in radius, will be placed on each side at z=±34.5 and z=±46.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 6,
+          "verified_at": "2026-12-23"
+        },
+        "r_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 15 cm",
+          "locator": "section 3.2, page 34",
+          "note": "",
+          "quote": "The FPix disks extending from ≈6 to 15 cm in radius, will be placed on each side at z=±34.5 and z=±46.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 15,
+          "verified_at": "2026-12-23"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "34.5 cm",
+          "locator": "section 3.2, page 34",
+          "note": "",
+          "quote": "The FPix disks extending from ≈6 to 15 cm in radius, will be placed on each side at z=±34.5 and z=±46.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 34.5,
+          "verified_at": "2026-12-23"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "46.5 cm",
+          "locator": "section 3.2, page 34",
+          "note": "",
+          "quote": "The FPix disks extending from ≈6 to 15 cm in radius, will be placed on each side at z=±34.5 and z=±46.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 46.5,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "pixel-endcaps",
+      "installed": {
+        "confidence": "verified",
+        "date": "2008-08",
+        "locator": "arXiv 0911.4845, section 3.2",
+        "note": "A CMS tracker paper (arXiv 0911.5434) says the pixel tracker was installed in July 2008; the later month is shown.",
+        "quote": "The silicon pixel tracking system and the endcaps of the ECAL were the last components to be installed, in August 2008.",
+        "sources": [
+          "src:cms-commissioning-craft-arxiv-2009"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Pixel tracker, forward disks",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "tracker",
+      "shape": "disk",
+      "what": "Two thin pixel disks at each end record particles leaving at smaller angles. They are drawn as one block from the first disk to the second."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "±118 cm",
+          "locator": "chapter 3, section 3.1.2, page 30",
+          "note": "Extent of the outer barrel; the inner barrel and inner disks lie inside it.",
+          "quote": "The TOB extends in z between ±118 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 118,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 cm",
+          "locator": "chapter 3, section 3.1.2, page 29",
+          "note": "",
+          "quote": "The radial region between 20 cm and 116 cm is occupied by the silicon strip tracker",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "116 cm",
+          "locator": "chapter 3, section 3.1.2, page 29",
+          "note": "",
+          "quote": "The radial region between 20 cm and 116 cm is occupied by the silicon strip tracker",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 116,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "strip-tracker",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-12-15",
+        "locator": "CERN Courier, 15 February 2008",
+        "note": "Taken from CERN Courier, not from a detector paper.",
+        "quote": "On 15 December 2007, teams working in the cavern at Point 5 on the LHC installed the microstrip tracking system into the experiment.",
+        "sources": [
+          "src:cms-courier-silicon-tracker-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Silicon strip tracker, barrel",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Thin silicon strips record where each charged particle passed, so its curved path can be redrawn."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "22.5 cm",
+          "locator": "chapter 3, section 3.1.2, page 30",
+          "note": "",
+          "quote": "cover the region 124 cm < |z| < 282 cm and 22.5 cm < |r| < 113.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 22.5,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "113.5 cm",
+          "locator": "chapter 3, section 3.1.2, page 30",
+          "note": "",
+          "quote": "cover the region 124 cm < |z| < 282 cm and 22.5 cm < |r| < 113.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 113.5,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "124 cm",
+          "locator": "chapter 3, section 3.1.2, page 30",
+          "note": "",
+          "quote": "cover the region 124 cm < |z| < 282 cm and 22.5 cm < |r| < 113.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 124,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "282 cm",
+          "locator": "chapter 3, section 3.1.2, page 30",
+          "note": "The paper's length for the support tube is 5.30 m, so the drawn endcaps reach 17 cm past each end of it.",
+          "quote": "cover the region 124 cm < |z| < 282 cm and 22.5 cm < |r| < 113.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 282,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "strip-tracker-endcaps",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-12-15",
+        "locator": "CERN Courier, 15 February 2008",
+        "note": "Taken from CERN Courier, not from a detector paper.",
+        "quote": "On 15 December 2007, teams working in the cavern at Point 5 on the LHC installed the microstrip tracking system into the experiment.",
+        "sources": [
+          "src:cms-courier-silicon-tracker-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Silicon strip tracker, endcaps",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "tracker",
+      "shape": "disk",
+      "what": "Nine disks of silicon strips at each end record charged particles leaving at small angles."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.38 m",
+          "locator": "section 3.1.4",
+          "note": "",
+          "quote": "The tracker support tube is a large cylinder 5.30 m long with an inner diameter of 2.38 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 2.38,
+          "verified_at": "2026-12-23"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.30 m",
+          "locator": "section 3.1.4",
+          "note": "",
+          "quote": "The tracker support tube is a large cylinder 5.30 m long with an inner diameter of 2.38 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 5.3,
+          "verified_at": "2026-12-23"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 mm",
+          "locator": "section 3.1.4",
+          "note": "",
+          "quote": "The 30-mm-thick wall of the cylinder",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "mm",
+          "value": 30,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "tracker-support-tube",
+      "name": "Tracker support tube",
+      "role": "support",
+      "shape": "tube",
+      "what": "A carbon fibre cylinder that holds all the parts of the tracker and hangs from the hadron calorimeter."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 6 m",
+          "locator": "arXiv:2511.17261, section 1, page 1",
+          "note": "The 2008 paper gives no barrel length. The barrel crystals are the same ones described there.",
+          "quote": "about 6 m long and with an inner radius of about 1.3 m",
+          "sources": [
+            "src:cms-ecal-front-end-arxiv-2025"
+          ],
+          "unit": "m",
+          "value": 6,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.29 m",
+          "locator": "section 4.2, page 92",
+          "note": "",
+          "quote": "The centres of the front faces of the crystals are at a radius 1.29 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 1.29,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.77 m",
+          "locator": "chapter 5, introduction, page 122",
+          "note": "Outer extent of the electromagnetic calorimeter, services included.",
+          "quote": "between the outer extent of the electromagnetic calorimeter (R = 1.77 m) and the inner extent of the magnet coil (R = 2.95 m)",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 1.77,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "ecal-barrel",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-07",
+        "locator": "arXiv 0910.3423, section 2",
+        "quote": "Installation of the ECAL barrel into CMS was performed during 2007. The last module was installed in July of that year",
+        "sources": [
+          "src:cms-ecal-craft-arxiv-2009"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Electromagnetic calorimeter, barrel",
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "Dense lead tungstate crystals, 23 cm long, stop electrons and photons and turn their energy into light. The thickness drawn also holds their supports, cooling and electronics."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_out": {
+          "bound": "ecal-barrel.r1"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "315.4 cm",
+          "locator": "section 4.2, page 92",
+          "note": "Figure 7.47 labels the same face 3.150 m.",
+          "quote": "The longitudinal distance between the interaction point and the endcap envelope is 315.4 cm",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 315.4,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.880 m",
+          "locator": "Figure 7.47 (quarter view), page 198, label \"3.880 m\" on the drawing",
+          "note": "Label on the drawing.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 3.88,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "ghost_reason": "No published outer radius. Drawn as wide as the barrel these crystals close.",
+      "id": "ecal-endcaps",
+      "installed": {
+        "confidence": "verified",
+        "date": "2008-08",
+        "locator": "arXiv 0911.4845, section 3.2",
+        "quote": "The silicon pixel tracking system and the endcaps of the ECAL were the last components to be installed, in August 2008.",
+        "sources": [
+          "src:cms-commissioning-craft-arxiv-2009"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Electromagnetic calorimeter, endcaps",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "em_calorimeter",
+      "shape": "disk",
+      "what": "Crystal disks close both ends of the barrel and stop electrons and photons going that way. The beam pipe hole is not drawn."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.33 m",
+          "locator": "Eur. Phys. J. C 57 (2008) 653, section 1, page 654",
+          "note": "Printed as the length of each of the two halves, which meet at the middle.",
+          "quote": "made out of two halves each 4.33 m long",
+          "sources": [
+            "src:cms-hcal-outer-epjc-2008"
+          ],
+          "unit": "m",
+          "value": 4.33,
+          "verified_at": "2026-12-23"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.77 m",
+          "locator": "chapter 5, introduction, page 122",
+          "note": "",
+          "quote": "between the outer extent of the electromagnetic calorimeter (R = 1.77 m) and the inner extent of the magnet coil (R = 2.95 m)",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 1.77,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.95 m",
+          "locator": "chapter 5, introduction, page 122",
+          "note": "Inner face of the magnet coil. Figure 7.47 labels 2.864 m for the calorimeter itself.",
+          "quote": "between the outer extent of the electromagnetic calorimeter (R = 1.77 m) and the inner extent of the magnet coil (R = 2.95 m)",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 2.95,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "hcal-barrel",
+      "name": "Hadron calorimeter, barrel",
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Layers of brass and plastic scintillator stop particles made of quarks, such as protons and pions. Its sloping ends are drawn square."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_out": {
+          "bound": "hcal-barrel.r1"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.880 m",
+          "locator": "Figure 7.47 (quarter view), page 198, label \"3.880 m\" on the drawing",
+          "note": "Label on the drawing.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 3.88,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.700 m",
+          "locator": "Figure 7.47 (quarter view), page 198, label \"5.700 m\" on the drawing",
+          "note": "Label on the drawing.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 5.7,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "ghost_reason": "No published outer radius. Drawn out to the barrel. The two overlap here because the real joint slopes, and the slope is not drawn.",
+      "id": "hcal-endcaps",
+      "name": "Hadron calorimeter, endcaps",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "hadron_calorimeter",
+      "shape": "disk",
+      "what": "Brass and scintillator disks stop protons and pions leaving near the ends. The beam pipe hole is not drawn."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "section 2.2.1, page 6",
+          "note": "",
+          "quote": "The dimensions of the solenoid are very large (6.3-m cold bore, 12.5-m length, 220-t mass).",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12.5 m",
+          "locator": "section 2.2.1, page 6",
+          "note": "",
+          "quote": "The dimensions of the solenoid are very large (6.3-m cold bore, 12.5-m length, 220-t mass).",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 12.5,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "312 mm",
+          "locator": "table 2.1, page 8",
+          "note": "",
+          "quote": "Radial thickness of cold mass 312 mm",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "mm",
+          "value": 312,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-02-28",
+        "locator": "CERN Courier, 27 March 2007",
+        "note": "The article is dated 27 March 2007; arXiv 0911.4845 section 3.2 says the central wheel with the cryostat was lowered in February 2007.",
+        "quote": "At 6.00 a.m. on 28 February the heaviest section of the Compact Muon Solenoid (CMS) detector began its momentous journey into the experiment’s cavern",
+        "sources": [
+          "src:cms-courier-solenoid-descent-2007",
+          "src:cms-commissioning-craft-arxiv-2009"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Superconducting solenoid",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A very cold coil makes a strong field along the beam, which bends charged particles."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.536 m",
+          "locator": "section 5.3, page 138",
+          "note": "Width of the yoke ring that holds this part of the layer.",
+          "quote": "the magnetic field is returned through an iron yoke designed in the form of five 2.536 m wide (along z-axis) rings.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 2.536,
+          "verified_at": "2026-12-23"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.82 m",
+          "locator": "section 5.3, page 138",
+          "note": "",
+          "quote": "at radial distances of 3.82 m and 4.07 m, respectively. All other rings have a single HO layer at a radial distance of 4.07 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 3.82,
+          "verified_at": "2026-12-23"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.07 m",
+          "locator": "section 5.3, page 138",
+          "note": "",
+          "quote": "at radial distances of 3.82 m and 4.07 m, respectively. All other rings have a single HO layer at a radial distance of 4.07 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 4.07,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "outer-hcal-middle",
+      "name": "Outer hadron calorimeter, middle ring",
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Scintillator set inside the iron yoke, just outside the magnet coil, catching the tail of hadron showers. The middle ring has two layers with iron between, drawn as one."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.686 m",
+          "locator": "section 5.3, page 138",
+          "note": "",
+          "quote": "the nominal central z positions of the five rings are respectively −5.342 m, −2.686 m, 0, +2.686 m and +5.342 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 2.686,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.536 m",
+          "locator": "section 5.3, page 138",
+          "note": "Width of the yoke ring that holds this part of the layer.",
+          "quote": "the magnetic field is returned through an iron yoke designed in the form of five 2.536 m wide (along z-axis) rings.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 2.536,
+          "verified_at": "2026-12-23"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.07 m",
+          "locator": "section 5.3, page 138",
+          "note": "",
+          "quote": "at radial distances of 3.82 m and 4.07 m, respectively. All other rings have a single HO layer at a radial distance of 4.07 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 4.07,
+          "verified_at": "2026-12-23"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "40 mm",
+          "locator": "section 5.3, page 139",
+          "note": "Space allowed for one layer in the radial direction.",
+          "quote": "In the radial direction each HO layer has been allocated a total of 40 mm",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "mm",
+          "value": 40,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "outer-hcal-rings-1",
+      "name": "Outer hadron calorimeter, rings ±1",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Scintillator set inside the iron yoke, as the first sensitive layer of the ring, catching the tail of hadron showers."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.342 m",
+          "locator": "section 5.3, page 138",
+          "note": "",
+          "quote": "the nominal central z positions of the five rings are respectively −5.342 m, −2.686 m, 0, +2.686 m and +5.342 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 5.342,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.536 m",
+          "locator": "section 5.3, page 138",
+          "note": "Width of the yoke ring that holds this part of the layer.",
+          "quote": "the magnetic field is returned through an iron yoke designed in the form of five 2.536 m wide (along z-axis) rings.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 2.536,
+          "verified_at": "2026-12-23"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.07 m",
+          "locator": "section 5.3, page 138",
+          "note": "",
+          "quote": "at radial distances of 3.82 m and 4.07 m, respectively. All other rings have a single HO layer at a radial distance of 4.07 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 4.07,
+          "verified_at": "2026-12-23"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "40 mm",
+          "locator": "section 5.3, page 139",
+          "note": "Space allowed for one layer in the radial direction.",
+          "quote": "In the radial direction each HO layer has been allocated a total of 40 mm",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "mm",
+          "value": 40,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "outer-hcal-rings-2",
+      "name": "Outer hadron calorimeter, rings ±2",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Scintillator set inside the iron yoke, as the first sensitive layer of the ring, catching the tail of hadron showers."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "14 m",
+          "locator": "table 2.1, page 8",
+          "note": "Diameter of the iron across its flat faces.",
+          "quote": "Outer diameter of the iron flats 14 m",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 14,
+          "verified_at": "2026-12-23"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13 m",
+          "locator": "table 2.1, page 8",
+          "note": "The paper's ring width and ring positions (section 5.3) give a little more, so the outermost calorimeter rings reach slightly past this block.",
+          "quote": "Length of barrel 13 m",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 13,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4 m",
+          "locator": "arXiv:0910.5530, section 3",
+          "note": "",
+          "quote": "a distortion in the region instrumented with muon detectors (4 < R < 7.4 m)",
+          "sources": [
+            "src:cms-field-map-arxiv-2009"
+          ],
+          "unit": "m",
+          "value": 4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "yoke-barrel",
+      "name": "Iron yoke and muon stations 1-3, barrel",
+      "role": "muon_system",
+      "shape": "tube",
+      "what": "Iron carries the magnet field back. The outer hadron calorimeter and the first muon station line its inner side; stations 2 and 3 sit between layers of iron."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7.100 m",
+          "locator": "Figure 7.47 (quarter view), page 198, label \"7.100 m\" on the drawing",
+          "note": "Label on the drawing.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 7.1,
+          "verified_at": "2026-12-23"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7.380 m",
+          "locator": "Figure 7.47 (quarter view), page 198, label \"7.380 m\" on the drawing",
+          "note": "Label on the drawing. Twice this, 14.76 m, is a little more than the paper's overall diameter of 14.6 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 7.38,
+          "verified_at": "2026-12-23"
+        },
+        "z_from": {
+          "bound": "yoke-barrel.z0"
+        },
+        "z_to": {
+          "bound": "yoke-barrel.z1"
+        }
+      },
+      "ghost_reason": "The paper prints wires about 2.4 m long, but no chamber ends. Drawn as long as the iron barrel that carries them.",
+      "id": "muon-barrel-4",
+      "name": "Outer barrel muon chambers (MB4)",
+      "role": "muon_system",
+      "shape": "tube",
+      "what": "The fourth ring of drift tubes, outside the last iron layer, measures muons leaving through the sides."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "14 m",
+          "locator": "table 2.1, page 8",
+          "note": "Diameter of the iron yoke across its flat faces.",
+          "quote": "Outer diameter of the iron flats 14 m",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 14,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.700 m",
+          "locator": "Figure 7.47 (quarter view), page 198, label \"6.700 m\" on the drawing",
+          "note": "Label on the drawing.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 6.7,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10.880 m",
+          "locator": "Figure 7.47 (quarter view), page 198, label \"10.880 m\" on the drawing",
+          "note": "Label on the drawing. Twice this, 21.76 m, is a little more than the paper's overall length of 21.6 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 10.88,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "yoke-endcaps",
+      "installed": {
+        "confidence": "derived",
+        "date": "2008-01-22",
+        "locator": "CERN Courier, 15 February 2008",
+        "note": "Taken from CERN Courier, not from a detector paper.",
+        "quote": "the final segment – the last disc of the endcaps – lowered on 22 January 2008",
+        "sources": [
+          "src:cms-courier-starts-underground-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Iron yoke and muon chambers, endcaps",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "muon_system",
+      "shape": "disk",
+      "what": "Iron disks with muon chambers on their faces close both ends. The beam pipe hole and the gaps between disks are not drawn."
+    },
+    {
+      "axis": "z",
+      "beyond_envelope": "It starts 11.2 m from the middle, which is past half of the published length of 21.6 m.",
+      "dims": {
+        "depth": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1650 mm",
+          "locator": "figure 5.28 caption, page 147",
+          "note": "",
+          "quote": "The absorber in the beam direction measures 1650 mm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "mm",
+          "value": 1650,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12.5 cm",
+          "locator": "section 5.4, page 146",
+          "note": "",
+          "quote": "The hole for the beam pipe is cylindrical, with radius 12.5 cm from the center of the beam line.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 12.5,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "130.0 cm",
+          "locator": "section 5.4, page 146",
+          "note": "",
+          "quote": "The forward calorimeter is essentially a cylindrical steel structure with an outer radius of 130.0 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 130,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "11.2 m",
+          "locator": "section 5.4, page 146",
+          "note": "",
+          "quote": "The front face of the calorimeter is located at 11.2 m from the interaction point.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 11.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "forward-calorimeter",
+      "installed": {
+        "confidence": "verified",
+        "date": "2006-11",
+        "locator": "arXiv 0911.4845, section 3.2",
+        "quote": "The heavy elements of CMS began to be lowered into the experimental cavern in November 2006, starting with the forward calorimeters",
+        "sources": [
+          "src:cms-commissioning-craft-arxiv-2009"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "Forward calorimeter",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "hadron_calorimeter",
+      "shape": "disk",
+      "what": "Steel and quartz fibres close to the beam measure particles that leave at small angles."
+    }
+  ],
+  "level": "layered",
+  "muon_loss": {
+    "approx": true,
+    "confidence": "verified",
+    "dimension": "energy",
+    "display": "about 3 GeV",
+    "locator": "arXiv:0910.5530, section 6",
+    "note": "",
+    "quote": "The simulation of the energy loss in the material between the tracker and the muon system, amounting to about 3 GeV",
+    "sources": [
+      "src:cms-field-map-arxiv-2009"
+    ],
+    "unit": "GeV",
+    "value": 3,
+    "verified_at": "2026-12-22"
+  },
+  "not_drawn": [
+    {
+      "name": "Beam pipe",
+      "reason": "The detector paper prints no beam-pipe length or radius."
+    },
+    {
+      "name": "Vacuum tank of the solenoid",
+      "reason": "The coil sits in a vacuum tank that fills the gaps on both sides of it. Figure 7.47 labels its box from 2.950 to 3.800 m in radius and out to 6.500 m from the middle. Drawn solid, it would hide the coil."
+    },
+    {
+      "name": "Preshower",
+      "reason": "A thin layer in front of the endcap crystals. Its thickness is printed, but not its radii."
+    },
+    {
+      "name": "Muon barrel stations 1 to 3",
+      "reason": "Figure 7.47 labels their inner radii, but no thickness is printed. They lie inside the drawn iron block."
+    },
+    {
+      "name": "Endcap muon stations and iron disks",
+      "reason": "Drawn as one block. The paper prints disk thicknesses of 250, 600 and 600 mm without saying which disk is which, and no station radii. The inner first-station chambers, and the iron nose of the first disk behind them, reach nearer the middle than the block, into the end of the magnet; the nose has no printed size."
+    },
+    {
+      "name": "Resistive plate chambers",
+      "reason": "Thin trigger chambers mounted among the muon chambers and iron; not drawn separately."
+    },
+    {
+      "name": "CASTOR",
+      "reason": "Its position is given, but not its overall size."
+    },
+    {
+      "name": "Zero-degree calorimeters",
+      "reason": "Very far along the beam, outside this model."
+    },
+    {
+      "name": "TOTEM",
+      "reason": "A separate experiment that shares the collision point."
+    },
+    {
+      "name": "Trigger and data acquisition",
+      "reason": "Electronics, not a part with a single place or size."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cms",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

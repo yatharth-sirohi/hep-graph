@@ -1,0 +1,76 @@
+{
+  "configuration": {
+    "sources": [
+      "src:neos-prl-2017-sterile-search"
+    ],
+    "text": "The neutrino target tank only, the main sensitive volume of NEOS, as described in the 2016 first-results paper."
+  },
+  "detector_id": "detector:neos-detector",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the target tank"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "103 cm",
+          "locator": "arXiv:1610.05134, detector description",
+          "note": "Inside size of the neutrino target tank.",
+          "quote": "which is a horizontal cylindrical stainless-steel tank with a 1008 L inner volume (103 cm in diameter and 121 cm in length)",
+          "sources": [
+            "src:neos-prl-2017-sterile-search"
+          ],
+          "unit": "cm",
+          "value": 103,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "121 cm",
+          "locator": "arXiv:1610.05134, detector description",
+          "note": "Inside size of the neutrino target tank.",
+          "quote": "which is a horizontal cylindrical stainless-steel tank with a 1008 L inner volume (103 cm in diameter and 121 cm in length)",
+          "sources": [
+            "src:neos-prl-2017-sterile-search"
+          ],
+          "unit": "cm",
+          "value": 121,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "target",
+      "name": "Neutrino target tank",
+      "role": "target_volume",
+      "shape": "vessel",
+      "what": "A lying steel tank of gadolinium-doped liquid scintillator, where antineutrinos from the reactor are caught. Phototubes view each end."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Mineral-oil buffers and photomultiplier tubes",
+      "reason": "This model shows the target tank only."
+    },
+    {
+      "name": "Lead and borated-polyethylene shields, muon counters",
+      "reason": "No overall size is printed in the paper."
+    },
+    {
+      "name": "Heading of the tank",
+      "reason": "The paper says the tank lies horizontally, not which way it points."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "neos-detector",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

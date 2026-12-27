@@ -1,0 +1,51 @@
+{
+  "date": "2024-08-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevD.110.030001, published",
+  "date_quote": "\"published\":{\"date-parts\":[[2024,8,1]]",
+  "experiment_id": null,
+  "experiment_name": "Particle Data Group",
+  "label": "World average of the Particle Data Group",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevD.110.030001",
+    "journal": "Physical Review D 110 030001 (2024)",
+    "title": "Review of Particle Physics"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "878.4",
+      "confidence": "verified",
+      "definition": "Particle Data Group average of the bottle measurements",
+      "key": "tau",
+      "kind": "value",
+      "locator": "PDG 2025 listing, n mean life, OUR AVERAGE",
+      "panel": "main",
+      "quote": "878.4 ± 0.5 OUR AVERAGE Error includes scale factor of 1.8.",
+      "series": "average",
+      "tag": "bottles only",
+      "uncertainties": [
+        {
+          "as_written": "0.5",
+          "minus": 0.5,
+          "plus": 0.5,
+          "type": "total"
+        }
+      ],
+      "unit": "s",
+      "value": 878.4,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "average",
+  "schema": "hep-atlas/0.2",
+  "short_label": "World average",
+  "slug": "pdg-2024-average-neutron-lifetime",
+  "sources": [
+    "src:plots-pdg-2025-n-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

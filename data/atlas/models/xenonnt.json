@@ -1,0 +1,492 @@
+{
+  "configuration": {
+    "locator": "arXiv:2402.10446, section 2.2.1",
+    "quote": "The cryostat is suspended in the center of the water tank",
+    "sources": [
+      "src:dm-noble-liquid-xenonnt-instrument-paper",
+      "src:dm-noble-liquid-xenonnt-neutron-veto-2024",
+      "src:currency-xenonnt-nikhef-jamboree-2026-05"
+    ],
+    "text": "XENONnT as its 2024 instrument paper describes it, before the 2025 upgrade of its electrodes. Parts are drawn centred on one another."
+  },
+  "detector_id": "detector:xenonnt",
+  "envelope": {
+    "axis": "y",
+    "dims": {
+      "d_out": {
+        "from_spec": "tank_diameter"
+      },
+      "length": {
+        "from_spec": "tank_height"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [],
+  "frame": {
+    "origin": "The middle of the time projection chamber"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1,327 mm",
+          "locator": "arXiv:2402.10446, section 2.1",
+          "note": "At the liquid xenon temperature.",
+          "quote": "The virtually cylindrical active region of the TPC is 1613 mm high and about 1327 mm wide",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "mm",
+          "value": 1327,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1,613 mm",
+          "locator": "arXiv:2402.10446, section 2.1",
+          "note": "At the liquid xenon temperature. The first search paper gives 1.49 m as the height of the sensitive liquid (arXiv:2303.14729).",
+          "quote": "The virtually cylindrical active region of the TPC is 1613 mm high and about 1327 mm wide",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "mm",
+          "value": 1613,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tpc",
+      "material": {
+        "locator": "arXiv:2402.10446, section 2.1",
+        "quote": "8.5 tonnes of xenon at −98◦ C, of which 5.9 tonnes are inside the TPC active volume",
+        "sources": [
+          "src:dm-noble-liquid-xenonnt-instrument-paper"
+        ],
+        "value": "liquid xenon"
+      },
+      "name": "Liquid xenon target (TPC)",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "5.9 tonnes of liquid xenon. A dark matter particle hitting a nucleus here would make a flash of light and free electrons."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1,327 mm",
+          "locator": "arXiv:2402.10446, section 2.1",
+          "note": "At the liquid xenon temperature.",
+          "quote": "The virtually cylindrical active region of the TPC is 1613 mm high and about 1327 mm wide",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "mm",
+          "value": 1327,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1,613 mm",
+          "locator": "arXiv:2402.10446, section 2.1",
+          "note": "The height of the active region; the paper prints no height for the panels themselves.",
+          "quote": "The virtually cylindrical active region of the TPC is 1613 mm high and about 1327 mm wide",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "mm",
+          "value": 1613,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 mm",
+          "locator": "arXiv:2402.10446, section 2.1",
+          "note": "",
+          "quote": "the thickness of the panels was reduced to 3 mm",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "mm",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tpc-wall",
+      "material": {
+        "locator": "arXiv:2402.10446, section 2.1",
+        "quote": "The cylinder side wall is constructed of 48 interlocking vertical PTFE panels",
+        "sources": [
+          "src:dm-noble-liquid-xenonnt-instrument-paper"
+        ],
+        "value": "PTFE"
+      },
+      "name": "Reflecting wall of the TPC",
+      "role": "support",
+      "shape": "tube",
+      "what": "Thin white plastic panels round the target. They reflect the flashes of light towards the sensors."
+    },
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "494",
+          "locator": "arXiv:2303.14729, detector description",
+          "note": "",
+          "quote": "494 Hamamatsu R11410-21 3-inch photomultiplier tubes",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-first-nr-search-2023"
+          ],
+          "unit": "",
+          "value": 494,
+          "verified_at": "2026-12-22"
+        },
+        "on": "tpc",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 inch",
+          "locator": "arXiv:2303.14729, detector description",
+          "note": "",
+          "quote": "494 Hamamatsu R11410-21 3-inch photomultiplier tubes",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-first-nr-search-2023"
+          ],
+          "unit": "inch",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "ends",
+      "id": "tpc-sensors",
+      "name": "TPC light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors in two flat arrays, 253 above the liquid and 241 below, catch the flashes of light."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1,460 mm",
+          "locator": "arXiv:2402.10446, section 2.2.1",
+          "note": "The paper does not say inside or outside. Read as inside: that leaves the 64 mm of xenon it gives, on average, round the chamber.",
+          "quote": "The inner vessel (IV), 1460 mm in diameter and 2666 mm high, was newly fabricated.",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "mm",
+          "value": 1460,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2,666 mm",
+          "locator": "arXiv:2402.10446, section 2.2.1",
+          "note": "The paper does not say whether this is inside or outside.",
+          "quote": "The inner vessel (IV), 1460 mm in diameter and 2666 mm high, was newly fabricated.",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "mm",
+          "value": 2666,
+          "verified_at": "2026-12-22"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 mm",
+          "locator": "arXiv:2402.10446, section 2.2.1",
+          "note": "",
+          "quote": "Both vessels have a wall thickness of 5 mm.",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "mm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "inner-cryostat",
+      "length_is": "unstated",
+      "material": {
+        "locator": "arXiv:2402.10446, section 2.2.1",
+        "quote": "a vacuuminsulated cryostat composed of two SS304 vessels holding the xenon",
+        "sources": [
+          "src:dm-noble-liquid-xenonnt-instrument-paper"
+        ],
+        "value": "stainless steel"
+      },
+      "name": "Inner cryostat",
+      "role": "cryostat",
+      "shape": "vessel",
+      "what": "A steel vessel that holds the cold liquid xenon and the chamber."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1,620 mm",
+          "locator": "arXiv:2402.10446, section 2.2.1",
+          "note": "",
+          "quote": "The new OV has an internal diameter of 1620 mm and a height of 3001 mm.",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "mm",
+          "value": 1620,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3,001 mm",
+          "locator": "arXiv:2402.10446, section 2.2.1",
+          "note": "The paper does not say whether this is inside or outside.",
+          "quote": "The new OV has an internal diameter of 1620 mm and a height of 3001 mm.",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "mm",
+          "value": 3001,
+          "verified_at": "2026-12-22"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 mm",
+          "locator": "arXiv:2402.10446, section 2.2.1",
+          "note": "",
+          "quote": "Both vessels have a wall thickness of 5 mm.",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "mm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "outer-cryostat",
+      "length_is": "unstated",
+      "material": {
+        "locator": "arXiv:2402.10446, section 2.2.1",
+        "quote": "a vacuuminsulated cryostat composed of two SS304 vessels holding the xenon",
+        "sources": [
+          "src:dm-noble-liquid-xenonnt-instrument-paper"
+        ],
+        "value": "stainless steel"
+      },
+      "name": "Outer cryostat",
+      "role": "cryostat",
+      "shape": "vessel",
+      "what": "A second steel vessel. The empty space between the two keeps heat out."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.16 m",
+          "locator": "arXiv:2412.05264, section 2",
+          "note": "Eight-sided prism, drawn round.",
+          "quote": "The panels form an octagonal prism with a height of 3.16 m",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-neutron-veto-2024"
+          ],
+          "unit": "m",
+          "value": 3.16,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.87 m",
+          "locator": "arXiv:2412.05264, section 2",
+          "note": "The panels form an eight-sided prism; it is drawn round, at the distance of its wide sides (the narrow ones are 2.04 m out).",
+          "quote": "Wide and narrow sides are placed at a distance of 1.87 m and 2.04 m from the center, respectively.",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-neutron-veto-2024"
+          ],
+          "unit": "m",
+          "value": 1.87,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "neutron-veto",
+      "material": {
+        "locator": "arXiv:2412.05264, section 2",
+        "quote": "confined by high-reflectivity panels made of expanded polytetrafluoroethylene (ePTFE)",
+        "sources": [
+          "src:dm-noble-liquid-xenonnt-neutron-veto-2024"
+        ],
+        "value": "expanded PTFE"
+      },
+      "name": "Neutron veto reflectors",
+      "role": "veto",
+      "shape": "vessel",
+      "what": "Reflecting panels fence off the water near the cryostat. A neutron caught there leads to a flash of light, which tags it as background."
+    },
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "120",
+          "locator": "arXiv:2412.05264, section 2",
+          "note": "In the detector they stand in 20 columns of 6.",
+          "quote": "in the NV are detected by 120 high quantum efficiency",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-neutron-veto-2024"
+          ],
+          "unit": "",
+          "value": 120,
+          "verified_at": "2026-12-22"
+        },
+        "on": "neutron-veto",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8 inch",
+          "locator": "arXiv:2412.05264, section 2",
+          "note": "",
+          "quote": "8” PMTs, Hamamatsu R5912-100-10",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-neutron-veto-2024"
+          ],
+          "unit": "inch",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "inner",
+      "id": "neutron-veto-sensors",
+      "name": "Neutron veto light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors held by the frame of the panels, their windows facing the water inside. They look for the light that follows a captured neutron."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "form": "cylinder",
+      "id": "tank",
+      "name": "Water tank (shield and muon veto)",
+      "role": "veto",
+      "shape": "vessel",
+      "what": "700 tonnes of water. It blocks outside radiation, and light from cosmic muons crossing it gives them away."
+    },
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "84",
+          "locator": "arXiv:2402.10446, section 2.3.1",
+          "note": "In the tank they stand in five rings along its perimeter.",
+          "quote": "instrumenting it with 84 PMTs of 8” diameter",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "",
+          "value": 84,
+          "verified_at": "2026-12-22"
+        },
+        "on": "tank",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8 inch",
+          "locator": "arXiv:2402.10446, section 2.3.1",
+          "note": "",
+          "quote": "instrumenting it with 84 PMTs of 8” diameter",
+          "sources": [
+            "src:dm-noble-liquid-xenonnt-instrument-paper"
+          ],
+          "unit": "inch",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "inner",
+      "id": "muon-veto-sensors",
+      "name": "Muon veto light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors round the tank that see the light of cosmic muons in the water."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Electrode grids and field-shaping rings",
+      "reason": "Fine wires and thin rings round and across the chamber."
+    },
+    {
+      "name": "Diving bell and sensor supports",
+      "reason": "The steel bell over the upper sensors, and the plates that hold both arrays."
+    },
+    {
+      "name": "Vessel end domes and flanges",
+      "reason": "The vessels are drawn as plain cylinders."
+    },
+    {
+      "name": "Xenon outside the chamber",
+      "reason": "A layer 64 mm thick on average between the chamber and the cryostat, not drawn as a part."
+    },
+    {
+      "name": "Cryostat supports, pipes and calibration tubes",
+      "reason": "No sizes used."
+    },
+    {
+      "name": "Xenon purification, storage and electronics",
+      "reason": "They stand outside the water tank."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "xenonnt",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

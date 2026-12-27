@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1710.05109, abstract",
+    "quote": "Very good agreement is achieved between the measured ionization spectrum of a $^{207}$Bi source and simulations",
+    "sources": [
+      "src:nexo-charge-readout-tile-prototype-2017"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:nexo"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1710.05109, submission history",
+    "note": "arXiv v1 submission date. Published as 2018 JINST 13 P01006.",
+    "quote": "Submitted on 14 Oct 2017 (v1)",
+    "sources": [
+      "src:nexo-charge-readout-tile-prototype-2017"
+    ],
+    "value": "2017-10-14",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [],
+  "experiment_ids": [
+    "experiment:nexo"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:nexo-charge-readout-tile-prototype-2017",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "fraction",
+    "display": "σ/E = 5.5% at 570 keV",
+    "locator": "arXiv:1710.05109, abstract",
+    "note": "Ionization-only energy resolution of the prototype tile in liquid xenon.",
+    "quote": "An energy resolution $σ/E$=5.5\\% is observed at 570~\\si{keV}",
+    "sources": [
+      "src:nexo-charge-readout-tile-prototype-2017"
+    ],
+    "unit": "%",
+    "value": 5.5,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:nexo-charge-readout-tile-prototype-2017"
+      ],
+      "value": "https://arxiv.org/abs/1710.05109",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Characterization of an Ionization Readout Tile for nEXO",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:nexo-charge-readout-tile-prototype-2017"
+    ],
+    "value": "https://arxiv.org/abs/1710.05109",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1710.05109",
+    "doi": "10.1088/1748-0221/13/01/P01006",
+    "url": "https://arxiv.org/abs/1710.05109"
+  },
+  "publication_source_id": "src:nexo-charge-readout-tile-prototype-2017",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:nexo-charge-readout-tile-prototype-2017"
+  ],
+  "summary": {
+    "plain": "For the planned nEXO detector, the team built a flat tile with metal strips that collects the electric charge made in liquid xenon, and tested a prototype with a radioactive source. Its measurements agreed well with simulations.",
+    "technical": "Prototype anode tile, 60 orthogonal 3 mm metal strips on a 10 cm x 10 cm fused-silica wafer with no Frisch grid, tested in liquid xenon with a 207Bi source: energy resolution σ/E = 5.5% at 570 keV at 936 V/cm (ionization only). A prototype test, not a physics result."
+  },
+  "title": "Characterization of an Ionization Readout Tile for nEXO",
+  "topic_ids": [
+    "topic:detector-rd",
+    "topic:neutrinoless-double-beta-decay"
+  ],
+  "type": "result",
+  "why_it_matters": "A grid-less tiled anode avoids a wire support structure that could add radioactive background; the resolution is reported as comparable to the best ionization-only values reported in the literature at the time."
+}

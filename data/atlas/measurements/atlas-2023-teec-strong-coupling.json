@@ -1,0 +1,57 @@
+{
+  "date": "2023-01-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2301.09351, submission history",
+  "date_quote": "Submitted on 23 Jan 2023 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS transverse energy correlations (2023)",
+  "paper": {
+    "arxiv": "2301.09351",
+    "doi": "10.1007/JHEP07(2023)085",
+    "journal": null,
+    "title": "Determination of the strong coupling constant from transverse energy$-$energy correlations in multijet events at $\\sqrt{s} = 13$ TeV with the ATLAS detector"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1175",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:2301.09351, abstract",
+      "panel": "main",
+      "quote": "$\\alpha_\\mathrm{s}(m_Z) = 0.1175 \\pm 0.0006 \\mbox{ (exp.)} ^{+0.0034}_{-0.0017} \\mbox{ (theo.)}$",
+      "run": "energy correlations, 13 TeV",
+      "series": "hadron",
+      "tag": "jet energy flow",
+      "uncertainties": [
+        {
+          "as_written": "0.0006",
+          "minus": 0.0006,
+          "plus": 0.0006,
+          "type": "syst"
+        },
+        {
+          "as_written": "^{+0.0034}_{-0.0017}",
+          "minus": 0.0017,
+          "plus": 0.0034,
+          "type": "theory"
+        }
+      ],
+      "unit": "",
+      "value": 0.1175,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS energy flow 2023",
+  "slug": "atlas-2023-teec-strong-coupling",
+  "sources": [
+    "src:plots-atlas-2023-3"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

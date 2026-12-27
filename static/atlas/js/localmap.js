@@ -1,6 +1,6 @@
 // localmap.js — the 2D, to-scale local-map view (docs/HEP_ATLAS_GEOMETRY.md §4).
 //
-// Route `#/map/<facility-slug>`, plus `lv` (visible levels), `bm` (basemap),
+// Route `/atlas/map/<facility-slug>`, plus `lv` (visible levels), `bm` (basemap),
 // `sel` (the entity or feature in the drawer) and the existing `y`/`r`
 // timeline state. Everything round-trips through the URL.
 //
@@ -19,16 +19,18 @@
 // globe's cold load must not pay for a map engine nobody has opened yet.
 
 import {
-  titleCase, kindLabel, quantityText, statusForTimeline, timelineAbsenceReason, monthToYear,
-} from './model.js';
+  titleCase, kindLabel, quantityText, statusForTimeline, timelineAbsenceReason, monthToYear, readerNote } from './model.js';
 import * as mapstyle from './mapstyle.js';
+import { EARTH_R, greatCircleM, initialBearing } from './geo.js';
 import { plainReason, researchNotes } from './unlocated.js';
+import { routeHref } from './address.js';
+import { headerPopupOpen } from './header-menus.js';
+import { recordCard } from './record-card.js';
 
 const LEAFLET_JS = '/atlas/vendor/leaflet/leaflet.js';
 const LEAFLET_CSS = '/atlas/vendor/leaflet/leaflet.css';
 const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
-const EARTH_R = 6371008.8;
 
 let ATLAS = null;
 let INDEX = null;
@@ -66,6 +68,9 @@ let showOutside = false;
 // "Compare with…" (localmap-compare.js): loaded the first time a map is opened, never on the globe.
 let compare = null;
 let compareOpen = false;
+// The sidebar's sections start closed; what the reader opens stays open while the sidebar is
+// redrawn (each map its own).
+const openedSections = new Map();
 let depthOpen = false;
 let selOpener = null;
 let lastAnnouncedSel = null;
@@ -100,25 +105,7 @@ function h(tag, attrs = {}, children = []) {
 function toRad(d) { return (d * Math.PI) / 180; }
 function toDeg(r) { return (r * 180) / Math.PI; }
 
-/** Great-circle metres between two [lat, lon] pairs (schema.great_circle_m). */
-export function greatCircleM(a, b) {
-  const p1 = toRad(a[0]);
-  const p2 = toRad(b[0]);
-  const dp = p2 - p1;
-  const dl = toRad(b[1] - a[1]);
-  const x = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
-  return 2 * EARTH_R * Math.asin(Math.min(1, Math.sqrt(x)));
-}
-
-/** Initial great-circle bearing in degrees from [lat, lon] a to b. */
-export function initialBearing(a, b) {
-  const p1 = toRad(a[0]);
-  const p2 = toRad(b[0]);
-  const dl = toRad(b[1] - a[1]);
-  const y = Math.sin(dl) * Math.cos(p2);
-  const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
-  return (toDeg(Math.atan2(y, x)) + 360) % 360;
-}
+export { greatCircleM, initialBearing };
 
 function destination(lat, lon, bearingDeg, distM) {
   const p1 = toRad(lat);
@@ -220,7 +207,9 @@ function ensureDom() {
     class: 'map-depth hidden', id: 'map-depth', role: 'region',
     'aria-label': 'Depth and level diagram (vertical section)',
   });
-  stage.append(canvas, north, tileNotice, depth);
+  // A phone's one-line title over the map (the panel with the heading is behind "Map layers").
+  const stageTitle = h('p', { class: 'map-stage-title' });
+  stage.append(canvas, north, tileNotice, depth, stageTitle);
 
   const drawer = h('aside', {
     class: 'map-drawer', id: 'map-drawer', 'aria-label': 'Selected feature',
@@ -698,7 +687,7 @@ function tooltipFor(feature) {
   const level = levelById(feature.level_id);
   const s = featureStatus(feature);
   const statusText = s.timeless
-    ? 'drawn in every year (context feature)'
+    ? 'shown for orientation, in every year'
     : (s.status ? mapstyle.statusStyle(s.status).label : `not present in ${whenLabel()}`);
   const lines = [
     feature.entity_name || feature.name,
@@ -1428,7 +1417,7 @@ function obstacleBoxes() {
   const origin = container.getBoundingClientRect();
   const nodes = [...container.querySelectorAll('.leaflet-control')];
   nodes.push(...dom.stage.querySelectorAll(
-    '.map-north, .map-tile-notice:not(.hidden), .map-empty-notice, .map-gap-notice.on-stage, .map-depth:not(.hidden)',
+    '.map-stage-title, .map-north, .map-tile-notice:not(.hidden), .map-empty-notice, .map-gap-notice.on-stage, .map-depth:not(.hidden)',
   ));
   const boxes = [];
   for (const node of nodes) {
@@ -1731,8 +1720,12 @@ function toggleButton(label, pressed, onClick, extraClass) {
   return btn;
 }
 
-function panelSection(titleText, nodes, { open = true, className = '' } = {}) {
-  const details = h('details', { class: `map-section ${className}`.trim(), open: open ? '' : null });
+function panelSection(titleText, nodes, { open = false, className = '' } = {}) {
+  const key = `${currentMapId}|${titleText}`;
+  const details = h('details', {
+    class: `map-section ${className}`.trim(), open: (openedSections.get(key) ?? open) ? '' : null,
+  });
+  details.addEventListener('toggle', () => openedSections.set(key, details.open));
   details.appendChild(h('summary', {}, titleText));
   details.appendChild(h('div', { class: 'map-section-body' }, nodes));
   return details;
@@ -1745,7 +1738,7 @@ function featureRow(feature) {
   const ghost = !s.timeless && !s.status;
   const selected = view.sel && (view.sel === feature.entity_id || view.sel === feature.id);
   const statusText = s.timeless
-    ? 'every year (context feature)'
+    ? 'shown for orientation, in every year'
     : (s.status ? mapstyle.statusStyle(s.status).label
       : `${{
         not_yet: 'not yet built', ended: 'no longer present', gap: 'no recorded status',
@@ -1763,7 +1756,7 @@ function featureRow(feature) {
       `${t.label} · ${level ? level.name : feature.level_id}`),
     h('span', { class: 'map-feature-meta' },
       `${statusText} · ${mapstyle.accuracyText(feature)}`),
-    isPoint ? h('span', { class: 'map-feature-meta' }, 'position only — no sourced footprint') : null,
+    isPoint ? h('span', { class: 'map-feature-meta' }, 'position only: no source gives its shape') : null,
   ]);
   btn.addEventListener('click', () => selectFrom(feature, btn));
   // Hovering or focusing a row shows that feature's map label even if the
@@ -1815,7 +1808,7 @@ function nameForId(id) {
   return record && record.name ? record.name : null;
 }
 
-/** One entry of "Unlocated / geometry not verified": what is not drawn, the one
+/** One entry of "Not drawn: position not verified": what is not drawn, the one
  *  plain reason, the sources it rests on, and — collapsed — the research notes
  *  (the full recorded reason, what would settle it, and the record ids). */
 function unlocatedRow(row) {
@@ -1842,7 +1835,7 @@ function unlocatedRow(row) {
     h('div', { class: 'map-unlocated-name entity-link-with-meta' },
       row.entity_id ? [
         h('a', {
-          href: `#/${idRoute(row.entity_id).type}/${idRoute(row.entity_id).slug}`,
+          href: routeHref(idRoute(row.entity_id)),
           class: 'entity-link',
           onclick: (event) => { event.preventDefault(); NAVIGATE({ entity: idRoute(row.entity_id) }); },
         }, row.entity_name || row.entity_id),
@@ -1864,7 +1857,7 @@ function renderUnlocated() {
   }
   return [
     h('p', { class: 'map-note' },
-      'These belong to this facility but are deliberately not drawn: no fetched public source '
+      'These belong to this facility but are deliberately not drawn: no public source consulted '
       + 'supports a shape for them. They are missing evidence, not missing from the laboratory.'),
     h('ul', { class: 'map-unlocated-list' }, rows),
   ];
@@ -1914,7 +1907,7 @@ function renderLinked() {
     h('ul', { class: 'map-linked-list' }, rows.map((row) => {
       const target = row.mapId ? idRoute(row.mapId) : row.route;
       const link = h('a', {
-        href: `#/${target.type}/${target.slug}`,
+        href: routeHref(target),
         class: 'entity-link',
         onclick: (event) => { event.preventDefault(); NAVIGATE({ entity: target, sel: null, levels: null }); },
       }, row.mapId ? `${row.name} — open its local map` : row.name);
@@ -1960,6 +1953,23 @@ function sourceTitle(sid) {
   return row.title || sid;
 }
 
+/** The map's record card and its one sentence, composed from recorded fields (a map record
+ * has no summary). A card fault is logged and the sidebar drawn without it. */
+function appendMapCard(layers) {
+  try {
+    const status = mapMeta.state_segments ? statusForTimeline(mapMeta.state_segments, view.timelineState) : null;
+    if (status) {
+      layers.appendChild(h('div', { class: 'panel-meta' },
+        h('div', { class: `status-badge status-${status.status}` }, titleCase(status.status))));
+    }
+    layers.appendChild(recordCard('map', currentMapId, mapMeta, { atlas: ATLAS, timelineState: view.timelineState }));
+    const drawn = `${mapMeta.to_scale_count} thing${mapMeta.to_scale_count === 1 ? '' : 's'} drawn to scale`;
+    layers.appendChild(h('p', { class: 'panel-lede' }, `A map of ${mapMeta.name}, with ${drawn}.`));
+  } catch (error) {
+    console.error('record card', currentMapId, error);
+  }
+}
+
 function renderSidebar() {
   const { layers } = dom;
   layers.innerHTML = '';
@@ -1971,16 +1981,20 @@ function renderSidebar() {
   layers.appendChild(back);
 
   layers.appendChild(h('h2', { class: 'map-title', id: 'map-title', tabindex: '-1' }, mapMeta.name));
+  dom.stage.querySelector('.map-stage-title').textContent = mapMeta.to_scale_count
+    ? `${mapMeta.name}, drawn to scale` : mapMeta.name;
   const facility = (ATLAS.facilities || {})[mapMeta.facility_id];
-  layers.appendChild(h('p', { class: 'map-subtitle' }, [
+  const countLine = h('p', { class: 'map-subtitle' }, [
     `${mapMeta.to_scale_count} feature${mapMeta.to_scale_count === 1 ? '' : 's'} drawn to scale`,
     mapMeta.unlocated_count
-      ? ` · ${mapMeta.unlocated_count} entit${mapMeta.unlocated_count === 1 ? 'y' : 'ies'} not drawn (geometry not verified)`
+      ? ` · ${mapMeta.unlocated_count} thing${mapMeta.unlocated_count === 1 ? '' : 's'} not drawn: position not verified`
       : '',
-  ]));
+  ]);
+  layers.appendChild(countLine);
+  appendMapCard(layers);
   if (facility) {
     const facLink = h('a', {
-      href: `#/facility/${facility.id.split(':')[1]}`, class: 'entity-link',
+      href: routeHref({ type: 'facility', slug: facility.id.split(':')[1] }), class: 'entity-link',
       onclick: (event) => { event.preventDefault(); NAVIGATE({ entity: idRoute(facility.id), sel: null, levels: null }); },
     }, `Open the ${facility.name} record`);
     layers.appendChild(h('p', { class: 'map-subtitle entity-link-with-meta' }, facLink));
@@ -2072,9 +2086,9 @@ function renderSidebar() {
   }
   layers.appendChild(panelSection('Features on this map', featureNodes));
 
-  layers.appendChild(panelSection('Unlocated / geometry not verified', renderUnlocated()));
-  layers.appendChild(panelSection('Linked maps and far sites', renderLinked(), { open: false }));
-  layers.appendChild(panelSection('Schematics (not to scale)', renderSchematics(), { open: false }));
+  layers.appendChild(panelSection('Not drawn: position not verified', renderUnlocated()));
+  layers.appendChild(panelSection('Linked maps and far sites', renderLinked()));
+  layers.appendChild(panelSection('Schematics (not to scale)', renderSchematics()));
   // A map whose only drawn things are positions (and stand-in shapes) is read
   // through its legend — it says what the circles are — so it starts open there.
   layers.appendChild(panelSection('Legend', renderLegend(), { open: mapstyle.isPositionOnlyMap(bundle.features) }));
@@ -2114,7 +2128,7 @@ function factsFor(feature) {
     ['Representation', `${r.label} — ${r.hint}`],
     ['Positional accuracy', feature.accuracy_m != null ? `± ${feature.accuracy_m} m`
       : 'not applicable — an inferred bearing, not a structure'],
-    ['Status in ' + whenLabel(), s.timeless ? 'Context feature — drawn in every year'
+    ['Status in ' + whenLabel(), s.timeless ? 'Shown for orientation, in every year'
       : (s.status ? mapstyle.statusStyle(s.status).label : 'Not present in this year')],
     ['Method', feature.method],
     ['Measured', [
@@ -2165,7 +2179,7 @@ function factsFor(feature) {
     prov.verified_at ? `Verified ${prov.verified_at}` : null,
     prov.locator ? `Locator: ${prov.locator}` : null,
     prov.quote ? `“${prov.quote}”` : null,
-    prov.note || null,
+    prov.note ? readerNote(prov.note) : null,
   ].filter(Boolean);
   if (provMeta.length) nodes.push(h('p', { class: 'source-meta' }, provMeta.join(' · ')));
 
@@ -2568,6 +2582,8 @@ function ensurePlayer() {
     player = created;
     await created.attach();
     if (player !== created || mapInstance !== instance) return;
+    // Its button came after the labels were placed: place them again, clear of it.
+    scheduleLabelLayout();
     renderSidebar();
     created.sync(view.proton);
   }).catch((error) => {
@@ -2751,7 +2767,7 @@ export async function show(current, ctx) {
     if (route.type === 'geometry') {
       dom.drawerPanel.innerHTML = '';
       dom.drawerPanel.appendChild(h('p', { class: 'empty-note' },
-        'This is a context feature: it depicts no atlas entity, so it has no record of its own.'));
+        'This is shown for orientation: it is no entry of the Atlas, so it has no record of its own.'));
     } else {
       await PANELS.render(route, view.timelineState);
     }
@@ -2762,7 +2778,7 @@ export async function show(current, ctx) {
       return;
     }
     const title = document.getElementById('map-drawer-title');
-    if (title && !dom.drawer.contains(document.activeElement)) title.focus({ preventScroll: true });
+    if (title && !dom.drawer.contains(document.activeElement) && !headerPopupOpen()) title.focus({ preventScroll: true });
   } else {
     dom.drawerPanel.innerHTML = '';
   }
@@ -2802,11 +2818,12 @@ export function hide() {
 }
 
 // ------------------------------------------------------------ Escape (§23)
-// Capture phase on `document`, so this runs before app.js's own Escape
-// handler and can stop the event reaching it when the map view owns the key.
+// app.js calls this from a capture-phase listener on `document`, registered before any other,
+// so it runs before app.js's own Escape handler and can stop the event reaching it when the
+// map view owns the key.
 // "Closest overlay first": the depth diagram, then the drawer, and only then
 // does app.js get to close the map route itself and return to the globe.
-document.addEventListener('keydown', (event) => {
+export function onEscape(event) {
   if (event.key !== 'Escape' || !opened) return;
   if (depthOpen) {
     event.stopPropagation();
@@ -2830,4 +2847,4 @@ document.addEventListener('keydown', (event) => {
     event.stopPropagation();
     clearSelection();
   }
-}, true);
+}

@@ -1,0 +1,102 @@
+{
+  "date": "1996-11-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9611013, submission history",
+  "date_quote": "Submitted on 18 Nov 1996",
+  "experiment_id": "experiment:ccfr",
+  "experiment_name": null,
+  "label": "CCFR muon to electron neutrino search (1996)",
+  "paper": {
+    "arxiv": "hep-ex/9611013",
+    "doi": "10.1103/PhysRevLett.78.2912",
+    "journal": null,
+    "title": "A High Statistics Search for muon-neutrino(anti-muon-neutrino) ---> electron-neutrino(anti-electron-neutrino) Oscillations in the Small Mixing Angle Regime"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "1.1 × 10−3",
+      "as_written_y": "300",
+      "confidence": "verified",
+      "definition": "The strongest limit, at Δm² = 300 eV²",
+      "excluded": "right",
+      "key": "appearance-best",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/9611013, results, after Table I",
+      "panel": "appearance",
+      "quote": "The best limit of sin2 2α < 1.1 × 10−3 is at ∆m2 = 300 eV2 .",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.0011,
+      "y": 300
+    },
+    {
+      "as_written_x": "1.8 × 10−3",
+      "as_written_y": [
+        "1000",
+        null
+      ],
+      "confidence": "verified",
+      "definition": "Limit for large mass splittings",
+      "excluded": "right",
+      "key": "appearance-large-dm2",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/9611013, abstract",
+      "note": "The paper gives this limit for mass splittings much greater than 1000 eV²; the bar starts at 1000 eV².",
+      "panel": "appearance",
+      "quote": "For sin2 2α = 1, ∆m2 > 1.6 eV2 is excluded, and for ∆m2 ≫ 1000 eV2 , sin2 2α > 1.8 × 10−3 is excluded.",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.0018,
+      "y": [
+        1000,
+        null
+      ]
+    },
+    {
+      "as_written_x": "1",
+      "as_written_y": "1.6",
+      "confidence": "verified",
+      "definition": "Limit on the mass splitting at maximal mixing",
+      "excluded": "above",
+      "key": "appearance-maximal-mixing",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/9611013, abstract",
+      "note": "The paper says sin²2α = 1, which is maximal mixing, that is sin²2θ = 1.",
+      "panel": "appearance",
+      "quote": "For sin2 2α = 1, ∆m2 > 1.6 eV2 is excluded, and for ∆m2 ≫ 1000 eV2 , sin2 2α > 1.8 × 10−3 is excluded.",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 1,
+      "y": 1.6
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CCFR 1996",
+  "slug": "ccfr-1996-sterile",
+  "sources": [
+    "src:plots-ccfr-1996"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

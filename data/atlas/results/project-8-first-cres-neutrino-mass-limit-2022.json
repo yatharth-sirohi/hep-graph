@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2212.05048, abstract",
+    "quote": "we present advances by Project 8 to the Cyclotron Radiation Emission Spectroscopy (CRES) technique culminating in the first frequency-based neutrino mass limit.",
+    "sources": [
+      "src:currency2-project8-arxiv-2212-05048"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:project-8"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2212.05048, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 131 (2023) 102502.",
+    "quote": "Submitted on 9 Dec 2022 (v1)",
+    "sources": [
+      "src:currency2-project8-arxiv-2212-05048"
+    ],
+    "value": "2022-12-09",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:project-8"
+  ],
+  "experiment_ids": [
+    "experiment:project-8"
+  ],
+  "facility_ids": [
+    "facility:university-of-washington-cenpa"
+  ],
+  "hepdata": null,
+  "id": "result:project-8-first-cres-neutrino-mass-limit-2022",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "energy",
+    "display": "m_β < 155 eV (90% credibility)",
+    "locator": "arXiv:2212.05048, abstract",
+    "note": "Upper limit on the neutrino mass m_β, 90% credibility, Bayesian analysis (152 eV frequentist, 90% C.L.).",
+    "quote": "a limit of $m_β{<}$155 eV ($152$ eV) is extracted",
+    "sources": [
+      "src:currency2-project8-arxiv-2212-05048"
+    ],
+    "unit": "eV",
+    "value": 155,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:currency2-project8-arxiv-2212-05048"
+      ],
+      "value": "https://arxiv.org/abs/2212.05048",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Tritium Beta Spectrum and Neutrino Mass Limit from Cyclotron Radiation Emission Spectroscopy",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:currency2-project8-arxiv-2212-05048"
+    ],
+    "value": "https://arxiv.org/abs/2212.05048",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2212.05048",
+    "doi": "10.1103/PhysRevLett.131.102502",
+    "url": "https://arxiv.org/abs/2212.05048"
+  },
+  "publication_source_id": "src:currency2-project8-arxiv-2212-05048",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:currency2-project8-arxiv-2212-05048"
+  ],
+  "summary": {
+    "plain": "Project 8 measured electrons released in tritium decay through the frequency of the radio waves they emit. Using a tiny volume, it set the first upper limit on the neutrino's mass obtained from such frequency measurements, showing the method works.",
+    "technical": "Cyclotron Radiation Emission Spectroscopy of the tritium beta spectrum in a cm^3-scale volume, background-free: m_β < 155 eV (Bayesian), 152 eV (frequentist), 90% credible/confidence intervals. Energy resolution 1.66 ± 0.19 eV (FWHM) measured with 83mKr calibration."
+  },
+  "title": "Tritium Beta Spectrum and Neutrino Mass Limit from Cyclotron Radiation Emission Spectroscopy",
+  "topic_ids": [
+    "topic:neutrino-mass-direct",
+    "topic:neutrino-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper presented it as the first frequency-based neutrino mass limit, establishing the potential of the technique for a next-generation experiment."
+}

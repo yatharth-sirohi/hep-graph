@@ -70,7 +70,7 @@
   },
   "name": "LZ detector",
   "notes": [
-    "Energy threshold: not recorded. No official page or fetched paper states a single nuclear-recoil analysis threshold; the SR1 paper reports detection efficiency reaching 50% near 5.5 keV_nr, which is an efficiency point rather than a threshold. Left null.",
+    "Energy threshold: not recorded. No official page or read paper states a single nuclear-recoil analysis threshold; the SR1 paper reports detection efficiency reaching 50% near 5.5 keV_nr, which is an efficiency point rather than a threshold. Left null.",
     "The detector paper mentions \"Twenty-two tonnes of GdLS contained in 150 55-gallon drums\", which is the quantity procured/shipped rather than the outer detector mass, so no GdLS mass quantity is recorded."
   ],
   "placements": [
@@ -105,6 +105,7 @@
       "confidence": "verified",
       "dimension": "mass",
       "display": "7 t",
+      "label": "xenon in the active region",
       "locator": "NIM A 953 (2020) 163047, Sec. 1",
       "note": "Active liquid xenon mass in the TPC.",
       "quote": "The LZ TPC monitors 7 active tonnes (5.6 tonnes fiducial) of LXe above its cathode.",
@@ -136,6 +137,7 @@
       "confidence": "verified",
       "dimension": "mass",
       "display": "5.5 t",
+      "label": "xenon used in the search",
       "locator": "Phys. Rev. Lett. 131, 041002, abstract",
       "note": "Fiducial mass of the SR1 WIMP search. The detector paper quotes a design fiducial of 5.6 t (NIM A 953, Sec. 1).",
       "quote": "using a fiducial mass of 5.5 t",
@@ -193,7 +195,7 @@
       "dimension": "length",
       "display": "8 m",
       "locator": "lz.lbl.gov Laboratory page",
-      "note": "Water shield tank. SURF's science director quotes 7.6 m diameter x 6.4 m high (arXiv:2403.13671) — see conflicts.",
+      "note": "Water shield tank. SURF's science director quotes 7.6 m diameter x 6.4 m high (arXiv:2403.13671); the two disagree. The 2017 technical design report (arXiv:1703.09144, table 1.2.1) gives 7.62 m.",
       "quote": "8 meter diameter by 6 meter high water shield containing 70,000 gallons of purified water",
       "sources": [
         "src:lz-official-site-laboratory"
@@ -208,7 +210,7 @@
       "dimension": "length",
       "display": "6 m",
       "locator": "lz.lbl.gov Laboratory page",
-      "note": "",
+      "note": "The 2017 technical design report (arXiv:1703.09144, table 1.2.1) gives 5.92 m.",
       "quote": "8 meter diameter by 6 meter high water shield containing 70,000 gallons of purified water",
       "sources": [
         "src:lz-official-site-laboratory"
@@ -234,6 +236,7 @@
       "confidence": "verified",
       "dimension": "mass",
       "display": "10 t",
+      "label": "liquid xenon in all",
       "locator": "arXiv:1910.09124 (NIM A 953 (2020) 163047), xenon handling / krypton-removal text",
       "note": "Total xenon inventory of the experiment.",
       "quote": "The entire 10 tonne Xe inventory is processed in 16 kg batches.",
@@ -244,6 +247,36 @@
       "unit": "t",
       "value": 10,
       "verified_at": "2026-10-25"
+    },
+    "tpc_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "145.6 cm",
+      "locator": "arXiv:1910.09124, section 2.3",
+      "note": "Liquid xenon target (TPC drift region).",
+      "quote": "The drift region is 145.6 cm long between cathode and gate electrodes, and 145.6 cm in diameter",
+      "sources": [
+        "src:lz-detector-paper-nima"
+      ],
+      "unit": "cm",
+      "value": 145.6,
+      "verified_at": "2026-12-22"
+    },
+    "tpc_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "145.6 cm",
+      "locator": "arXiv:1910.09124, section 2.3",
+      "note": "Liquid xenon target (TPC), cathode to gate electrode.",
+      "quote": "The drift region is 145.6 cm long between cathode and gate electrodes, and 145.6 cm in diameter",
+      "sources": [
+        "src:lz-detector-paper-nima"
+      ],
+      "unit": "cm",
+      "value": 145.6,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "active",
@@ -308,7 +341,7 @@
     }
   ],
   "summary": {
-    "plain": "A tank of seven tonnes of cold liquid xenon, watched by hundreds of light sensors, that records the tiny flash and spark made if a dark matter particle bumps into a xenon atom. Layers of xenon, scintillator and water around it screen out ordinary radiation.",
+    "plain": "A tank of seven tonnes of cold liquid xenon, watched by hundreds of light sensors, waiting for the tiny flash and spark of a dark matter particle hitting a xenon atom.",
     "technical": "Dual-phase xenon TPC, ~1.5 m diameter and height, 145.6 cm drift, 7 active tonnes of a 10 t inventory, 5.5 t SR1 fiducial, 494 R11410 PMTs (253 top / 241 bottom), surrounded by a ~2 t instrumented Xe skin (131 PMTs), a gadolinium-loaded liquid scintillator outer detector (120 R5912 PMTs) and an 8 m × 6 m water shield in the Davis Cavern."
   },
   "technology": {

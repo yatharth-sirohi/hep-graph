@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "KSU",
+    "Kent State",
+    "Université d'État de kent"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 41.15367,
+    "locator": "ROR organization record https://ror.org/049pfb863, locations[0]",
+    "lon": -81.35789,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-049pfb863"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/049pfb863"
+  },
+  "facility_id": null,
+  "id": "institution:kent-state-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-049pfb863"
+      ],
+      "value": "https://www.kent.edu/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Kent State University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Kent",
+    "country": "US",
+    "region": "Ohio"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-049pfb863"
+  ],
+  "summary": {
+    "plain": "A university in Kent, United States.",
+    "technical": "University (ROR https://ror.org/049pfb863); established 1910."
+  },
+  "type": "institution"
+}

@@ -1,0 +1,88 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2203.07855, abstract",
+    "quote": "first results from the 2021 integration run, which for the first time operated a slice of the Mu3e detector at the $\\pi$E5 muon beam line at the Paul Scherrer Institute (PSI).",
+    "sources": [
+      "src:mu3e-integration-run-2022"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:mu3e"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2203.07855, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 15 Mar 2022",
+    "sources": [
+      "src:mu3e-integration-run-2022"
+    ],
+    "value": "2022-03-15",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:mu3e"
+  ],
+  "experiment_ids": [
+    "experiment:mu3e"
+  ],
+  "facility_ids": [
+    "facility:psi"
+  ],
+  "hepdata": null,
+  "id": "result:mu3e-integration-run-2022",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:mu3e-integration-run-2022"
+      ],
+      "value": "https://arxiv.org/abs/2203.07855",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Mu3e Integration Run 2021",
+  "notes": "A June 2025 commissioning run was presented at conferences; no paper on it was found on arXiv as of 22 December 2026.",
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:mu3e-integration-run-2022"
+    ],
+    "value": "https://arxiv.org/abs/2203.07855",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2203.07855",
+    "url": "https://arxiv.org/abs/2203.07855"
+  },
+  "publication_source_id": "src:mu3e-integration-run-2022",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:mu3e-integration-run-2022"
+  ],
+  "summary": {
+    "plain": "In 2021 the Mu3e team ran a small slice of its detector and data-collection system in a real muon beam at the Paul Scherrer Institute for the first time.",
+    "technical": "2021 integration run at the PSI piE5 beamline with a vertex-detector prototype and the FPGA-based data acquisition; correlations in position and time between the two pixel layers verified the readout chain. The scintillating fibre detector was not fully working and GPU event selection was not used."
+  },
+  "title": "Mu3e Integration Run 2021",
+  "topic_ids": [
+    "topic:lepton-flavor-violation",
+    "topic:muon-precision-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It was, at the time, the first operation of part of the Mu3e detector in a muon beam, a step towards the search for a muon decaying into three electrons and positrons."
+}

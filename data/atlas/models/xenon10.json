@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:xenon10-design-performance-2011"
+    ],
+    "text": "The XENON10 time projection chamber at Gran Sasso, as described in the design and performance paper. Only its active volume is shown."
+  },
+  "detector_id": "detector:xenon10",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the active volume"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tpc_diameter"
+        },
+        "length": {
+          "from_spec": "tpc_height"
+        }
+      },
+      "id": "active-volume",
+      "name": "Liquid-xenon active volume",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "The liquid xenon watched for flashes and freed electrons when a particle hits a xenon atom."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cryostat and light sensors",
+      "reason": "This outline shows the active volume only."
+    },
+    {
+      "name": "Lead and polyethylene shield",
+      "reason": "This outline shows the active volume only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "xenon10",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

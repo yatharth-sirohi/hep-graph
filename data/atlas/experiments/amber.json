@@ -117,7 +117,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Beam momentum (p + He-4 run)",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "190 GeV/c",
+        "locator": "abstract",
+        "note": "A momentum, filed under energy.",
+        "quote": "in $\\mathrm{p}-^4\\mathrm{He}$ collisions at a beam momentum of $190\\,\\mathrm{GeV}/c$ ($\\sqrt{s}=18.9\\,\\mathrm{GeV}$)",
+        "sources": [
+          "src:amber-antiproton-yields-phe-2026"
+        ],
+        "unit": "GeV",
+        "value": 190,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "hadron_structure",
   "lineage": [
     {
@@ -168,11 +187,12 @@
   "sources": [
     "src:hadron2-amber-cern-experiment-page",
     "src:hadron2-amber-letter-of-intent-arxiv-2018",
-    "src:hadron2-amber-web-page"
+    "src:hadron2-amber-web-page",
+    "src:amber-antiproton-yields-phe-2026"
   ],
   "status": "shutdown",
   "summary": {
-    "plain": "AMBER is the successor to COMPASS at CERN. It directs beams of muons, protons, pions, kaons and antiprotons at targets to measure antiproton production (relevant to dark-matter searches), the proton's charge radius and the quark and gluon momenta inside pions and kaons. It started taking data in 2023.",
+    "plain": "AMBER is the successor to COMPASS at CERN, firing several kinds of particle beams at targets to study what protons and mesons contain. It measures the proton's charge radius and antiproton production, relevant to dark-matter searches; it started taking data in 2023.",
     "technical": "Apparatus for Meson and Baryon Experimental Research (NA66) on the SPS M2 beam line in EHN2, built on the upgraded COMPASS two-stage spectrometer: phase 1 antiproton production in p+H2 and p+He, proton-radius measurement with high-energy muons and pion/kaon Drell-Yan structure; phase 2 intense kaon beams (strange-meson spectroscopy, Primakoff reactions). Approved 2020, data taking from 2023, SPS stopped for LS3 on 2026-08-31."
   },
   "superseded_by": null,

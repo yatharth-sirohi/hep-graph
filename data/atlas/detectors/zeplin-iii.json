@@ -106,7 +106,8 @@
     "src:zeplin-iii-instrument-2007",
     "src:zeplin-iii-first-science-run-2009",
     "src:zeplin-iii-second-science-run-2012",
-    "src:zeplin-iii-second-run-performance-2012"
+    "src:zeplin-iii-second-run-performance-2012",
+    "src:zeplin-iii-position-reconstruction-2012"
   ],
   "specs": {
     "depth": {
@@ -175,12 +176,42 @@
       "unit": "kg",
       "value": 12,
       "verified_at": "2026-10-26"
+    },
+    "tpc_diameter": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "≈40 cm",
+      "locator": "arXiv:1112.1481, Sec. I",
+      "note": "Active liquid-xenon layer. The first science run paper (arXiv:0812.1150) prints \"~190 mm diameter\" for the same disc; that figure is not used here.",
+      "quote": "The active volume of ZEPLIN-III is a flat layer of liquid xenon (≈40 cm in diameter and 3.6 cm thick)",
+      "sources": [
+        "src:zeplin-iii-position-reconstruction-2012"
+      ],
+      "unit": "cm",
+      "value": 40,
+      "verified_at": "2026-12-22"
+    },
+    "tpc_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.6 cm",
+      "locator": "arXiv:1112.1481, Sec. I",
+      "note": "Thickness of the active liquid-xenon layer. The second science run paper gives 36.5 mm.",
+      "quote": "The active volume of ZEPLIN-III is a flat layer of liquid xenon (≈40 cm in diameter and 3.6 cm thick)",
+      "sources": [
+        "src:zeplin-iii-position-reconstruction-2012"
+      ],
+      "unit": "cm",
+      "value": 3.6,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "ZEPLIN-III was a 12 kg two-phase liquid xenon dark matter detector in the Boulby mine, the third and last of the ZEPLIN detectors, run from 2006 to 2011. It saw no dark matter and closed the ZEPLIN programme.",
+    "plain": "A 12 kg liquid xenon detector in a British mine that searched for dark matter from 2006 to 2011, saw none and closed its series of detectors.",
     "technical": "Two-phase xenon TPC with 12 kg of liquid xenon in the Palmer Laboratory (1070 m, 2850 m.w.e.). First science run 27 Feb - 20 May 2008 (83 days) gave a spin-independent limit of 8.1e-8 pb at 55 GeV/c^2; after an upgrade (low-background PMTs, plastic-scintillator veto) the second run (24 Jun 2010 - 7 May 2011, 319 days, 1344 kg d raw) gave 4.8e-8 pb near 50 GeV/c^2 (3.9e-8 pb combined)."
   },
   "technology": {

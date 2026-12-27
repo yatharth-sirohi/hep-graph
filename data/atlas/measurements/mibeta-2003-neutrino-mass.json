@@ -1,0 +1,48 @@
+{
+  "date": "2003-10-14",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.91.161802, published",
+  "date_quote": "\"published\":{\"date-parts\":[[2003,10,14]]",
+  "experiment_id": "experiment:mibeta",
+  "experiment_name": null,
+  "label": "MIBETA, rhenium calorimeters, Milan (2003)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.91.161802",
+    "journal": "Physical Review Letters 91 161802 (2003)",
+    "title": "Bolometric Bounds on the Antineutrino Mass"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "21.7",
+      "confidence": "verified",
+      "definition": "Rhenium-187 beta decay measured in calorimeters",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row ARNABOLDI 03A (first value of the column); paper: Phys. Rev. Lett. 91, 161802",
+      "panel": "direct",
+      "quote": "< 21.7 < 5.7 < 2.5 < 2.8 < 4.35 < 12.4 < 92 ... 8 ARNABOLDI 03A",
+      "series": "holmium",
+      "side": "upper",
+      "unit": "eV",
+      "value": 21.7,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MIBETA 2003",
+  "slug": "mibeta-2003-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-2026-electron-neutrino-mass"
+  ],
+  "superseded_by": "mibeta-2004-neutrino-mass",
+  "type": "measurement"
+}

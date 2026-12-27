@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:kims-nai-limits-2018"
+    ],
+    "text": "One part, not the whole detector: the 8.26 kg crystal NaI1, one of the two used for the 2018 limits."
+  },
+  "detector_id": "detector:kims-nai",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12.7 cm",
+          "locator": "arXiv:1806.06499, Sec. 2",
+          "note": "",
+          "quote": "The two crystals are cylindrical in shape but with different dimensions; one is 12.7 cm in diameter and 17.8 cm in length with a mass of 8.26 kg (NaI1)",
+          "sources": [
+            "src:kims-nai-limits-2018"
+          ],
+          "unit": "cm",
+          "value": 12.7,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17.8 cm",
+          "locator": "arXiv:1806.06499, Sec. 2",
+          "note": "",
+          "quote": "The two crystals are cylindrical in shape but with different dimensions; one is 12.7 cm in diameter and 17.8 cm in length with a mass of 8.26 kg (NaI1)",
+          "sources": [
+            "src:kims-nai-limits-2018"
+          ],
+          "unit": "cm",
+          "value": 17.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystal-nai1",
+      "name": "Sodium iodide crystal NaI1",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A crystal that gives a tiny flash of light when a particle hits one of its atoms."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Second crystal (NaI2)",
+      "reason": "It is a separate crystal of another size; its place beside this one is not printed."
+    },
+    {
+      "name": "Light sensors, copper housing and shield",
+      "reason": "This outline shows one crystal only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "kims-nai",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

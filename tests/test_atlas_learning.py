@@ -68,7 +68,7 @@ def test_question_and_lab_urls_roundtrip_and_do_not_leak_into_results():
     assert out['initial']['energy'] == 2.5
     assert out['initial']['step'] == 4
     assert out['link']['step'] == 6
-    assert '?e=1.25#/view/beam-section/lbnf' in out['beamURL']
+    assert out['beamURL'].endswith('/atlas/view/beam-section/lbnf?e=1.25')
     assert 'e=' not in out['resultURL']
     assert out['energy'] is None
 
@@ -320,8 +320,8 @@ def test_shared_tour_question_link_retains_visit_context_and_scopes_out_lab_stat
       const search='?data=generated&embed=1&theme=projector&e=1.2&le=1&step=5&y=2026&present=1';
       console.log(JSON.stringify([tourStepHref('neutrino-oscillation-story',3,search),tourStepHref('higgs-hunt',7,'')]));
     """)
-    assert out == ['?data=generated&embed=1&theme=projector&step=3#/tour/neutrino-oscillation-story',
-                   '?step=7#/tour/higgs-hunt']
+    assert out == ['/atlas/tour/neutrino-oscillation-story?data=generated&embed=1&theme=projector&step=3',
+                   '/atlas/tour/higgs-hunt?step=7']
 
 
 def test_mixing_amplitude_and_angle_control_normalization():
@@ -379,3 +379,17 @@ def test_mixing_url_is_normalized_and_scoped_to_the_existing_beam_lesson():
     assert 'th=15' in out['beam'] and 'th=15' in out['tour']
     assert out['link'] == 0
     assert 'th=' not in out['result'] and out['cleared'] is None
+
+
+def test_the_lab_opens_near_the_first_maximum_and_its_curve_reaches_the_swings() -> None:
+    script = """
+    import {curveEnergies, oscillationProbability as p, startEnergy} from './static/atlas/js/views/oscillation-model.js';
+    const low = curveEnergies().filter((e) => e < 0.4).map((e) => p(1285, e));
+    console.log(JSON.stringify([startEnergy(1285), startEnergy(295), Math.max(...low), Math.min(...low), curveEnergies()[0], curveEnergies().at(-1)]));
+    """
+    out = subprocess.run(['node', '--input-type=module', '-e', script], cwd=Path(__file__).resolve().parent.parent,
+                         capture_output=True, text=True, check=True)
+    dune, t2k, top, bottom, first, last = json.loads(out.stdout)
+    assert (dune, t2k) == (2.59, 0.59)
+    assert top > 0.999 and bottom < 0.001
+    assert first == pytest.approx(0.2) and last == pytest.approx(8)

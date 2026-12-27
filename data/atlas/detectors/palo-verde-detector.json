@@ -63,9 +63,41 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:palo-verde-prd-2001-final",
-    "src:palo-verde-prl-2000-search"
+    "src:palo-verde-prl-2000-search",
+    "src:palo-verde-cook-thesis-1996",
+    "src:palo-verde-prd-2000-results"
   ],
   "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.5 m",
+      "locator": "Cook thesis (1996), section 2.1.4, p. 19; labels in figure 2.3, p. 17",
+      "note": "Outside of the muon veto around the detector, as designed in 1996.",
+      "quote": "Then the total flux into a box measuring 11 x 4.5 x 4.5 m is 1200 Hz.",
+      "sources": [
+        "src:palo-verde-cook-thesis-1996"
+      ],
+      "unit": "m",
+      "value": 4.5,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12 m",
+      "locator": "hep-ex/0003022, section II.A, \"The detector\"",
+      "note": "Length of the muon veto tanks along the sides; the two end caps are not included. The 1996 thesis lists these tanks as 11.9 m and 11.7 m long, and uses a box 11 m long for its muon rate estimate.",
+      "quote": "It consists of 32 twelve meter-long PVC tanks (from the MACRO experiment [12]) surrounding the detector longitudinally, and two endcaps.",
+      "sources": [
+        "src:palo-verde-prd-2000-results"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",
@@ -80,6 +112,21 @@
       "unit": "t",
       "value": 11.34,
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.5 m",
+      "locator": "Cook thesis (1996), section 2.1.4, p. 19; labels in figure 2.3, p. 17",
+      "note": "Outside of the muon veto around the detector, as designed in 1996.",
+      "quote": "Then the total flux into a box measuring 11 x 4.5 x 4.5 m is 1200 Hz.",
+      "sources": [
+        "src:palo-verde-cook-thesis-1996"
+      ],
+      "unit": "m",
+      "value": 4.5,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

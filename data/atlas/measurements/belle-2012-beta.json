@@ -1,0 +1,55 @@
+{
+  "date": "2012-01-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1201.4643, submission history",
+  "date_quote": "Submitted on 23 Jan 2012 (v1)",
+  "experiment_id": "experiment:belle",
+  "experiment_name": null,
+  "label": "Belle, final data set (2012)",
+  "paper": {
+    "arxiv": "1201.4643",
+    "doi": "10.1103/PhysRevLett.108.171802",
+    "journal": "Phys. Rev. Lett. 108, 171802 (2012)",
+    "title": "Precise measurement of the CP violation parameter sin2phi_1 in B0-->(c\\bar c)K0 decays"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.667",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:1201.4643, abstract",
+      "panel": "main",
+      "quote": "sin2phi_1=0.667+-0.023(stat)+-0.012(syst)",
+      "series": "belle",
+      "uncertainties": [
+        {
+          "as_written": "0.023",
+          "minus": 0.023,
+          "plus": 0.023,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.012",
+          "minus": 0.012,
+          "plus": 0.012,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.667,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Belle 2012",
+  "slug": "belle-2012-beta",
+  "sources": [
+    "src:plots-belle-2012"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

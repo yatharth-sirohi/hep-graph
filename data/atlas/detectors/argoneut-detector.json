@@ -98,6 +98,21 @@
       "value": 170,
       "verified_at": "2026-10-26"
     },
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "106.7 cm",
+      "locator": "arXiv:1205.6747, section 2.1",
+      "note": "Overall outside size of the cryostat; the neck on top is not included.",
+      "quote": "The overall external dimensions of the cryostat are 106.7 cm (42”) in diameter and 163 cm in length.",
+      "sources": [
+        "src:argoneut-jinst-2012-detector"
+      ],
+      "unit": "cm",
+      "value": 106.7,
+      "verified_at": "2026-12-22"
+    },
     "drift_length": {
       "approx": false,
       "confidence": "verified",
@@ -112,12 +127,27 @@
       "unit": "cm",
       "value": 47,
       "verified_at": "2026-10-26"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "163 cm",
+      "locator": "arXiv:1205.6747, section 2.1",
+      "note": "Overall outside size of the cryostat along the beam.",
+      "quote": "The overall external dimensions of the cryostat are 106.7 cm (42”) in diameter and 163 cm in length.",
+      "sources": [
+        "src:argoneut-jinst-2012-detector"
+      ],
+      "unit": "cm",
+      "value": 163,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "A tank of liquid argon, 170 litres in volume, with fine wire planes that record the tracks of charged particles from neutrino interactions in three dimensions.",
+    "plain": "A small tank holding about 550 litres of liquid argon, 170 litres of it watched by fine wire planes that recorded in three dimensions the tracks of particles made by neutrinos.",
     "technical": "Liquid-argon TPC with 47 cm horizontal drift, three wire planes (two instrumented, induction and collection), a cryostat with a cryocooler re-liquefaction and purification loop; muons exiting are ranged in the MINOS near detector."
   },
   "technology": {

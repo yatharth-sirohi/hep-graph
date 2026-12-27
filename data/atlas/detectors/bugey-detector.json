@@ -14,7 +14,7 @@
       "end": "1995",
       "label": "Bugey-4 and Bugey-3 measurements (dates of data taking not found)",
       "locator": "arXiv:nucl-ex/0005002, introduction",
-      "note": "Start unknown: no fetchable source dates the start or end of data taking. The end is an upper bound: the year the Bugey group reported its oscillation search (Nucl. Phys. B 434, 1995), the primary papers not being retrievable. The integral (Bugey-4) result is labelled 1994 in the same review's table.",
+      "note": "Start unknown: no readable source dates the start or end of data taking. The end is an upper bound: the year the Bugey group reported its oscillation search (Nucl. Phys. B 434, 1995), the primary papers not being retrievable. The integral (Bugey-4) result is labelled 1994 in the same review's table.",
       "quote": "results from the reactors at ILL ... in 1981, at Goesgen ... in 1986, and at Bugey ... in 1995 have found no evidence for neutrino oscillations",
       "sources": [
         "src:bugey-review-2000-reactor-oscillations"
@@ -64,7 +64,8 @@
   "sources": [
     "src:bugey-review-2000-reactor-oscillations",
     "src:bugey-rmp-2002-reactor-oscillation-experiments",
-    "src:bugey-mention-2011-reactor-antineutrino-anomaly"
+    "src:bugey-mention-2011-reactor-antineutrino-anomaly",
+    "src:bugey-metal-loaded-scintillators-review-2016"
   ],
   "specs": {
     "sensitive_volume": {
@@ -86,7 +87,7 @@
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "Three identical tanks of liquid scintillator, each split into 98 cells, placed at 15, 40 and 95 metres from a reactor core so their antineutrino spectra could be compared.",
+    "plain": "Three identical tanks of flashing liquid placed 15, 40 and 95 metres from a reactor core, to compare the neutrinos reaching each.",
     "technical": "Three identical 600 l segmented detectors of 98 prismatic cells viewed by 3-inch PMTs on each side, filled with 6Li-loaded (0.15 %) liquid scintillator; pulse-shape discrimination separates neutron-capture products from positrons."
   },
   "technology": {

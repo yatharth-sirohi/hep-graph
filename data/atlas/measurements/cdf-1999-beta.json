@@ -1,0 +1,49 @@
+{
+  "date": "1999-09-02",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9909003, submission history",
+  "date_quote": "Submitted on 2 Sep 1999 (v1)",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF, full Run I (1999)",
+  "paper": {
+    "arxiv": "hep-ex/9909003",
+    "doi": "10.1103/PhysRevD.61.072005",
+    "journal": null,
+    "title": "A Measurement of $\\sin 2\\beta$ from $B\\to J/\\psi K^0_S$ with the CDF detector"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.79",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9909003, abstract",
+      "panel": "first",
+      "quote": "is used to determine $\\sin2β= 0.79 {+0.41\\atop-0.44}$(stat+syst)",
+      "series": "cdf",
+      "uncertainties": [
+        {
+          "as_written": "{+0.41\\atop-0.44}",
+          "minus": 0.44,
+          "plus": 0.41,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.79,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 1999",
+  "slug": "cdf-1999-beta",
+  "sources": [
+    "src:plots-cdf-1999"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -2,7 +2,7 @@ import { createCollisionLab } from './collision-lab.js';
 // energy-frontier.js — "The energy frontier": a Livingston-style chart of the accelerators in the
 // Atlas, their energy (logarithmic) against the year each energy began to apply.
 //
-//   #/view/energy-frontier
+//   /atlas/view/energy-frontier
 //
 // A machine is a track: one point for every era the record gives an energy for, at the start year
 // of that era, joined by a thin line in the machine's colour; the first point is its first operation.
@@ -20,6 +20,7 @@ import {
   AS_RECORDED_TODAY, ENERGY_SCALE_EV, FAMILIES, WORKING_TITLE, energyText, frontierData, startedBy,
 } from './frontier-rows.js';
 import { quantityText } from '../model.js';
+import { routeHref, routePath } from '../address.js';
 
 /** A tick of the energy axis in the units a physicist reads: 10 keV, 10 MeV, 1 GeV, 100 GeV, 10 TeV. */
 function energyTick(gev) {
@@ -31,6 +32,9 @@ function energyTick(gev) {
 
 const quantityName = (machine) => (machine.collider ? '√s, the centre-of-mass energy' : 'beam energy');
 const fieldName = (machine) => (machine.collider ? 'cms_energy' : 'beam_energy');
+/** The machines a phone names: the ones a newcomer has most likely heard of. */
+const PHONE_LABELS = new Set(['lhc', 'fermilab-tevatron', 'lep', 'hera', 'rhic', 'sps', 'cosmotron'].map((slug) => `accelerator:${slug}`));
+
 const yearText = (point) => `${point.approx ? 'c. ' : ''}${point.year}`;
 
 export function mount(ctx) {
@@ -46,7 +50,7 @@ export function mount(ctx) {
 
   let timelineState = ctx.timelineState;
   const link = (route, text) => {
-    const a = h('a', { class: 'entity-link', href: `#/${route.type}/${route.slug}` }, text);
+    const a = h('a', { class: 'entity-link', href: routeHref(route) }, text);
     a.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -59,7 +63,7 @@ export function mount(ctx) {
   const todayCount = allPoints.filter((point) => point.kind === 'today').length;
 
   const historicalSubtitle=`${rows.length} accelerators · ${allPoints.length} points · energy against the year each energy began to apply`;
-  host.setSubtitle(questionEntry?'Same total E per moving proton':historicalSubtitle);
+  host.setSubtitle(questionEntry?'A proton on a target at rest, or two beams head-on':historicalSubtitle);
 
   // ---- the sentence a newcomer can read
   const colliderPoints = allPoints.filter((point) => point.machine.collider);
@@ -105,8 +109,8 @@ export function mount(ctx) {
       hollow: !machine.collider,
       ring: today,
       priority: machine.collider ? 3 : 1, // colliders are labelled first, and a phone labels no other machine that needs a leader line
-      href: `#/accelerator/${machine.slug}`,
-      aria: `${machine.name}: ${shown}, ${quantityName(machine)}, ${today ? `from its first operation, ${yearText(point)}. ${AS_RECORDED_TODAY}` : `${point.label}, from ${yearText(point)}`}. `
+      href: routeHref({ type: 'accelerator', slug: machine.slug }),
+      aria: `${machine.name}: ${shown}, ${quantityName(machine)}, ${today ? `from its first operation, ${yearText(point)}. ${AS_RECORDED_TODAY.replace(/\.$/, '')}` : `${point.label}, from ${yearText(point)}`}. `
         + `${startsHere && machine.other ? `The record also gives ${quantityText(machine.other.quantity)}. ` : ''}Opens the accelerator record.`,
       tip: [
         machine.name,
@@ -142,7 +146,11 @@ export function mount(ctx) {
     points: chartPoints,
     lines: chartLines,
     omitCrowdedLabels: true,
-    compactLeaderMinPriority: 3, // on a phone only a collider earns a label that needs a leader line
+    compactLabel: (point) => PHONE_LABELS.has(point.group),
+    compactLeaderMinPriority: 4, // on a phone every label touches its own marker
+    oneTabStop: true,
+    tapCard: true,
+    xMarkerAbove: true,
     legend: [
       {
         title: 'Particle type (colour and shape)',
@@ -151,10 +159,14 @@ export function mount(ctx) {
       { title: 'Energy drawn', items: legendEnergy },
     ],
     onOpen: (point) => ctx.navigate({ entity: { type: 'accelerator', slug: point.id.split('#')[0].split(':')[1] } }),
-    onDraw: ({ labelled, total }) => {
-      labelNote.textContent = labelled < total
-        ? `At this width ${total - labelled} of the ${total} machines carry no label; hover or focus a marker, or read the table, to name it. `
-        : '';
+    onDraw: ({ width, labelled, total }) => {
+      const named = `At this width ${labelled} of the ${rows.length} machines are named; `;
+      if (width < 560) labelNote.textContent = `${named}tap a marker for its name and energy, or read the table. `;
+      else {
+        labelNote.textContent = labelled < total
+          ? `At this width ${total - labelled} of the ${total} machines carry no label; hover or focus a marker, or read the table, to name it. `
+          : '';
+      }
     },
   });
 
@@ -166,7 +178,7 @@ export function mount(ctx) {
   host.setExporter(choice => {
     if(choice==='collision')return collision.exportFigure();
     const made=chart.exportFigures();
-    if(made&&questionEntry){const url=new URL(location.href);url.hash='#/view/energy-frontier';made.notes=[`Reopen the recorded-energy chart: ${url.href}`]}
+    if(made&&questionEntry){const url=new URL(location.href);url.pathname=routePath({type:'view',slug:'energy-frontier'});made.notes=[`Reopen the recorded-energy chart: ${url.href}`]}
     return made;
   },questionEntry?[modelChoice,historyChoice]:[historyChoice,modelChoice]);
 
@@ -178,11 +190,13 @@ export function mount(ctx) {
       h('strong', {}, 'A collider’s √s and a beam’s energy are not the same quantity. '),
       questionEntry?'The proton comparison above uses illustrative kinematics. The historical chart keeps each recorded quantity, which is why the markers differ. ':'Explore the proton example in “Compare collision energies” below. The historical chart keeps each recorded quantity, which is why the markers differ. ',
       todayCount ? `${todayCount} of the ${allPoints.length} points are dashed: for those machines the Atlas records one energy, as it is today, and dates no energy to the start, so the energy a machine began with is not drawn. ` : '',
-      'Each marker opens its accelerator. ',
+      'Each marker opens its accelerator. The arrow keys move from marker to marker. ',
       labelNote,
     ]),
     notes.length ? h('ul', { class: 'ch-footnotes ef-footnotes' }, notes.map((row) => h('li', {}, [
-      `† ${row.label}: the record also states ${quantityText(row.other.quantity)}, which no era dates, so it is not drawn.`,
+      /design/i.test(quantityText(row.other.quantity)) && row.other.gev > Math.max(...row.points.map((point) => point.gev))
+        ? `† ${row.label}: designed for ${quantityText(row.other.quantity).replace(/\s*\(design\)/i, '')}, which it has not run at, so that is not drawn.`
+        : `† ${row.label}: the record also gives ${quantityText(row.other.quantity)}, with no date, so it is not drawn.`,
     ]))) : null,
   ]);
 

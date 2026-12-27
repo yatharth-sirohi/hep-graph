@@ -1,0 +1,49 @@
+{
+  "date": "2003-10-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:nucl-ex/0310008, submission history",
+  "date_quote": "Submitted on 9 Oct 2003",
+  "experiment_id": null,
+  "experiment_name": "Sick, analysis of world scattering data",
+  "label": "Sick, world scattering data (2003)",
+  "paper": {
+    "arxiv": "nucl-ex/0310008",
+    "doi": "10.1016/j.physletb.2003.09.092",
+    "journal": "Phys.Lett.B576:62-67,2003",
+    "title": "On the rms-radius of the proton"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.895",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "arXiv:nucl-ex/0310008, abstract",
+      "panel": "main",
+      "quote": "we find a radius of 0.895+-0.018 fm",
+      "series": "reanalysis",
+      "uncertainties": [
+        {
+          "as_written": "0.018",
+          "minus": 0.018,
+          "plus": 0.018,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.895,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Sick 2003",
+  "slug": "sick-2003-proton-radius",
+  "sources": [
+    "src:plots-sick-2003"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

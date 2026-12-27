@@ -1,0 +1,73 @@
+{
+  "date": "2022-11-28",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2211.14988, submission history",
+  "date_quote": "Submitted on 28 Nov 2022",
+  "experiment_id": "experiment:daya-bay",
+  "experiment_name": null,
+  "label": "Daya Bay, 3158 days, gadolinium (2022)",
+  "paper": {
+    "arxiv": "2211.14988",
+    "doi": null,
+    "journal": null,
+    "title": "Precision measurement of reactor antineutrino oscillation at kilometer-scale baselines by Daya Bay"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.0851",
+      "confidence": "verified",
+      "definition": "Neutron capture on gadolinium, 3158 days",
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:2211.14988, abstract",
+      "panel": "theta13",
+      "quote": "The resulting oscillation parameters are ${\\rm sin}^{2}2θ_{13} = 0.0851 \\pm 0.0024$",
+      "series": "daya-bay",
+      "superseded_by": "daya-bay-2024-mixing",
+      "uncertainties": [
+        {
+          "as_written": "0.0024",
+          "minus": 0.0024,
+          "plus": 0.0024,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.0851,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "2.466",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:2211.14988, abstract",
+      "panel": "dm2-32",
+      "quote": "$Δ{\\rm m}^{2}_{32} = (2.466 \\pm 0.060) \\times 10^{-3}{\\rm eV}^{2}$ for the normal mass ordering",
+      "series": "reactor",
+      "uncertainties": [
+        {
+          "as_written": "0.060",
+          "minus": 0.06,
+          "plus": 0.06,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.466,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Daya Bay 2022",
+  "slug": "daya-bay-2022-mixing",
+  "sources": [
+    "src:reactor-solar-verify-daya-bay-final-prl-2023"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

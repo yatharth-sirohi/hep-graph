@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "LU",
+    "Latvijas Universitāte",
+    "Latvijos universitetas"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 56.946,
+    "locator": "ROR organization record https://ror.org/05g3mes96, locations[0]",
+    "lon": 24.10589,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05g3mes96"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "LV"
+  ],
+  "country": "LV",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05g3mes96"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-latvia",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05g3mes96"
+      ],
+      "value": "https://www.lu.lv",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Latvia",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Riga",
+    "country": "LV",
+    "region": "Riga"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05g3mes96"
+  ],
+  "summary": {
+    "plain": "A university in Riga, Latvia.",
+    "technical": "University (ROR https://ror.org/05g3mes96); established 1919."
+  },
+  "type": "institution"
+}

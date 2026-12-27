@@ -63,7 +63,7 @@
       "confidence": "approximate",
       "end": "1991-08-12",
       "locator": "Administrative history, CHARM 2 experiments",
-      "note": "Approximate: no fetched source gives a coordinate or a hall for this detector in the SPS West Area, so the existing campus-grade point of the CERN Meyrin site (precision 500 m) is used. 'WA' is CERN's West Area experiment prefix (CERN Archives list WA9 as 'West Area experiment 9').",
+      "note": "Approximate: no source consulted gives a coordinate or a hall for this detector in the SPS West Area, so the existing campus-grade point of the CERN Meyrin site (precision 500 m) is used. 'WA' is CERN's West Area experiment prefix (CERN Archives list WA9 as 'West Area experiment 9').",
       "quote": "The data-taking began in 1986. WA79 was completed on the 12th August 1991.",
       "role": "main",
       "site_id": "site:cern-meyrin",
@@ -77,7 +77,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:cern-wa-1103-4572",
-    "src:charm-cern-archives-guide"
+    "src:charm-cern-archives-guide",
+    "src:argus-lbl-major-detectors-1985"
   ],
   "specs": {
     "target_medium": {
@@ -110,7 +111,7 @@
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "A very large, fine-grained calorimeter made of glass plates and tracking planes, with a magnet behind it, designed so that a neutrino scattering off a single electron could be seen.",
+    "plain": "A very large, fine-grained detector made of glass plates and tracking planes with a magnet behind, designed to see a neutrino scattering off a single electron.",
     "technical": "692 t fine-grained calorimeter with a low-density glass target followed by a magnetic spectrometer."
   },
   "technology": {

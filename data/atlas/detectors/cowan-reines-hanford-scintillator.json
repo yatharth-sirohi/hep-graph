@@ -1,0 +1,155 @@
+{
+  "aliases": [
+    "Hanford neutrino detector"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "experiment_ids": [
+    "experiment:cowan-reines-hanford-1953"
+  ],
+  "id": "detector:cowan-reines-hanford-scintillator",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": {
+        "approx": true,
+        "date": "1953-12",
+        "display": "by the end of 1953",
+        "latest": "1953-12"
+      },
+      "kind": "lifecycle",
+      "label": "Hanford run",
+      "locator": "Reines Nobel Lecture, section \"The Hanford Experiment\"; Science 124, 103, first paragraph",
+      "note": "Start: Reines says the equipment arrived in the spring of 1953 (A4 season: middle month April, earliest March, latest May); he says they took data \"after a few months of operation\" and then turned off the equipment. The end is a bound, not a published date: Science (1956) says only that the experiment was \"performed at Hanford (1) in 1953\".",
+      "quote": "Our entourage arrived at Hanford in the spring of 1953.",
+      "sources": [
+        "src:disc-nobel-lecture-reines-1995",
+        "src:disc-science-cowan-reines-1956"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1953-04",
+        "display": "spring of 1953",
+        "earliest": "1953-03",
+        "latest": "1953-05"
+      },
+      "status": "active",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Reines Nobel Lecture, section \"The Hanford Experiment\"",
+      "note": "A bound (the year of the experiment), not an end-of-run date. Reines: \"After a few months of operation we concluded that we had done all we could in the face of an enormous reactor-independent background. We turned off the equipment and took the train back to Los Alamos.\"",
+      "quote": "A tentative identification of the free neutrino was made in an experiment performed at Hanford (1) in 1953.",
+      "sources": [
+        "src:disc-science-cowan-reines-1956",
+        "src:disc-nobel-lecture-reines-1995"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1953-12",
+        "display": "by the end of 1953",
+        "latest": "1953-12"
+      },
+      "status": "completed",
+      "verified_at": "2026-10-26"
+    }
+  ],
+  "links": {},
+  "name": "Hanford 300-litre scintillator detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "locator": "Reines, Nobel lecture (1995)",
+      "note": "The reactor is not named; the point is the centre of the whole site.",
+      "quote": "Our first attempt was made at one of the Hanford Engineering Works reactors in Hanford, Washington",
+      "role": "main",
+      "site_id": "site:hanford-site",
+      "sources": [
+        "src:disc-nobel-lecture-reines-1995"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:disc-nobel-lecture-reines-1995",
+    "src:disc-science-cowan-reines-1956"
+  ],
+  "specs": {
+    "pmt_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "90 (2 inch)",
+      "locator": "Reines Nobel Lecture, section \"The Hanford Experiment\"",
+      "note": "",
+      "quote": "We had a 300 liter liquid scintillator viewed by 90, 2 inch photomultiplier tubes.",
+      "sources": [
+        "src:disc-nobel-lecture-reines-1995"
+      ],
+      "unit": "",
+      "value": 90,
+      "verified_at": "2026-10-26"
+    },
+    "shielding": {
+      "confidence": "verified",
+      "locator": "Reines, Nobel lecture (1995)",
+      "note": "",
+      "quote": "we found it necessary to pile and unpile hundreds of tons of lead to optimize the shielding",
+      "sources": [
+        "src:disc-nobel-lecture-reines-1995"
+      ],
+      "value": "Hundreds of tons of lead, piled and unpiled to optimise the shield",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "completed",
+  "subsystems": [
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "Reines, Nobel lecture (1995)",
+          "note": "",
+          "quote": "We had a 300 liter liquid scintillator viewed by 90, 2 inch photomultiplier tubes.",
+          "sources": [
+            "src:disc-nobel-lecture-reines-1995"
+          ],
+          "value": "300 litres of toluene-based scintillator with cadmium propionate.",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "Liquid scintillator"
+    }
+  ],
+  "summary": {
+    "plain": "A tank of light-emitting liquid beside a Hanford reactor, watched by 90 light sensors: the first try at catching a neutrino, swamped by cosmic-ray background.",
+    "technical": "Liquid scintillator of 300 litres loaded with cadmium propionate as neutron capturer, viewed by 90 two-inch photomultiplier tubes, run with a Hanford reactor on and off."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "Reines, Nobel lecture (1995)",
+    "note": "",
+    "quote": "We had a 300 liter liquid scintillator viewed by 90, 2 inch photomultiplier tubes.",
+    "sources": [
+      "src:disc-nobel-lecture-reines-1995"
+    ],
+    "value": "Cadmium-loaded liquid scintillator viewed by photomultiplier tubes",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "liquid_scintillator",
+  "technology_classes": [
+    "liquid_scintillator"
+  ],
+  "type": "detector"
+}

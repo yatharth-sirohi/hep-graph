@@ -1,0 +1,117 @@
+{
+  "columns": {
+    "x": {
+      "name": "mass",
+      "quantity": "WIMP mass",
+      "unit": "GeV/c^2"
+    },
+    "y": {
+      "name": "limit",
+      "note": "Column \"limit\": the column the paper's \"observed upper limit spans from 2.1×10^-42 cm^2 at 3 GeV/c^2 to 1.1×10^-46 cm^2 at 9 GeV/c^2\" is read from. The other columns (-2sigma, -1sigma, median, 1sigma, 2sigma, median_3sigma_disco) are not plotted.",
+      "quantity": "spin-independent WIMP-nucleon cross section",
+      "unit": "cm^2"
+    }
+  },
+  "confidence_level": {
+    "display": "90% CL",
+    "note": "The HEPData table description reads \"90% CL WIMP SI cross sections, including sensitivities\"; the paper states the limits at the 90% confidence level.",
+    "value": 0.9
+  },
+  "experiment_id": "experiment:lz",
+  "hepdata": {
+    "doi": "10.17182/hepdata.167350.v3",
+    "inspire_id": "3091049",
+    "license": "CC0",
+    "recid": 167350,
+    "record_url": "https://www.hepdata.net/record/ins3091049",
+    "retrieved": "2026-12-22",
+    "review": "passed",
+    "rows": 13,
+    "table": "SI cross section",
+    "table_description": "90% CL WIMP SI cross sections, including sensitivities",
+    "table_doi": "10.17182/hepdata.167350.v3/t1",
+    "table_sha256": "929057e51c4972ecb704bd6375dbdc31cacb438b8d89201406b10f4bdb24054e",
+    "table_url": "https://www.hepdata.net/download/table/ins3091049/SI%20cross%20section/json",
+    "version": 3
+  },
+  "label": "LZ, low mass, 5.7 tonne-years (2025)",
+  "order": 3,
+  "paper": {
+    "arxiv": "2512.08065",
+    "doi": "10.1103/jvqf-njpj",
+    "journal": "Phys. Rev. Lett. 137 (2026) 091806",
+    "title": "Searches for Light Dark Matter and Evidence of Coherent Elastic Neutrino-Nucleus Scattering of Solar Neutrinos with the LUX-ZEPLIN (LZ) Experiment"
+  },
+  "plot": "wimp-si",
+  "points": [
+    [
+      3.0,
+      2.109960836759407e-42
+    ],
+    [
+      3.5,
+      2.5159925340876324e-43
+    ],
+    [
+      4.0,
+      4.583811401349886e-44
+    ],
+    [
+      4.5,
+      1.3539744178249226e-44
+    ],
+    [
+      5.0,
+      4.606589133997426e-45
+    ],
+    [
+      5.5,
+      1.883608251794532e-45
+    ],
+    [
+      6.0,
+      9.358552235538168e-46
+    ],
+    [
+      6.5,
+      5.7432996174877045e-46
+    ],
+    [
+      7.0,
+      3.5743149586009706e-46
+    ],
+    [
+      7.5,
+      2.4051823982504194e-46
+    ],
+    [
+      8.0,
+      1.791701785874015e-46
+    ],
+    [
+      8.5,
+      1.3665638319819067e-46
+    ],
+    [
+      9.0,
+      1.1123992891974162e-46
+    ]
+  ],
+  "quantity": "90% CL upper limit on the spin-independent WIMP-nucleon cross section",
+  "result_id": "result:lz-b8-cevns-evidence-2025",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LZ 2025 low mass",
+  "slug": "lz-2025-si-wimp-nucleon",
+  "thinned": false,
+  "type": "limit_curve",
+  "units_check": {
+    "locator": "arXiv:2512.08065v3, main text, section \"Dark Matter Search\" (the abstract states no cross section), read 2026-12-22",
+    "mass": 9.0,
+    "note": "HEPData column headers carry no units. The units are fixed by this match: the paper's main text quotes the observed limit at both ends of the mass range (cm^2, at the stated GeV/c^2); 1.11 × 10⁻⁴⁶ in the table at 9 GeV/c², the minimum of the plotted column, rounds to 1.1 × 10⁻⁴⁶, and 2.11 × 10⁻⁴² at 3 GeV/c² rounds to 2.1 × 10⁻⁴².",
+    "quote": "The observed upper limit spans from 2.1×10−42 cm2 at 3 GeV/c2 to 1.1×10−46 cm2 at 9 GeV/c2.",
+    "sources": [
+      "src:lz-b8-cevns-evidence-2025"
+    ],
+    "value": 1.1123992891974162e-46
+  }
+}

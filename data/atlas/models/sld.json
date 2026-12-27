@@ -1,0 +1,69 @@
+{
+  "configuration": {
+    "sources": [
+      "src:argus-lbl-major-detectors-1985"
+    ],
+    "text": "SLD as designed, from its drawing in the 1985 Particle Data Group compendium."
+  },
+  "detector_id": "detector:sld",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The collision point"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4456 mm",
+          "locator": "LBL-91 Supplement (May 1985), SLD drawing (page 88 of the PDF)",
+          "note": "Label on the drawing. The drawing prints no unit; read as millimetres because its labels 200, 1000 and 2900 match the text's drift chamber radii (20 cm, 100 cm) and 5.8 m coil diameter.",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "mm",
+          "value": 4456,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4577 mm",
+          "locator": "LBL-91 Supplement (May 1985), SLD drawing (page 88 of the PDF)",
+          "note": "Label on the drawing. The drawing prints no unit; read as millimetres because its labels 200, 1000 and 2900 match the text's drift chamber radii (20 cm, 100 cm) and 5.8 m coil diameter.",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "mm",
+          "value": 4577,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "detector",
+      "name": "Whole detector",
+      "role": "support",
+      "shape": "tube",
+      "what": "The outline of the whole detector, out to the outer edges of its iron calorimeter."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Tracking chambers, particle identification, calorimeters and coil",
+      "reason": "Only the outline of the whole detector is drawn."
+    },
+    {
+      "name": "True cross-section of the iron calorimeter",
+      "reason": "The source drawing shows only a side view, so the outline is drawn round."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "sld",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

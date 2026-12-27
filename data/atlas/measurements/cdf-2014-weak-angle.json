@@ -1,0 +1,50 @@
+{
+  "date": "2014-02-10",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1402.2239, submission history",
+  "date_quote": "Submitted on 10 Feb 2014 (v1)",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF, muon pairs (2014)",
+  "paper": {
+    "arxiv": "1402.2239",
+    "doi": "10.1103/PhysRevD.89.072005",
+    "journal": null,
+    "title": "Indirect measurement of $\\sin^2 \\theta_W$ (or $M_W$) using $\\mu^+\\mu^-$ pairs from $\\gamma^*/Z$ bosons produced in $p\\bar{p}$ collisions at a center-of-momentum energy of 1.96 TeV"
+  },
+  "plot": "weak-mixing-angle",
+  "points": [
+    {
+      "as_written": "0.2315",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "angle",
+      "kind": "value",
+      "locator": "arXiv:1402.2239, abstract",
+      "panel": "main",
+      "quote": "The value of $\\sin^2 θ^{lept}_{eff}$ is found to be 0.2315 +- 0.0010",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "0.0010",
+          "minus": 0.001,
+          "plus": 0.001,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.2315,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 2014",
+  "slug": "cdf-2014-weak-angle",
+  "sources": [
+    "src:plots-cdf-2014"
+  ],
+  "superseded_by": "cdf-2016-weak-angle",
+  "type": "measurement"
+}

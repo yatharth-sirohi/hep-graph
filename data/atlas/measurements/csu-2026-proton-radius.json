@@ -1,0 +1,49 @@
+{
+  "date": "2026-04-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2604.26401, submission history",
+  "date_quote": "Submitted on 29 Apr 2026",
+  "experiment_id": null,
+  "experiment_name": "Hydrogen 2S-nS at Colorado State",
+  "label": "Hydrogen 2S to nS, Colorado State (2026)",
+  "paper": {
+    "arxiv": "2604.26401",
+    "doi": "10.1103/lgl2-6cb8",
+    "journal": "Phys.Rev.Lett. 136 (2026) 123001",
+    "title": "Precision Spectroscopy of 2S-nS Transitions in Atomic Hydrogen: A Determination of the Proton Charge Radius"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.8433",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "arXiv:2604.26401, abstract",
+      "panel": "main",
+      "quote": "we extract a root-mean-square proton radius of rp = 0.8433(31) fm",
+      "series": "hydrogen",
+      "uncertainties": [
+        {
+          "as_written": "(31)",
+          "minus": 0.0031,
+          "plus": 0.0031,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.8433,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Colorado 2S-nS",
+  "slug": "csu-2026-proton-radius",
+  "sources": [
+    "src:plots-csu-2026"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

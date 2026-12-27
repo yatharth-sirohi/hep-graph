@@ -1,0 +1,104 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:hep-ex/0107013, abstract",
+    "quote": "The result sin2beta = 0.59 +/- 0.14 (stat) +/- 0.05 (syst) establishes CP violation in the B^0 meson system.",
+    "sources": [
+      "src:babar-b0-cp-violation-2001"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:babar"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0107013, submission history",
+    "note": "arXiv v1 submission date. Report numbers BABAR-PUB-01/18, SLAC-PUB-8904.",
+    "quote": "Submitted on 6 Jul 2001",
+    "sources": [
+      "src:babar-b0-cp-violation-2001"
+    ],
+    "value": "2001-07-06",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:babar"
+  ],
+  "experiment_ids": [
+    "experiment:babar"
+  ],
+  "facility_ids": [
+    "facility:slac"
+  ],
+  "hepdata": null,
+  "id": "result:babar-b0-cp-violation-2001",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "fraction",
+    "display": "0.59 ± 0.14 ± 0.05 (sin2β)",
+    "locator": "arXiv:hep-ex/0107013, abstract",
+    "note": "CP-violating asymmetry amplitude sin2β; statistical and systematic uncertainties.",
+    "quote": "sin2beta = 0.59 +/- 0.14 (stat) +/- 0.05 (syst)",
+    "sources": [
+      "src:babar-b0-cp-violation-2001"
+    ],
+    "unit": "",
+    "value": 0.59,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:babar-b0-cp-violation-2001"
+      ],
+      "value": "https://arxiv.org/abs/hep-ex/0107013",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Observation of CP violation in the B^0 meson system",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:babar-b0-cp-violation-2001"
+    ],
+    "value": "https://arxiv.org/abs/hep-ex/0107013",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "hep-ex/0107013",
+    "doi": "10.1103/PhysRevLett.87.091801",
+    "url": "https://arxiv.org/abs/hep-ex/0107013"
+  },
+  "publication_source_id": "src:babar-b0-cp-violation-2001",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:babar-b0-cp-violation-2001"
+  ],
+  "summary": {
+    "plain": "BaBar compared how neutral B mesons and their antiparticles decay over time, using 32 million B meson pairs. The difference showed that nature treats matter and antimatter differently in this particle system, not only in the kaons where the effect was first seen.",
+    "technical": "Time-dependent CP asymmetry of neutral B decays to charmonium final states, with one B fully reconstructed and the other flavour-tagged, in 32 million BB̄ pairs from Υ(4S) decays at PEP-II. sin2β = 0.59 ± 0.14 (stat) ± 0.05 (syst), establishing CP violation in the B⁰ system; |λ| = 0.93 ± 0.09 ± 0.03, consistent with no direct CP violation."
+  },
+  "title": "Observation of CP violation in the B^0 meson system",
+  "topic_ids": [
+    "topic:b-physics",
+    "topic:cp-violation",
+    "topic:flavor-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It established CP violation in the B⁰ meson system, the question the PEP-II asymmetric B factory was built to study."
+}

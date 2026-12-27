@@ -1,0 +1,53 @@
+{
+  "configuration": {
+    "sources": [
+      "src:genius-tf-gerda-hdm-thesis-2008"
+    ],
+    "text": "The shield that four of the five germanium detectors shared, as drawn in a 2008 thesis. The fifth, ANG4, had a separate shield."
+  },
+  "detector_id": "detector:heidelberg-moscow-detector",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the shield"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "shield",
+      "name": "Common shield of four detectors",
+      "role": "shielding",
+      "shape": "box",
+      "what": "Lead inside boron-loaded polyethylene, keeping outside radiation away from the germanium crystals within."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The five germanium detectors",
+      "reason": "Four sit inside this shield; one crystal, ANG3, is 7.85 cm across and 9.35 cm long."
+    },
+    {
+      "name": "ANG4's separate copper and lead shield",
+      "reason": "Its place beside this shield is not given."
+    },
+    {
+      "name": "Muon veto and nitrogen dewars",
+      "reason": "Drawn in the thesis without sizes."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "heidelberg-moscow-detector",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

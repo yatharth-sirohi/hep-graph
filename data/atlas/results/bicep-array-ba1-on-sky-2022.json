@@ -1,0 +1,89 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2208.01080, abstract",
+    "quote": "The lowest frequency BICEP Array receiver (BA1) has been observing from the South Pole since 2020",
+    "sources": [
+      "src:bicep-array-ba1-on-sky-2022"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:bicep-keck"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2208.01080, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 1 Aug 2022",
+    "sources": [
+      "src:bicep-array-ba1-on-sky-2022"
+    ],
+    "value": "2022-08-01",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:bicep-array"
+  ],
+  "experiment_ids": [
+    "experiment:bicep-array"
+  ],
+  "facility_ids": [
+    "facility:amundsen-scott-south-pole-station"
+  ],
+  "hepdata": null,
+  "id": "result:bicep-array-ba1-on-sky-2022",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:bicep-array-ba1-on-sky-2022"
+      ],
+      "value": "https://arxiv.org/abs/2208.01080",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "2022 Upgrade and Improved Low Frequency Camera Sensitivity for CMB Observation at the South Pole",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:bicep-array-ba1-on-sky-2022"
+    ],
+    "value": "https://arxiv.org/abs/2208.01080",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2208.01080",
+    "url": "https://arxiv.org/abs/2208.01080"
+  },
+  "publication_source_id": "src:bicep-array-ba1-on-sky-2022",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:bicep-array-ba1-on-sky-2022"
+  ],
+  "summary": {
+    "plain": "The first BICEP Array camera, observing the Big Bang's afterglow from the South Pole, was tested on the sky. The team traced a problem with unwanted light reaching its detectors, upgraded the camera, and reported faster mapping than the previous season. It is not yet a cosmology result.",
+    "technical": "BA1, the 30/40 GHz BICEP Array receiver, observing since 2020: full optical characterisation including on-sky performance, diagnosis of out-of-band photon loading in the first season, a 2022 upgrade to reduce it and add dichroic detectors, background noise measurements, and an improvement in mapping speed over the previous season."
+  },
+  "title": "2022 Upgrade and Improved Low Frequency Camera Sensitivity for CMB Observation at the South Pole",
+  "topic_ids": [
+    "topic:cmb",
+    "topic:instrumentation",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says BA1 data characterise Galactic synchrotron emission, a foreground that must be removed in searches for primordial gravitational waves."
+}

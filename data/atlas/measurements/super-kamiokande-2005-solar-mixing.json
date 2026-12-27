@@ -1,0 +1,68 @@
+{
+  "date": "2005-08-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0508053, submission history",
+  "date_quote": "Submitted on 27 Aug 2005 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande, first-phase solar analysis (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0508053",
+    "doi": "10.1103/PhysRevD.73.112001",
+    "journal": "Phys.Rev.D73:112001,2006",
+    "title": "Solar neutrino measurements in Super-Kamiokande-I"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "6.3",
+      "confidence": "verified",
+      "definition": "Super-K-I time-variation fit, solar flux constrained by SNO's measurement",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0508053, oscillation analysis",
+      "panel": "dm2-21",
+      "quote": "The best fit is in the LMA region at tan2 θ = 0.52 and ∆m2 = 6.3 × 10−5 eV2",
+      "series": "sk",
+      "tag": "with others",
+      "uncertainties": [],
+      "unit": "10^-5 eV^2",
+      "value": 6.3,
+      "verified_at": "2026-12-22",
+      "with_others": true
+    },
+    {
+      "as_written": "0.52",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives tan²θ₁₂.",
+        "rule": "sin2-from-tan2"
+      },
+      "definition": "Super-K-I time-variation fit, solar flux constrained by SNO's measurement",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0508053, oscillation analysis",
+      "note": "Converted from tan²θ₁₂ to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "The best fit is in the LMA region at tan2 θ = 0.52 and ∆m2 = 6.3 × 10−5 eV2",
+      "series": "sk",
+      "tag": "with others",
+      "uncertainties": [],
+      "unit": "",
+      "value": 0.342105263158,
+      "verified_at": "2026-12-22",
+      "with_others": true
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K solar 2005",
+  "slug": "super-kamiokande-2005-solar-mixing",
+  "sources": [
+    "src:plots-super-kamiokande-2005"
+  ],
+  "superseded_by": "super-kamiokande-2008-solar-mixing",
+  "type": "measurement"
+}

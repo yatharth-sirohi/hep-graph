@@ -1,0 +1,78 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "none: searched the sources cited for the experiment",
+    "note": "No source consulted states when the collaboration formed.",
+    "sources": [
+      "src:lm-mu-e-conversion-review-2026"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:psi",
+  "host_site_id": null,
+  "id": "collaboration:sindrum-ii",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "2000",
+      "label": "collaboration",
+      "locator": "PSI report, abstract; end year from arXiv:2611.02579, section 5.1",
+      "note": "Runs on titanium, lead and gold targets in this span, not continuous. The gold data, the last published, \"were collected in 2000\" (arXiv:2611.02579).",
+      "quote": "the results of the first data-taking period in 89 are presented",
+      "sources": [
+        "src:lm-sindrum-ii-first-run-1989",
+        "src:lm-mu-e-conversion-review-2026"
+      ],
+      "start": "1989",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:2611.02579, section 5.1",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "The data were collected in 2000",
+      "sources": [
+        "src:lm-mu-e-conversion-review-2026"
+      ],
+      "start": "2000",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": null,
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "SINDRUM II Collaboration",
+  "notes": [
+    "Member institutions and leadership are not recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-mu-e-conversion-review-2026",
+    "src:lm-sindrum-ii-first-run-1989"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who ran the SINDRUM II experiment.",
+    "technical": "Collaboration of the SINDRUM II experiment; no roster has been researched."
+  },
+  "type": "collaboration"
+}

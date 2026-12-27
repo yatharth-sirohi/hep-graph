@@ -1,0 +1,49 @@
+{
+  "date": "2011-05-31",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1105.6287, submission history",
+  "date_quote": "Submitted on 31 May 2011 (v1)",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0 Run II, lepton and jets (2011)",
+  "paper": {
+    "arxiv": "1105.6287",
+    "doi": "10.1103/PhysRevD.84.032004",
+    "journal": null,
+    "title": "Precise measurement of the top-quark mass from lepton+jets events at D0"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "174.94",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1105.6287, abstract",
+      "panel": "main",
+      "quote": "we measure a top-quark mass of mt = 174.94 +/- 1.49 GeV",
+      "series": "d0",
+      "uncertainties": [
+        {
+          "as_written": "1.49",
+          "minus": 1.49,
+          "plus": 1.49,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 174.94,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 2011",
+  "slug": "d0-2011-top-mass",
+  "sources": [
+    "src:plots-d0-2011"
+  ],
+  "superseded_by": "d0-2014-top-mass",
+  "type": "measurement"
+}

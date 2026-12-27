@@ -1,0 +1,49 @@
+{
+  "date": "1990-06",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1007/bf01555995, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1990,6]]",
+  "experiment_id": "experiment:ua2",
+  "experiment_name": null,
+  "label": "UA2 search (1990)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1007/bf01555995",
+    "journal": "Zeitschrift für Physik C Particles and Fields 46 179-189 (1990)",
+    "title": "Search for top quark production at the CERN $$\\bar pp$$ collider"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "69",
+      "confidence": "verified",
+      "definition": "lower limit from a direct search, assuming the top decays to a W boson and a b quark",
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:hep-ex/9608003 (review by Campagnari and Franklin), section VI, reporting Akesson et al., Z. Phys. C 46, 179",
+      "note": "Quoted from a later review of the searches: the original paper could not be read. The review gives the limit at 95% confidence in its text or its table of limits.",
+      "panel": "early",
+      "quote": "resulting in a lower limit of Mtop > 69 GeV/c2",
+      "series": "limit",
+      "side": "lower",
+      "unit": "GeV",
+      "value": 69,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "UA2 1990",
+  "slug": "ua2-1990-top-mass",
+  "sources": [
+    "src:plots-top-review-1996"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

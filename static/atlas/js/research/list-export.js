@@ -7,6 +7,7 @@
 // The row builders are pure (the unit check runs them under Node); exportBar() is the
 // two buttons.
 
+import { routePath } from '../address.js';
 import * as loader from '../loader.js';
 import { fmtDate } from '../model.js';
 import {
@@ -49,7 +50,7 @@ export function resultRows(records, { atlas, provenance, sourcesById, base }) {
       doi: publication.doi || '',
       arxiv: publication.arxiv || '',
       url: publication.url || result.official_url || '',
-      atlas_url: `${base}#/result/${slugOf(result.id)}`,
+      atlas_url: `${base}${routePath({ type: 'result', slug: slugOf(result.id) })}`,
       source_urls: sourceUrlsOf(result.id, provenance, sourcesById),
     };
   });
@@ -70,7 +71,7 @@ export function documentRows(records, { atlas, provenance, sourcesById, base }) 
       arxiv: reference.arxiv || '',
       report_number: reference.report_number || '',
       url: reference.url || '',
-      atlas_url: `${base}#/document/${slugOf(doc.id)}`,
+      atlas_url: `${base}${routePath({ type: 'document', slug: slugOf(doc.id) })}`,
       source_urls: sourceUrlsOf(doc.id, provenance, sourcesById),
     };
   });
@@ -151,7 +152,7 @@ export function exportBar({ kind, atlas, snapshot }) {
     try {
       // The sources of every record are in provenance.json: fetched when asked for, not before.
       const [provenance, sources, manifest] = await Promise.all([loader.getProvenance(), loader.getSources(), loader.getManifest()]);
-      const base = `${window.location.origin}${window.location.pathname}`;
+      const base = window.location.origin;
       const build = kind === 'results' ? resultRows : documentRows;
       const rows = build(records, { atlas, provenance, sourcesById: sources.byId, base });
       const accessed = accessDate();

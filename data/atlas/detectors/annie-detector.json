@@ -82,9 +82,40 @@
   "sources": [
     "src:annie-fnal-pac-2017-physics-proposal",
     "src:annie-loi-2015",
-    "src:annie-official-site"
+    "src:annie-official-site",
+    "src:annie-detector-reconstruction-2025"
   ],
   "specs": {
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.05 m",
+      "locator": "arXiv:2510.26050, detector description",
+      "note": "Water target tank.",
+      "quote": "The ANNIE tank is an upright, cylindrical steel storage tank 3.96 meters tall and 3.05 meters in diameter.",
+      "sources": [
+        "src:annie-detector-reconstruction-2025"
+      ],
+      "unit": "m",
+      "value": 3.05,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.96 m",
+      "locator": "arXiv:2510.26050, detector description",
+      "note": "Water target tank.",
+      "quote": "The ANNIE tank is an upright, cylindrical steel storage tank 3.96 meters tall and 3.05 meters in diameter.",
+      "sources": [
+        "src:annie-detector-reconstruction-2025"
+      ],
+      "unit": "m",
+      "value": 3.96,
+      "verified_at": "2026-12-22"
+    },
     "total_mass": {
       "approx": false,
       "confidence": "verified",
@@ -104,7 +135,7 @@
   "status": "active",
   "subsystems": [],
   "summary": {
-    "plain": "A tank of gadolinium-doped water viewed by photomultiplier tubes and a few fast LAPPD light sensors, with a veto in front and an iron-scintillator muon tracker behind, in an underground hall.",
+    "plain": "A tank of water in an underground hall, viewed by light sensors, with a veto in front and a tracker behind for particles called muons.",
     "technical": "Instrumented tank with 25 t Gd-loaded water as neutrino target and neutron tagger, 8-inch PMTs plus LAPPDs, a front veto against dirt-induced events and an iron-scintillator muon range detector; located in the SciBooNE hall."
   },
   "technology": {

@@ -1,0 +1,110 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1205.5442, abstract",
+    "quote": "Taken together, our results disagree with these expectations at the 3.4 sigma level.",
+    "sources": [
+      "src:babar-b-to-dstar-tau-excess-2012"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:babar"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1205.5442, submission history",
+    "note": "arXiv v1 submission date. Report numbers BABAR-PUB-12/012, SLAC-PUB-15028.",
+    "quote": "Submitted on 24 May 2012 (v1)",
+    "sources": [
+      "src:babar-b-to-dstar-tau-excess-2012"
+    ],
+    "value": "2012-05-24",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:babar"
+  ],
+  "experiment_ids": [
+    "experiment:babar"
+  ],
+  "facility_ids": [
+    "facility:slac"
+  ],
+  "hepdata": null,
+  "id": "result:babar-b-to-dstar-tau-excess-2012",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1205.5442, abstract",
+    "note": "",
+    "quote": "We measure R(D) = 0.440 +- 0.058 +- 0.042 and R(D*) = 0.332 +- 0.024 +- 0.018",
+    "sources": [
+      "src:babar-b-to-dstar-tau-excess-2012"
+    ],
+    "value": "R(D) = 0.440 ± 0.058 ± 0.042 and R(D*) = 0.332 ± 0.024 ± 0.018",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:babar-b-to-dstar-tau-excess-2012"
+      ],
+      "value": "https://arxiv.org/abs/1205.5442",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Evidence for an excess of B -> D(*) Tau Nu decays",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:babar-b-to-dstar-tau-excess-2012"
+    ],
+    "value": "https://arxiv.org/abs/1205.5442",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1205.5442",
+    "doi": "10.1103/PhysRevLett.109.101802",
+    "url": "https://arxiv.org/abs/1205.5442"
+  },
+  "publication_source_id": "src:babar-b-to-dstar-tau-excess-2012",
+  "published": null,
+  "result_type": "anomaly",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "locator": "arXiv:1205.5442, abstract",
+    "note": "",
+    "quote": "Taken together, our results disagree with these expectations at the 3.4 sigma level.",
+    "sources": [
+      "src:babar-b-to-dstar-tau-excess-2012"
+    ],
+    "value": "3.4σ disagreement with the Standard Model (R(D) and R(D*) combined)",
+    "verified_at": "2026-12-22"
+  },
+  "sources": [
+    "src:babar-b-to-dstar-tau-excess-2012"
+  ],
+  "summary": {
+    "plain": "Using its full data set, BaBar found that B mesons decay into the heavy tau lepton more often, relative to electrons and muons, than the Standard Model of particle physics predicts. The collaboration called this evidence for an excess.",
+    "technical": "Full BaBar data sample: R(D) = 0.440 ± 0.058 ± 0.042 and R(D*) = 0.332 ± 0.024 ± 0.018, where R = B(B→D(*)τν)/B(B→D(*)ℓν), ℓ = e, μ. These exceed the Standard Model expectations by 2.0σ and 2.7σ, 3.4σ combined; a type II two-Higgs-doublet charged Higgs cannot explain the excess. B→Dτν is observed at 6.8σ."
+  },
+  "title": "Evidence for an excess of B -> D(*) Tau Nu decays",
+  "topic_ids": [
+    "topic:b-physics",
+    "topic:flavor-physics",
+    "topic:collider-bsm-searches"
+  ],
+  "type": "result",
+  "why_it_matters": "The ratios are sensitive to new physics such as a charged Higgs boson, and BaBar reported that the type II two-Higgs-doublet version cannot explain the excess."
+}

@@ -81,6 +81,36 @@
       "value": 17,
       "verified_at": "2026-10-26"
     },
+    "height": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2 m",
+      "locator": "arXiv:astro-ph/0203500, section II",
+      "note": "The layered shield, printed as one size for a nearly cubic shield.",
+      "quote": "The experiment consists of a 2-meter, nearly cubic, layered shield (with an active-scintillator muon veto) surrounding a cold volume which houses the Ge and Si detectors.",
+      "sources": [
+        "src:cdms-i-exclusion-limits-2002"
+      ],
+      "unit": "m",
+      "value": 2,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2 m",
+      "locator": "arXiv:astro-ph/0203500, section II",
+      "note": "The layered shield, printed as one size for a nearly cubic shield.",
+      "quote": "The experiment consists of a 2-meter, nearly cubic, layered shield (with an active-scintillator muon veto) surrounding a cold volume which houses the Ge and Si detectors.",
+      "sources": [
+        "src:cdms-i-exclusion-limits-2002"
+      ],
+      "unit": "m",
+      "value": 2,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",
@@ -110,12 +140,27 @@
       "unit": "mK",
       "value": 20,
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2 m",
+      "locator": "arXiv:astro-ph/0203500, section II",
+      "note": "The layered shield, printed as one size for a nearly cubic shield.",
+      "quote": "The experiment consists of a 2-meter, nearly cubic, layered shield (with an active-scintillator muon veto) surrounding a cold volume which houses the Ge and Si detectors.",
+      "sources": [
+        "src:cdms-i-exclusion-limits-2002"
+      ],
+      "unit": "m",
+      "value": 2,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "The first stage of the Cryogenic Dark Matter Search: germanium and silicon crystals cooled to 20 thousandths of a degree above absolute zero, in a shallow tunnel under Stanford University. Its 2000 result excluded, at more than 84% confidence, the whole dark matter signal region reported by the DAMA experiment.",
+    "plain": "The first stage of a dark matter search, with very cold crystals in a shallow tunnel under Stanford University, whose 2000 result disfavoured another experiment's claimed signal.",
     "technical": "Four 165 g Ge BLIP (NTD phonon) detectors and a 100 g Si ZIP detector measuring ionization and phonons, in a 20 mK cold volume behind 15 cm Pb, 25 cm polyethylene and a scintillator muon veto at ~17 m.w.e. (Stanford Underground Facility). 1998 Si run (33 live days) and 1998-99 Ge run (96 live days, 3 of 4 detectors; 10.6 kg d after cuts, 15.8 kg d in the later relaxed-fiducial analysis). Limits exclude unexplored space for 10-70 GeV/c^2; 23 candidates consistent with neutron background."
   },
   "technology": {

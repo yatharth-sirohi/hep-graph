@@ -51,7 +51,7 @@
       "confidence": "approximate",
       "end": "1984",
       "locator": "page text, first paragraph",
-      "note": "Approximate: no fetched source gives a coordinate or a hall for this detector in the SPS West Area, so the existing campus-grade point of the CERN Meyrin site (precision 500 m) is used.",
+      "note": "Approximate: no source consulted gives a coordinate or a hall for this detector in the SPS West Area, so the existing campus-grade point of the CERN Meyrin site (precision 500 m) is used.",
       "quote": "The CDHS neutrino experiment at CERN was a collaboration of CERN, Dortmund, Heidelberg and Saclay (later joined by Warsaw) led by Jack Steinberger.",
       "role": "main",
       "site_id": "site:cern-meyrin",
@@ -65,9 +65,40 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:cdhs-knobloch-page-wayback",
-    "src:cern-wa-1103-4572"
+    "src:cern-wa-1103-4572",
+    "src:cdhs-hep-ex9707015"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.75 m",
+      "locator": "arXiv:hep-ex/9707015, section on the CDHSW experiment",
+      "note": "Calorimeter of the upgraded CDHS detector, used by CDHSW.",
+      "quote": "The calorimeter was 3.75 m in diameter, 21 m long, and had a total mass of approximately 1100 tons.",
+      "sources": [
+        "src:cdhs-hep-ex9707015"
+      ],
+      "unit": "m",
+      "value": 3.75,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "21 m",
+      "locator": "arXiv:hep-ex/9707015, section on the CDHSW experiment",
+      "note": "Calorimeter of the upgraded CDHS detector, used by CDHSW.",
+      "quote": "The calorimeter was 3.75 m in diameter, 21 m long, and had a total mass of approximately 1100 tons.",
+      "sources": [
+        "src:cdhs-hep-ex9707015"
+      ],
+      "unit": "m",
+      "value": 21,
+      "verified_at": "2026-12-22"
+    },
     "module_count": {
       "approx": false,
       "confidence": "verified",

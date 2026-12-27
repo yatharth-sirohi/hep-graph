@@ -1,0 +1,82 @@
+{
+  "configuration": {
+    "sources": [
+      "src:argus-lbl-major-detectors-1985"
+    ],
+    "text": "One part, not the whole detector: the main drift chamber of the first Beijing Spectrometer, as described in 1985."
+  },
+  "detector_id": "detector:bes",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the drift chamber"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.2 m",
+          "locator": "LBL-91 Supplement (May 1985), BES, main drift chamber",
+          "note": "",
+          "quote": "Cylindrical, radius 15.5 to 115.0 cm, length 2.2 m",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 2.2,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.5 cm",
+          "locator": "LBL-91 Supplement (May 1985), BES, main drift chamber",
+          "note": "",
+          "quote": "Cylindrical, radius 15.5 to 115.0 cm, length 2.2 m",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "cm",
+          "value": 15.5,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "115.0 cm",
+          "locator": "LBL-91 Supplement (May 1985), BES, main drift chamber",
+          "note": "",
+          "quote": "Cylindrical, radius 15.5 to 115.0 cm, length 2.2 m",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "cm",
+          "value": 115.0,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "main-drift-chamber",
+      "name": "Main drift chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A gas volume strung with wires that records the tracks of charged particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Coil, shower counters, iron yoke and muon counters",
+      "reason": "The outline shows one part, whose whole size is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "bes",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

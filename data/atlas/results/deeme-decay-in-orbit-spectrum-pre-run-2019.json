@@ -1,0 +1,88 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1911.07143, abstract",
+    "quote": "we measured the momentum spectrum of electrons produced through muon-decay-in-orbit from a carbon target at J-PARC MLF D2 Area in March, 2019.",
+    "sources": [
+      "src:precision-2-deeme-status-arxiv-1911-07143"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:deeme"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1911.07143, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 17 Nov 2019",
+    "sources": [
+      "src:precision-2-deeme-status-arxiv-1911-07143"
+    ],
+    "value": "2019-11-17",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:deeme"
+  ],
+  "experiment_ids": [
+    "experiment:deeme"
+  ],
+  "facility_ids": [
+    "facility:j-parc"
+  ],
+  "hepdata": null,
+  "id": "result:deeme-decay-in-orbit-spectrum-pre-run-2019",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:precision-2-deeme-status-arxiv-1911-07143"
+      ],
+      "value": "https://arxiv.org/abs/1911.07143",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Status of the DeeMe Experiment, an Experimental Search for $\\mu$-$e$ Conversion at J-PARC MLF",
+  "notes": "Source is a NuFact 2019 status proceeding by one author for DeeMe; no spectrum values are given in its abstract.",
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:precision-2-deeme-status-arxiv-1911-07143"
+    ],
+    "value": "https://arxiv.org/abs/1911.07143",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1911.07143",
+    "url": "https://arxiv.org/abs/1911.07143"
+  },
+  "publication_source_id": "src:precision-2-deeme-status-arxiv-1911-07143",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:precision-2-deeme-status-arxiv-1911-07143"
+  ],
+  "summary": {
+    "plain": "Before its main search, the DeeMe team used a test spectrometer at J-PARC to measure the momenta of electrons from muons decaying while bound to carbon atoms, a background it must understand.",
+    "technical": "Pre-experiment at the J-PARC MLF D2 area, March 2019: pulsed muon beam on a carbon target, momentum spectrum of muon decay-in-orbit electrons (around 45 to 55 MeV/c) measured with a spectrometer of multi-wire proportional chambers. Reported in a status proceeding; no conversion-search result."
+  },
+  "title": "Status of the DeeMe Experiment, an Experimental Search for $\\mu$-$e$ Conversion at J-PARC MLF",
+  "topic_ids": [
+    "topic:lepton-flavor-violation",
+    "topic:muon-precision-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "Electrons from decay-in-orbit are a background to the muon-to-electron conversion search; the measurement exercised the DeeMe detectors with real beam."
+}

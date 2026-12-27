@@ -1,0 +1,50 @@
+/* "One second at the LHC" (js/views/one-second.js). Tokens from atlas.css. */
+.os-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.os-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1000px; }
+.os-page p { margin: 0; max-width: 80ch; }
+.os-page h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.os-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.os-btn { min-height: 44px; min-width: 44px; }
+.os-stop[aria-pressed="true"] { border: 2px solid var(--teal); font-weight: 700; }
+.os-control { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); }
+.os-control input[type="range"] { flex: 1 1 220px; min-height: 44px; }
+.os-control select { min-height: 44px; padding: 0 var(--space-2); background: var(--panel); color: inherit; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+.os-value { min-width: 8em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.os-inputs { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.os-inputs label { min-width: 16em; }
+.os-stage { display: flex; flex-direction: column; gap: var(--space-3); }
+.os-figure { margin: 0; }
+.os-svg { display: block; width: 100%; height: auto; max-width: 760px; }
+.os-slow { font-weight: 600; font-size: var(--text-sm); }
+.os-svg text { fill: currentColor; font-family: var(--font-ui); }
+.os-svg .os-small { font-size: 14px; }
+.os-svg .os-stamp { font-size: 16px; font-weight: 700; fill: var(--amber); }
+.os-ring { fill: none; stroke: var(--line-strong); stroke-width: 3; }
+.os-ring-fast { stroke: var(--teal); stroke-width: 9; }
+.os-beam0 { fill: var(--teal); }
+.os-beam1 { fill: var(--muted); }
+.os-proton { fill: var(--amber); stroke: currentColor; stroke-width: 1.5; }
+.os-site { fill: none; stroke: var(--amber); stroke-width: 3; }
+.os-hits path { stroke: var(--amber); stroke-width: 2; }
+.os-cells { fill: var(--muted); opacity: 0.45; }
+.os-l1, .os-key-l1 { fill: var(--teal); }
+.os-kept, .os-key-kept { fill: var(--amber); }
+.os-cover { fill: var(--navy); opacity: 0.8; }
+.os-headline { font-size: var(--text-lg); }
+.os-counts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+.os-counts div { flex: 1 1 130px; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-1) var(--space-2); }
+.os-counts dt { color: var(--muted); font-size: var(--text-sm); }
+.os-counts dd { margin: 0; font-size: var(--text-lg); font-weight: 700; font-variant-numeric: tabular-nums; }
+.os-warn { margin: 0; padding: var(--space-2) var(--space-2) var(--space-2) 1.6em; border: 1px solid var(--amber); border-radius: var(--radius-sm); }
+.os-scroll { overflow-x: auto; }
+.os-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.os-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.os-table th, .os-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); }
+.os-citation { width: 100%; }
+.os-note { font-size: var(--text-sm); color: var(--muted); }
+.os-left ul, #os-check { margin: 0; padding-left: 1.2em; max-width: 80ch; }
+@media (max-width: 600px) {
+  .os-controls .os-btn { flex: 1 1 28%; }
+  .os-inputs label { min-width: 0; flex-basis: 100%; }
+  .os-table th, .os-table td { padding: 4px; font-size: var(--text-xs); }
+}

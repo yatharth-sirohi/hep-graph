@@ -126,7 +126,38 @@
     "src:c2-cr-hires-icrc99-first-stereo",
     "src:c2-cr-hires-icrc99-black-rock-hills"
   ],
-  "specs": {},
+  "specs": {
+    "station_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "2 stations",
+      "locator": "arXiv:astro-ph/0703099, description of the detector",
+      "note": "",
+      "quote": "two detector stations (HiRes-I and HiRes-II) located on the U.S. Army Dugway Proving Ground in Utah, 12.6 km apart.",
+      "sources": [
+        "src:c2-cr-hires-gzk"
+      ],
+      "unit": "",
+      "value": 2,
+      "verified_at": "2026-12-22"
+    },
+    "station_spacing": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12.6 km",
+      "locator": "arXiv:astro-ph/0703099, description of the detector",
+      "note": "Distance between HiRes-I and HiRes-II.",
+      "quote": "two detector stations (HiRes-I and HiRes-II) located on the U.S. Army Dugway Proving Ground in Utah, 12.6 km apart.",
+      "sources": [
+        "src:c2-cr-hires-gzk"
+      ],
+      "unit": "km",
+      "value": 12.6,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {

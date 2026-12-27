@@ -1,0 +1,72 @@
+{
+  "date": "2023-12-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2312.11003, submission history",
+  "date_quote": "Submitted on 18 Dec 2023 (v1)",
+  "experiment_id": "experiment:capp",
+  "experiment_name": null,
+  "label": "CAPP multiple-cell haloscope near 22 µeV (2023)",
+  "paper": {
+    "arxiv": "2312.11003",
+    "doi": null,
+    "journal": null,
+    "title": "Experimental search for invisible dark matter axions around 22 {\\mu}eV"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "21.86",
+        "22.00"
+      ],
+      "as_written_y": "KSVZ",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 2.2e-05
+          },
+          "rule": "model-line"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "ksvz",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2312.11003, abstract",
+      "note": "The paper rules out the KSVZ model. Drawn at that model line for 22.00 µeV, the heaviest mass of the range.",
+      "panel": "main",
+      "quote": "The results ruled out the KSVZ axions as dark matter over a mass range between 21.86 and 22.00 {\\mu}eV at a 90% confidence level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        2.186e-05,
+        2.2e-05
+      ],
+      "y": 8.58e-15
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAPP 2023",
+  "slug": "capp-2023-axion",
+  "sources": [
+    "src:plots-capp-2023"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

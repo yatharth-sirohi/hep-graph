@@ -14,7 +14,7 @@
     "lat": 46.3095,
     "locator": "arXiv:1005.5332, §2 'Experimental setup, data samples, and event simulation'",
     "lon": 6.077,
-    "note": "Decimal conversion of the CMS paper's 46 deg 18.57 min N / 6 deg 4.62 min E (46.3095 N, 6.077 E), which refer to the centre of the detector. The quote is the PDF text extraction, in which the degree sign appears as a circle and the minute mark as a trailing 0 (18.570 is 18.57 minutes). precision_m 30 reflects the 0.01 minute rounding of the published values (~18 m in latitude), not a survey uncertainty. The CMS collaboration's own detector page independently places the detector in an underground cavern near Cessy, France.",
+    "note": "Decimal conversion of the CMS paper's 46 deg 18.57 min N / 6 deg 4.62 min E (46.3095 N, 6.077 E), which refer to the centre of the detector. The quote is the PDF text extraction, in which the degree sign appears as a circle and the minute mark as a trailing 0 (18.570 is 18.57 minutes). A stated precision of 30 m reflects the 0.01 minute rounding of the published values (~18 m in latitude), not a survey uncertainty. The CMS collaboration's own detector page independently places the detector in an underground cavern near Cessy, France.",
     "precision_m": 30,
     "quote": "The CMS detector is installed in an underground cavern, with the center of the detector 89 m below Earth’s surface, and 420 m above sea level. The location is 46◦ 18.570 north latitude and 6◦ 4.620 east longitude.",
     "sources": [
@@ -53,16 +53,17 @@
     "website": {
       "confidence": "verified",
       "note": "",
+      "quote": "Go 100 metres underground at our experimental site in Cessy, France",
       "sources": [
-        "src:cms-official-civil-engineering-page"
+        "src:cms-official-detector-page"
       ],
-      "value": "https://cms.cern/detector/civil-engineering",
-      "verified_at": "2026-09-16"
+      "value": "https://cms.cern/detector",
+      "verified_at": "2026-12-22"
     }
   },
   "name": "LHC Point 5 (CMS), Cessy",
   "notes": [
-    "The experiment cavern (UXC55) is quoted by CMS as 53 m long, 27 m wide and 24 m high, 100 m underground; the detector centre is 89 m below the surface and 420 m above sea level.",
+    "A CERN slide of 2 September 2022 gives the CMS experiment cavern (UXC55) as 53 m long, with a span of 24.3 m and a height of 24.5 m. An earlier figure, 53 m long, 27 m wide and 24 m high, was read on a CMS web page about the civil engineering on 16 September 2026; that address now leads to a history page, so the older figure can no longer be checked. The detector centre is 89 m below the surface and 420 m above sea level.",
     "Altitude is left null: the only sourced altitude (420 m a.s.l.) is that of the detector centre underground, not of the surface site."
   ],
   "place": {
@@ -76,6 +77,7 @@
     "src:cms-official-detector-page",
     "src:cms-official-excavation-page",
     "src:cms-official-civil-engineering-page",
+    "src:cms-cern-cavern-dimensions-2022",
     "src:cms-cern-voisins-point-5",
     "src:cms-muon-charge-ratio-paper-2010"
   ],

@@ -1,12 +1,12 @@
 // detector-scale.js — "Detector line-up": the detectors the Atlas has sourced sizes for,
 // drawn side by side at ONE linear scale beside a 1.8 m person.
 //
-//   #/view/detector-scale
+//   /atlas/view/detector-scale
 //
 // What is drawn, and from what:
 //   * each detector's width and height, read from its record's sourced `specs`
 //     (scale-detectors.js says which key gives which dimension); a detector whose record
-//     lacks a number is listed under "not drawn", never drawn from a guess;
+//     lacks a number is counted under "left out" with the reason, never drawn from a guess;
 //   * IceCube, whose instrumented ice is a kilometre deep, in a panel of its own at its
 //     own stated scale (it cannot share the line-up's scale), with the line-up's
 //     detectors drawn again beside it at that same scale. No log or broken axis is used
@@ -17,10 +17,12 @@
 // Mounted by host.js through registry.js.
 
 import {
-  ICECUBE, PERSON_HEIGHT_M, WORKING_TITLE, buildLineup, lengthSpec, packRows,
+  ICECUBE, LEFT_OUT, PERSON_HEIGHT_M, WORKING_TITLE, buildLineup, lengthSpec, packRows, statusWord,
 } from './scale-detectors.js';
+import { enlarge, figureScale } from './chart.js';
 import { EARTH_RADIUS_M, boundsCentre, vertices } from './scale-geometry.js';
-import { statusForTimeline, timelineAbsenceReason } from '../model.js';
+import { readerNote } from '../model.js';
+import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -61,25 +63,9 @@ function num(value) {
   return Number(value.toFixed(digits)).toLocaleString('en-US');
 }
 const mText = (spec) => `${spec.approx ? '~' : ''}${num(spec.metres)} m`;
+const POSTER_WIDTH = 1200; // CSS pixels of the line-up as a poster draws it
+const POSTER_ICE_WIDTH = 460;
 const dimsText = (entry) => `${entry.width.approx ? '~' : ''}${num(entry.width.metres)} × ${entry.height.approx ? '~' : ''}${num(entry.height.metres)} m`;
-
-const STATUS_WORDS = {
-  active: '', upgrade: '', construction: 'under construction', commissioning: 'commissioning',
-  proposed: 'proposed', approved: 'approved', planned: 'planned', completed: 'completed',
-  decommissioned: 'decommissioned', shutdown: 'shut down',
-};
-function statusWord(record, timelineState) {
-  const segments = record.state_segments || [];
-  const resolved = statusForTimeline(segments, timelineState || {});
-  const status = resolved ? resolved.status : null;
-  if (!status) {
-    const reason = timelineAbsenceReason(segments, timelineState || { year: 2026 });
-    if (reason === 'ended') return 'no longer operating';
-    if (reason === 'not_yet') return 'not yet built';
-    return 'no state recorded';
-  }
-  return Object.prototype.hasOwnProperty.call(STATUS_WORDS, status) ? STATUS_WORDS[status] : status;
-}
 
 const NICE_STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
 function niceStep(minMetres) {
@@ -88,7 +74,7 @@ function niceStep(minMetres) {
 
 // -------------------------------------------------------------------- the shapes
 /** The outline of one detector as an SVG path, its box (x, y) top-left, w × h pixels. */
-function outlinePath(shape, x, y, w, hgt) {
+export function outlinePath(shape, x, y, w, hgt) {
   if (shape === 'sphere') {
     const r = hgt / 2;
     return `M ${x + w / 2 - r} ${y + r} a ${r} ${r} 0 1 0 ${2 * r} 0 a ${r} ${r} 0 1 0 ${-2 * r} 0 Z`;
@@ -107,7 +93,7 @@ function outlinePath(shape, x, y, w, hgt) {
 }
 
 /** The ring that shows a cylinder is round (the visible rim of its top, or its near end). */
-function rimPath(shape, x, y, w, hgt) {
+export function rimPath(shape, x, y, w, hgt) {
   if (shape === 'cylinder-v') {
     const ry = Math.min(w * 0.12, hgt * 0.25);
     return `M ${x} ${y + ry} A ${w / 2} ${ry} 0 0 0 ${x + w} ${y + ry}`;
@@ -121,7 +107,7 @@ function rimPath(shape, x, y, w, hgt) {
 
 /** A person, `hgt` pixels tall, standing with feet at (x, base). A line figure: its
  * proportions follow the 1.8 m height, its strokes stay legible at a few pixels. */
-function person(x, base, hgt) {
+export function person(x, base, hgt) {
   const u = hgt / PERSON_HEIGHT_M; // pixels per metre
   const head = Math.max(0.11 * u, 1.3);
   const top = base - hgt;
@@ -135,6 +121,7 @@ function person(x, base, hgt) {
 }
 
 // ------------------------------------------------------------------------ the line-up
+const EXPORT_WIDTH_PX = 1400;
 const GUTTER_PX = 48; // the ruler's column
 const PERSON_SLOT_PX = 34;
 const LABEL_LINE_PX = 15;
@@ -142,11 +129,22 @@ const ROW_PAD_TOP_PX = 18;
 const ROW_GAP_PX = 22;
 const MIN_SLOT_GAP_PX = 14;
 
+/** A long name over several short lines, so that it fits a phone. */
+function wrap(text, most = 24) {
+  const lines = [];
+  for (const word of text.split(' ')) {
+    const last = lines.length - 1;
+    if (last >= 0 && lines[last].length + 1 + word.length <= most) lines[last] += ` ${word}`;
+    else lines.push(word);
+  }
+  return lines;
+}
+
 function labelLines(entry, timelineState) {
-  const status = statusWord(entry.record, timelineState);
+  const status = statusWord(entry.record.state_segments, timelineState);
   return [
-    { text: entry.label, cls: 'ds-t-name' },
-    entry.part ? { text: entry.part, cls: 'ds-t-part' } : null,
+    ...wrap(entry.label).map((text) => ({ text, cls: 'ds-t-name' })),
+    ...wrap(entry.part || '').filter(Boolean).map((text) => ({ text, cls: 'ds-t-part' })),
     { text: dimsText(entry), cls: 'ds-t-dims' },
     status ? { text: status, cls: 'ds-t-status' } : null,
   ].filter(Boolean);
@@ -159,14 +157,14 @@ function labelWidthPx(lines) {
 
 function drawLineup(lineup, width, ppm, timelineState, navigate) {
   const entries = lineup.map((entry) => ({ ...entry, lines: labelLines(entry, timelineState) }));
-  const usable = Math.max(240, width - GUTTER_PX - PERSON_SLOT_PX - 12);
+  const usable = Math.max(200, width - GUTTER_PX - PERSON_SLOT_PX - 12);
   const slotM = (entry) => Math.max(entry.width.metres, labelWidthPx(entry.lines) / ppm);
   const widest = Math.max(...entries.map(slotM));
   const rowWidthM = Math.max(usable / ppm, widest);
   const rows = packRows(entries, rowWidthM, MIN_SLOT_GAP_PX / ppm, slotM);
   const rowPx = rows.map((row) => ({
     row,
-    height: ROW_PAD_TOP_PX + row.heightM * ppm + 8 + 4 * LABEL_LINE_PX,
+    height: ROW_PAD_TOP_PX + row.heightM * ppm + 8 + Math.max(...row.items.map(({ entry }) => entry.lines.length)) * LABEL_LINE_PX,
   }));
   const contentWidth = GUTTER_PX + PERSON_SLOT_PX + rowWidthM * ppm + 12;
   const svgWidth = Math.max(width, Math.ceil(contentWidth));
@@ -216,7 +214,7 @@ function drawLineup(lineup, width, ppm, timelineState, navigate) {
       const top = base - hPx;
       const slug = entry.id.split(':')[1];
       const link = s('a', {
-        class: 'ds-link', href: `#/detector/${slug}`, tabindex: '0', role: 'link', 'data-detector': entry.id,
+        class: 'ds-link', href: routeHref({ type: 'detector', slug }), tabindex: '0', role: 'link', 'data-detector': entry.id,
         'aria-label': `${entry.label}${entry.part ? `, ${entry.part}` : ''}: ${dimsText(entry)}. Open its record.`,
       });
       const open = (event) => {
@@ -236,7 +234,7 @@ function drawLineup(lineup, width, ppm, timelineState, navigate) {
         const iw = entry.inner.width.metres * ppm;
         const ih = entry.inner.height.metres * ppm;
         link.append(s('path', {
-          class: 'ds-inner', d: outlinePath(entry.shape, left + (wPx - iw) / 2, top + (hPx - ih) / 2, iw, ih),
+          class: 'ds-inner', d: outlinePath(entry.inner.shape, left + (wPx - iw) / 2, top + (hPx - ih) / 2, iw, ih),
         }));
       }
       const cx = left + wPx / 2;
@@ -348,16 +346,20 @@ function drawIceCube(ice, lineup, width, timelineState) {
   const textX = xBlock + blockW + 14;
   const dTop = yAt(depthMin.metres);
   const dBot = yAt(depthMax.metres);
+  // Where the panel is narrow the name and sizes stand above the box; beside it they would run
+  // off the panel and under the scale bar.
+  const nameX = compact ? xBlock : textX;
+  const nameY = compact ? dTop - 44 : (dTop + dBot) / 2 - 14;
   svg.append(
     s('line', { class: 'ds-dim', x1: xBlock - 10, x2: xBlock - 10, y1: dTop, y2: dBot }),
-    s('text', { class: 'ds-t-name', x: textX, y: (dTop + dBot) / 2 - 14, text: 'IceCube' }),
-    s('text', { class: 'ds-t-dims', x: textX, y: (dTop + dBot) / 2 + 3, text: `${depthMin.metres.toLocaleString('en-US')}–${depthMax.metres.toLocaleString('en-US')} m deep` }),
-    s('text', { class: 'ds-t-part', x: textX, y: (dTop + dBot) / 2 + 19, text: footprint
+    s('text', { class: 'ds-t-name', x: nameX, y: nameY, text: 'IceCube' }),
+    s('text', { class: 'ds-t-dims', x: nameX, y: nameY + 17, text: `${depthMin.metres.toLocaleString('en-US')}–${depthMax.metres.toLocaleString('en-US')} m deep` }),
+    s('text', { class: 'ds-t-part', x: nameX, y: nameY + 33, text: footprint
       ? `${num(footprint.widthM)} m across, ${num(footprint.heightM)} m north–south` : 'footprint not drawn' }),
   );
   // a scale bar of 1 km, vertical, in this panel's own scale
   const barX = width - 22;
-  const barTop = yAt(axisDepth) - 1000 * kpm;
+  const barTop = yAt(axisDepth) - 1000 * kpm; // below 2,000 m, clear of the words above the box
   svg.append(
     s('line', { class: 'ds-bar', x1: barX, x2: barX, y1: barTop, y2: yAt(axisDepth) }),
     s('line', { class: 'ds-bar', x1: barX - 5, x2: barX + 5, y1: barTop, y2: barTop }),
@@ -401,7 +403,7 @@ function dimensionRows(lineup) {
     }
     if (entry.inner) {
       add(entry.inner.width, `${entry.inner.part}: diameter`);
-      add(entry.inner.height, `${entry.inner.part}: height`);
+      if (entry.inner.height.key !== entry.inner.width.key) add(entry.inner.height, `${entry.inner.part}: height`);
     }
   }
   return rows;
@@ -414,13 +416,54 @@ function summaryTable(lineup, link) {
       .map((label) => h('th', { scope: 'col' }, label)))),
     h('tbody', {}, lineup.slice().sort((a, b) => b.height.metres - a.height.metres).map((entry) => h('tr', {}, [
       h('th', { scope: 'row' }, link(entry)),
-      h('td', { 'data-label': 'What is measured' }, entry.part || 'the detector'),
+      // the records' notes on what was measured arrive with the sources (loadCitations)
+      h('td', { 'data-label': 'What is measured', 'data-measured': entry.id }, entry.part || 'the detector'),
       h('td', { class: 'bs-num', 'data-label': 'Width' }, mText(entry.width)),
       h('td', { class: 'bs-num', 'data-label': 'Height' }, mText(entry.height)),
       h('td', { 'data-label': 'Inside it' }, entry.inner
-        ? `${entry.inner.part}: ${num(entry.inner.width.metres)} × ${num(entry.inner.height.metres)} m (dashed outline)` : '—'),
+        ? `${entry.inner.part}: ${entry.inner.shape === 'sphere' ? `a sphere ${num(entry.inner.width.metres)} m across`
+          : `${num(entry.inner.width.metres)} × ${num(entry.inner.height.metres)} m`} (dashed outline)` : '—'),
     ]))),
   ]));
+}
+
+// ---- entry links: the walk-in model of each detector in the table that has one --------
+async function addModelLinks(body, loader) {
+  try {
+    if (!(await loader.isBundleListed('models/index.json'))) return;
+    const { models } = await loader.getModelIndex();
+    for (const cell of body.querySelectorAll('[data-measured]')) {
+      const slug = cell.dataset.measured.split(':')[1];
+      const name = cell.parentElement.querySelector('th');
+      if (!models[slug] || !name || name.querySelector('.ds-3d')) continue;
+      name.append(' ', h('a', {
+        class: 'ds-3d', href: routeHref({ type: 'view', slug: `model/${slug}` }),
+        'aria-label': `3D model of ${name.textContent.trim()}`,
+      }, '3D'));
+    }
+  } catch (error) {
+    console.error('line-up model links', error); // the table stands without them
+  }
+}
+
+/** How many detectors are not drawn, why, and (for those that record something) which. */
+function leftOutBlock(skipped, total, link, cls) {
+  if (!skipped.length) return null;
+  const groups = Object.keys(LEFT_OUT).map((why) => ({ why, rows: skipped.filter((row) => row.why === why) }))
+    .filter((group) => group.rows.length);
+  return h('div', { class: cls }, [
+    h('p', {}, [
+      h('strong', {}, `${skipped.length} of the ${total} detectors in the Atlas are not drawn. `),
+      'A detector appears here only when its record carries the sourced numbers.',
+    ]),
+    h('ul', {}, groups.map(({ why, rows }) => h('li', { 'data-why': why }, [
+      `${rows.length} ${LEFT_OUT[why]}`,
+      why === 'none' ? '.' : h('details', {}, [
+        h('summary', {}, 'Which ones'),
+        h('p', {}, rows.sort((a, b) => a.name.localeCompare(b.name)).flatMap((row, i) => [i ? '; ' : '', link({ id: row.id, label: row.name })])),
+      ]),
+    ]))),
+  ]);
 }
 
 // ------------------------------------------------------------------------------- mount
@@ -434,12 +477,13 @@ export async function mount(ctx) {
   }
   const lineup = lineup0.drawn;
   const skipped = lineup0.skipped;
+  const total = Object.keys(atlas.detectors).length;
   const { body } = host;
 
   host.setSubtitle(`${lineup.length} detectors at one linear scale, each beside a ${PERSON_HEIGHT_M} m person — and IceCube, a kilometre deep, at its own.`);
   const link = (entry) => {
     const slug = entry.id.split(':')[1];
-    const a = h('a', { class: 'entity-link', href: `#/detector/${slug}` }, entry.label);
+    const a = h('a', { class: 'entity-link', href: routeHref({ type: 'detector', slug }) }, entry.label);
     a.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -473,18 +517,18 @@ export async function mount(ctx) {
     h('h3', { class: 'ds-h3', id: 'ds-ice-h' }, 'IceCube, at its own scale'),
     h('div', { class: 'ds-ice-body' }, [iceWrap, iceCaption]),
   ]);
-  const skippedNote = skipped.length ? h('p', { class: 'ds-skipped' }, [
-    h('strong', {}, 'Not drawn: '),
-    skipped.map((row) => `${row.name} (${row.reason})`).join('; '),
-    '. A detector appears here only when its record carries the sourced numbers.',
-  ]) : null;
+  const skippedNote = leftOutBlock(skipped, total, link, 'ds-skipped');
   body.replaceChildren(...[lede, figure, iceFigure, summaryTable(lineup, link), skippedNote].filter(Boolean));
+  addModelLinks(body, loader); // entry links: "3D" after each name that has a model
 
   // ---- drawing
   let lastWidth = 0;
+  const longest = Math.max(...lineup.map((entry) => entry.width.metres));
   function autoScale(width) {
-    // about 200 m of row on a wide stage; never smaller than 3 px to the metre
-    return Math.min(8, Math.max(3.2, (width - GUTTER_PX - PERSON_SLOT_PX) / 200));
+    // about 200 m of row on a wide stage; never smaller than 3 px to the metre, unless the
+    // longest detector would then not fit on the page
+    const usable = width - GUTTER_PX - PERSON_SLOT_PX - 12;
+    return Math.min(8, Math.max(3.2, (width - GUTTER_PX - PERSON_SLOT_PX) / 200), Math.max(1, usable / longest));
   }
   let scale = 4;
   let ice = null;
@@ -492,20 +536,21 @@ export async function mount(ctx) {
     const width = Math.floor(figureWrap.clientWidth || body.clientWidth || 360);
     if (width < 240) return;
     lastWidth = width;
-    scale = manual == null ? autoScale(width) : manual;
-    const { svg, step } = drawLineup(lineup, width, scale, timelineState, navigate);
-    figureWrap.replaceChildren(svg);
+    const by = figureScale(); // Projector mode: laid out narrower, then enlarged
+    scale = manual == null ? autoScale(width / by) : manual;
+    const { svg, step } = drawLineup(lineup, Math.floor(width / by), scale, timelineState, navigate);
+    figureWrap.replaceChildren(enlarge(svg, by));
     scaleNote.replaceChildren(
-      h('strong', {}, `Scale: ${scale >= 10 ? scale.toFixed(0) : scale.toFixed(1)} pixels to the metre, the same horizontally and vertically. `),
+      h('strong', {}, `Scale: ${scale * by >= 10 ? (scale * by).toFixed(0) : (scale * by).toFixed(1)} pixels to the metre, the same horizontally and vertically. `),
       `The grey ruler marks every ${step} m. No log scale, no broken axis: one linear scale for every shape here. `,
       'IceCube’s kilometre does not fit on it, so it has its own panel below, with its own scale bar. ',
-      `The status under a name (“under construction”, “no longer operating”) is the record’s, for ${timelineState && timelineState.range ? `${timelineState.range[0]}–${timelineState.range[1]}` : (timelineState && timelineState.year != null ? timelineState.year : 'the selected year')} on the timeline.`,
+      `The status under a name (“under construction”, “temporarily shut down”, “no longer operating”) is the record’s, at the end of (or today, for this year) ${timelineState && timelineState.range ? `${timelineState.range[0]}–${timelineState.range[1]}` : (timelineState && timelineState.year != null ? timelineState.year : 'the selected year')} on the timeline.`,
     );
     zoomOut.disabled = scale <= 1.01;
     zoomIn.disabled = scale >= 40;
     if (ice && ice.record) {
       const w = Math.floor(iceWrap.clientWidth || width);
-      iceWrap.replaceChildren(drawIceCube(ice, lineup, Math.max(w, 280), timelineState));
+      iceWrap.replaceChildren(enlarge(drawIceCube(ice, lineup, Math.max(Math.floor(w / by), 280), timelineState), by));
     }
   }
   zoomIn.addEventListener('click', () => { manual = Math.min(40, scale * 1.5); drawAll(); host.announce(`Scale ${manual.toFixed(1)} pixels to the metre.`); });
@@ -528,10 +573,20 @@ export async function mount(ctx) {
   drawAll();
   window.requestAnimationFrame(drawAll);
   // "Export image": the line-up, and IceCube's panel beside it once it has been drawn.
-  host.setExporter(() => ({
-    figures: [figureWrap.querySelector('svg'), iceWrap.querySelector('svg')].filter(Boolean),
-    layout: 'row',
-  }));
+  // The picture is laid out at one wide width, whatever the screen: a phone's column would make a
+  // strip eight times as tall as it is wide. IceCube stands under the rows; on a poster's sheet,
+  // which is wider than it is tall, it stands beside them.
+  host.setExporter((_choice, options) => {
+    const poster = !!options?.poster;
+    const width = poster ? POSTER_WIDTH : EXPORT_WIDTH_PX;
+    const holder = h('div', { class: 'export-holder', 'aria-hidden': 'true' });
+    // A poster is fitted to its sheet; the other sizes keep the scale the reader chose.
+    const figures = [drawLineup(lineup, width, poster || manual == null ? autoScale(width) : manual, timelineState, navigate).svg];
+    if (ice && ice.record) figures.push(drawIceCube(ice, lineup, poster ? POSTER_ICE_WIDTH : EXPORT_WIDTH_PX, timelineState));
+    holder.append(...figures);
+    figureWrap.after(holder);
+    return { figures, layout: poster ? 'row' : 'column', release: () => holder.remove() };
+  });
 
   // ---- IceCube's panel needs the South Pole map's geometry: fetched now, after the first paint
   let destroyed = false;
@@ -543,24 +598,25 @@ export async function mount(ctx) {
       return;
     }
     const f = result.footprint;
+    drawAll();
     iceCaption.replaceChildren(
       h('strong', {}, 'A different scale. '),
-      `The bar at the right is 1 km. The instrumented ice lies ${result.depthMin.metres.toLocaleString('en-US')}–${result.depthMax.metres.toLocaleString('en-US')} m below the surface`,
+      `The vertical bar in this panel is 1 km. The instrumented ice lies ${result.depthMin.metres.toLocaleString('en-US')}–${result.depthMax.metres.toLocaleString('en-US')} m below the surface`,
       result.volume ? `, holding ${result.volume.display}` : '',
       result.spacing ? `, on strings ${mText(result.spacing)} apart` : '',
       '. ',
       f ? `The footprint (${num(f.widthM)} × ${num(f.heightM)} m${f.areaM2 ? `, ${(f.areaM2 / 1e6).toFixed(2)} km² for the 78 standard strings` : ''}) and every string are drawn from the Atlas’s own South Pole geometry records. ` : '',
-      'The detectors of the line-up above stand on the surface line at this same scale, to show how small they are beside it (they are not at IceCube’s depth).',
+      iceWrap.querySelector('.ds-strip')
+        ? 'The detectors of the line-up above stand on the surface line at this same scale, to show how small they are beside it (they are not at IceCube’s depth).' : '',
       result.note ? ` ${result.note}` : '',
     );
-    drawAll();
     fillIceMethod(host.method, result);
   }).catch((error) => {
     if (destroyed) return;
     iceWrap.replaceChildren(h('p', { class: 'error-note', role: 'alert' }, `IceCube's panel could not be drawn: ${error.message}.`));
   });
   // the method is useful before IceCube's geometry arrives; its IceCube part fills in after
-  fillMethod(host.method, { lineup, skipped, link, loader, getDestroyed: () => destroyed });
+  fillMethod(host.method, { lineup, skipped, total, link, loader, table: body, getDestroyed: () => destroyed });
 
   host.announce(`${WORKING_TITLE}: ${lineup.length} detectors drawn at one scale beside a ${PERSON_HEIGHT_M} metre person.`);
 
@@ -580,7 +636,7 @@ export async function mount(ctx) {
 // ------------------------------------------------------------------ the method disclosure
 let methodToken = 0;
 
-function fillMethod(el, { lineup, skipped, link, loader, getDestroyed }) {
+function fillMethod(el, { lineup, skipped, total, link, loader, table, getDestroyed }) {
   const token = ++methodToken;
   const rows = dimensionRows(lineup);
   const sourceTable = h('div', { class: 'bs-table-scroll' }, h('table', { class: 'bs-table ds-source-table' }, [
@@ -589,7 +645,7 @@ function fillMethod(el, { lineup, skipped, link, loader, getDestroyed }) {
       .map((label) => h('th', { scope: 'col' }, label)))),
     h('tbody', {}, rows.map((row) => h('tr', { 'data-detector': row.detectorId, 'data-spec': row.spec.key }, [
       h('th', { scope: 'row' }, link(row.entry)),
-      h('td', { 'data-label': 'Dimension' }, [row.what, h('div', { class: 'ds-spec-key' }, `specs.${row.spec.key}`)]),
+      h('td', { 'data-label': 'Dimension' }, row.what),
       h('td', { class: 'bs-num', 'data-label': 'Value' }, mText(row.spec)),
       h('td', { class: 'ds-cite', 'data-cite': `${row.detectorId}|${row.spec.key}`, 'data-label': 'Source and locator' }, 'Loading the source…'),
       h('td', { class: 'ds-quote', 'data-quote': `${row.detectorId}|${row.spec.key}`, 'data-label': 'Quoted from the source' }, ''),
@@ -597,25 +653,26 @@ function fillMethod(el, { lineup, skipped, link, loader, getDestroyed }) {
   ]));
   put(el,
     h('p', { class: 'ds-method-intro' }, [
-      'Every size on this page is a number in a detector record’s sourced `specs`; the code only chooses a shape and which numbers are its width and height. ',
+      'Every size on this page is a sourced number from a detector’s record; the page only chooses a shape and which numbers are its width and height. ',
       'The table gives each number beside the sentence its source uses, so it can be checked against the source.',
     ]),
     h('h3', {}, 'How it is drawn'),
     h('ul', { class: 'ds-method-list' }, [
       h('li', {}, 'Scale: one pixel-per-metre factor for the whole line-up, the same on both axes. The ruler and the grid lines mark whole metres; the person is 1.8 m, a drawing convention and not a record.'),
-      h('li', {}, 'Shapes: a vertical cylinder (Super-Kamiokande, Hyper-Kamiokande, LZ’s water shield) is drawn as its side view, with its diameter as width and its height as height; a horizontal cylinder (ATLAS, CMS, KATRIN’s main spectrometer, the STAR TPC) with its length as width and its diameter as height; a sphere (JUNO, SNO, MiniBooNE) by its diameter; a box (DUNE’s cryostat, the NOvA far detector, ALICE, LHCb) by its length and height. The real instruments are not these simple solids.'),
-      h('li', {}, 'Super-Kamiokande’s dashed inner outline is its inner detector, drawn centred in the tank; the detector paper says about 2.5 m of water remain on every side of it.'),
+      h('li', {}, 'Shapes: a vertical cylinder (Super-Kamiokande, Hyper-Kamiokande, LZ’s water shield, JUNO’s water pool where its size is recorded) is drawn as its side view, with its diameter as width and its height as height; a horizontal cylinder (ATLAS, CMS, KATRIN’s main spectrometer, the STAR TPC) with its length as width and its diameter as height; a sphere (SNO, MiniBooNE, or JUNO’s central detector) by its diameter; a box (DUNE’s cryostat, the NOvA far detector, ALICE, LHCb) by its length and height. The real instruments are not these simple solids.'),
+      h('li', {}, 'For the other detectors the shape follows from the sizes recorded: a length and a height make a box; a length and a diameter a lying cylinder; a diameter and a height, or a tank or vessel, an upright cylinder; a cryostat with a length a box, and one without a length an upright cylinder. Where the size is that of a shield, tank, magnet or vessel and not of the whole instrument, the words under the shape say which. The size of an inner volume is not drawn.'),
+      h('li', {}, 'Super-Kamiokande’s dashed inner outline is its inner detector, drawn centred in the tank; the detector paper says about 2.5 m of water remain on every side of it. JUNO’s central detector, where it is shown inside the water pool, is drawn centred too.'),
       h('li', {}, 'Rows are filled tallest first at one scale; where the page is narrow they wrap. “Larger” and “Smaller” change the scale for every shape together.'),
       h('li', {}, 'IceCube is a kilometre of instrumented ice, which cannot share the line-up’s scale without shrinking every other detector to nothing. It is in its own panel at its own stated scale (the 1 km bar), a linear scale too, with the line-up’s detectors drawn again beside it at that scale. Nothing on the page uses a logarithmic or a broken scale.'),
-      h('li', {}, 'Sizes are overall dimensions as each source states them: some are internal (the DUNE cryostat), some outer (the SK tank), and for a part of a larger instrument (KATRIN’s main spectrometer, the STAR TPC, LZ’s water shield) the part is named. Detectors are not drawn at their depths.'),
+      h('li', {}, 'Sizes are overall dimensions as each source states them: some are internal (a cryostat recorded by its inside size), some outer (the SK tank), and for a part of a larger instrument (KATRIN’s main spectrometer, the STAR TPC, LZ’s water shield) the part is named; the table of sizes repeats the record’s note on what was measured. The smallest detectors are only a dot at this scale. Detectors are not drawn at their depths.'),
     ]),
     h('h3', {}, 'Every dimension and its source'),
     sourceTable,
     h('div', { class: 'ds-method-ice', id: 'ds-method-ice' }),
     skipped.length ? h('h3', {}, 'Not drawn') : null,
-    skipped.length ? h('ul', { class: 'ds-method-list' }, skipped.map((row) => h('li', {}, `${row.name}: ${row.reason}.`))) : null,
+    leftOutBlock(skipped, total, link, 'ds-method-list'),
   );
-  loadCitations(el, rows, loader, token, getDestroyed);
+  loadCitations(el, table, rows, loader, token, getDestroyed);
 }
 
 /** IceCube's part of the method, once its geometry records have loaded. */
@@ -641,7 +698,7 @@ function fillIceMethod(el, ice) {
   );
 }
 
-async function loadCitations(el, rows, loader, token, getDestroyed) {
+async function loadCitations(el, table, rows, loader, token, getDestroyed) {
   const holders = [...el.querySelectorAll('.ds-cite')];
   try {
     const [prov, sources] = await Promise.all([loader.getProvenance(), loader.getSources()]);
@@ -666,13 +723,20 @@ async function loadCitations(el, rows, loader, token, getDestroyed) {
         claim.locator ? h('div', { class: 'ds-locator' }, claim.locator) : null,
         h('div', { class: 'ds-locator' }, `${claim.confidence || 'confidence not recorded'}${claim.verified_at ? `, checked ${claim.verified_at}` : ''}`),
       );
-      quote.replaceChildren(claim.quote ? h('q', {}, claim.quote) : '—');
+      const note = readerNote(claim.note);
+      put(quote,
+        claim.quote ? h('q', {}, claim.quote) : h('span', {}, '—'),
+        note ? h('div', { class: 'ds-spec-note' }, note) : null);
+      const measured = table.querySelector(`[data-measured="${row.detectorId}"]`);
+      if (note && measured && ![...measured.children].some((el2) => el2.textContent === note)) {
+        measured.append(h('div', { class: 'ds-spec-note' }, note));
+      }
     }
   } catch (error) {
     if (getDestroyed() || token !== methodToken) return;
     for (const holder of holders) {
       const retry = h('button', { type: 'button', class: 'text-btn' }, 'Retry');
-      retry.addEventListener('click', () => loadCitations(el, rows, loader, token, getDestroyed));
+      retry.addEventListener('click', () => loadCitations(el, table, rows, loader, token, getDestroyed));
       holder.replaceChildren(h('span', { class: 'error-note', role: 'alert' }, `Could not load the sources: ${error.message}. `), retry);
     }
   }

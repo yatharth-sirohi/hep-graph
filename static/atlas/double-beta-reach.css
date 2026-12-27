@@ -1,0 +1,54 @@
+/* "How big, how clean" (js/views/double-beta-reach.js). Tokens from atlas.css. */
+.db-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.db-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1200px; }
+.db-page p { margin: 0; max-width: 80ch; }
+.db-page h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.db-main { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.db-controls { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-3); margin: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.db-control { display: grid; grid-template-columns: minmax(0, 1fr) 7.5em; gap: 0 var(--space-2); align-items: center; }
+.db-control select { grid-column: 1 / -1; }
+.db-control label { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--muted); }
+.db-control input[type="range"] { min-height: 44px; min-width: 0; width: 100%; }
+.db-page select, .db-page input[type="number"] { min-height: 44px; width: 100%; min-width: 0; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+.db-btn { min-height: 44px; min-width: 44px; }
+.db-row { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+.db-figure { margin: 0; min-width: 0; }
+.db-svg { display: block; width: 100%; height: auto; }
+.db-svg text { fill: currentColor; font-family: var(--font-ui); font-size: 13px; }
+.db-svg .db-grid { stroke: currentColor; stroke-width: 1; opacity: 0.18; }
+.db-svg .db-frame { fill: none; stroke: currentColor; opacity: 0.55; }
+.db-curve { fill: none; stroke: var(--teal); stroke-width: 3; }
+.db-free { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 8 5; }
+.db-root { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 2 4; }
+.db-cross { stroke: currentColor; stroke-width: 1; stroke-dasharray: 4 3; opacity: 0.7; }
+.db-limit { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 12 4; }
+.db-svg .db-limit-label { fill: var(--amber); }
+.db-counting { fill: currentColor; }
+.db-fit { fill: none; stroke: currentColor; stroke-width: 2; }
+.db-you { fill: var(--teal); stroke: currentColor; stroke-width: 2; }
+.db-key { display: flex; flex-wrap: wrap; gap: 2px var(--space-3); margin: var(--space-1) 0 0; padding: 0; list-style: none; font-size: var(--text-sm); color: var(--muted); }
+.db-answer { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
+.db-answer p + p, .db-method p + p { margin-top: var(--space-2); }
+.db-big { font-size: var(--text-lg); font-weight: 700; white-space: nowrap; }
+.db-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 var(--space-3); margin: 0; }
+.db-facts div { display: flex; flex-direction: column; border-bottom: 1px solid var(--line); padding: 4px 0; }
+.db-facts dt { color: var(--muted); font-size: var(--text-sm); }
+.db-facts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.db-warn { font-size: var(--text-sm); color: var(--amber); }
+.db-note { font-size: var(--text-sm); color: var(--muted); }
+.db-scroll { overflow-x: auto; }
+.db-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); }
+.db-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.db-table th, .db-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.db-left ul { margin: 0; padding-left: 1.2em; max-width: 80ch; }
+@media (max-width: 900px) {
+  .db-main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .db-actions .db-btn { flex: 1 1 100%; }
+  .db-table, .db-table caption, .db-table tbody, .db-table tr, .db-table th, .db-table td { display: block; }
+  .db-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .db-table tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  .db-table th, .db-table td { border: 0; padding: 1px 0; }
+  .db-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+}

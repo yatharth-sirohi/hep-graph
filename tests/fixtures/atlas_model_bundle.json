@@ -1,0 +1,593 @@
+{
+ "collider": {
+  "schema": "hep-atlas/0.2",
+  "slug": "fixture-collider",
+  "detector_id": "detector:fixture-collider",
+  "name": "Fixture collider",
+  "template": "collider-barrel",
+  "level": "layered",
+  "configuration": {},
+  "frame": {
+   "origin": "The middle",
+   "floor_y": -7,
+   "floor_sourced": false
+  },
+  "bounds": {
+   "min": [
+    -7,
+    -7,
+    -12.85
+   ],
+   "max": [
+    7,
+    7,
+    12.85
+   ]
+  },
+  "size_text": "25.7 m long, 14 m across",
+  "layers": [
+   {
+    "id": "tracker",
+    "name": "Silicon tracker",
+    "role": "tracker",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "tube",
+     "axis": "z",
+     "r0": 0.2,
+     "r1": 1.16,
+     "z0": -2.9,
+     "z1": 2.9,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": false
+    },
+    "facts": [
+     {
+      "label": "Inner radius",
+      "quantity": {
+       "display": "0.2 m",
+       "quote": "Made-up test fixture, not a measurement.",
+       "locator": "fixture",
+       "sources": [
+        "src:fixture"
+       ],
+       "confidence": "verified"
+      }
+     }
+    ],
+    "material": null
+   },
+   {
+    "id": "ecal",
+    "name": "Crystal calorimeter",
+    "role": "em_calorimeter",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "tube",
+     "axis": "z",
+     "r0": 1.29,
+     "r1": 1.77,
+     "z0": -3,
+     "z1": 3,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": false
+    },
+    "facts": [
+     {
+      "label": "Inner radius",
+      "quantity": {
+       "display": "1.29 m",
+       "quote": "Made-up test fixture, not a measurement.",
+       "locator": "fixture",
+       "sources": [
+        "src:fixture"
+       ],
+       "confidence": "verified"
+      }
+     }
+    ],
+    "material": null
+   },
+   {
+    "id": "hcal",
+    "name": "Brass calorimeter",
+    "role": "hadron_calorimeter",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "tube",
+     "axis": "z",
+     "r0": 1.77,
+     "r1": 2.95,
+     "z0": -4.3,
+     "z1": 4.3,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": false
+    },
+    "facts": [
+     {
+      "label": "Outer radius",
+      "quantity": {
+       "display": "2.95 m",
+       "quote": "Made-up test fixture, not a measurement.",
+       "locator": "fixture",
+       "sources": [
+        "src:fixture"
+       ],
+       "confidence": "verified"
+      }
+     }
+    ],
+    "material": null
+   },
+   {
+    "id": "solenoid",
+    "name": "Superconducting solenoid",
+    "role": "magnet",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "tube",
+     "axis": "z",
+     "r0": 3.15,
+     "r1": 3.462,
+     "z0": -6.25,
+     "z1": 6.25,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": false
+    },
+    "facts": [
+     {
+      "label": "Inner diameter",
+      "quantity": {
+       "display": "6.3 m",
+       "quote": "Made-up test fixture, not a measurement.",
+       "locator": "fixture",
+       "sources": [
+        "src:fixture"
+       ],
+       "confidence": "verified"
+      }
+     }
+    ],
+    "material": null
+   },
+   {
+    "id": "yoke",
+    "name": "Iron yoke, barrel",
+    "role": "muon_system",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "tube",
+     "axis": "z",
+     "r0": 4.0,
+     "r1": 7.0,
+     "z0": -6.5,
+     "z1": 6.5,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": false
+    },
+    "facts": [
+     {
+      "label": "Outer diameter",
+      "quantity": {
+       "display": "14 m",
+       "quote": "Made-up test fixture, not a measurement.",
+       "locator": "fixture",
+       "sources": [
+        "src:fixture"
+       ],
+       "confidence": "verified"
+      }
+     }
+    ],
+    "material": null
+   },
+   {
+    "id": "endcaps",
+    "name": "Iron yoke, endcaps",
+    "role": "muon_system",
+    "what": "A part of a test fixture.",
+    "ghost": true,
+    "ghost_reason": "A made-up reason.",
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "tube",
+     "axis": "z",
+     "r0": 1.16,
+     "r1": 7.0,
+     "z0": 6.5,
+     "z1": 10.8,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": true
+    },
+    "facts": [],
+    "material": null
+   },
+   {
+    "id": "forward",
+    "name": "Forward calorimeter",
+    "role": "hadron_calorimeter",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "tube",
+     "axis": "z",
+     "r0": 0.125,
+     "r1": 1.3,
+     "z0": 11.2,
+     "z1": 12.85,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": true
+    },
+    "facts": [
+     {
+      "label": "Outer radius",
+      "quantity": {
+       "display": "1.3 m",
+       "quote": "Made-up test fixture, not a measurement.",
+       "locator": "fixture",
+       "sources": [
+        "src:fixture"
+       ],
+       "confidence": "verified"
+      }
+     }
+    ],
+    "material": null
+   }
+  ],
+  "field": [],
+  "not_drawn": [],
+  "fire": {
+   "ok": false
+  },
+  "text": "Fixture collider is a made-up model for tests.",
+  "version": ""
+ },
+ "every_kind": {
+  "schema": "hep-atlas/0.2",
+  "slug": "fixture-kinds",
+  "detector_id": "detector:fixture-kinds",
+  "name": "Fixture of every kind",
+  "template": "long-spectrometer",
+  "level": "layered",
+  "configuration": {},
+  "frame": {
+   "origin": "The middle",
+   "floor_y": -8,
+   "floor_sourced": false
+  },
+  "bounds": {
+   "min": [
+    -10,
+    -8,
+    -8
+   ],
+   "max": [
+    10,
+    10,
+    89
+   ]
+  },
+  "size_text": "97 m long, 20 m across",
+  "layers": [
+   {
+    "id": "tube-y",
+    "name": "Upright vessel",
+    "role": "cryostat",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "tube",
+     "axis": "y",
+     "r0": 4.95,
+     "r1": 5,
+     "z0": -6,
+     "z1": 6,
+     "closed": true,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": false
+    },
+    "facts": [],
+    "material": null
+   },
+   {
+    "id": "sphere",
+    "name": "Ball vessel",
+    "role": "target_volume",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "sphere",
+     "r0": 2.9,
+     "r1": 3,
+     "closed": true,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": false
+    },
+    "facts": [],
+    "material": null
+   },
+   {
+    "id": "sensors",
+    "name": "Sensors on the ball",
+    "role": "photodetectors",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "surface_units",
+     "on": "sphere",
+     "count": 200,
+     "unit_d": 0.3
+    },
+    "facts": [],
+    "material": null
+   },
+   {
+    "id": "cone",
+    "name": "Nose cone",
+    "role": "support",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "cone",
+     "axis": "z",
+     "r_from": 1,
+     "r_to": 2,
+     "z0": 7,
+     "z1": 9,
+     "wall": 0.1,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": false
+    },
+    "facts": [],
+    "material": null
+   },
+   {
+    "id": "box",
+    "name": "Hollow box",
+    "role": "shielding",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "box",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": false,
+     "x0": -6,
+     "x1": 6,
+     "y0": -7,
+     "y1": 7,
+     "z0": -8,
+     "z1": -7,
+     "wall": 0.2
+    },
+    "facts": [],
+    "material": null
+   },
+   {
+    "id": "planes",
+    "name": "Plane stack",
+    "role": "tracker",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "planes",
+     "x0": -4,
+     "x1": 4,
+     "y0": -4,
+     "y1": 4,
+     "z0": 10,
+     "z1": 20,
+     "count": 40,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": false
+    },
+    "facts": [],
+    "material": null
+   },
+   {
+    "id": "toroid",
+    "name": "Toroid coils",
+    "role": "magnet",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "toroid",
+     "axis": "z",
+     "count": 8,
+     "r0": 6,
+     "r1": 10,
+     "z0": 21,
+     "z1": 46,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": false
+    },
+    "facts": [],
+    "material": null
+   },
+   {
+    "id": "dipole",
+    "name": "Dipole magnet",
+    "role": "magnet",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "dipole",
+     "x0": -5.5,
+     "x1": 5.5,
+     "y0": -4,
+     "y1": 4,
+     "z0": 47,
+     "z1": 52,
+     "gap": 3.5,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mirror": false
+    },
+    "facts": [],
+    "material": null
+   },
+   {
+    "id": "strings",
+    "name": "Strings",
+    "role": "photodetectors",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "strings",
+     "count": 19,
+     "spacing": 2,
+     "y0": -8,
+     "y1": 2,
+     "units_per_string": 10,
+     "unit_d": 0.3,
+     "at": [
+      0,
+      0,
+      62
+     ],
+     "mirror": false
+    },
+    "facts": [],
+    "material": null
+   },
+   {
+    "id": "ground",
+    "name": "Ground stations",
+    "role": "veto",
+    "what": "A part of a test fixture.",
+    "ghost": false,
+    "ghost_reason": null,
+    "drawn_note": null,
+    "beyond_envelope": null,
+    "geom": {
+     "kind": "ground_units",
+     "count": 19,
+     "spacing": 3,
+     "unit_d": 1.2,
+     "unit_height": 0.8,
+     "at": [
+      0,
+      0,
+      80
+     ],
+     "mirror": false
+    },
+    "facts": [],
+    "material": null
+   }
+  ],
+  "field": [],
+  "not_drawn": [],
+  "fire": {
+   "ok": false
+  },
+  "text": "Fixture of every kind is a made-up model for tests.",
+  "version": ""
+ }
+}

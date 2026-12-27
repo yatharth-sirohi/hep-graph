@@ -7,8 +7,8 @@
   "distinct_from": [],
   "formation": {
     "confidence": "uncertain",
-    "locator": "no formation date on the fetched pages",
-    "note": "No fetched source states a collaboration formation date.",
+    "locator": "no formation date on the pages consulted",
+    "note": "No source consulted states a collaboration formation date.",
     "sources": [
       "src:hadron2-qweak-home-page",
       "src:hadron2-qweak-weak-charge-arxiv-2019"
@@ -78,7 +78,7 @@
   },
   "name": "Qweak",
   "notes": [
-    "Formation date and membership not recorded: not stated in fetched sources."
+    "Formation date not recorded: not stated in sources consulted."
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
@@ -87,8 +87,8 @@
   ],
   "status": "completed",
   "summary": {
-    "plain": "The collaboration of physicists who built and ran the Qweak experiment in Hall C at Jefferson Lab.",
-    "technical": "Qweak Collaboration (JLab experiment E08-016 in Hall C); collaboration membership counts are not recorded because no fetched source states them."
+    "plain": "The physicists behind Qweak at Jefferson Lab, which measured the proton's weak charge as a precision test of the Standard Model.",
+    "technical": "Qweak Collaboration (JLab experiment E08-016 in Hall C); collaboration membership counts are not recorded because no source consulted states them."
   },
   "superseded_by": null,
   "type": "collaboration"

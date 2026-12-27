@@ -1,0 +1,55 @@
+{
+  "date": "2001-03-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ph/0103062, submission history",
+  "date_quote": "Submitted on 6 Mar 2001",
+  "experiment_id": "experiment:heidelberg-moscow",
+  "experiment_name": null,
+  "label": "Heidelberg-Moscow, 35.5 kg yr (2001)",
+  "paper": {
+    "arxiv": "hep-ph/0103062",
+    "doi": "10.1007/s100500170022",
+    "journal": "Eur.Phys.J.A12:147-154,2001",
+    "title": "Latest Results from the Heidelberg-Moscow Double Beta Decay Experiment"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.9",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+25
+        },
+        "note": "The power of ten, 10^25, is printed after the number in a form the reader of numbers does not take.",
+        "rule": "scale"
+      },
+      "definition": "Pulse shape analysis, 35.5 kg yr, 90% CL",
+      "key": "ge76",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ph/0103062, abstract",
+      "panel": "main",
+      "quote": "The lower limit on the half-life of the 0nu beta-beta decay obtained with pulse shape analysis is (T_(1/2))^(0_nu) > 1.9 x 10^(25) [3.1 x 10^(25)] years with 90% C.L. (68% C.L.) (with 35.5 kg y).",
+      "series": "ge76",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.9e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Heidelberg-Moscow 2001",
+  "slug": "heidelberg-moscow-2001-double-beta",
+  "sources": [
+    "src:plots-heidelberg-moscow-2001"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

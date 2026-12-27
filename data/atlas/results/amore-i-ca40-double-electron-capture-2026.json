@@ -1,8 +1,8 @@
 {
   "aliases": [],
   "claim": {
-    "locator": "arXiv:2607.08039, abstract",
-    "quote": "No significant excess is observed, and a lower limit on the half-life is obtained as $T^{0\\nu}_{1/2} > 1.7 \\times 10^{22}$ yr at 90$\\%$ confidence level.",
+    "locator": "arXiv:2607.08039v2, abstract",
+    "quote": "No significant excess is observed, and a lower limit on the half-life is obtained as $T^{0\\nu}_{1/2} > 2.0 \\times 10^{22}$ yr at 90$\\%$ confidence level.",
     "sources": [
       "src:amore-i-ca40-double-electron-capture-2026"
     ]
@@ -41,16 +41,16 @@
     "approx": false,
     "confidence": "verified",
     "dimension": "time",
-    "display": "1.7 x 10^22 yr",
-    "locator": "arXiv:2607.08039, abstract",
-    "note": "Half-life limit for 0v2EC of 40Ca, 90% C.L.",
-    "quote": "$T^{0\\nu}_{1/2} > 1.7 \\times 10^{22}$ yr at 90$\\%$ confidence level",
+    "display": "> 2.0 x 10^22 yr (90% CL)",
+    "locator": "arXiv:2607.08039v2, abstract",
+    "note": "Half-life limit for 0v2EC of 40Ca, 90% C.L. Version 2 of the preprint (19 November 2026) gives 2.0 x 10^22 yr; version 1 (9 July 2026) gave 1.7 x 10^22 yr.",
+    "quote": "$T^{0\\nu}_{1/2} > 2.0 \\times 10^{22}$ yr at 90$\\%$ confidence level",
     "sources": [
       "src:amore-i-ca40-double-electron-capture-2026"
     ],
     "unit": "yr",
-    "value": 1.7e+22,
-    "verified_at": "2026-10-26"
+    "value": 2e+22,
+    "verified_at": "2026-12-22"
   },
   "key_value_text": null,
   "links": {
@@ -87,7 +87,7 @@
     "src:amore-i-ca40-double-electron-capture-2026"
   ],
   "summary": {
-    "plain": "Using the AMoRE-I calcium-molybdate crystals, AMoRE searched for neutrinoless double electron capture of calcium-40 and saw no significant excess, setting a half-life lower limit of 1.7 x 10^22 years at 90% confidence.",
+    "plain": "Using the AMoRE-I calcium-molybdate crystals, AMoRE searched for neutrinoless double electron capture of calcium-40 and saw no significant excess, setting a half-life lower limit of 2.0 x 10^22 years at 90% confidence.",
     "technical": "Exposure 7.32 kg yr from thirteen 40Ca100MoO4 crystals; a probe of lepton-number violation beyond the primary 100Mo search (arXiv preprint)."
   },
   "title": "A study of neutrinoless double electron capture in $^{40}$Ca from the AMoRE experiment",

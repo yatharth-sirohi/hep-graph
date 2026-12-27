@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "ESTEC"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 52.234,
+    "locator": "ROR organization record https://ror.org/03h3jqn23, locations[0]",
+    "lon": 4.44474,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-03h3jqn23"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "NL"
+  ],
+  "country": "NL",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/03h3jqn23"
+  },
+  "facility_id": null,
+  "id": "institution:european-space-research-and-technology-centre",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-03h3jqn23"
+      ],
+      "value": "http://www.esa.int/About_Us/ESTEC",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "European Space Research and Technology Centre",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Noordwijk-Binnen",
+    "country": "NL",
+    "region": "South Holland"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-03h3jqn23"
+  ],
+  "summary": {
+    "plain": "A research institute in Noordwijk-Binnen, The Netherlands.",
+    "technical": "Research institute (ROR https://ror.org/03h3jqn23); established 1968."
+  },
+  "type": "institution"
+}

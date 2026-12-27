@@ -63,7 +63,7 @@
       "confidence": "approximate",
       "end": "1984-09-03",
       "locator": "Administrative history, CHARM experiments",
-      "note": "Approximate: no fetched source gives a coordinate or a hall for this detector in the SPS West Area, so the existing campus-grade point of the CERN Meyrin site (precision 500 m) is used. 'WA' is CERN's West Area experiment prefix (CERN Archives list WA9 as 'West Area experiment 9').",
+      "note": "Approximate: no source consulted gives a coordinate or a hall for this detector in the SPS West Area, so the existing campus-grade point of the CERN Meyrin site (precision 500 m) is used. 'WA' is CERN's West Area experiment prefix (CERN Archives list WA9 as 'West Area experiment 9').",
       "quote": "WA18: The data-taking of this SPS experiment began in 1978.",
       "role": "main",
       "site_id": "site:cern-meyrin",
@@ -78,7 +78,8 @@
   "sources": [
     "src:cern-wa-1103-4572",
     "src:cern-wa-courier-neutrinos-stop-going-west-1998",
-    "src:charm-cern-archives-guide"
+    "src:charm-cern-archives-guide",
+    "src:cdhs-hep-ex9707015"
   ],
   "specs": {
     "total_mass": {
@@ -100,7 +101,7 @@
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "A low-density calorimeter of marble plates and tracking tubes, chosen so that neutrino collisions would leave clear, easily measured tracks, with a muon spectrometer behind it.",
+    "plain": "A detector of marble plates, chosen to be light so that neutrino collisions leave clear tracks, followed by a magnet measuring particles called muons.",
     "technical": "78 marble (CaCO3) plates with proportional tubes and scintillators, surrounded by magnetised iron frames, followed by a muon spectrometer of magnetised iron toroids."
   },
   "technology": {

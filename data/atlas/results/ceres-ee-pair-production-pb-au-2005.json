@@ -39,7 +39,17 @@
   "hepdata": null,
   "id": "result:ceres-ee-pair-production-pb-au-2005",
   "key_value": null,
-  "key_value_text": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "abstract",
+    "note": "",
+    "quote": "The enhancement over the reference of neutral meson decays amounts to a factor of 2.31$\\pm0.19 (stat.)\\pm0.55 (syst.)\\pm0.69 (decays)$ for semi-central collisions (28% $\\sigma/\\sigma_{geo}$) when yields are integrated over $m>$ 200 MeV/$c^2$ in invariant mass.",
+    "sources": [
+      "src:hadron2-ceres-ee-pairs-pb-au-arxiv-2005"
+    ],
+    "value": "Electron pairs exceed the decays of neutral mesons by a factor of 2.31 ± 0.19 (stat.) ± 0.55 (syst.) ± 0.69 (decays), in semi-central collisions, for pair masses above 200 MeV/c²",
+    "verified_at": "2026-12-22"
+  },
   "links": {
     "website": null
   },
@@ -66,7 +76,7 @@
     "src:hadron2-ceres-ee-pairs-pb-au-arxiv-2005"
   ],
   "summary": {
-    "plain": "CERES reported combined 1995-1996 results on electron-positron pairs from lead-gold collisions: more low-mass pairs than expected from hadron decays, by a factor of about 2.3 in semi-central collisions, interpreted as radiation from the dense hadronic medium.",
+    "plain": "CERES saw more electron-positron pairs from lead-gold collisions than ordinary particle decays explain, read as radiation from hot, dense nuclear matter. In semi-central collisions, low-mass pairs were about 2.3 times more numerous than expected.",
     "technical": "Combined 1995 and 1996 Pb-Au data: enhancement over neutral-meson decays of 2.31 ± 0.19 (stat) ± 0.55 (syst) ± 0.69 (decays) for semi-central collisions (28% of the geometric cross section) integrated over m > 200 MeV/c^2, with stronger-than-linear scaling with N_ch and dominance of low pair pt, suggesting pi+pi- annihilation in a hot dense hadronic medium."
   },
   "superseded_by": null,

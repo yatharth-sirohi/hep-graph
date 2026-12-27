@@ -1,0 +1,56 @@
+{
+  "date": "2011-04-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1104.4590, submission history",
+  "date_quote": "Submitted on 23 Apr 2011 (v1)",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0, electron pairs (2011)",
+  "paper": {
+    "arxiv": "1104.4590",
+    "doi": "10.1103/PhysRevD.84.012007",
+    "journal": null,
+    "title": "Measurement of sin^2\\theta_{eff}^{lept} and Z-light quark couplings using the forward-backward charge asymmetry in p\\bar{p} -> Z/\\gamma^{*} -> e^{+}e^{-} events with L=5.0 fb^{-1} at \\sqrt{s}=1.96 TeV"
+  },
+  "plot": "weak-mixing-angle",
+  "points": [
+    {
+      "as_written": "0.2309",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "angle",
+      "kind": "value",
+      "locator": "arXiv:1104.4590, abstract",
+      "panel": "main",
+      "quote": "$\\sin^2θ_{eff}^{lept} = 0.2309 \\pm 0.0008 ({stat.}) \\pm 0.0006 ({syst.})$",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "0.0008",
+          "minus": 0.0008,
+          "plus": 0.0008,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.0006",
+          "minus": 0.0006,
+          "plus": 0.0006,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.2309,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 2011",
+  "slug": "d0-2011-weak-angle",
+  "sources": [
+    "src:plots-d0-2011-weak-angle"
+  ],
+  "superseded_by": "d0-2014-weak-angle",
+  "type": "measurement"
+}

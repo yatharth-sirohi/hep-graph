@@ -1,0 +1,100 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2008.01853, abstract",
+    "quote": "We use vacuum squeezing to circumvent the quantum limit in a search for a new particle.",
+    "sources": [
+      "src:haystac-squeezed-state-axion-search-2020"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:haystac"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2008.01853, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 4 Aug 2020",
+    "sources": [
+      "src:haystac-squeezed-state-axion-search-2020"
+    ],
+    "value": "2020-08-04",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:haystac"
+  ],
+  "experiment_ids": [
+    "experiment:haystac"
+  ],
+  "facility_ids": [
+    "facility:yale-wright-lab"
+  ],
+  "hepdata": null,
+  "id": "result:haystac-squeezed-state-axion-search-2020",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2008.01853, abstract",
+    "note": "",
+    "quote": "We observe no signature of dark matter axions in the combined $16.96-17.12$ and $17.14-17.28\\spaceμ\\text{eV}/c^2$ mass window for axion-photon couplings above $g_γ = 1.38\\times g_γ^\\text{KSVZ}$, reporting exclusion at the 90% level",
+    "sources": [
+      "src:haystac-squeezed-state-axion-search-2020"
+    ],
+    "value": "No axion signal for |g_γ| above 1.38 × KSVZ near 17 µeV/c² (90% level); search rate doubled",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:haystac-squeezed-state-axion-search-2020"
+      ],
+      "value": "https://arxiv.org/abs/2008.01853",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "A quantum-enhanced search for dark matter axions",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:haystac-squeezed-state-axion-search-2020"
+    ],
+    "value": "https://arxiv.org/abs/2008.01853",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2008.01853",
+    "doi": "10.1038/s41586-021-03226-7",
+    "url": "https://arxiv.org/abs/2008.01853"
+  },
+  "publication_source_id": "src:haystac-squeezed-state-axion-search-2020",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:haystac-squeezed-state-axion-search-2020"
+  ],
+  "summary": {
+    "plain": "Researchers used a quantum trick called squeezing to reduce measurement noise while searching for dark-matter axions with a tunable cavity in a magnet. This doubled the search speed. No axion signal appeared in the mass window studied.",
+    "technical": "HAYSTAC with a squeezed-state receiver; data taken September to December 2019 with rescans February to April 2020. No axion signal in 16.96-17.12 and 17.14-17.28 µeV/c² for g_γ above 1.38 × g_γ(KSVZ), exclusion at 90% level; search rate doubled."
+  },
+  "title": "A quantum-enhanced search for dark matter axions",
+  "topic_ids": [
+    "topic:axions-alps",
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "It showed that quantum squeezing can speed up an axion dark-matter search beyond the limit set by quantum noise."
+}

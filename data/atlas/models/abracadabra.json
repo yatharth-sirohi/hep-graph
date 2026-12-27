@@ -1,0 +1,108 @@
+{
+  "configuration": {
+    "sources": [
+      "src:axions-abracadabra-prl-2019-first-results"
+    ],
+    "text": "One part, not the whole detector: the toroidal magnet of the ABRACADABRA-10 cm prototype. Sizes are its smallest inner and largest outer ones."
+  },
+  "detector_id": "detector:abracadabra",
+  "draws": "part",
+  "field": [
+    {
+      "id": "toroid",
+      "kind": "toroid",
+      "peak": true,
+      "region": "magnet",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "1 T",
+        "locator": "arXiv:1810.12257, section \"Magnet and cryogenic setup\"",
+        "note": "Maximum field, at the inner radius.",
+        "quote": "producing a maximum field of 1 T at the inner radius.",
+        "sources": [
+          "src:axions-abracadabra-prl-2019-first-results"
+        ],
+        "unit": "T",
+        "value": 1,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "frame": {
+    "origin": "The centre of the toroid"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12 cm",
+          "locator": "arXiv:1810.12257, section \"Magnet and cryogenic setup\"",
+          "note": "Maximum height.",
+          "quote": "toroidal magnet produced by Superconducting Systems Inc. [45] with a minimum inner radius of 3 cm, a maximum outer radius of 6 cm, and a maximum height of 12 cm.",
+          "sources": [
+            "src:axions-abracadabra-prl-2019-first-results"
+          ],
+          "unit": "cm",
+          "value": 12,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 cm",
+          "locator": "arXiv:1810.12257, section \"Magnet and cryogenic setup\"",
+          "note": "Minimum inner radius.",
+          "quote": "toroidal magnet produced by Superconducting Systems Inc. [45] with a minimum inner radius of 3 cm, a maximum outer radius of 6 cm, and a maximum height of 12 cm.",
+          "sources": [
+            "src:axions-abracadabra-prl-2019-first-results"
+          ],
+          "unit": "cm",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6 cm",
+          "locator": "arXiv:1810.12257, section \"Magnet and cryogenic setup\"",
+          "note": "Maximum outer radius.",
+          "quote": "toroidal magnet produced by Superconducting Systems Inc. [45] with a minimum inner radius of 3 cm, a maximum outer radius of 6 cm, and a maximum height of 12 cm.",
+          "sources": [
+            "src:axions-abracadabra-prl-2019-first-results"
+          ],
+          "unit": "cm",
+          "value": 6,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "magnet",
+      "name": "Toroidal superconducting magnet",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A doughnut-shaped magnet. Axion dark matter would make it induce a tiny magnetic field in the central hole, picked up by a sensitive loop."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Pickup loop and SQUID read-out",
+      "reason": "Small inner parts that an outline leaves out."
+    },
+    {
+      "name": "Cryostat and magnetic shields",
+      "reason": "No size is given in the paper."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "abracadabra",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

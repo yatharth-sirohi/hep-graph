@@ -1,0 +1,115 @@
+{
+  "configuration": {
+    "sources": [
+      "src:ara-two-stations-performance-2016"
+    ],
+    "text": "One station of ARA, not the whole detector: one ARA station in its baseline design. The array of stations is not shown."
+  },
+  "detector_id": "detector:ara",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The surface above the middle of one station"
+  },
+  "layers": [
+    {
+      "dims": {
+        "depth_bottom": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "190 m",
+          "locator": "arXiv:1507.08991, section on the general design",
+          "note": "",
+          "quote": "The antennas are deployed at depths between 170 m and 190 m",
+          "sources": [
+            "src:ara-two-stations-performance-2016"
+          ],
+          "unit": "m",
+          "value": 190,
+          "verified_at": "2026-12-22"
+        },
+        "depth_top": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "170 m",
+          "locator": "arXiv:1507.08991, section on the general design",
+          "note": "",
+          "quote": "The antennas are deployed at depths between 170 m and 190 m",
+          "sources": [
+            "src:ara-two-stations-performance-2016"
+          ],
+          "unit": "m",
+          "value": 170,
+          "verified_at": "2026-12-22"
+        },
+        "spacing": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 m",
+          "locator": "arXiv:1507.08991, section on the general design",
+          "note": "Side of the cube the antennas of one station form in the baseline design.",
+          "quote": "these antennas form a 20 m × 20 m × 20 m cube",
+          "sources": [
+            "src:ara-two-stations-performance-2016"
+          ],
+          "unit": "m",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        },
+        "strings": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "4 strings",
+          "locator": "arXiv:1507.08991, section on calibration",
+          "note": "",
+          "quote": "The antennas are suspended on four strings in four vertical holes",
+          "sources": [
+            "src:ara-two-stations-performance-2016"
+          ],
+          "unit": "",
+          "value": 4,
+          "verified_at": "2026-12-22"
+        },
+        "units_per_string": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "4 antennas",
+          "locator": "arXiv:1507.08991, section on the general design",
+          "note": "",
+          "quote": "deployed on strings in groups of 4",
+          "sources": [
+            "src:ara-two-stations-performance-2016"
+          ],
+          "unit": "",
+          "value": 4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "station",
+      "name": "Radio antennas of one station",
+      "role": "detector_units",
+      "shape": "string_array",
+      "what": "Antennas in the ice listen for the short radio pulse made when a very energetic neutrino strikes."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other ARA stations",
+      "reason": "The array form cannot place buried stations; only one station is drawn."
+    },
+    {
+      "name": "Calibration pulser strings and surface antennas",
+      "reason": "Not part of the baseline receiving cube; no size is used for them."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "ara",
+  "template": "string-array",
+  "type": "detector_model"
+}

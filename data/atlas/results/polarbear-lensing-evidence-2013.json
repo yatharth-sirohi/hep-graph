@@ -17,7 +17,7 @@
   "date": {
     "confidence": "verified",
     "locator": "arXiv abstract page, submission history",
-    "note": "arXiv v1 submission date; the journal publication date was not read from a fetched source.",
+    "note": "arXiv v1 submission date; the journal publication date was not read from a source consulted.",
     "quote": "Submitted on 23 Dec 2013",
     "sources": [
       "src:c2-cmb-polarbear-lensing-evidence"
@@ -38,7 +38,17 @@
   "hepdata": null,
   "id": "result:polarbear-lensing-evidence-2013",
   "key_value": null,
-  "key_value_text": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "abstract (arXiv:1312.6646)",
+    "note": "",
+    "quote": "found at 4.2$\\sigma$ (stat.+sys.) significance",
+    "sources": [
+      "src:c2-cmb-polarbear-lensing-evidence"
+    ],
+    "value": "Lensing B-modes found at 4.2σ",
+    "verified_at": "2026-12-22"
+  },
   "links": {
     "website": null
   },

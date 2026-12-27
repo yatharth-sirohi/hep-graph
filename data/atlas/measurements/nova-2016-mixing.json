@@ -1,0 +1,74 @@
+{
+  "date": "2016-01-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1601.05037, submission history",
+  "date_quote": "Submitted on 19 Jan 2016 (v1)",
+  "experiment_id": "experiment:nova",
+  "experiment_name": null,
+  "label": "NOvA, first muon-neutrino disappearance (2016)",
+  "paper": {
+    "arxiv": "1601.05037",
+    "doi": "10.1103/PhysRevD.93.051104",
+    "journal": "Phys. Rev. D 93 051104 2016",
+    "title": "First measurement of muon-neutrino disappearance in NOvA"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.52",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:1601.05037, abstract",
+      "panel": "dm2-32",
+      "quote": "Assuming the normal neutrino mass hierarchy, we measure $\\Delta m^{2}_{32}=(2.52^{+0.20}_{-0.18})\\times 10^{-3}$ eV$^{2}$ and $\\sin^2\\theta_{23}$ in the range 0.38-0.65, both at the 68% confidence level",
+      "series": "nova",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.20}_{-0.18}",
+          "minus": 0.18,
+          "plus": 0.2,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.52,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": [
+        "0.38",
+        "0.65"
+      ],
+      "confidence": "verified",
+      "definition": "sin²θ₂₃ range, normal ordering",
+      "hi": 0.65,
+      "key": "theta23",
+      "kind": "interval",
+      "level": {
+        "display": "68% CL",
+        "method": null,
+        "value": 0.68
+      },
+      "lo": 0.38,
+      "locator": "arXiv:1601.05037, abstract",
+      "note": "The paper gives two degenerate best fits, 0.43 and 0.60, so no single mark is drawn inside the range.",
+      "panel": "theta23",
+      "quote": "Assuming the normal neutrino mass hierarchy, we measure $\\Delta m^{2}_{32}=(2.52^{+0.20}_{-0.18})\\times 10^{-3}$ eV$^{2}$ and $\\sin^2\\theta_{23}$ in the range 0.38-0.65, both at the 68% confidence level",
+      "series": "nova",
+      "unit": "",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NOvA 2016",
+  "slug": "nova-2016-mixing",
+  "sources": [
+    "src:plots-nova-2016"
+  ],
+  "superseded_by": "nova-2017-mixing",
+  "type": "measurement"
+}

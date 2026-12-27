@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "UAH",
+    "Universidad de Alcalá"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 40.48205,
+    "locator": "ROR organization record https://ror.org/04pmn0e78, locations[0]",
+    "lon": -3.35996,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-04pmn0e78"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "ES"
+  ],
+  "country": "ES",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/04pmn0e78"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-alcala",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-04pmn0e78"
+      ],
+      "value": "https://uah.es",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Alcalá",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Alcalá de Henares",
+    "country": "ES",
+    "region": "Madrid"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-04pmn0e78"
+  ],
+  "summary": {
+    "plain": "A university in Alcalá de Henares, Spain.",
+    "technical": "University (ROR https://ror.org/04pmn0e78); established 1499."
+  },
+  "type": "institution"
+}

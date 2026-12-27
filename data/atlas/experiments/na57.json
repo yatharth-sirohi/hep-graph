@@ -57,7 +57,7 @@
       "end": "2000",
       "label": "data taking (Pb-Pb 1998-2000)",
       "locator": "arXiv:nucl-ex/0507012, Section 2",
-      "note": "Years are those of the Pb-Pb data sets named in the paper (1998 and 2000); the start follows the move of the programme from the West Area to the North Area after 1996. No fetched source states the NA57 start or end dates.",
+      "note": "Years are those of the Pb-Pb data sets named in the paper (1998 and 2000); the start follows the move of the programme from the West Area to the North Area after 1996. No source consulted states the NA57 start or end dates.",
       "quote": "analysis of data collected during the 1998 (about 2.1 · 108 events) and 2000 (about 2.5 · 108 events) Pb–Pb runs with beam momentum of 158 A GeV/c",
       "sources": [
         "src:hadron2-na57-central-to-peripheral-arxiv-2005"
@@ -81,7 +81,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Lead beam momentum per nucleon",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "158 GeV/c",
+        "locator": "experiment section",
+        "note": "A momentum, filed under energy.",
+        "quote": "Pb–Pb runs with beam momentum of 158 A GeV/c",
+        "sources": [
+          "src:hadron2-na57-central-to-peripheral-arxiv-2005"
+        ],
+        "unit": "GeV",
+        "value": 158,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "heavy_ion",
   "lineage": [
     {
@@ -124,7 +143,7 @@
   ],
   "status": "completed",
   "summary": {
-    "plain": "NA57 continued WA97's study of strange particles in lead-lead collisions at CERN after the programme moved from the West Area to the North Area, extending the centrality range and adding a lower beam energy to study how hyperon enhancement depends on energy.",
+    "plain": "NA57, at CERN, studied how particles containing strange quarks are made when lead nuclei collide, and how that changes with energy. It continued the WA97 study after the programme moved to CERN's North Area.",
     "technical": "NA57: silicon-pixel telescope (about one million channels) in the Goliath magnet in the SPS North Area measuring strange and multi-strange baryon and K0s production in Pb-Pb at 158A and 40A GeV (data of 1998 and 2000 in the nucleus-nucleus modification-factor paper); successor of WA97."
   },
   "superseded_by": null,

@@ -1,0 +1,58 @@
+{
+  "date": "2012-03-01",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1203.0293, submission history",
+  "date_quote": "Submitted on 1 Mar 2012 (v1)",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0 Run II, 5.3 fb⁻¹ (2012)",
+  "paper": {
+    "arxiv": "1203.0293",
+    "doi": "10.1103/PhysRevLett.108.151804",
+    "journal": null,
+    "title": "Measurement of the W Boson Mass with the D0 Detector"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.375",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "definition": "With the earlier D0 Run II data",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:1203.0293, abstract",
+      "panel": "main",
+      "priority": 2,
+      "quote": "This result is combined with an earlier D0 result determined using an independent Run II data sample, corresponding to 1fb^-1 of integrated luminosity, to yield M_W = 80.375 +/- 0.023 GeV.",
+      "run": "Run II",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "0.023",
+          "minus": 23.0,
+          "plus": 23.0,
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80375.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 2012",
+  "slug": "d0-2012-w-mass",
+  "sources": [
+    "src:plots-d0-2012"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

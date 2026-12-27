@@ -1,0 +1,81 @@
+{
+  "configuration": {
+    "sources": [
+      "src:bugey-metal-loaded-scintillators-review-2016"
+    ],
+    "text": "One part, not the whole detector: one of the 98 scintillator cells of a Bugey-3 module. The experiment used three such modules."
+  },
+  "detector_id": "detector:bugey-detector",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the cell"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8 cm",
+          "locator": "arXiv:1608.04897, section 4.1.2",
+          "note": "One cell of a Bugey-3 module.",
+          "quote": "Rectangular LS cells (8x8x85 cm3 ) were equipped with a photomultiplier at both ends.",
+          "sources": [
+            "src:bugey-metal-loaded-scintillators-review-2016"
+          ],
+          "unit": "cm",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "85 cm",
+          "locator": "arXiv:1608.04897, section 4.1.2",
+          "note": "One cell of a Bugey-3 module.",
+          "quote": "Rectangular LS cells (8x8x85 cm3 ) were equipped with a photomultiplier at both ends.",
+          "sources": [
+            "src:bugey-metal-loaded-scintillators-review-2016"
+          ],
+          "unit": "cm",
+          "value": 85,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8 cm",
+          "locator": "arXiv:1608.04897, section 4.1.2",
+          "note": "One cell of a Bugey-3 module.",
+          "quote": "Rectangular LS cells (8x8x85 cm3 ) were equipped with a photomultiplier at both ends.",
+          "sources": [
+            "src:bugey-metal-loaded-scintillators-review-2016"
+          ],
+          "unit": "cm",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "cell",
+      "name": "One scintillator cell (of 98)",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "A long bar of liquid scintillator loaded with lithium, watched by a light sensor at each end."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other 97 cells and the rest of the module",
+      "reason": "No module size is printed in the sources read."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "bugey-detector",
+  "template": "lar-box",
+  "type": "detector_model"
+}

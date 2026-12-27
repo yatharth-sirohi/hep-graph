@@ -1,0 +1,75 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cosme-dark-matter-axion-searches-2002"
+    ],
+    "text": "The single germanium crystal of COSME, as described in the 2002 paper on its run in the deeper Canfranc location."
+  },
+  "detector_id": "detector:cosme",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "52.5 mm",
+          "locator": "arXiv:hep-ex/0101037, section on the experimental setup",
+          "note": "",
+          "quote": "The COSME detector is a p-type coaxial hyperpure natural germanium crystal, of dimensions 22 mm (length) × 52.5 mm (diameter)",
+          "sources": [
+            "src:cosme-dark-matter-axion-searches-2002"
+          ],
+          "unit": "mm",
+          "value": 52.5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "22 mm",
+          "locator": "arXiv:hep-ex/0101037, section on the experimental setup",
+          "note": "",
+          "quote": "The COSME detector is a p-type coaxial hyperpure natural germanium crystal, of dimensions 22 mm (length) × 52.5 mm (diameter)",
+          "sources": [
+            "src:cosme-dark-matter-axion-searches-2002"
+          ],
+          "unit": "mm",
+          "value": 22,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystal",
+      "name": "Germanium crystal",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "The germanium crystal in which a particle's energy deposit is measured."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Copper cryostat",
+      "reason": "Its size is not printed in the paper read."
+    },
+    {
+      "name": "Lead shield",
+      "reason": "A lead cube 1 m on a side surrounds the crystal; this outline shows the crystal only."
+    },
+    {
+      "name": "Muon veto and polyethylene moderator",
+      "reason": "They lie outside the lead; no overall size is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cosme",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

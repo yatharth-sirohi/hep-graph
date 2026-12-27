@@ -1,0 +1,55 @@
+{
+  "date": "2024-02-13",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2402.08713, submission history",
+  "date_quote": "Submitted on 13 Feb 2024 (v1)",
+  "experiment_id": null,
+  "experiment_name": "ATLAS and CMS",
+  "label": "ATLAS and CMS combined (2024)",
+  "paper": {
+    "arxiv": "2402.08713",
+    "doi": "10.1103/PhysRevLett.132.261902",
+    "journal": null,
+    "title": "Combination of measurements of the top quark mass from data collected by the ATLAS and CMS experiments at $\\sqrt{s}$ = 7 and 8 TeV"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "172.52",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:2402.08713, abstract",
+      "panel": "main",
+      "quote": "The result is $m_\\mathrm{t}$ = 172.52 $\\pm$ 0.14 (stat) $\\pm$ 0.30 (syst) GeV",
+      "series": "combination",
+      "uncertainties": [
+        {
+          "as_written": "0.14",
+          "minus": 0.14,
+          "plus": 0.14,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.30",
+          "minus": 0.3,
+          "plus": 0.3,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 172.52,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS+CMS 2024",
+  "slug": "atlas-cms-2024-top-mass",
+  "sources": [
+    "src:plots-atlas-cms-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

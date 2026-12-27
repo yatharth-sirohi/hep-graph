@@ -1,7 +1,7 @@
 // tours.js — the guided-tour player (docs/HEP_ATLAS_TEACHING_PLAN.md, workstream 3; the
 // format is amendment A28 and `tours.json`).
 //
-// ROUTE   #/tour/<slug>?step=<n>[&present=1]   (state.js; `#/view/tour/<slug>` is rewritten to
+// ROUTE   /atlas/tour/<slug>?step=<n>[&present=1]   (state.js; `/atlas/view/tour/<slug>` is rewritten to
 //         it by app.js). The address holds only the tour and the step: the step supplies its
 //         own year, selection, local map or view (tour-data.js reads them from the build's
 //         `href`), so a pasted link, Back and Forward all land on the same picture.
@@ -24,15 +24,16 @@
 //         Nothing here sets a colour: the stage and card use the same tokens as everything
 //         else, so a theme (?theme=projector) restyles them.
 
+import { headerPopupOpen } from './header-menus.js';
 import * as loader from './loader.js';
 import * as provenance from './provenance.js';
 import { hasTex, readableNodes } from './tex.js';
 import {
   calculationLine, clampStep, coveredSegments, fieldLabel, stepTarget, tourIdOf, tourMeta, tourSlug,
 } from './tour-data.js';
+import { isPlainClick, routeHref } from './address.js';
 
 const PHONE = window.matchMedia('(max-width: 900px)');
-const BASE_TITLE = document.title;
 
 function h(tag, attrs = {}, children = []) {
   const el = document.createElement(tag);
@@ -196,7 +197,6 @@ export function createPlayer({
     document.body.classList.remove('is-touring', 'is-presenting', 'tour-record-open');
     card.classList.remove('is-collapsed', 'has-prediction-answer');
     main.style.removeProperty('--tour-w');
-    document.title = BASE_TITLE;
     setBlank(null);
   }
 
@@ -224,8 +224,9 @@ export function createPlayer({
     if (list && list.length) {
       parts.push(h('p', { class: 'tour-q-kicker' }, 'The tours in this Atlas'));
       parts.push(h('ul', { class: 'entity-list' }, list.map((t) => {
-        const a = h('a', { href: `#/tour/${tourSlug(t.id)}`, class: 'entity-link' }, t.name);
+        const a = h('a', { href: routeHref({ type: 'tour', slug: tourSlug(t.id) }), class: 'entity-link' }, t.name);
         a.addEventListener('click', (event) => {
+          if (!isPlainClick(event)) return;
           event.preventDefault();
           navigate({ entity: { type: 'tour', slug: tourSlug(t.id) }, step: 1 });
         });
@@ -694,6 +695,7 @@ export function createPlayer({
     updateRecordButton();
     return {
       ...raw, entity: target.entity, mode: null, collab: null, tourKey: key,
+      modelView: target.modelView ?? raw.modelView,
     };
   }
 
@@ -743,8 +745,9 @@ export function createPlayer({
     announce(`Step ${stepNo} of ${tour.steps.length}: ${step.title}`);
     // Whatever the step opened (a record, a map, a view) took focus; it goes back to the
     // control that was being used, so Next, Next, Next works from the keyboard. On arrival
-    // (nothing in the card in use yet) the card itself takes it.
-    if (!card.contains(document.activeElement)) {
+    // (nothing in the card in use yet) the card itself takes it. Not while the reader has a
+    // header menu open: a slow step must not close it.
+    if (!card.contains(document.activeElement) && !headerPopupOpen()) {
       let wanted = lastFocus && card.contains(lastFocus) && !lastFocus.hidden ? lastFocus : card;
       if (wanted.disabled) wanted = dom.next;
       wanted.focus({ preventScroll: true });

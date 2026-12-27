@@ -1,0 +1,55 @@
+{
+  "date": "2017-09-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1709.07251, submission history",
+  "date_quote": "Submitted on 21 Sep 2017 (v1)",
+  "experiment_id": "experiment:h1",
+  "experiment_name": null,
+  "label": "H1 jets at HERA (2017)",
+  "paper": {
+    "arxiv": "1709.07251",
+    "doi": null,
+    "journal": null,
+    "title": "Determination of the strong coupling constant $\\alpha_s(M_Z)$ in next-to-next-to-leading order QCD using H1 jet cross section measurements"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1166",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1709.07251, abstract",
+      "panel": "main",
+      "quote": "the strong coupling constant is determined to be $α_s(M_Z)=0.1166\\,(19)_{\\rm exp}\\,(24)_{\\rm th}$.",
+      "series": "pdf",
+      "uncertainties": [
+        {
+          "as_written": "(19)",
+          "minus": 0.0019,
+          "plus": 0.0019,
+          "type": "syst"
+        },
+        {
+          "as_written": "(24)",
+          "minus": 0.0024,
+          "plus": 0.0024,
+          "type": "theory"
+        }
+      ],
+      "unit": "",
+      "value": 0.1166,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "H1 jets 2017",
+  "slug": "h1-2017-strong-coupling",
+  "sources": [
+    "src:plots-h1-2017"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

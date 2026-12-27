@@ -1,0 +1,87 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2610.36282, abstract",
+    "quote": "We illustrate the method on the first cosmic-ray candidates detected by the GRANDProto300 prototype of GRAND, validating its detection principle",
+    "sources": [
+      "src:grand-grandproto300-first-cosmic-ray-candidates-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:grand"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2610.36282, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 26 Oct 2026",
+    "sources": [
+      "src:grand-grandproto300-first-cosmic-ray-candidates-2026"
+    ],
+    "value": "2026-10-26",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:grand"
+  ],
+  "experiment_ids": [
+    "experiment:grand"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:grand-grandproto300-first-cosmic-ray-candidates-2026",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:grand-grandproto300-first-cosmic-ray-candidates-2026"
+      ],
+      "value": "https://arxiv.org/abs/2610.36282",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Reconstruction of very inclined air showers with radio data and application to the first GRANDProto300 cosmic-ray candidates",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:grand-grandproto300-first-cosmic-ray-candidates-2026"
+    ],
+    "value": "https://arxiv.org/abs/2610.36282",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2610.36282",
+    "url": "https://arxiv.org/abs/2610.36282"
+  },
+  "publication_source_id": "src:grand-grandproto300-first-cosmic-ray-candidates-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:grand-grandproto300-first-cosmic-ray-candidates-2026"
+  ],
+  "summary": {
+    "plain": "A prototype for the planned GRAND observatory, an array of radio antennas that trigger on their own, picked out 51 likely cosmic-ray signals and reconstructed their directions and energies. The team says this shows the detection method works.",
+    "technical": "GRANDProto300 data taken while commissioning (65 of 289 planned antennas as of January 2025). About 18,000 preliminary candidates between July and October 2025 were filtered with a wavefront plus Angular Distribution Function reconstruction and quality cuts, leaving 51 candidates, in addition to 26 reported at ICRC 2025. The reconstruction is for very inclined showers; its quoted resolution (under 0.07 degrees) comes from simulation."
+  },
+  "title": "Reconstruction of very inclined air showers with radio data and application to the first GRANDProto300 cosmic-ray candidates",
+  "topic_ids": [
+    "topic:high-energy-astrophysical-neutrinos",
+    "topic:cosmic-rays",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "The authors say this validates GRAND's detection principle and paves the way for high-precision neutrino searches."
+}

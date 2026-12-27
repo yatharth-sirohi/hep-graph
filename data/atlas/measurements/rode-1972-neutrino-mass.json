@@ -1,0 +1,48 @@
+{
+  "date": "1972-09",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1007/BF02815913, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1972,9]]",
+  "experiment_id": null,
+  "experiment_name": "Munich (Röde and Daniel)",
+  "label": "Röde and Daniel, Munich (1972)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1007/BF02815913",
+    "journal": null,
+    "title": "Measurement of the3H β-ray spectrum and determination of an upper limit for the electron-antineutrino rest mass"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "86",
+      "confidence": "verified",
+      "definition": "Effective electron-neutrino mass from tritium beta decay",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row RODE 72; paper: Lett. Nuovo Cim. 5, 139",
+      "panel": "direct",
+      "quote": "< 86 90 RODE 72",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 86,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Röde, Daniel 1972",
+  "slug": "rode-1972-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-1988-electron-neutrino-mass"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

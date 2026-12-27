@@ -108,7 +108,7 @@
       "confidence": "approximate",
       "end": null,
       "locator": "INFN, Laboratories page (Frascati)",
-      "note": "Campus-grade placement: no fetched source locates the DAΦNE interaction region; the marker is the LNF campus point. Year precision for the start.",
+      "note": "Campus-grade placement: no source consulted locates the DAΦNE interaction region; the marker is the LNF campus point. Year precision for the start.",
       "quote": "SIDDHARTA2, the experiment now operating at DAFNE, studies the features of exotic atoms.",
       "role": "main",
       "site_id": "site:infn-lnf-frascati",
@@ -123,13 +123,14 @@
   "sources": [
     "src:colliders2-lnf-siddharta2-page",
     "src:colliders2-infn-laboratories-page",
-    "src:colliders2-milardi-dafne-2023-24-report-arxiv"
+    "src:colliders2-milardi-dafne-2023-24-report-arxiv",
+    "src:siddharta-2-apparatus-paper"
   ],
   "specs": {},
   "status": "active",
   "subsystems": [],
   "summary": {
-    "plain": "The SIDDHARTA-2 apparatus at DAΦNE: a cryogenic gas target surrounded by silicon drift X-ray detectors, triggered by the kaon pair from each phi decay, built to measure X-rays from kaonic deuterium and other kaonic atoms.",
+    "plain": "A very cold gas target at Italy's Frascati collider, surrounded by X-ray detectors that record signals from short-lived exotic atoms.",
     "technical": "SIDDHARTA-2: cryogenic gaseous target (deuterium) surrounded by silicon drift detectors specially developed for high-precision spectroscopy, with a scintillator kaon trigger, two veto systems and mostly lead shielding; first configuration SIDDHARTINO (kaonic helium)."
   },
   "technology": {

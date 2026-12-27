@@ -1,0 +1,56 @@
+{
+  "date": "2010-07-28",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1007.5076, submission history",
+  "date_quote": "Submitted on 28 Jul 2010 (v1)",
+  "experiment_id": "experiment:a1-mami",
+  "experiment_name": null,
+  "label": "A1 at MAMI (2010)",
+  "paper": {
+    "arxiv": "1007.5076",
+    "doi": "10.1103/PhysRevLett.105.242001",
+    "journal": "Phys.Rev.Lett.105:242001,2010",
+    "title": "High-precision determination of the electric and magnetic form factors of the proton"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.879",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "arXiv:1007.5076, abstract",
+      "note": "The paper also gives a model uncertainty of 0.002 fm and a fit-group uncertainty of 0.004 fm, not drawn in the bar.",
+      "panel": "main",
+      "quote": "The charge and magnetic radii are determined to be r_E=0.879(5)(stat.)(4)(syst.)(2)(model)(4)(group) fm",
+      "series": "scattering",
+      "uncertainties": [
+        {
+          "as_written": "(5)",
+          "minus": 0.005,
+          "plus": 0.005,
+          "type": "stat"
+        },
+        {
+          "as_written": "(4)",
+          "minus": 0.004,
+          "plus": 0.004,
+          "type": "syst"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.879,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:a1-proton-form-factors-high-precision-2010",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "A1 MAMI 2010",
+  "slug": "a1-mami-2010-proton-radius",
+  "sources": [
+    "src:hadron2-a1-proton-form-factors-arxiv-2010"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

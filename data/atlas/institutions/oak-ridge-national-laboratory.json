@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "ORNL",
+    "Office of Science Oak Ridge National Laboratory",
+    "United States Department of Energy Office of Science Oak Ridge National Laboratory"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 36.01036,
+    "locator": "ROR organization record https://ror.org/01qz5mb56, locations[0]",
+    "lon": -84.26964,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:facilities-verify-ornl-ror"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/01qz5mb56"
+  },
+  "facility_id": "facility:oak-ridge-national-laboratory",
+  "id": "institution:oak-ridge-national-laboratory",
+  "kind": "national_laboratory",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:facilities-verify-ornl-ror"
+      ],
+      "value": "https://www.ornl.gov",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Oak Ridge National Laboratory",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Oak Ridge",
+    "country": "US",
+    "region": "Tennessee"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:facilities-verify-ornl-ror"
+  ],
+  "summary": {
+    "plain": "A national laboratory in Oak Ridge, United States.",
+    "technical": "National laboratory (ROR https://ror.org/01qz5mb56); established 1943."
+  },
+  "type": "institution"
+}

@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1108.4193, abstract",
+    "quote": "We report the observation of two-neutrino double-beta decay in Xe-136",
+    "sources": [
+      "src:exo-200-xe136-2vbb-observation-2011"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:exo-200"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1108.4193, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 21 Aug 2011 (v1)",
+    "sources": [
+      "src:exo-200-xe136-2vbb-observation-2011"
+    ],
+    "value": "2011-08-21",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:exo-200"
+  ],
+  "experiment_ids": [
+    "experiment:exo-200"
+  ],
+  "facility_ids": [
+    "facility:wipp"
+  ],
+  "hepdata": null,
+  "id": "result:exo-200-xe136-2vbb-observation-2011",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "time",
+    "display": "2.11 × 10²¹ yr",
+    "locator": "arXiv:1108.4193, abstract",
+    "note": "Half-life of 136Xe two-neutrino double-beta decay, ± 0.04 (stat.) ± 0.21 (sys.) x 10^21 yr.",
+    "quote": "T_1/2 = 2.11 +- 0.04 (stat.) +- 0.21 (sys.) x 10^21 yr",
+    "sources": [
+      "src:exo-200-xe136-2vbb-observation-2011"
+    ],
+    "unit": "yr",
+    "value": 2.11e+21,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:exo-200-xe136-2vbb-observation-2011"
+      ],
+      "value": "https://arxiv.org/abs/1108.4193",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Observation of Two-Neutrino Double-Beta Decay in Xe-136 with EXO-200",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:exo-200-xe136-2vbb-observation-2011"
+    ],
+    "value": "https://arxiv.org/abs/1108.4193",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1108.4193",
+    "doi": "10.1103/PhysRevLett.107.212501",
+    "url": "https://arxiv.org/abs/1108.4193"
+  },
+  "publication_source_id": "src:exo-200-xe136-2vbb-observation-2011",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:exo-200-xe136-2vbb-observation-2011"
+  ],
+  "summary": {
+    "plain": "EXO-200 saw, for the first time in xenon-136, a rare but expected radioactive decay in which two electrons and two neutrinos are emitted at once. Its half-life is about two billion trillion years.",
+    "technical": "Observation of two-neutrino double-beta decay of 136Xe with T1/2 = 2.11 ± 0.04 (stat) ± 0.21 (syst) x 10^21 yr. The process is allowed in the Standard Model and had been seen in other nuclei but not previously in 136Xe."
+  },
+  "title": "Observation of Two-Neutrino Double-Beta Decay in Xe-136 with EXO-200",
+  "topic_ids": [
+    "topic:neutrinoless-double-beta-decay",
+    "topic:neutrino-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The measured rate provides input to nuclear matrix element calculations and to the search for the neutrinoless mode."
+}

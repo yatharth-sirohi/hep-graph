@@ -1,0 +1,69 @@
+{
+  "date": "2015-02-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1502.01589, submission history",
+  "date_quote": "Submitted on 5 Feb 2015 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Planck",
+  "label": "Planck 2015",
+  "paper": {
+    "arxiv": "1502.01589",
+    "doi": "10.1051/0004-6361/201525830",
+    "journal": null,
+    "title": "Planck 2015 results. XIII. Cosmological parameters"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.23",
+      "confidence": "verified",
+      "definition": "Planck with other astrophysical data",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1502.01589, abstract (95% limits)",
+      "panel": "cosmology",
+      "quote": "the sum of neutrino masses is constrained to < 0.23 eV",
+      "series": "planck",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.23,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.72",
+      "channel": "microwave alone",
+      "confidence": "verified",
+      "definition": "Planck microwave data alone (temperature and large-scale polarization)",
+      "key": "summnu-cmb",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1502.01589, eq. 54a",
+      "panel": "cosmology",
+      "quote": "mν < 0.72 eV Planck TT+lowP",
+      "series": "planck",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.72,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Planck 2015",
+  "slug": "planck-2015-neutrino-mass",
+  "sources": [
+    "src:plots-planck-2015"
+  ],
+  "superseded_by": "planck-2018-neutrino-mass",
+  "type": "measurement"
+}

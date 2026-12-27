@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:zeplin-iii-position-reconstruction-2012"
+    ],
+    "text": "The active liquid-xenon layer of ZEPLIN-III at the Boulby mine. Only this active volume is shown."
+  },
+  "detector_id": "detector:zeplin-iii",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the active volume"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tpc_diameter"
+        },
+        "length": {
+          "from_spec": "tpc_height"
+        }
+      },
+      "id": "active-volume",
+      "name": "Liquid-xenon active volume",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A flat layer of liquid xenon watched from below for flashes and freed electrons when a particle hits it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Xenon vessel, vacuum jacket and light sensors",
+      "reason": "This outline shows the active volume only."
+    },
+    {
+      "name": "Shield and veto",
+      "reason": "This outline shows the active volume only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "zeplin-iii",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

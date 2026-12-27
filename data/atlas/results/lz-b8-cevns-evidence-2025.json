@@ -1,0 +1,111 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2512.08065, abstract",
+    "quote": "This is the most significant evidence of $^{8}$B CE$\\nu$NS interactions and is enabled by robust background modeling and mitigation techniques.",
+    "sources": [
+      "src:lz-b8-cevns-evidence-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:lz"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "A"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2512.08065, submission history",
+    "note": "arXiv v1 submission date. Published as Phys.Rev.Lett. 137 (2026) 9, 091806.",
+    "quote": "Submitted on 8 Dec 2025 (v1)",
+    "sources": [
+      "src:lz-b8-cevns-evidence-2025"
+    ],
+    "value": "2025-12-08",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:lz"
+  ],
+  "experiment_ids": [
+    "experiment:lz"
+  ],
+  "facility_ids": [
+    "facility:surf"
+  ],
+  "hepdata": null,
+  "id": "result:lz-b8-cevns-evidence-2025",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2512.08065, main text, section \"Dark Matter Search\"",
+    "note": "",
+    "quote": "The observed upper limit spans from 2.1×10−42 cm2 at 3 GeV/c2 to 1.1×10−46 cm2 at 9 GeV/c2.",
+    "sources": [
+      "src:lz-b8-cevns-evidence-2025"
+    ],
+    "value": "90% CL spin-independent upper limit from 2.1×10⁻⁴² cm² at 3 GeV/c² to 1.1×10⁻⁴⁶ cm² at 9 GeV/c²; no significant dark matter excess",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:lz-b8-cevns-evidence-2025"
+      ],
+      "value": "https://arxiv.org/abs/2512.08065",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Searches for Light Dark Matter and Evidence of Coherent Elastic Neutrino-Nucleus Scattering of Solar Neutrinos with the LUX-ZEPLIN (LZ) Experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lz-b8-cevns-evidence-2025"
+    ],
+    "value": "https://arxiv.org/abs/2512.08065",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2512.08065",
+    "doi": "10.1103/jvqf-njpj",
+    "url": "https://arxiv.org/abs/2512.08065"
+  },
+  "publication_source_id": "src:lz-b8-cevns-evidence-2025",
+  "published": null,
+  "result_type": "evidence",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "locator": "arXiv:2512.08065, abstract",
+    "note": "",
+    "quote": "In the no-dark-matter scenario, we observe a signal consistent with $^{8}$B CE$\\nu$NS events, corresponding to a $4.5\\sigma$ statistical significance.",
+    "sources": [
+      "src:lz-b8-cevns-evidence-2025"
+    ],
+    "value": "4.5σ",
+    "verified_at": "2026-12-22"
+  },
+  "sources": [
+    "src:lz-b8-cevns-evidence-2025"
+  ],
+  "summary": {
+    "plain": "LZ saw signals consistent with solar neutrinos bouncing off whole xenon nuclei, which it calls evidence (4.5 standard deviations). Looking for light dark matter in the same data, it found no excess and set limits.",
+    "technical": "5.7 tonne-years, March 2023 to April 2025, 1-6 keV nuclear recoils. Assuming no dark matter, zero 8B CEvNS events is rejected at 4.5 sigma: 19 events observed, 6.6 +/- 0.3 expected from accidentals and neutrons, best-fit 8B count 12.3 +7.0 -5.4. No significant dark matter excess: 90% CL spin-independent limit from 2.1e-42 cm^2 (3 GeV/c^2) to 1.1e-46 cm^2 (9 GeV/c^2)."
+  },
+  "title": "Searches for Light Dark Matter and Evidence of Coherent Elastic Neutrino-Nucleus Scattering of Solar Neutrinos with the LUX-ZEPLIN (LZ) Experiment",
+  "topic_ids": [
+    "topic:cevns",
+    "topic:solar-neutrinos",
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper calls this the most significant evidence of 8B coherent neutrino-nucleus scattering, and reports world-leading spin-independent and spin-dependent-neutron dark matter limits for masses down to 5 GeV/c^2."
+}

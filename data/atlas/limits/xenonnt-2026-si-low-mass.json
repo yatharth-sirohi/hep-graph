@@ -1,0 +1,45 @@
+{
+  "columns": {
+    "x": {
+      "quantity": "WIMP mass",
+      "unit": "GeV/c^2"
+    },
+    "y": {
+      "quantity": "spin-independent WIMP-nucleon cross section",
+      "unit": "cm^2"
+    }
+  },
+  "confidence_level": {
+    "display": "90% CL",
+    "value": 0.9
+  },
+  "experiment_id": "experiment:xenonnt",
+  "hepdata": null,
+  "hepdata_note": "No HEPData record for this paper was found (HEPData searched 2026-12-22 by collaboration and title words). Only the one value the abstract publishes is drawn, the limit at 5 GeV/c², which is not stated to be the minimum of the curve (the paper sets limits from 3 to 8 GeV/c²); the limit curve itself is not drawn.",
+  "label": "XENONnT, ionization only, 7.8 tonne-years (2026): published value at 5 GeV/c²",
+  "locator": "arXiv:2601.11296v2, abstract",
+  "mass_as_written": "5 GeV/c2",
+  "order": 6,
+  "paper": {
+    "arxiv": "2601.11296",
+    "doi": "10.1103/2lrq-f6bk",
+    "journal": "Phys. Rev. Lett. 137, 051003 (2026)",
+    "title": "Light Dark Matter Search with 7.8 Tonne-Year of Ionization-Only Data in XENONnT"
+  },
+  "plot": "wimp-si",
+  "point": {
+    "x": 5.0,
+    "y": 6e-45
+  },
+  "quantity": "90% CL upper limit on the spin-independent dark matter-nucleon cross section at the one mass the abstract quotes (not the minimum of the curve)",
+  "quote": "For spin-independent DM–nucleon scattering, we exclude cross sections above 6.0 × 10−45 cm2 at a DM mass of 5 GeV/c2",
+  "result_id": "result:xenonnt-s2-only-light-dark-matter-2026",
+  "schema": "hep-atlas/0.2",
+  "short_label": "XENONnT 2026 (5 GeV)",
+  "slug": "xenonnt-2026-si-low-mass",
+  "sources": [
+    "src:xenonnt-s2-only-light-dark-matter-2026"
+  ],
+  "type": "limit_marker",
+  "value_as_written": "6.0 × 10−45 cm2"
+}

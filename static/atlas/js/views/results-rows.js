@@ -4,8 +4,8 @@
 // search can use it without loading the view itself, and the unit check can run it
 // under Node.
 //
-//   #/view/results-story                every lane
-//   #/view/results-story/<topic-slug>   one topic: its lane, or the lanes under it
+//   /atlas/view/results-story                every lane
+//   /atlas/view/results-story/<topic-slug>   one topic: its lane, or the lanes under it
 //
 // LANES. A lane is one Atlas topic, a physics question ("Neutrino oscillations", "Higgs
 // physics"). A result stands in every lane whose topic it is filed under, or under a
@@ -19,6 +19,8 @@
 // everything else. `result_type` is a structured field that A16 checks against the
 // claim's own wording; the significance, where a record has one, is a sourced string
 // and is only ever printed as written. Nothing here parses prose to decide a form.
+
+import { routeHref } from '../address.js';
 
 export const VIEW_NAME = 'results-story';
 // The owner names features; this is the working title, and the only place it is written.
@@ -161,8 +163,8 @@ export function paperLink(result) {
   return null;
 }
 
-export function viewHash(arg) {
-  return arg ? `#/view/${VIEW_NAME}/${arg}` : `#/view/${VIEW_NAME}`;
+export function viewHref(arg) {
+  return arg ? routeHref({ type: 'view', slug: `${VIEW_NAME}/${arg}` }) : routeHref({ type: 'view', slug: VIEW_NAME });
 }
 
 // ------------------------------------------------------------------------ lanes
@@ -259,12 +261,17 @@ export function storyLinkForTopic(atlas, topicId, results = []) {
   const topic = (atlas.topics || {})[topicId];
   if (!topic) return null;
   const below = descendantsOf(atlas, topicId);
-  const count = results.filter((r) => resultMoment(r) && (r.topic_ids || []).some((t) => below.has(t))).length;
+  const dated = results.filter((r) => resultMoment(r) && (r.topic_ids || []).some((t) => below.has(t)));
+  const count = dated.length;
   if (!count) return null;
+  // The topic's card and its "Related results" count only what is filed under the topic
+  // itself: say so when this number takes in the topics under it too.
+  const under = dated.some((r) => !(r.topic_ids || []).includes(topicId))
+    ? ', with those of the topics under this one,' : '';
   return {
     slug: `${VIEW_NAME}/${topicId.split(':')[1]}`,
     title: 'See the results as a story',
-    hint: `${count} result${count === 1 ? '' : 's'} on a timeline, grouped by physics question, each opening its paper`,
+    hint: `${count} result${count === 1 ? '' : 's'}${under} on a timeline, grouped by physics question, each opening its paper`,
   };
 }
 
@@ -278,9 +285,18 @@ export function resultsSearchEntries(atlas) {
     type: 'view',
     id: `view:${VIEW_NAME}/all`,
     name: `${WORKING_TITLE}: every question`,
-    aliases: [WORKING_TITLE, 'results timeline', 'timeline of results', 'discoveries timeline', 'results by year',
+    aliases: [WORKING_TITLE, 'results story', 'results timeline', 'timeline of results', 'discoveries timeline', 'results by year',
       'physics results story', 'evidence and observation timeline'],
     subtitle: 'Timeline of the Atlas’s results by physics question',
+    lead: true, // ranked above its single-topic rows when a query matches them equally
+  }, {
+    // The Results list opens on its hand-picked landmarks: not a view, so the row says where it goes.
+    type: 'view',
+    id: 'view:landmark-results',
+    name: 'Landmark results: the list',
+    aliases: ['landmark results', 'landmarks', 'famous results', 'greatest discoveries'],
+    subtitle: 'The results to meet first, hand-picked',
+    patch: { entity: null, mode: 'results' },
   }];
   for (const id of ids) {
     const name = topics[id].name;

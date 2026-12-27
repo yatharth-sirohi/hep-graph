@@ -1,0 +1,47 @@
+{
+  "date": "2016-09-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1609.03637, submission history",
+  "date_quote": "Submitted on 12 Sep 2016 (v1)",
+  "experiment_id": "experiment:koto",
+  "experiment_name": null,
+  "label": "KOTO, 2013 data (2016)",
+  "paper": {
+    "arxiv": "1609.03637",
+    "doi": "10.1093/ptep/ptx001",
+    "journal": "Prog. Theor. Exp. Phys. (2017) 021C01",
+    "title": "A new search for the $K_{L} \\to \\pi^0 \\nu \\overline{\\nu}$ and $K_{L} \\to \\pi^{0} X^{0}$ decays"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "5.1\\times10^{-8}",
+      "confidence": "verified",
+      "key": "bkl",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1609.03637, abstract",
+      "panel": "neutral",
+      "quote": "We set an upper limit of $5.1\\times10^{-8}$ for the branching fraction at the 90\\% confidence level",
+      "series": "koto",
+      "side": "upper",
+      "unit": "",
+      "value": 5.1e-08,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KOTO 2016",
+  "slug": "koto-2016-kaon",
+  "sources": [
+    "src:plots-koto-2016"
+  ],
+  "superseded_by": "koto-2018-kaon",
+  "type": "measurement"
+}

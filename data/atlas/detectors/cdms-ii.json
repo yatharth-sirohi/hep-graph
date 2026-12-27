@@ -10,28 +10,32 @@
   "id": "detector:cdms-ii",
   "intervals": [
     {
-      "confidence": "approximate",
-      "end": "2009",
+      "confidence": "verified",
+      "end": "2008-09",
       "label": "operating",
+      "locator": "arXiv:astro-ph/0507190, introduction",
       "note": "See experiment:cdms-ii intervals for sourcing detail.",
+      "quote": "This paper presents results from the first dark matter run taken in the Soudan mine, from October 2003 through January 2004",
       "sources": [
-        "src:cdms-ii-inspire-experiment",
+        "src:cdms-ii-first-run-soudan-2005",
         "src:cdms-ii-final-results-2009-arxiv"
       ],
-      "start": "2005",
+      "start": "2003-10",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "verified",
       "label": "completed",
+      "locator": "arXiv:0912.3592, section on the data set",
       "note": "",
+      "quote": "Data taken during four periods of stable operation between July 2007 and September 2008 were analyzed for this work.",
       "sources": [
         "src:cdms-ii-final-results-2009-arxiv"
       ],
-      "start": "2009",
+      "start": "2008-09",
       "status": "completed",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "links": {
@@ -43,22 +47,24 @@
   "placements": [
     {
       "confidence": "approximate",
-      "end": "2009",
-      "note": "Placed at the existing shared site:soudan-minos-far-detector: no source consulted (checked 2026-09-17) gives a coordinate for a distinct CDMS-specific cavern at Soudan, so the shared Soudan Underground Laboratory site is reused. The start year (2003, the commonly cited year CDMS moved to Soudan) is not independently confirmed by any source consulted; only the 2005 (INSPIRE date_started) to 2009 (completed) span is directly sourced.",
+      "end": "2008",
+      "note": "Placed at the existing shared site:soudan-minos-far-detector: no source consulted (checked 2026-09-17) gives a coordinate for a distinct CDMS-specific cavern at Soudan, so the shared Soudan Underground Laboratory site is reused. Years follow the data: first run from October 2003 (arXiv:astro-ph/0507190), final data to September 2008 (arXiv:0912.3592).",
       "quote": "The Cryogenic Dark Matter Search (CDMS II) experiment, located at the Soudan Underground Laboratory",
       "role": "main",
       "site_id": "site:soudan-minos-far-detector",
       "sources": [
-        "src:cdms-ii-final-results-2009-arxiv"
+        "src:cdms-ii-final-results-2009-arxiv",
+        "src:cdms-ii-first-run-soudan-2005"
       ],
       "start": "2003",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:cdms-ii-final-results-2009-arxiv",
-    "src:cdms-ii-inspire-experiment"
+    "src:cdms-ii-inspire-experiment",
+    "src:cdms-ii-first-run-soudan-2005"
   ],
   "specs": {
     "exposure": {
@@ -172,7 +178,7 @@
     }
   ],
   "summary": {
-    "plain": "Thirty disk-shaped crystals of germanium and silicon, each about the size of a hockey puck, cooled to below one-twentieth of a degree above absolute zero to catch the faint recoil of a dark matter particle hitting an atom.",
+    "plain": "Thirty crystals the size of hockey pucks, cooled almost to absolute zero to catch the faint recoil of an atom struck by a dark matter particle.",
     "technical": "19 Ge (~230 g) and 11 Si (~100 g) ionization-and-phonon detectors, 76 mm diameter x ~10 mm thick disks, grouped into five 6-detector towers, operated below 50 mK at Soudan."
   },
   "technology": {

@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-cmb-so-about"
+    ],
+    "text": "One part, not the whole detector: the 6 m Large Aperture Telescope of the Simons Observatory."
+  },
+  "detector_id": "detector:simons-observatory",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the telescope, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6 m",
+          "locator": "page text, paragraph 2",
+          "note": "Diameter of the telescope.",
+          "quote": "one six-meter diameter Large Aperture Telescope (LAT)",
+          "sources": [
+            "src:c2-cmb-so-about"
+          ],
+          "unit": "m",
+          "value": 6,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "1 telescope",
+          "locator": "page text, paragraph 2",
+          "note": "",
+          "quote": "one six-meter diameter Large Aperture Telescope (LAT)",
+          "sources": [
+            "src:c2-cmb-so-about"
+          ],
+          "unit": "",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "dish",
+      "name": "Large Aperture Telescope",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "unit_word": "telescopes",
+      "what": "The largest telescope of the observatory. It gathers microwaves from the sky and sends them to its camera."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Three 0.5 m Small Aperture Telescopes",
+      "reason": "Their places on the site are not sourced."
+    },
+    {
+      "name": "Mirrors, mount, camera and ground screens",
+      "reason": "The telescope is drawn only as a drum six metres wide."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "simons-observatory",
+  "template": "surface-array",
+  "type": "detector_model"
+}

@@ -75,7 +75,8 @@
   "sources": [
     "src:cresst-official-detectors-page",
     "src:cresst-official-history-page",
-    "src:cresst-tes-optimization-2026-arxiv"
+    "src:cresst-tes-optimization-2026-arxiv",
+    "src:cresst-iii-low-mass-limit-2019"
   ],
   "specs": {
     "isotope": {
@@ -95,7 +96,7 @@
       "dimension": "temperature",
       "display": "~15 mK",
       "locator": "arXiv:2605.07592, introduction",
-      "note": "Stated as around 15 mK in the introduction of the cited paper (approximate, hence approx=true).",
+      "note": "Stated as around 15 mK in the introduction of the cited paper (approximate, so it is marked approximate).",
       "quote": "CRESST utilises cryogenic calorimeters operated at around 15 mK.",
       "sources": [
         "src:cresst-tes-optimization-2026-arxiv"

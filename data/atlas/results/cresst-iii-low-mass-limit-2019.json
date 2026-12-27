@@ -1,0 +1,104 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1904.00498, abstract",
+    "quote": "The unique combination of these sensors with the light element oxygen present in our target yields sensitivity to dark matter particle masses as low as 160MeV/c$^2$.",
+    "sources": [
+      "src:cresst-iii-low-mass-limit-2019"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:cresst"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1904.00498, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. D 100, 102002 (2019).",
+    "quote": "Submitted on 31 Mar 2019",
+    "sources": [
+      "src:cresst-iii-low-mass-limit-2019"
+    ],
+    "value": "2019-03-31",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:cresst"
+  ],
+  "experiment_ids": [
+    "experiment:cresst"
+  ],
+  "facility_ids": [
+    "facility:lngs"
+  ],
+  "hepdata": null,
+  "id": "result:cresst-iii-low-mass-limit-2019",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "energy",
+    "display": "30.1 eV",
+    "label": "nuclear recoil threshold",
+    "locator": "arXiv:1904.00498, abstract",
+    "note": "Nuclear-recoil energy threshold of the analysed detector",
+    "quote": "achieving a nuclear recoil threshold of 30.1eV",
+    "sources": [
+      "src:cresst-iii-low-mass-limit-2019"
+    ],
+    "unit": "eV",
+    "value": 30.1,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:cresst-iii-low-mass-limit-2019"
+      ],
+      "value": "https://arxiv.org/abs/1904.00498",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "First results from the CRESST-III low-mass dark matter program",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:cresst-iii-low-mass-limit-2019"
+    ],
+    "value": "https://arxiv.org/abs/1904.00498",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1904.00498",
+    "doi": "10.1103/PhysRevD.100.102002",
+    "url": "https://arxiv.org/abs/1904.00498"
+  },
+  "publication_source_id": "src:cresst-iii-low-mass-limit-2019",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:cresst-iii-low-mass-limit-2019"
+  ],
+  "summary": {
+    "plain": "CRESST used a 24-gram crystal cooled almost to absolute zero to look for very light dark matter particles hitting atomic nuclei. It registered energies as small as 30 electronvolts and set limits on such particles weighing as little as about a sixth of a proton.",
+    "technical": "One 23.6 g CaWO4 cryogenic scintillating calorimeter from the first CRESST-III run (05/2016-02/2018) at LNGS, read out with transition edge sensors for phonons and scintillation light; nuclear-recoil threshold 30.1 eV. Exclusion limits on elastic dark matter-nucleus scattering for masses below 0.5 GeV/c^2 and down to 0.16 GeV/c^2."
+  },
+  "title": "First results from the CRESST-III low-mass dark matter program",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "A very low energy threshold, together with the light element oxygen in the target, gives sensitivity to dark matter particle masses as low as 160 MeV/c^2."
+}

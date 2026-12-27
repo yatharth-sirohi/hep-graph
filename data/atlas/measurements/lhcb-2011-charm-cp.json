@@ -1,0 +1,56 @@
+{
+  "date": "2011-12-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1112.0938, submission history",
+  "date_quote": "Submitted on 5 Dec 2011 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, first evidence (2011)",
+  "paper": {
+    "arxiv": "1112.0938",
+    "doi": "10.1103/PhysRevLett.108.111602",
+    "journal": null,
+    "title": "Evidence for CP violation in time-integrated D0 -> h-h+ decay rates"
+  },
+  "plot": "charm-cp-violation",
+  "points": [
+    {
+      "as_written": "-0.82",
+      "confidence": "verified",
+      "key": "diff",
+      "kind": "value",
+      "locator": "arXiv:1112.0938, abstract",
+      "panel": "difference",
+      "quote": "is measured to be [-0.82 \\pm 0.21(stat.) \\pm 0.11(syst.)]%. This differs from the hypothesis of CP conservation by 3.5 standard deviations.",
+      "series": "lhcb",
+      "superseded_by": "lhcb-2016-charm-cp-difference",
+      "uncertainties": [
+        {
+          "as_written": "0.21",
+          "minus": 0.21,
+          "plus": 0.21,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.11",
+          "minus": 0.11,
+          "plus": 0.11,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": -0.82,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2011",
+  "slug": "lhcb-2011-charm-cp",
+  "sources": [
+    "src:plots-lhcb-2011-charm"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

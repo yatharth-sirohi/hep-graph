@@ -1,0 +1,47 @@
+{
+  "date": "2020-11-26",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2011.13243, submission history",
+  "date_quote": "Submitted on 26 Nov 2020 (v1)",
+  "experiment_id": "experiment:cupid-mo",
+  "experiment_name": null,
+  "label": "CUPID-Mo, first result (2020)",
+  "paper": {
+    "arxiv": "2011.13243",
+    "doi": "10.1103/PhysRevLett.126.181802",
+    "journal": "Phys. Rev. Lett. 126, 181802 (2021)",
+    "title": "New Limit for Neutrinoless Double-Beta Decay of $^{100}$Mo from the CUPID-Mo Experiment"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.5 \\times 10^{24}",
+      "confidence": "verified",
+      "key": "mo100",
+      "kind": "limit",
+      "level": {
+        "display": "90% CI",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:2011.13243, abstract (version 2)",
+      "panel": "main",
+      "quote": "We report a new limit on the half-life of $0\\nu\\beta\\beta$ decay in $^{100}$Mo of $T_{1/2} > 1.5 \\times 10^{24}\\,$yr at 90 % C.I.",
+      "series": "mo100",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.5e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CUPID-Mo 2020",
+  "slug": "cupid-mo-2020-double-beta",
+  "sources": [
+    "src:plots-cupid-mo-2020"
+  ],
+  "superseded_by": "cupid-mo-2022-double-beta",
+  "type": "measurement"
+}

@@ -137,10 +137,10 @@
     {
       "label": "CRESST-II crystal mass",
       "quantity": {
-        "approx": false,
+        "approx": true,
         "confidence": "verified",
         "dimension": "mass",
-        "display": "300 g",
+        "display": "about 300 g",
         "locator": "official site, CRESST Detectors page",
         "note": "",
         "quote": "about 300g",
@@ -188,7 +188,7 @@
   "name": "CRESST",
   "notes": [
     "INSPIRE also lists CRESST-II (recid 1401312) and CRESST-III (recid 1728456) as separate experiment records; all generations are represented as one experiment:cresst record with dated intervals, consistent with the treatment used for other multi-generation experiments in this file (CDMS-II/SuperCDMS, DAMIC/DAMIC-M). external.inspire_experiment cites the base CRESST recid (1401310).",
-    "INSPIRE's date_completed field for recid 1401310 reads '9999', INSPIRE's own sentinel for 'not completed'/ongoing; treated as null/ongoing, not as a literal year.",
+    "INSPIRE's end date field for recid 1401310 reads '9999', INSPIRE's own sentinel for 'not completed'/ongoing; treated as null/ongoing, not as a literal year.",
     "Module count currently in operation and operating temperature (mK) were not stated on any page consulted; they are left empty rather than estimated."
   ],
   "physics_goals": {

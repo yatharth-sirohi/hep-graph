@@ -1,0 +1,54 @@
+{
+  "date": "2011-12-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1112.1600, submission history",
+  "date_quote": "Submitted on 7 Dec 2011 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, 2010 and 2011 data (2011)",
+  "paper": {
+    "arxiv": "1112.1600",
+    "doi": "10.1016/j.physletb.2012.01.038",
+    "journal": null,
+    "title": "Search for the rare decays Bs -> mu+ mu- and B0 -> mu+ mu-"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "1.4 x 10^-8",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000000000.0
+        },
+        "note": "Printed as a plain fraction; stored in units of 10^-9.",
+        "rule": "scale"
+      },
+      "key": "bsmumu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1112.1600, abstract",
+      "panel": "main",
+      "quote": "leads to BR (Bs -> mu+ mu-) < 1.4 x 10^-8 and BR (B0 -> mu+ mu-) < 3.2 x 10^-9 at 95% confidence level",
+      "series": "lhcb",
+      "side": "upper",
+      "unit": "10^-9",
+      "value": 14.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2011",
+  "slug": "lhcb-2011-bsmumu-update",
+  "sources": [
+    "src:plots-lhcb-2011-2"
+  ],
+  "superseded_by": "lhcb-2012-bsmumu",
+  "type": "measurement"
+}

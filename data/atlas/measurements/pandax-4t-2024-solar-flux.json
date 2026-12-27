@@ -1,0 +1,48 @@
+{
+  "date": "2024-07-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2407.10892, submission history",
+  "date_quote": "Submitted on 15 Jul 2024 (v1)",
+  "experiment_id": "experiment:pandax-4t",
+  "experiment_name": null,
+  "label": "PandaX-4T, first indication (2024)",
+  "paper": {
+    "arxiv": "2407.10892",
+    "doi": null,
+    "journal": null,
+    "title": "First Indication of Solar $^8$B Neutrino Flux through Coherent Elastic Neutrino-Nucleus Scattering in PandaX-4T"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "8.4",
+      "confidence": "verified",
+      "draw": false,
+      "key": "cevns",
+      "kind": "value",
+      "locator": "arXiv:2407.10892, abstract",
+      "panel": "boron",
+      "quote": "This gives a solar $^8$B neutrino flux of ($8.4\\pm3.1$)$\\times$10$^6$ cm$^{-2}$s$^{-1}$, consistent with the standard solar model prediction",
+      "series": "all",
+      "uncertainties": [
+        {
+          "as_written": "3.1",
+          "type": "total"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "verified_at": "2026-12-22",
+      "why_not": "Counts all three kinds, but its value lies off the top of this scale, with a large uncertainty."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "PandaX-4T 2024",
+  "slug": "pandax-4t-2024-solar-flux",
+  "sources": [
+    "src:plots-pandax-4t-2024-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

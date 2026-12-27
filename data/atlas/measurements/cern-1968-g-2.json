@@ -1,0 +1,59 @@
+{
+  "date": "1968-12",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(68)90261-X, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1968,12]]",
+  "experiment_id": null,
+  "experiment_name": "CERN first muon storage ring",
+  "experiment_page_ids": [
+    "experiment:cern-muon-g-2"
+  ],
+  "label": "CERN, first storage ring (1968)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(68)90261-X",
+    "journal": "Physics Letters B 28 287-290 (1968)",
+    "title": "Precision measurement of the anomalous magnetic moment of the muon"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, Table I",
+      "panel": "value",
+      "quote": "CERN II 1962-1968 µ+ 11 661 600(3100)",
+      "series": "cern",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "Its uncertainty is far larger than this axis; shown on the precision panel only."
+    },
+    {
+      "as_written": "270",
+      "confidence": "verified",
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, Table I",
+      "note": "Read from the E821 table, which cites the 1972 account (Nuovo Cimento A9, 369) for this value; the 1968 letter was not opened.",
+      "panel": "precision",
+      "quote": "CERN II 1962-1968 µ+ 11 661 600(3100) 270",
+      "series": "cern",
+      "uncertainties": [],
+      "unit": "ppm",
+      "value": 270,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CERN 1968",
+  "slug": "cern-1968-g-2",
+  "sources": [
+    "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

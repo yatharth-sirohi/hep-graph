@@ -78,14 +78,14 @@
   ],
   "summary": {
     "plain": "The Baksan Neutrino Observatory in the Russian Caucasus: the surface administrative building, the purpose-built village of Neutrino and the Main adit entrance are drawn to scale; the SAGE gallium detector, 3.5 kilometres inside the mountain, has a sourced distance but no sourced path to draw it by.",
-    "technical": "One local map for facility:baksan-neutrino-observatory. Only surface features (OSM: the BNO administrative building, way 1504181774; the Neutrino settlement, way 206835293; the Main adit entrance, node/4244310615) are drawn. site:baksan-sage-underground-lab is not drawn: SAGE's own 1999 paper gives its distance from the adit entrance (3.5 km) but not the tunnel's bearing, and no OpenStreetMap trace of the tunnel was found."
+    "technical": "One local map for Baksan Neutrino Observatory. Only surface features (OSM: the BNO administrative building, way 1504181774; the Neutrino settlement, way 206835293; the Main adit entrance, node/4244310615) are drawn. Baksan SAGE underground laboratory is not drawn: SAGE's own 1999 paper gives its distance from the adit entrance (3.5 km) but not the tunnel's bearing, and no OpenStreetMap trace of the tunnel was found."
   },
   "type": "map",
   "unlocated": [
     {
       "backlog": "A published bearing or plan of the Main adit (INR technical drawing, the 'longitudinal section of the underground complex' of the INR page Fig. 1 with a plan view, or a topographic map of the underground complex); with the bearing, the BUST hall (550 m) and the SAGE hall (3.5 km) are one line-offset each from the entrance node.",
       "entity_id": "site:baksan-sage-underground-lab",
-      "reason": "Official INR pages give the layout along the tunnel but not in plan: two parallel horizontal adits about 4 km long into Mount Andyrchi; the Baksan Underground Scintillation Telescope hall 550 m from the start of the horizontal tunnel (base 16.7 m x 16.7 m, ~850 m w.e.); the gallium-germanium telescope (SAGE) laboratory 3.5 km from the tunnel entrance, with a 60 m x 10 m x 12 m hall at 4700 m w.e. No fetched source gives the adit's bearing or a coordinate for any hall, and OpenStreetMap maps only the Main adit entrance (drawn), not its path.",
+      "reason": "Official INR pages give the layout along the tunnel but not in plan: two parallel horizontal adits about 4 km long into Mount Andyrchi; the Baksan Underground Scintillation Telescope hall 550 m from the start of the horizontal tunnel (base 16.7 m x 16.7 m, ~850 m w.e.); the gallium-germanium telescope (SAGE) laboratory 3.5 km from the tunnel entrance, with a 60 m x 10 m x 12 m hall at 4700 m w.e. No source consulted gives the adit's bearing or a coordinate for any hall, and OpenStreetMap maps only the Main adit entrance (drawn), not its path.",
       "sources": [
         "src:geo-baksan-inr-ggnt",
         "src:geo-baksan-inr-bust",

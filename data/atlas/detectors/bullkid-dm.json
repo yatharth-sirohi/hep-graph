@@ -12,34 +12,19 @@
     {
       "confidence": "approximate",
       "end": null,
-      "label": "BULLKID-DM experiment planned for LNGS",
-      "locator": "arXiv:2510.17682, Introduction",
-      "note": "Earliest document read that names LNGS as the host (arXiv 20 Oct 2025); BULLKID detector R&D is older (2022). No approval is stated in the sources read.",
-      "quote": "While the final experiment with the full-scale detector will be located at the Gran Sasso underground laboratory in Italy for a minimized background activity",
+      "label": "BULLKID-DM proposed for LNGS; under development",
+      "locator": "arXiv:2611.17089v2 (9 December 2026), abstract",
+      "note": "Start: earliest document read that names LNGS as host (arXiv:2510.17682, 20 Oct 2025). December 2026 papers call it proposed and \"currently under development for operation at\" LNGS (arXiv:2612.24765). The January 2026 roadmap planned to install a demonstrator at the LNGS cryo-platform by the end of 2026; no report of that installation was found as of 2026-12-22. The papers credit INFN, Sapienza and ERC grant DANAE (101087663) for support; no formal approval of BULLKID-DM was found.",
+      "quote": "The BULLKID-DM experiment has been proposed to search for WIMP-like dark matter particles",
       "sources": [
-        "src:bullkid-dm-readout-2025-arxiv"
+        "src:bullkid-dm-cryogenic-veto-2026-arxiv",
+        "src:bullkid-dm-surface-em-limits-2026-arxiv",
+        "src:bullkid-dm-readout-2025-arxiv",
+        "src:bullkid-dm-projected-sensitivity-2026-arxiv"
       ],
       "start": "2025-10",
       "status": "proposed",
-      "verified_at": "2026-10-26"
-    },
-    {
-      "confidence": "approximate",
-      "end": null,
-      "label": "planned installation of the 3-detector demonstrator at the LNGS cryo-platform",
-      "locator": "arXiv:2601.13766, Sec. 2",
-      "note": "A plan (January 2026), not a report that it happened.",
-      "quote": "Installation of the demonstrator at the cryo-platform of Laboratori Nazionali del Gran Sasso (LNGS), with a background rate around 104 DRU, by the end of 2026.",
-      "sources": [
-        "src:bullkid-dm-projected-sensitivity-2026-arxiv"
-      ],
-      "start": {
-        "date": "2026-12",
-        "display": "by the end of 2026",
-        "planned": true
-      },
-      "status": "planned",
-      "verified_at": "2026-10-26"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "approximate",
@@ -84,7 +69,9 @@
     "src:bullkid-dm-readout-2025-arxiv",
     "src:bullkid-concept-apl-2022-arxiv",
     "src:bullkid-surface-spectrum-2024-arxiv",
-    "src:bullkid-moderate-shield-2026-arxiv"
+    "src:bullkid-moderate-shield-2026-arxiv",
+    "src:bullkid-dm-cryogenic-veto-2026-arxiv",
+    "src:bullkid-dm-surface-em-limits-2026-arxiv"
   ],
   "specs": {
     "target_mass": {

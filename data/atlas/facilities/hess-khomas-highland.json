@@ -44,7 +44,7 @@
   },
   "name": "H.E.S.S. site, Khomas Highland",
   "notes": [
-    "operator/operator_text left null: no fetched source names a distinct legal operator."
+    "operator/operator_text left null: no source consulted names a distinct legal operator."
   ],
   "operator": null,
   "operator_ids": [],
@@ -58,10 +58,10 @@
   ],
   "specs": {
     "altitude": {
-      "approx": false,
+      "approx": true,
       "confidence": "verified",
       "dimension": "length",
-      "display": "1800 m",
+      "display": "about 1800 m",
       "note": "",
       "quote": "at about 1,800 m above sea level",
       "sources": [

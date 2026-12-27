@@ -1,0 +1,637 @@
+{
+  "configuration": {
+    "locator": "arXiv:1612.05093, section 1.1.1 (PDF page 8)",
+    "quote": "5160 DOMs are deployed between 1450 m and 2450 m below the surface of the ice on 86 vertical strings.",
+    "sources": [
+      "src:icecube-detector-paper-jinst-2017"
+    ],
+    "text": "The completed array of 86 strings with IceTop, as described in the 2017 instrumentation paper, before the Upgrade strings."
+  },
+  "detector_id": "detector:icecube",
+  "field": [],
+  "frame": {
+    "origin": "The ice surface above the centre of the array"
+  },
+  "layers": [
+    {
+      "dims": {
+        "depth_bottom": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2,450 m",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "",
+          "quote": "The eight specialized DeepCore strings have a DOM-to-DOM spacing of 7 m for the bottom 50 DOMs, deployed at depths of 2100 m to 2450 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 2450,
+          "verified_at": "2026-12-22"
+        },
+        "depth_top": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2,100 m",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "",
+          "quote": "The eight specialized DeepCore strings have a DOM-to-DOM spacing of 7 m for the bottom 50 DOMs, deployed at depths of 2100 m to 2450 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 2100,
+          "verified_at": "2026-12-22"
+        },
+        "spacing": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "72 m on average (41 m to 105 m)",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "An average: spacings run from 41 m to 105 m.",
+          "quote": "The inter-string spacing in DeepCore varies from 41 m to 105 m, with an average spacing of 72 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 72,
+          "verified_at": "2026-12-22"
+        },
+        "strings": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "8 strings",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "",
+          "quote": "This sub-array, DeepCore [22], consists of eight specialized and closely-spaced strings of sensors in the center of the array",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13 inches",
+          "locator": "section 2.2.1",
+          "note": "The sensor's glass sphere.",
+          "quote": "The glass sphere housing has an outer diameter of 13′′",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "inch",
+          "value": 13,
+          "verified_at": "2026-12-22"
+        },
+        "units_per_string": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "50 sensors",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "",
+          "quote": "The eight specialized DeepCore strings have a DOM-to-DOM spacing of 7 m for the bottom 50 DOMs, deployed at depths of 2100 m to 2450 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "deepcore",
+      "installed": {
+        "confidence": "derived",
+        "count": {
+          "steps": [
+            {
+              "confidence": "verified",
+              "count": 1,
+              "date": "2009-01",
+              "locator": "arXiv 1109.6096, section 2",
+              "quote": "The first specialized DeepCore string was successfully deployed in January 2009",
+              "sources": [
+                "src:icecube-deepcore-design-2012"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 6,
+              "date": "2010-02",
+              "display": "2009/10 season",
+              "locator": "arXiv 1109.6096, section 2",
+              "note": "Said after the 2009/2010 austral summer; shown from the February that ends that season.",
+              "quote": "At that point, DeepCore was comprised of six strings with closely spaced HQE-PMT DOMs",
+              "sources": [
+                "src:icecube-deepcore-design-2012"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 8,
+              "date": "2010-12-18",
+              "display": "18 December 2010",
+              "locator": "arXiv 1109.6096, section 2",
+              "note": "All 86 strings were in the ice by 18 December 2010 (collaboration's detector page).",
+              "quote": "The two DeepCore strings on 42 m horizontal spacing were deployed in the 2010/2011 austral summer.",
+              "sources": [
+                "src:icecube-deepcore-design-2012",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            }
+          ],
+          "total": 8,
+          "word": "DeepCore strings in the ice"
+        },
+        "date": "2010-12-18",
+        "display": "18 December 2010",
+        "locator": "arXiv 1109.6096, section 2",
+        "note": "All 86 strings were in the ice by 18 December 2010 (collaboration's detector page).",
+        "quote": "The two DeepCore strings on 42 m horizontal spacing were deployed in the 2010/2011 austral summer.",
+        "sources": [
+          "src:icecube-deepcore-design-2012",
+          "src:icecube-official-detector-page"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "DeepCore, dense lower strings",
+      "positions_from": [
+        "geometry:icecube-deepcore-strings-79-86"
+      ],
+      "role": "photodetectors",
+      "shape": "string_array",
+      "what": "Eight closely spaced strings in very clear ice, to see neutrinos of lower energy."
+    },
+    {
+      "dims": {
+        "depth_bottom": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 2000 m",
+          "locator": "section 2",
+          "note": "The lowest sensor of the cap, taken as 2000 m: the paper says the cap is directly above the uninstrumented layer that starts there.",
+          "quote": "The region between 2000 and 2100 m depths is not instrumented … the remaining 10 DOMs of each of the eight high-density DeepCore strings are placed directly above this region",
+          "sources": [
+            "src:icecube-deepcore-design-2012"
+          ],
+          "unit": "m",
+          "value": 2000,
+          "verified_at": "2026-12-22"
+        },
+        "spacing": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "72 m on average (41 m to 105 m)",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "An average: spacings run from 41 m to 105 m.",
+          "quote": "The inter-string spacing in DeepCore varies from 41 m to 105 m, with an average spacing of 72 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 72,
+          "verified_at": "2026-12-22"
+        },
+        "strings": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "8 strings",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "",
+          "quote": "This sub-array, DeepCore [22], consists of eight specialized and closely-spaced strings of sensors in the center of the array",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13 inches",
+          "locator": "section 2.2.1",
+          "note": "The sensor's glass sphere.",
+          "quote": "The glass sphere housing has an outer diameter of 13′′",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "inch",
+          "value": 13,
+          "verified_at": "2026-12-22"
+        },
+        "unit_spacing": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10 m",
+          "locator": "section 1.1.2",
+          "note": "",
+          "quote": "The remaining 10 DOMs are deployed at … depths shallower than 2000 m with a spacing of 10 m to form a veto cap",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 10,
+          "verified_at": "2026-12-22"
+        },
+        "units_per_string": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "10",
+          "locator": "section 1.1.2",
+          "note": "",
+          "quote": "The remaining 10 DOMs are deployed at … depths shallower than 2000 m with a spacing of 10 m to form a veto cap",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 10,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "deepcore-veto-cap",
+      "installed": {
+        "confidence": "derived",
+        "count": {
+          "steps": [
+            {
+              "confidence": "verified",
+              "count": 1,
+              "date": "2009-01",
+              "locator": "arXiv 1109.6096, section 2",
+              "quote": "The first specialized DeepCore string was successfully deployed in January 2009",
+              "sources": [
+                "src:icecube-deepcore-design-2012"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 6,
+              "date": "2010-02",
+              "display": "2009/10 season",
+              "locator": "arXiv 1109.6096, section 2",
+              "note": "Said after the 2009/2010 austral summer; shown from the February that ends that season.",
+              "quote": "At that point, DeepCore was comprised of six strings with closely spaced HQE-PMT DOMs",
+              "sources": [
+                "src:icecube-deepcore-design-2012"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 8,
+              "date": "2010-12-18",
+              "display": "18 December 2010",
+              "locator": "arXiv 1109.6096, section 2",
+              "note": "All 86 strings were in the ice by 18 December 2010 (collaboration's detector page).",
+              "quote": "The two DeepCore strings on 42 m horizontal spacing were deployed in the 2010/2011 austral summer.",
+              "sources": [
+                "src:icecube-deepcore-design-2012",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            }
+          ],
+          "total": 8,
+          "word": "DeepCore strings, which carry these sensors, in the ice"
+        },
+        "date": "2010-12-18",
+        "display": "18 December 2010",
+        "locator": "arXiv 1109.6096, section 2",
+        "note": "These sensors hang on the eight DeepCore strings and went in with them. All 86 strings were in the ice by 18 December 2010.",
+        "quote": "The two DeepCore strings on 42 m horizontal spacing were deployed in the 2010/2011 austral summer.",
+        "sources": [
+          "src:icecube-deepcore-design-2012",
+          "src:icecube-official-detector-page"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "DeepCore veto cap",
+      "positions_from": [
+        "geometry:icecube-deepcore-strings-79-86"
+      ],
+      "role": "veto",
+      "shape": "string_array",
+      "what": "Ten more sensors on each DeepCore string, 10 m apart, just above a layer of dusty ice. They help reject muons from above."
+    },
+    {
+      "dims": {
+        "depth_bottom": {
+          "from_spec": "depth_max"
+        },
+        "depth_top": {
+          "from_spec": "depth_min"
+        },
+        "spacing": {
+          "from_spec": "string_spacing"
+        },
+        "strings": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "78 strings",
+          "locator": "arXiv:1612.05093, section 1.1.1 (PDF page 8)",
+          "note": "",
+          "quote": "The primary in-ice array consists of 78 strings with a vertical separation of the DOMs of 17 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 78,
+          "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13 inches",
+          "locator": "section 2.2.1",
+          "note": "The sensor's glass sphere.",
+          "quote": "The glass sphere housing has an outer diameter of 13′′",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "inch",
+          "value": 13,
+          "verified_at": "2026-12-22"
+        },
+        "units_per_string": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "60 sensors",
+          "locator": "arXiv:1612.05093, section 1.1.1 (PDF page 8)",
+          "note": "",
+          "quote": "string consists of 60 DOMs deployed along a single cable",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 60,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "in-ice-array",
+      "installed": {
+        "confidence": "verified",
+        "count": {
+          "steps": [
+            {
+              "confidence": "derived",
+              "count": 1,
+              "date": "2005-02",
+              "display": "2004/05 season",
+              "locator": "arXiv 1012.0415, Table 1, the row under \"Nr. Strings\" and \"Deploy. Season\"",
+              "note": "Season 2004/05. The season runs from November to February (collaboration's detector page), so the count is shown from the February that ends it.",
+              "quote": "1 04-05",
+              "sources": [
+                "src:icecube-performance-status-arxiv-2010",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 9,
+              "date": "2006-02",
+              "display": "2005/06 season",
+              "locator": "arXiv 1012.0415, Table 1, the row under \"Nr. Strings\" and \"Deploy. Season\"",
+              "note": "Season 2005/06. The season runs from November to February (collaboration's detector page), so the count is shown from the February that ends it.",
+              "quote": "9 05-06",
+              "sources": [
+                "src:icecube-performance-status-arxiv-2010",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 22,
+              "date": "2007-02",
+              "display": "2006/07 season",
+              "locator": "arXiv 1012.0415, Table 1, the row under \"Nr. Strings\" and \"Deploy. Season\"",
+              "note": "Season 2006/07. The season runs from November to February (collaboration's detector page), so the count is shown from the February that ends it.",
+              "quote": "22 06-07",
+              "sources": [
+                "src:icecube-performance-status-arxiv-2010",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 40,
+              "date": "2008-02",
+              "display": "2007/08 season",
+              "locator": "arXiv 1012.0415, Table 1, the row under \"Nr. Strings\" and \"Deploy. Season\"",
+              "note": "Season 2007/08. The season runs from November to February (collaboration's detector page), so the count is shown from the February that ends it.",
+              "quote": "40 07-08",
+              "sources": [
+                "src:icecube-performance-status-arxiv-2010",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 59,
+              "date": "2009-02",
+              "display": "2008/09 season",
+              "locator": "arXiv 1012.0415, Table 1, the row under \"Nr. Strings\" and \"Deploy. Season\"",
+              "note": "Season 2008/09. The season runs from November to February (collaboration's detector page), so the count is shown from the February that ends it.",
+              "quote": "59 08-09",
+              "sources": [
+                "src:icecube-performance-status-arxiv-2010",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 79,
+              "date": "2010-02",
+              "display": "2009/10 season",
+              "locator": "arXiv 1012.0415, Table 1, the row under \"Nr. Strings\" and \"Deploy. Season\"",
+              "note": "Season 2009/10. The season runs from November to February (collaboration's detector page), so the count is shown from the February that ends it.",
+              "quote": "79 09-10",
+              "sources": [
+                "src:icecube-performance-status-arxiv-2010",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "verified",
+              "count": 86,
+              "date": "2010-12-18",
+              "locator": "IceCube detector page, Construction",
+              "quote": "On December 18, 2010, just after 6 pm New Zealand time, the last of IceCube’s 86 strings was lowered into the Antarctic ice.",
+              "sources": [
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            }
+          ],
+          "total": 86,
+          "word": "strings in the ice (the 86 include DeepCore's 8)"
+        },
+        "date": "2010-12-18",
+        "locator": "IceCube detector page, Construction",
+        "note": "The 78 primary strings and DeepCore's 8 make up the 86. The source does not say which string was the last, so this is the day by which all 78 were in.",
+        "quote": "On December 18, 2010, just after 6 pm New Zealand time, the last of IceCube’s 86 strings was lowered into the Antarctic ice.",
+        "sources": [
+          "src:icecube-official-detector-page"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "In-ice array, 78 primary strings",
+      "positions_from": [
+        "geometry:icecube-strings-1-78"
+      ],
+      "role": "photodetectors",
+      "shape": "string_array",
+      "what": "Light sensors frozen deep in the ice catch faint blue light from particles made in neutrino collisions."
+    },
+    {
+      "dims": {
+        "spacing": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 125 m",
+          "locator": "arXiv:1207.6326, section 2.2 (PDF page 6)",
+          "note": "A mean grid spacing.",
+          "quote": "It consists of 162 ice Cherenkov tanks, placed at 81 stations and distributed over an area of 1 km2 on a grid with mean spacing of 125 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "m",
+          "value": 125,
+          "verified_at": "2026-12-22"
+        },
+        "stations": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "81 stations",
+          "locator": "arXiv:1207.6326, section 2.2 (PDF page 6)",
+          "note": "",
+          "quote": "It consists of 162 ice Cherenkov tanks, placed at 81 stations and distributed over an area of 1 km2 on a grid with mean spacing of 125 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "",
+          "value": 81,
+          "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.82 m",
+          "locator": "arXiv:1207.6326, section 2.3 (PDF page 8)",
+          "note": "",
+          "quote": "1.1 m high, with a 1.82 m inner diameter and are filled with ice to a height of 0.90 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "m",
+          "value": 1.82,
+          "verified_at": "2026-12-22"
+        },
+        "unit_height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.1 m",
+          "locator": "arXiv:1207.6326, section 2.3 (PDF page 8)",
+          "note": "",
+          "quote": "1.1 m high, with a 1.82 m inner diameter and are filled with ice to a height of 0.90 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "m",
+          "value": 1.1,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "162 tanks",
+          "locator": "arXiv:1207.6326, section 2.2 (PDF page 6)",
+          "note": "",
+          "quote": "It consists of 162 ice Cherenkov tanks, placed at 81 stations and distributed over an area of 1 km2 on a grid with mean spacing of 125 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "",
+          "value": 162,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "icetop",
+      "installed": {
+        "confidence": "verified",
+        "date": "2010-12",
+        "locator": "arXiv 1207.6326, section 1",
+        "note": "The month the array was finished; its stations went in over several seasons. Table 2 of the paper lists the finished array as operational from 2011.",
+        "quote": "Construction of IceCube, including the IceTop component, was completed in December 2010.",
+        "sources": [
+          "src:geo-polar-icetop-detector-paper-2013"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "name": "IceTop surface stations",
+      "positions_from": [
+        "geometry:icetop-tanks-stations-01-27",
+        "geometry:icetop-tanks-stations-28-54",
+        "geometry:icetop-tanks-stations-55-81"
+      ],
+      "role": "detector_units",
+      "shape": "surface_array",
+      "unit_word": "tanks",
+      "what": "Tanks of clear ice on the surface record air showers from cosmic rays. Each station has two tanks, 10 m apart."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "IceCube Laboratory",
+      "reason": "The paper gives no size for the building at the surface."
+    },
+    {
+      "name": "Cables and drill holes",
+      "reason": "Too thin to draw at this scale."
+    },
+    {
+      "name": "IceCube Upgrade strings",
+      "reason": "Added after the paper this model follows; not part of this configuration."
+    },
+    {
+      "name": "The ice and the bedrock",
+      "reason": "Clear ice fills all the space between the strings and up to the surface; the rock begins at 2820 m (label on figure 1)."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "icecube",
+  "template": "string-array",
+  "type": "detector_model"
+}

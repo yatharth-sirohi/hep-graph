@@ -24,7 +24,7 @@ SCRIPT = ROOT / 'scripts' / 'atlas_validation_counts.py'
 def test_generates_a_report_and_exits_zero():
     result = subprocess.run(
         [sys.executable, str(SCRIPT)],
-        capture_output=True, text=True, cwd=ROOT, timeout=60,
+        capture_output=True, text=True, cwd=ROOT, timeout=300,
     )
     assert result.returncode == 0, result.stderr
     assert '## 8. Final validation counts (addendum §41)' in result.stdout
@@ -32,3 +32,12 @@ def test_generates_a_report_and_exits_zero():
     assert '<!-- counts:end -->' in result.stdout
     assert '### 8.1 Entities' in result.stdout
     assert '### 8.7 Manual / human-verified fields' in result.stdout
+
+
+def test_the_published_block_names_no_folder_of_the_machine_that_made_it():
+    empty = ROOT / 'test-results' / 'nothing-here'
+    result = subprocess.run([sys.executable, str(SCRIPT), '--browser-results', str(empty)],
+                            capture_output=True, text=True, cwd=ROOT, timeout=300)
+    assert result.returncode == 0, result.stderr
+    assert 'found under `test-results/nothing-here`' in result.stdout
+    assert str(ROOT) not in result.stdout

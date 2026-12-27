@@ -1,0 +1,123 @@
+{
+  "accelerator_ids": [
+    "accelerator:fermilab-tevatron"
+  ],
+  "aliases": [
+    "E791"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:e791"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:fermilab",
+      "locator": "arXiv:hep-ex/0010027, abstract",
+      "note": "",
+      "quote": "recently completed its data taking at Fermilab",
+      "role": "host",
+      "sources": [
+        "src:lm-e791-status-2000"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "facility_id": "facility:fermilab",
+      "locator": "arXiv:hep-ex/0007028",
+      "note": "Taken from a secondary or review source, so recorded as approximate.",
+      "quote": "500 GeV/c π − -nucleon interactions",
+      "role": "beam_source",
+      "sources": [
+        "src:lm-e791-sigma-2000"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:e791",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1992",
+      "label": "data taking",
+      "locator": "arXiv:hep-ex/0010027, abstract",
+      "note": "",
+      "quote": "in the the 1991-92 fixed target run at Fermilab",
+      "sources": [
+        "src:lm-e791-status-2000"
+      ],
+      "start": "1991",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:hep-ex/0010027, abstract",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "in the the 1991-92 fixed target run at Fermilab",
+      "sources": [
+        "src:lm-e791-status-2000"
+      ],
+      "start": "1992",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "other",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "Fermilab E791",
+  "notes": [],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:hep-ex/0010027, abstract",
+      "note": "",
+      "quote": "a very high statistics charm particle experiment",
+      "sources": [
+        "src:lm-e791-status-2000"
+      ],
+      "value": "Collect a very large sample of particles containing the charm quark and study their production and decays",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [
+    "fixed_target"
+  ],
+  "sources": [
+    "src:lm-e791-status-2000",
+    "src:lm-e791-sigma-2000"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "E791 was a Fermilab experiment that recorded twenty billion collisions to study particles containing the charm quark.",
+    "technical": "Charm hadroproduction experiment with a 500 GeV/c pion beam at Fermilab's Tagged Photon Laboratory, 1991-92 fixed-target run; over 2 x 10^10 events recorded."
+  },
+  "topic_ids": [
+    "topic:charm-physics",
+    "topic:flavor-physics"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

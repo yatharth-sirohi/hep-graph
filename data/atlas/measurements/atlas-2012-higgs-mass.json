@@ -1,0 +1,57 @@
+{
+  "date": "2012-07-31",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1207.7214, submission history",
+  "date_quote": "Submitted on 31 Jul 2012 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, observation paper (2012)",
+  "paper": {
+    "arxiv": "1207.7214",
+    "doi": "10.1016/j.physletb.2012.08.020",
+    "journal": null,
+    "title": "Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "126.0",
+      "confidence": "verified",
+      "definition": "The discovery paper, several decays combined",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:1207.7214, abstract",
+      "panel": "main",
+      "priority": 3,
+      "quote": "Clear evidence for the production of a neutral boson with a measured mass of 126.0 +/- 0.4(stat) +/- 0.4(sys) GeV is presented.",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.4",
+          "minus": 0.4,
+          "plus": 0.4,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.4",
+          "minus": 0.4,
+          "plus": 0.4,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 126.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:atlas-higgs-observation-2012",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2012",
+  "slug": "atlas-2012-higgs-mass",
+  "sources": [
+    "src:atlas-higgs-observation-arxiv-1207-7214"
+  ],
+  "superseded_by": "atlas-2013-higgs-mass",
+  "type": "measurement"
+}

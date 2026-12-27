@@ -13,22 +13,23 @@
       "confidence": "verified",
       "end": "2007-06-30",
       "label": "operating",
-      "locator": "INSPIRE experiment record 1109012",
-      "note": "",
-      "quote": "date_started: 1992-05-31",
+      "locator": "H1 and ZEUS combined paper, introduction",
+      "note": "The paper gives the years of HERA running; the days are from the INSPIRE record.",
+      "quote": "HERA was operated in two phases: HERA I, from 1992 to 2000, and HERA II, from 2002 to 2007.",
       "sources": [
-        "src:colliders-historical-zeus-inspire-experiment-record"
+        "src:colliders-historical-zeus-inspire-experiment-record",
+        "src:h1-zeus-combined-dis-herapdf-2015"
       ],
       "start": "1992-05-31",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "shut down",
       "locator": "INSPIRE experiment record 1109012",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "date_completed: 2007-06-30",
       "sources": [
         "src:colliders-historical-zeus-inspire-experiment-record"
@@ -62,13 +63,61 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:colliders-historical-zeus-inspire-experiment-record"
+    "src:colliders-historical-zeus-inspire-experiment-record",
+    "src:zeus-data-preservation-2016",
+    "src:h1-zeus-combined-dis-herapdf-2015"
   ],
-  "specs": {},
+  "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "11 m",
+      "locator": "arXiv:1607.01898, description of the ZEUS detector",
+      "note": "Whole detector. The paper prints 12 m × 11 m × 20 m without saying which is width, height and length; this is taken as the height, in the order printed.",
+      "quote": "It had a size of 12 m × 11 m × 20 m and a weight of 3600 tons.",
+      "sources": [
+        "src:zeus-data-preservation-2016"
+      ],
+      "unit": "m",
+      "value": 11,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "20 m",
+      "locator": "arXiv:1607.01898, description of the ZEUS detector",
+      "note": "Whole detector. The paper prints 12 m × 11 m × 20 m without saying which is width, height and length; this is taken as the length, in the order printed.",
+      "quote": "It had a size of 12 m × 11 m × 20 m and a weight of 3600 tons.",
+      "sources": [
+        "src:zeus-data-preservation-2016"
+      ],
+      "unit": "m",
+      "value": 20,
+      "verified_at": "2026-12-22"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12 m",
+      "locator": "arXiv:1607.01898, description of the ZEUS detector",
+      "note": "Whole detector. The paper prints 12 m × 11 m × 20 m without saying which is width, height and length; this is taken as the width, in the order printed.",
+      "quote": "It had a size of 12 m × 11 m × 20 m and a weight of 3600 tons.",
+      "sources": [
+        "src:zeus-data-preservation-2016"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "A large detector at DESY, built around one of the two points on the HERA ring where electrons and protons collided, using a dense uranium calorimeter to measure particle energies very precisely.",
+    "plain": "A large detector on Germany's electron-proton collider that measured particle energies very precisely using dense blocks containing uranium.",
     "technical": "General-purpose ep collider detector: high-resolution compensating uranium-scintillator calorimeter, central tracking detector inside a superconducting coil, silicon micro-vertex detector, forward/backward drift-chamber and straw-tube trackers, an instrumented iron absorber for hadronic-shower tails and muon identification, and additional muon detectors covering a large solid angle."
   },
   "technology": {

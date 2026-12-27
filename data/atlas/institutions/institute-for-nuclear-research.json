@@ -1,0 +1,65 @@
+{
+  "aliases": [
+    "Federal State Institution of Science Institute for Nuclear Research of the Russian Academy of Sciences",
+    "INR"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 55.75204,
+    "locator": "ROR organization record https://ror.org/01a1xfd09, locations[0]",
+    "lon": 37.61781,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-01a1xfd09"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "RU"
+  ],
+  "country": "RU",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [
+    "institution:hun-ren-institute-for-nuclear-research",
+    "institution:institute-for-nuclear-research-kyiv"
+  ],
+  "external": {
+    "ror": "https://ror.org/01a1xfd09"
+  },
+  "facility_id": null,
+  "id": "institution:institute-for-nuclear-research",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-01a1xfd09"
+      ],
+      "value": "http://www.inr.ac.ru/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Institute for Nuclear Research",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Moscow",
+    "country": "RU",
+    "region": "Moscow"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-01a1xfd09"
+  ],
+  "summary": {
+    "plain": "A research institute in Moscow, Russia.",
+    "technical": "Research institute (ROR https://ror.org/01a1xfd09); established 1970."
+  },
+  "type": "institution"
+}

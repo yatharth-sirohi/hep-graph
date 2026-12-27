@@ -51,7 +51,7 @@
       "end": "1982-11-18",
       "label": "proposal",
       "locator": "INSPIRE experiments search 'LEP'",
-      "note": "INSPIRE's date_proposed is recorded at year precision '1982' for DELPHI, L3 and OPAL, and as '1982-01-01' for ALEPH; the day-of-January value for ALEPH looks like a default rather than a sourced day, so all four are treated here as year-precision 1982. (DELPHI experiment record 1109312 gives date_proposed '1982')",
+      "note": "INSPIRE's proposal date is recorded at year precision '1982' for DELPHI, L3 and OPAL, and as '1982-01-01' for ALEPH; the day-of-January value for ALEPH looks like a default rather than a sourced day, so all four are treated here as year-precision 1982. (DELPHI experiment record 1109312 gives proposal date '1982')",
       "quote": "CERN-LEP-ALEPH / CERN-LEP-DELPHI / CERN-LEP-L3 / CERN-LEP-OPAL: approved 1982-11-18, started 1989-08",
       "sources": [
         "src:lep-inspire-experiment-search"
@@ -61,11 +61,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "1989-08",
       "label": "approval (CERN LEPC)",
-      "locator": "INSPIRE experiment record, field date_approved",
-      "note": "",
+      "locator": "INSPIRE experiment record, approval date field",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "\"date_approved\":\"1982-11-18\"",
       "sources": [
         "src:delphi-inspire-experiment-record"
@@ -78,8 +78,8 @@
       "confidence": "approximate",
       "end": "1989-08",
       "label": "construction",
-      "locator": "INSPIRE experiment record 1109312, fields date_approved and date_started (construction interval bounded by these, not independently sourced)",
-      "note": "No experiment-specific 'construction began' sentence was fetched; bounded by the sourced CERN LEPC approval date and the sourced start of data-taking. The LEP tunnel itself was excavated 1985-1988 (accelerator:lep intervals).",
+      "locator": "INSPIRE experiment record 1109312, approval date and start date fields (construction interval bounded by these, not independently sourced)",
+      "note": "No experiment-specific 'construction began' sentence was read; bounded by the sourced CERN LEPC approval date and the sourced start of data-taking. The LEP tunnel itself was excavated 1985-1988 (accelerator:lep intervals).",
       "sources": [
         "src:delphi-inspire-experiment-record"
       ],
@@ -190,7 +190,7 @@
   "name": "DELPHI",
   "notes": [
     "'DELPHI: Detector With Lepton Photon and Hadron Identification' per the experiment's INSPIRE long_name (src:delphi-inspire-experiment-record).",
-    "home.cern's DELPHI page states 'In December 2000, DELPHI stopped taking data', a month later than the LEP-wide shutdown date of 2 November 2000 quoted for L3 and OPAL and than INSPIRE's own DELPHI date_completed ('2000', year precision only). The home.cern quote is used as the most specific DELPHI-labelled figure; the discrepancy is recorded here rather than silently reconciled."
+    "home.cern's DELPHI page states 'In December 2000, DELPHI stopped taking data', a month later than the LEP-wide shutdown date of 2 November 2000 quoted for L3 and OPAL and than INSPIRE's own DELPHI end date ('2000', year precision only). The home.cern quote is used as the most specific DELPHI-labelled figure; the discrepancy is recorded here rather than silently reconciled."
   ],
   "physics_goals": [
     {

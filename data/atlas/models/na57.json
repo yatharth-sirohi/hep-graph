@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:na57-lambda-xi-arxiv-2002"
+    ],
+    "text": "The NA57 silicon pixel telescope: the sensitive area of its planes and its length. It is drawn level; in the experiment it was inclined."
+  },
+  "detector_id": "detector:na57",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the telescope"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 5 cm",
+          "locator": "arXiv:hep-ex/0207047, section on the apparatus",
+          "note": "Sensitive area of each pixel plane of the telescope.",
+          "quote": "each of them with a sensitive area of about 5 × 5 cm2",
+          "sources": [
+            "src:na57-lambda-xi-arxiv-2002"
+          ],
+          "unit": "cm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 cm",
+          "locator": "arXiv:hep-ex/0207047, section on the apparatus",
+          "note": "Length of the pixel telescope.",
+          "quote": "The 30cm long telescope is placed inside a 1.4 T magnetic field",
+          "sources": [
+            "src:na57-lambda-xi-arxiv-2002"
+          ],
+          "unit": "cm",
+          "value": 30,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 5 cm",
+          "locator": "arXiv:hep-ex/0207047, section on the apparatus",
+          "note": "Sensitive area of each pixel plane of the telescope.",
+          "quote": "each of them with a sensitive area of about 5 × 5 cm2",
+          "sources": [
+            "src:na57-lambda-xi-arxiv-2002"
+          ],
+          "unit": "cm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outline",
+      "name": "Silicon pixel telescope",
+      "role": "tracker",
+      "shape": "box",
+      "what": "A row of 13 planes of silicon pixel detectors that records the tracks of strange particles from lead collisions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Goliath magnet",
+      "reason": "The telescope sits inside it; this outline shows the telescope only."
+    },
+    {
+      "name": "Target and centrality detectors",
+      "reason": "They are separate, upstream of and beside the telescope."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "na57",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

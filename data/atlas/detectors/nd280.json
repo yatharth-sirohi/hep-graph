@@ -95,6 +95,36 @@
     "src:t2k-nd280-upgrade-tdr-2019"
   ],
   "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6.1 m",
+      "locator": "arXiv:1106.1238, section 4.3.1 (UA1 Magnet)",
+      "note": "Outer height of the UA1 magnet that encloses ND280. The paper prints three sizes without naming them; they are read as length, width and height, the order it names for the inner basket in section 4.3.",
+      "quote": "The external dimensions are 7.6 m × 5.6 m × 6.1 m",
+      "sources": [
+        "src:t2k-nim-2011"
+      ],
+      "unit": "m",
+      "value": 6.1,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.6 m",
+      "locator": "arXiv:1106.1238, section 4.3.1 (UA1 Magnet)",
+      "note": "Outer length of the UA1 magnet that encloses ND280, along the beam. The paper prints three sizes without naming them; they are read as length, width and height, the order it names for the inner basket in section 4.3.",
+      "quote": "The external dimensions are 7.6 m × 5.6 m × 6.1 m",
+      "sources": [
+        "src:t2k-nim-2011"
+      ],
+      "unit": "m",
+      "value": 7.6,
+      "verified_at": "2026-12-22"
+    },
     "magnetic_field": {
       "approx": false,
       "confidence": "verified",
@@ -109,6 +139,21 @@
       "unit": "T",
       "value": 0.2,
       "verified_at": "2026-09-17"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5.6 m",
+      "locator": "arXiv:1106.1238, section 4.3.1 (UA1 Magnet)",
+      "note": "Outer width of the UA1 magnet that encloses ND280. The paper prints three sizes without naming them; they are read as length, width and height, the order it names for the inner basket in section 4.3.",
+      "quote": "The external dimensions are 7.6 m × 5.6 m × 6.1 m",
+      "sources": [
+        "src:t2k-nim-2011"
+      ],
+      "unit": "m",
+      "value": 5.6,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "active",
@@ -171,7 +216,7 @@
     }
   ],
   "summary": {
-    "plain": "A stack of detectors inside a recycled particle-physics magnet, sitting just 280 metres from where T2K's neutrino beam is made. It measures the beam before the neutrinos have had a chance to change type, so physicists know what they started with.",
+    "plain": "A stack of detectors in a recycled magnet, 280 metres from where the T2K experiment's neutrino beam is made, measuring the beam before the neutrinos can change type.",
     "technical": "Off-axis near detector in the recycled UA1 0.2 T dipole magnet: P0D, three TPCs and two FGDs as the tracking/target region, an ECal shell, and SMRD scintillator in the magnet yoke. Upgraded in 2023 with a Super-FGD and two additional high-angle TPCs plus time-of-flight planes."
   },
   "technology": {

@@ -75,7 +75,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:icecube-official-detector-page",
-    "src:icecube-official-timeline"
+    "src:icecube-official-timeline",
+    "src:icecube-detector-paper-jinst-2017"
   ],
   "specs": {
     "depth_max": {
@@ -83,7 +84,7 @@
       "confidence": "uncertain",
       "dimension": "length",
       "display": "2,450 m",
-      "note": "See depth_min: inherited from the parent array, not a DeepCore-specific published value.",
+      "note": "See the least depth: inherited from the parent array, not a DeepCore-specific published value. The 2017 instrumentation paper (arXiv:1612.05093) gives 2100 m to 2450 m for the dense lower sensors of the eight strings; the model draws that.",
       "quote": "The DOMs are attached to vertical “strings,” frozen into 86 boreholes and arrayed over a cubic kilometer from 1,450 meters to 2,450 meters depth.",
       "sources": [
         "src:icecube-official-detector-page"
@@ -97,7 +98,7 @@
       "confidence": "uncertain",
       "dimension": "length",
       "display": "1,450 m",
-      "note": "The official pages do not give a separate depth range for DeepCore; the parent array range is recorded and should be replaced with the DeepCore-specific range (deep, below the dust layer) when a source is available.",
+      "note": "The official pages do not give a separate depth range for DeepCore; the parent array range is recorded and should be replaced with the DeepCore-specific range (deep, below the dust layer) when a source is available. The 2017 instrumentation paper (arXiv:1612.05093) gives 2100 m to 2450 m for the dense lower sensors of the eight strings; the model draws that.",
       "quote": "The DOMs are attached to vertical “strings,” frozen into 86 boreholes and arrayed over a cubic kilometer from 1,450 meters to 2,450 meters depth.",
       "sources": [
         "src:icecube-official-detector-page"
@@ -129,6 +130,21 @@
       "unit": "",
       "value": 8,
       "verified_at": "2026-09-16"
+    },
+    "string_spacing": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "72 m",
+      "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+      "note": "An average: spacings run from 41 m to 105 m.",
+      "quote": "The inter-string spacing in DeepCore varies from 41 m to 105 m, with an average spacing of 72 m.",
+      "sources": [
+        "src:icecube-detector-paper-jinst-2017"
+      ],
+      "unit": "m",
+      "value": 72,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "active",
@@ -148,7 +164,7 @@
     }
   ],
   "summary": {
-    "plain": "A tightly packed cluster of sensors in the middle of IceCube. Because the sensors sit closer together, it can see much fainter, lower-energy neutrinos, which is what makes IceCube able to study how neutrinos change type.",
+    "plain": "A tightly packed cluster of sensors in the middle of the IceCube neutrino telescope that sees much fainter neutrinos, letting it study how they change type.",
     "technical": "Low-energy infill subdetector: eight specially deployed strings at the centre of IceCube with ~70 m horizontal and 7 m vertical DOM spacing, lowering the neutrino energy threshold to about 10 GeV and enabling atmospheric-oscillation measurements."
   },
   "technology": {

@@ -1,0 +1,88 @@
+{
+  "aliases": [
+    "DarkQuest upgrade"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "experiment_ids": [
+    "experiment:darkquest"
+  ],
+  "id": "detector:darkquest",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "proposed (Snowmass 2021 contribution)",
+      "locator": "arXiv:2203.08322, submitted 16 March 2022",
+      "note": "This is the date of the Snowmass planning-document proposal, not a formal experiment-approval date; no source consulted (checked 2026-10-25: arXiv:2203.08322 and a web search for later announcements) states that DarkQuest has been formally approved or scheduled.",
+      "sources": [
+        "src:darkquest-proposal-arxiv-2022"
+      ],
+      "start": "2022-03",
+      "status": "proposed",
+      "verified_at": "2026-09-17"
+    }
+  ],
+  "links": {},
+  "name": "DarkQuest spectrometer upgrade",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "locator": "arXiv:2203.08322, introduction and Sec. 3",
+      "note": "Proposed: it would stand where SpinQuest stands (NM4 hall).",
+      "quote": "DarkQuest: A dark sector upgrade to SpinQuest at the 120 GeV Fermilab Main Injector",
+      "role": "main",
+      "site_id": "site:fermilab-nm4-hall",
+      "sources": [
+        "src:darkquest-proposal-arxiv-2022"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:darkquest-proposal-arxiv-2022"
+  ],
+  "specs": {
+    "calorimeters": {
+      "confidence": "verified",
+      "locator": "arXiv:2203.08322, introduction and Sec. 3",
+      "note": "",
+      "quote": "we reuse sectors from the decommissioned electromagnetic calorimeter (EMCal) of the PHENIX experiment",
+      "sources": [
+        "src:darkquest-proposal-arxiv-2022"
+      ],
+      "value": "Sectors of the decommissioned PHENIX electromagnetic calorimeter (proposed)",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "proposed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A proposed add-on to an existing Fermilab spectrometer: a second-hand calorimeter that would let it see electrons and light as well as muons, in the hunt for hidden particles.",
+    "technical": "Proposed upgrade of the SpinQuest spectrometer at the 120 GeV Main Injector, reusing sectors of the PHENIX electromagnetic calorimeter to add electron, photon and pion identification. Not formally approved."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:2203.08322, introduction and Sec. 3",
+    "note": "",
+    "quote": "The DarkQuest detector upgrade has an electromagnetic calorimeter",
+    "sources": [
+      "src:darkquest-proposal-arxiv-2022"
+    ],
+    "value": "Proposed upgrade of the SpinQuest dimuon spectrometer with an electromagnetic calorimeter",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "forward_spectrometer",
+  "technology_classes": [
+    "forward_spectrometer"
+  ],
+  "type": "detector"
+}

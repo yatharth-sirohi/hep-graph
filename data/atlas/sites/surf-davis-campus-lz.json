@@ -12,7 +12,7 @@
     "lat": 44.3533,
     "locator": "Table 5, \"Coordinates estimates for various locations of interest\", row \"LUX Detector\"",
     "lon": -103.751186,
-    "note": "Surface-projected position of the Davis Cavern detector hall, given by SURF for the LUX detector; LZ occupies the same cavern. Table 5 is headed \"Coordinates estimates\", so precision_m is set to 50 m rather than the arc-second resolution of the figures. The PDF text lists the table column by column: the first value in each column (599527, 4911873, 44 21 11.88 N, 103 45 04.27 W) belongs to the first row, LUX Detector; the other two rows are MJD Detector and Entrance Cutout. The rank-10 proceedings is the only source found that publishes coordinates; the official SURF Davis Campus page is co-cited for the location itself.",
+    "note": "Surface-projected position of the Davis Cavern detector hall, given by SURF for the LUX detector; LZ occupies the same cavern. Table 5 is headed \"Coordinates estimates\", so the stated precision is set to 50 m rather than the arc-second resolution of the figures. The PDF text lists the table column by column: the first value in each column (599527, 4911873, 44 21 11.88 N, 103 45 04.27 W) belongs to the first row, LUX Detector; the other two rows are MJD Detector and Entrance Cutout. The rank-10 proceedings is the only source found that publishes coordinates; the official SURF Davis Campus page is co-cited for the location itself.",
     "precision_m": 50,
     "quote": "4850L Davis Campus LUX Detector MJD Detector Entrance Cutout 599527 599516 599531 4911873 4911838 4911781 44◦ 21’ 11.88” N 44◦ 21’ 10.75” N 44◦ 21’ 08.92” N 103◦ 45’ 04.27” W 103◦ 45’ 04.77” W 103◦ 45’ 04.15” W",
     "sources": [
@@ -77,7 +77,7 @@
     "approx": false,
     "confidence": "verified",
     "dimension": "muon_flux",
-    "display": "5.09 × 10⁻⁹ cm⁻² s⁻¹ (± 0.08 stat., ± 0.10 syst.)",
+    "display": "(5.09 ± 0.08 stat., ± 0.10 syst.) × 10⁻⁹ cm⁻² s⁻¹",
     "locator": "Abstract and Sec. 5-6, arXiv:2602.16799 (v2, 7 Oct 2026)",
     "note": "Flux through the surface of a sphere of unit cross-sectional area (unit detection efficiency at all angles), derived from the muon rate through LZ (10.94 ± 0.17 per day with energy thresholds of 20 MeV in the xenon TPC and 8 MeV in the outer detector, 366.4 days) and extrapolated to the top of the Davis Cavern, where the paper finds it 3% lower than 7 m into the rock (5.25 ± 0.09 ± 0.10). The Majorana Demonstrator veto measured a total flux of (5.31 ± 0.17) × 10^-9 cm^-2 s^-1 in a nearby cavern at the same level (Abgrall et al. 2017); LZ quotes an older vertical intensity of (5.38 ± 0.07) × 10^-9 cm^-2 s^-1 sr^-1 (Cherry et al. 1983), which is not a flux and is not recorded. Measured at the Davis Campus only; the DUNE far-detector caverns on the same level have no flux measurement.",
     "quote": "This rate corresponds to a muon flux of (5.09 ± 0.08stat. ± 0.10sys. ) × 10−9 cm−2 s−1 in the Davis Cavern.",
@@ -93,7 +93,8 @@
   "name": "Davis Campus, 4850 Level, Sanford Underground Research Facility",
   "notes": [
     "The Davis Cavern is the excavation of Raymond Davis Jr.'s chlorine solar-neutrino experiment, begun in the mid-1960s; it was enlarged for dark matter experiments and the Davis Campus opened on 30 May 2012 (SURF, \"The Davis Campus\").",
-    "The Davis Campus hosted LUX (2013-2016) and now hosts LZ; the MAJORANA DEMONSTRATOR occupied the adjacent laboratory space."
+    "The Davis Campus hosted LUX (2013-2016) and now hosts LZ; the MAJORANA DEMONSTRATOR occupied the adjacent laboratory space.",
+    "People and material go underground through two main shafts, the Ross Shaft and the Yates Shaft (arXiv:1503.01112)."
   ],
   "place": {
     "city": "Lead",
@@ -110,7 +111,7 @@
     "src:lz-muon-flux-2026"
   ],
   "summary": {
-    "plain": "A laboratory hall about 1.5 kilometres below the surface in a former gold mine in Lead, South Dakota. It was dug in the 1960s for Ray Davis's experiment that counted neutrinos from the Sun, and it now houses the LZ dark matter detector.",
+    "plain": "A hall about 1.5 kilometres down in a former South Dakota gold mine, dug in the 1960s to count neutrinos from the Sun and now home to a dark matter detector.",
     "technical": "Davis Campus on the 4850 Level of SURF (former Homestake mine), ~1480 m of rock, ~4300 m.w.e. overburden. The enlarged Davis Cavern hosted LUX and now hosts LZ inside the 8 m × 6 m water shield; opened to science 30 May 2012."
   },
   "type": "site"

@@ -1,0 +1,55 @@
+{
+  "date": "2018-12-08",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1812.03355, submission history",
+  "date_quote": "Submitted on 8 Dec 2018 (v1)",
+  "experiment_id": "experiment:sno-plus",
+  "experiment_name": null,
+  "label": "SNO+, commissioning data in water (2018)",
+  "paper": {
+    "arxiv": "1812.03355",
+    "doi": "10.1103/PhysRevD.99.012012",
+    "journal": "Phys. Rev. D 99, 012012 (2019)",
+    "title": "Measurement of the $^8$B Solar Neutrino Flux in SNO+ with Very Low Backgrounds"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "2.53",
+      "confidence": "verified",
+      "key": "es",
+      "kind": "value",
+      "locator": "arXiv:1812.03355, abstract",
+      "panel": "boron",
+      "quote": "fits of the solar neutrino event direction yielded an observed flux of $2.53^{+0.31}_{-0.28}$(stat.)$^{+0.13}_{-0.10}$(syst.)$\\times10^6$ cm$^{-2}$s$^{-1}$, assuming no neutrino oscillations",
+      "series": "scattering",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.31}_{-0.28}",
+          "minus": 0.28,
+          "plus": 0.31,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+0.13}_{-0.10}",
+          "minus": 0.1,
+          "plus": 0.13,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 2.53,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO+ 2018",
+  "slug": "sno-plus-2018-solar-flux",
+  "sources": [
+    "src:sno-plus-b8-solar-arxiv-2018"
+  ],
+  "superseded_by": "sno-plus-2024-solar-flux",
+  "type": "measurement"
+}

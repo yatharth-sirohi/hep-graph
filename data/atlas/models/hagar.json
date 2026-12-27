@@ -1,0 +1,44 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hagar-fermi-symposium-2011-arxiv",
+      "src:c2-gr-hagar-crab-arxiv-2019"
+    ],
+    "text": "The seven HAGAR telescopes at Hanle: one in the middle and six around it in a hexagon."
+  },
+  "detector_id": "detector:hagar",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the array, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "units": {
+          "from_spec": "telescope_count"
+        }
+      },
+      "id": "telescopes",
+      "name": "Cherenkov telescopes",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "unit_word": "telescopes",
+      "what": "Mirrors that collect the faint blue flash made in the air by a shower of particles from a gamma ray."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Mirrors and light sensors",
+      "reason": "Each telescope carries seven mirrors 0.9 m across; the telescope mounts are not sized in the papers used."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "hagar",
+  "template": "surface-array",
+  "type": "detector_model"
+}

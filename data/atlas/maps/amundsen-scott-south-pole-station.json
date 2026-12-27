@@ -76,7 +76,7 @@
   },
   "name": "Amundsen-Scott South Pole Station: IceCube, DeepCore and IceTop",
   "notes": [
-    "The IceCube coordinate frame is anchored: the IceCube instrumentation paper (arXiv:1612.05093, version 3 of 6 Feb 2024, section 5.3) states that the y-axis is aligned with the Prime Meridian (Grid North, towards Greenwich) and the x-axis points 90 degrees clockwise (Grid East), and the IceCube repository i3astropy gives the nominal location of the detector centre (lat -89.9944, lon -62.6081, height 883.9 m, the elevation of the frame origin). Earlier versions of the paper may not state the orientation; docs.icecube.aq returned HTTP 401 to every fetch attempt (checked 2026-10-25).",
+    "The IceCube coordinate frame is anchored: the IceCube instrumentation paper (arXiv:1612.05093, version 3 of 6 Feb 2024, section 5.3) states that the y-axis is aligned with the Prime Meridian (Grid North, towards Greenwich) and the x-axis points 90 degrees clockwise (Grid East), and the IceCube repository i3astropy gives the nominal location of the detector centre (lat -89.9944, lon -62.6081, height 883.9 m, the elevation of the frame origin). Earlier versions of the paper may not state the orientation; docs.icecube.aq returned HTTP 401 to every attempt to read it (checked 2026-10-25).",
     "Absolute accuracy of the IceCube features is about 500 m (anchor of unstated epoch, ice drift about 10 m a year, and the OpenStreetMap point for IceCube, 89.99 S 63.4531 W, lies 489 m away); the relative layout of strings and tanks is good to about 1 m and drawn at true size and orientation.",
     "String and tank positions come from the IC86 geometry text file in the IceCube repository icecube/toise (strings) and the GraphNeT copy of the same geometry (IceTop tanks, checked against the IceTop paper).md.",
     "String and tank groups are drawn as MultiPolygons of small markers because the map format has no multi-point type; each record is split to stay within 400 vertices.",
@@ -101,14 +101,14 @@
   ],
   "summary": {
     "plain": "The U.S. research station at the geographic South Pole and the IceCube neutrino telescope beside it. The map shows the 86 in-ice strings (including the dense DeepCore centre) and the 162 IceTop surface tanks at their true spacing, with grid north up; the whole pattern could be shifted by up to about half a kilometre because the ice moves and the published anchor is nominal. ARA, AMANDA, the IceCube Upgrade and IceCube-Gen2 are not drawn.",
-    "technical": "Local map for facility:amundsen-scott-south-pole-station. IceCube in-ice string positions (strings 1-86) are the mean horizontal positions of each string's DOMs in the IC86 geometry file published in the IceCube repository icecube/toise; IceTop tank positions come from the GraphNeT copy of the same geometry. The IceCube coordinate frame (y along the Prime Meridian, grid north; x grid east) is placed with its origin at the nominal detector location from icecube/i3astropy, in a South Pole azimuthal-equidistant plane. Relative layout about 1 m; absolute placement about 500 m. ARA stations, AMANDA, the IceCube Upgrade strings and IceCube-Gen2 remain unlocated."
+    "technical": "Local map for Amundsen-Scott South Pole Station. IceCube in-ice string positions (strings 1-86) are the mean horizontal positions of each string's DOMs in the IC86 geometry file published in the IceCube repository icecube/toise; IceTop tank positions come from the GraphNeT copy of the same geometry. The IceCube coordinate frame (y along the Prime Meridian, grid north; x grid east) is placed with its origin at the nominal detector location from icecube/i3astropy, in a South Pole azimuthal-equidistant plane. Relative layout about 1 m; absolute placement about 500 m. ARA stations, AMANDA, the IceCube Upgrade strings and IceCube-Gen2 remain unlocated."
   },
   "type": "map",
   "unlocated": [
     {
       "backlog": "Find a table of as-built ARA station coordinates in the South Pole grid or IceCube frame (a station-deployment paper appendix or the collaboration's geometry files); with the frame orientation now sourced, grid offsets convert with the anchor used for IceCube on this map.",
       "entity_id": "site:south-pole-ara",
-      "reason": "ARA's five stations (A1-A5) sit about 2 km from the IceCube array, but no source fetched gives their individual coordinates, spacing or bearings. The ARA overview paper (arXiv:2411.01761) states only the ~2 km distance from IceCube, no map or per-station layout. The ARA design paper (arXiv:1105.2854) describes the baseline 37-station, 2 km hexagonal-grid concept (not the five as-built stations) and puts the 2011 testbed 'approximately 1.8 km grid East of the IceCube detector'. The grid orientation is now sourced (IceCube instrumentation paper v3, section 5.3), but an offset of a testbed is not an as-built station position and a web search on 2026-10-25 found no table of A1-A5 coordinates.",
+      "reason": "ARA's five stations (A1-A5) sit about 2 km from the IceCube array, but no source consulted gives their individual coordinates, spacing or bearings. The ARA overview paper (arXiv:2411.01761) states only the ~2 km distance from IceCube, no map or per-station layout. The ARA design paper (arXiv:1105.2854) describes the baseline 37-station, 2 km hexagonal-grid concept (not the five as-built stations) and puts the 2011 testbed 'approximately 1.8 km grid East of the IceCube detector'. The grid orientation is now sourced (IceCube instrumentation paper v3, section 5.3), but an offset of a testbed is not an as-built station position and a web search on 2026-10-25 found no table of A1-A5 coordinates.",
       "sources": [
         "src:astro-neutrino-ara-overview-paper-2024",
         "src:geo-polar-ara-design-2011"
@@ -118,7 +118,7 @@
     {
       "backlog": "Find a table of as-built ARA station coordinates in the South Pole grid or IceCube frame (a station-deployment paper appendix or the collaboration's geometry files); with the frame orientation now sourced, grid offsets convert with the anchor used for IceCube on this map.",
       "entity_id": "detector:ara",
-      "reason": "ARA's five stations (A1-A5) sit about 2 km from the IceCube array, but no source fetched gives their individual coordinates, spacing or bearings. The ARA overview paper (arXiv:2411.01761) states only the ~2 km distance from IceCube, no map or per-station layout. The ARA design paper (arXiv:1105.2854) describes the baseline 37-station, 2 km hexagonal-grid concept (not the five as-built stations) and puts the 2011 testbed 'approximately 1.8 km grid East of the IceCube detector'. The grid orientation is now sourced (IceCube instrumentation paper v3, section 5.3), but an offset of a testbed is not an as-built station position and a web search on 2026-10-25 found no table of A1-A5 coordinates.",
+      "reason": "ARA's five stations (A1-A5) sit about 2 km from the IceCube array, but no source consulted gives their individual coordinates, spacing or bearings. The ARA overview paper (arXiv:2411.01761) states only the ~2 km distance from IceCube, no map or per-station layout. The ARA design paper (arXiv:1105.2854) describes the baseline 37-station, 2 km hexagonal-grid concept (not the five as-built stations) and puts the 2011 testbed 'approximately 1.8 km grid East of the IceCube detector'. The grid orientation is now sourced (IceCube instrumentation paper v3, section 5.3), but an offset of a testbed is not an as-built station position and a web search on 2026-10-25 found no table of A1-A5 coordinates.",
       "sources": [
         "src:astro-neutrino-ara-overview-paper-2024",
         "src:geo-polar-ara-design-2011"
@@ -128,7 +128,7 @@
     {
       "backlog": "Find an AMANDA-II string coordinate table (detector paper or the AMANDA data release README) in the AMANDA/IceCube grid; the frame is now anchored, so a table converts directly.",
       "entity_id": "experiment:amanda",
-      "reason": "AMANDA's 19 strings were 'spread out in a rough circle with a diameter of 200 meters' near the IceCube array's centre (IceCube timeline, already cited on experiment:amanda), but no fetched source gives AMANDA string coordinates in the IceCube grid or an offset from the IceCube frame origin; a web search on 2026-10-25 found no coordinate table.",
+      "reason": "AMANDA's 19 strings were 'spread out in a rough circle with a diameter of 200 meters' near the IceCube array's centre (IceCube timeline, already cited on experiment:amanda), but no source consulted gives AMANDA string coordinates in the IceCube grid or an offset from the IceCube frame origin; a web search on 2026-10-25 found no coordinate table.",
       "sources": [
         "src:icecube-official-timeline"
       ],

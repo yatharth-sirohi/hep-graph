@@ -1,0 +1,49 @@
+{
+  "date": "2011-06-28",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1106.5685, submission history",
+  "date_quote": "Submitted on 28 Jun 2011 (v1)",
+  "experiment_id": null,
+  "experiment_name": "MiniBooNE and SciBooNE",
+  "experiment_page_ids": [
+    "experiment:miniboone"
+  ],
+  "label": "MiniBooNE and SciBooNE, neutrinos (2011)",
+  "paper": {
+    "arxiv": "1106.5685",
+    "doi": "10.1103/PhysRevD.85.032007",
+    "journal": null,
+    "title": "Dual baseline search for muon neutrino disappearance at 0.5 eV^2 < \\Delta m^2 < 40 eV^2"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "muon",
+      "kind": "curve",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1106.5685, abstract",
+      "panel": "muon",
+      "quote": "set 90% confidence level (CL) limits on \\nu_\\mu disappearance in the 0.5-40 eV^2 \\Delta m^2 region",
+      "series": "accelerator",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The limit is on sin²2θμμ and is shown in figures; no value on this axis is printed."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MiniBooNE+SciBooNE",
+  "slug": "miniboone-2011-sterile",
+  "sources": [
+    "src:plots-miniboone-2011"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,53 @@
+{
+  "date": "2020-07-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2007.08991, submission history",
+  "date_quote": "Submitted on 17 Jul 2020 (v1)",
+  "experiment_id": "experiment:eboss",
+  "experiment_name": null,
+  "label": "eBOSS with Planck, final (2020)",
+  "paper": {
+    "arxiv": "2007.08991",
+    "doi": "10.1103/PhysRevD.103.083533",
+    "journal": "Phys. Rev. D 103, 083533 (2021)",
+    "title": "The Completed SDSS-IV extended Baryon Oscillation Spectroscopic Survey: Cosmological Implications from two Decades of Spectroscopic Surveys at the Apache Point observatory"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.115",
+      "confidence": "verified",
+      "definition": "Planck, galaxy surveys and supernovae, standard cosmology",
+      "includes_data_of": [
+        "boss-2016-neutrino-mass"
+      ],
+      "includes_locator": "arXiv:2007.08991, abstract",
+      "includes_quote": "These experiments, composed of data from SDSS, SDSS-II, BOSS, and eBOSS",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2007.08991, conclusions",
+      "panel": "cosmology",
+      "quote": "constraint on the summed neutrino mass, leading to mν < 0.115 eV at 95% confidence",
+      "series": "surveys",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.115,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:eboss-final-cosmological-implications-2020",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "eBOSS 2020",
+  "slug": "eboss-2020-neutrino-mass",
+  "sources": [
+    "src:c2-de-eboss-final-cosmology-arxiv-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

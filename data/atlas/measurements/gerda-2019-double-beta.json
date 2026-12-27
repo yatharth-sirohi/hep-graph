@@ -1,0 +1,49 @@
+{
+  "date": "2019-09-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1909.02726, submission history",
+  "date_quote": "Submitted on 6 Sep 2019",
+  "experiment_id": "experiment:gerda",
+  "experiment_name": null,
+  "label": "GERDA, 82.4 kg yr (2019)",
+  "paper": {
+    "arxiv": "1909.02726",
+    "doi": "10.1126/science.aav8613",
+    "journal": "Science 365, 1445 (2019); published online 05 Sep 2019",
+    "title": "Probing Majorana neutrinos with double-$\\beta$ decay"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "0.9$\\cdot$10$^{26}$",
+      "confidence": "verified",
+      "definition": "Total exposure 82.4 kg yr",
+      "key": "ge76",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1909.02726, abstract",
+      "note": "The sentence gives T₁/₂ without the 0ν mark; the abstract is about neutrinoless decay of germanium-76.",
+      "panel": "main",
+      "quote": "With a total exposure of 82.4 kg$\\cdot$yr, we observe no signal and derive a lower half-life limit of T$_{1/2}$ > 0.9$\\cdot$10$^{26}$ yr (90% C.L.).",
+      "series": "ge76",
+      "side": "lower",
+      "unit": "yr",
+      "value": 9e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "GERDA 2019",
+  "slug": "gerda-2019-double-beta",
+  "sources": [
+    "src:plots-gerda-2019"
+  ],
+  "superseded_by": "gerda-2020-double-beta",
+  "type": "measurement"
+}

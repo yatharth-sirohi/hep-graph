@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "INAF-OAR",
+    "OAR",
+    "Osservatorio Astronomico di Roma"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 41.89193,
+    "locator": "ROR organization record https://ror.org/02hnp4676, locations[0]",
+    "lon": 12.51133,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-02hnp4676"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "IT"
+  ],
+  "country": "IT",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02hnp4676"
+  },
+  "facility_id": null,
+  "id": "institution:astronomical-observatory-of-rome",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-02hnp4676"
+      ],
+      "value": "https://www.oa-roma.inaf.it",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Astronomical Observatory of Rome",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Rome",
+    "country": "IT",
+    "region": "Lazio"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-02hnp4676"
+  ],
+  "summary": {
+    "plain": "A research institute in Rome, Italy.",
+    "technical": "Research institute (ROR https://ror.org/02hnp4676); established 1938."
+  },
+  "type": "institution"
+}

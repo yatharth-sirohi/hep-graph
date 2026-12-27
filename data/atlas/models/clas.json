@@ -1,0 +1,44 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-clas-detector-nim-2003",
+      "src:clas-exclusive-pi0-arxiv-2014"
+    ],
+    "text": "One part of CLAS, not the whole detector: its torus magnet. The detector is about 10 m across. The magnet is drawn as a cylinder; the real one is six separate coils."
+  },
+  "detector_id": "detector:clas",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "main_spectrometer_diameter"
+        },
+        "length": {
+          "from_spec": "main_spectrometer_length"
+        }
+      },
+      "id": "torus",
+      "name": "Torus magnet",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "Six superconducting coils around the beam make a field that bends charged particles, splitting the detector into six sectors."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Drift chambers, counters and calorimeters",
+      "reason": "No overall length is printed for the whole detector."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "clas",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

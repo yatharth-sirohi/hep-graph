@@ -1,0 +1,56 @@
+{
+  "date": "2001-07-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0107061, submission history",
+  "date_quote": "Submitted on 23 Jul 2001 (v1)",
+  "experiment_id": "experiment:belle",
+  "experiment_name": null,
+  "label": "Belle, observation (2001)",
+  "paper": {
+    "arxiv": "hep-ex/0107061",
+    "doi": "10.1103/PhysRevLett.87.091802",
+    "journal": null,
+    "title": "Observation of Large CP Violation in the Neutral B Meson System"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.99",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0107061, abstract",
+      "note": "Belle calls the angle φ1; φ1 and β are the same angle.",
+      "panel": "main",
+      "quote": "we determine sin 2phi_1 = 0.99 +- 0.14(stat) +- 0.06(syst)",
+      "series": "belle",
+      "uncertainties": [
+        {
+          "as_written": "0.14",
+          "minus": 0.14,
+          "plus": 0.14,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.06",
+          "minus": 0.06,
+          "plus": 0.06,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.99,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:belle-cp-violation-observation-2001",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Belle 2001",
+  "slug": "belle-2001-beta",
+  "sources": [
+    "src:belle-cp-violation-2001"
+  ],
+  "superseded_by": "belle-2002-beta",
+  "type": "measurement"
+}

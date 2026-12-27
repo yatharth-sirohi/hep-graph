@@ -129,6 +129,36 @@
     "src:warp-experiment-zani-2014-record"
   ],
   "specs": {
+    "cryostat_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.45 m",
+      "locator": "arXiv:1207.2292, section on WARP (the 100-litre detector)",
+      "note": "Double-walled stainless-steel cryostat of the 100-litre detector, holding the inner detector and the liquid-argon veto. The review does not say whether the size is inside or outside.",
+      "quote": "The cryogen is contained within a double-walled stainless steel cryostat, 2.9 m in diameter and 4.45 m in height",
+      "sources": [
+        "src:liquid-noble-gas-detectors-review-2013"
+      ],
+      "unit": "m",
+      "value": 4.45,
+      "verified_at": "2026-12-22"
+    },
+    "cryostat_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.9 m",
+      "locator": "arXiv:1207.2292, section on WARP (the 100-litre detector)",
+      "note": "Diameter of the double-walled stainless-steel cryostat; inside or outside is not said.",
+      "quote": "The cryogen is contained within a double-walled stainless steel cryostat, 2.9 m in diameter and 4.45 m in height",
+      "sources": [
+        "src:liquid-noble-gas-detectors-review-2013"
+      ],
+      "unit": "m",
+      "value": 2.9,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",
@@ -148,7 +178,7 @@
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "WArP (WIMP Argon Programme) was a Gran Sasso programme that pioneered two-phase liquid argon detectors for WIMP dark matter. Its 2.3-litre prototype gave the first physics results; a 100-litre detector was assembled in 2008 and tested until about 2011 but never completed a physics run.",
+    "plain": "A programme under an Italian mountain that pioneered liquid argon dark matter detectors, whose larger detector never completed a physics run.",
     "technical": "Two-phase (liquid and gas) argon detector reading both scintillation (S1) and ionisation through electroluminescence (S2) with PMTs, using the S2/S1 ratio and the pulse shape to reject electron recoils. Prototype: 2.3 l chamber (1.87 l sensitive volume), 96.5 kg d, first physics results published 2007-2008 (a 2013 review quotes a WIMP-nucleon limit of 1e-42 cm^2). Main detector: WARP140, 100 l target (140 kg of argon, 37 PMTs) inside an 8 t liquid-argon active veto in a double-walled cryostat; assembled in 2008, high-voltage and wavelength-shifter problems halted its technical runs in 2009-2010, a technical run was taken in 2011; no physics run."
   },
   "technology": {

@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-sps-first-signals-review-arxiv-2026"
+    ],
+    "text": "One part, not the whole detector: the streamer chamber. The four calorimeters downstream and the magnet are not drawn."
+  },
+  "detector_id": "detector:na35",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the chamber"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "70 cm",
+          "locator": "arXiv:2603.10835, section on the NA35 experiment",
+          "note": "Sensitive volume of the streamer chamber, printed as 200×120×70 cm3. The long side is drawn along the beam, as in the top view of the set-up (arXiv:2603.08053, Figure 1); 70 cm is taken as the height.",
+          "quote": "a streamer chamber, with a sensitive volume of 200×120×70 cm3",
+          "sources": [
+            "src:hadron2-sps-first-signals-review-arxiv-2026"
+          ],
+          "unit": "cm",
+          "value": 70,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "200 cm",
+          "locator": "arXiv:2603.10835, section on the NA35 experiment",
+          "note": "Sensitive volume of the streamer chamber, printed as 200×120×70 cm3. The long side is drawn along the beam, as in the top view of the set-up (arXiv:2603.08053, Figure 1); 70 cm is taken as the height.",
+          "quote": "a streamer chamber, with a sensitive volume of 200×120×70 cm3",
+          "sources": [
+            "src:hadron2-sps-first-signals-review-arxiv-2026"
+          ],
+          "unit": "cm",
+          "value": 200,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "120 cm",
+          "locator": "arXiv:2603.10835, section on the NA35 experiment",
+          "note": "Sensitive volume of the streamer chamber, printed as 200×120×70 cm3. The long side is drawn along the beam, as in the top view of the set-up (arXiv:2603.08053, Figure 1); 70 cm is taken as the height.",
+          "quote": "a streamer chamber, with a sensitive volume of 200×120×70 cm3",
+          "sources": [
+            "src:hadron2-sps-first-signals-review-arxiv-2026"
+          ],
+          "unit": "cm",
+          "value": 120,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "streamer-chamber",
+      "name": "Streamer chamber, sensitive volume",
+      "role": "tracker",
+      "shape": "box",
+      "what": "A gas chamber in a magnet where the tracks of charged particles light up as streamers and were photographed."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Vertex magnet",
+      "reason": "Its size is not given."
+    },
+    {
+      "name": "Calorimeters",
+      "reason": "Their sizes are not given here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "na35",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

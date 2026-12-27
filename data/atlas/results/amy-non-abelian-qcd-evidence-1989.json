@@ -1,0 +1,88 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Phys. Rev. Lett. 62, 1713 (1989), abstract (OSTI record 6140520)",
+    "quote": "We present evidence for the non-Abelian nature of QCD",
+    "sources": [
+      "src:amy-non-abelian-qcd-evidence-1989-quote"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:amy"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1103/PhysRevLett.62.1713, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:amy-non-abelian-qcd-evidence-1989"
+    ],
+    "value": "1989-04-10",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:amy"
+  ],
+  "experiment_ids": [
+    "experiment:amy"
+  ],
+  "facility_ids": [
+    "facility:kek"
+  ],
+  "hepdata": null,
+  "id": "result:amy-non-abelian-qcd-evidence-1989",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:amy-non-abelian-qcd-evidence-1989"
+      ],
+      "value": "https://doi.org/10.1103/PhysRevLett.62.1713",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Experimental evidence for the non-Abelian nature of QCD from a study of multijet events produced in e+e− annihilation",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:amy-non-abelian-qcd-evidence-1989"
+    ],
+    "value": "https://doi.org/10.1103/PhysRevLett.62.1713",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1103/PhysRevLett.62.1713",
+    "url": "https://doi.org/10.1103/PhysRevLett.62.1713"
+  },
+  "publication_source_id": "src:amy-non-abelian-qcd-evidence-1989",
+  "published": null,
+  "result_type": "evidence",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:amy-non-abelian-qcd-evidence-1989",
+    "src:amy-non-abelian-qcd-evidence-1989-quote"
+  ],
+  "summary": {
+    "plain": "AMY saw signs that gluons, the carriers of the strong force, interact with each other. The force also weakened at higher energy, studied in collisions producing several sprays of particles.",
+    "technical": "Multijet events in e⁺e⁻ annihilation at √s = 50-57 GeV with the AMY detector at TRISTAN. The three-jet fraction compared with PETRA shows α_s decreasing with Q²; four-jet angular distributions give evidence for the triple-gluon vertex."
+  },
+  "title": "Experimental evidence for the non-Abelian nature of QCD from a study of multijet events produced in e+e− annihilation",
+  "topic_ids": [
+    "topic:qcd",
+    "topic:collider-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The collaboration presented the falling strength of the strong coupling and the sign of gluons interacting with each other as evidence that quantum chromodynamics, the theory of the strong force, is non-Abelian."
+}

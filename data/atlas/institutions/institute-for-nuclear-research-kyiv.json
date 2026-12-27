@@ -1,0 +1,62 @@
+{
+  "aliases": [],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 50.45466,
+    "locator": "ROR organization record https://ror.org/052kdcb58, locations[0]",
+    "lon": 30.5238,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-052kdcb58"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "UA"
+  ],
+  "country": "UA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [
+    "institution:hun-ren-institute-for-nuclear-research",
+    "institution:institute-for-nuclear-research"
+  ],
+  "external": {
+    "ror": "https://ror.org/052kdcb58"
+  },
+  "facility_id": null,
+  "id": "institution:institute-for-nuclear-research-kyiv",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-052kdcb58"
+      ],
+      "value": "http://www.kinr.kiev.ua/index_en.html",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Institute for Nuclear Research",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Kyiv",
+    "country": "UA",
+    "region": "Kyiv City"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-052kdcb58"
+  ],
+  "summary": {
+    "plain": "A research institute in Kyiv, Ukraine.",
+    "technical": "Research institute (ROR https://ror.org/052kdcb58); established 1932."
+  },
+  "type": "institution"
+}

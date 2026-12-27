@@ -1,0 +1,43 @@
+{
+  "configuration": {
+    "sources": [
+      "src:solid-jlab-precdr-2014"
+    ],
+    "text": "The planned SoLID magnet and detectors together, 5.8 m across and 7.3 m long, as given in the 2014 preliminary design report."
+  },
+  "detector_id": "detector:solid-jlab",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet and detectors"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "detector",
+      "name": "Magnet and detectors (outline)",
+      "role": "support",
+      "shape": "tube",
+      "what": "A reused solenoid magnet with detectors inside and behind it, designed to study the inside of the proton at very high beam rates."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Solenoid, GEM trackers, Cherenkov counters and calorimeters",
+      "reason": "This outline shows only the overall diameter and length."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "solid-jlab",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

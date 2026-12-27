@@ -6,8 +6,8 @@
   },
   "formation": {
     "confidence": "uncertain",
-    "locator": "arXiv:1709.01980 (6 September 2017), abstract: the earliest LEGEND collaboration document found; no fetched source states a formation year",
-    "note": "No collaboration document or official page fetched states the year LEGEND was formed. The earliest LEGEND collaboration paper found (arXiv:1709.01980, submitted 6 September 2017) already says the collaboration 'has been formed', so formation was no later than September 2017; the official LEGEND home and collaboration pages (checked 2026-10-28) give no year. Left null rather than guessed.",
+    "locator": "arXiv:1709.01980 (6 September 2017), abstract: the earliest LEGEND collaboration document found; no source consulted states a formation year",
+    "note": "No collaboration document or official page consulted states the year LEGEND was formed. The earliest LEGEND collaboration paper found (arXiv:1709.01980, submitted 6 September 2017) already says the collaboration 'has been formed', so formation was no later than September 2017; the official LEGEND home and collaboration pages (checked 2026-10-28) give no year. Left null rather than guessed.",
     "quote": "Building on this success, the LEGEND collaboration has been formed to pursue a tonne-scale 76 Ge experiment.",
     "sources": [
       "src:dw-legend-arxiv-1709-01980"
@@ -54,6 +54,7 @@
       "confidence": "verified",
       "locator": "LEGEND — Find out more about our collaboration",
       "note": "",
+      "qualifier": "about",
       "quote": "The LEGEND collaboration is comprised of over 250 researchers from about 50 institutions from around the world",
       "sources": [
         "src:legend-collaboration-page"
@@ -65,6 +66,7 @@
       "confidence": "verified",
       "locator": "LEGEND — Find out more about our collaboration",
       "note": "",
+      "qualifier": "over",
       "quote": "The LEGEND collaboration is comprised of over 250 researchers from about 50 institutions from around the world",
       "sources": [
         "src:legend-collaboration-page"
@@ -79,7 +81,6 @@
   "name": "LEGEND Collaboration",
   "notes": [
     "country_count is left null: the collaboration page checked on 2026-09-17 gives institution and researcher counts but not a country count.",
-    "No institution-level member list is recorded in the Atlas for this collaboration.",
     "No leadership list is recorded in the Atlas for this collaboration; no source consulted (checked 2026-09-17) names spokespeople with dates."
   ],
   "schema": "hep-atlas/0.2",

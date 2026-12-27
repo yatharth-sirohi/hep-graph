@@ -1,0 +1,90 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "experiment_ids": [
+    "experiment:e391a"
+  ],
+  "id": "detector:e391a",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "2005-11",
+      "kind": "lifecycle",
+      "label": "data taking",
+      "locator": "arXiv:0911.4789, introduction",
+      "note": "",
+      "quote": "Data collection of the E391a experiment started in February 2004 and continued until November 2005",
+      "sources": [
+        "src:plots-e391a-2009"
+      ],
+      "start": "2004-02",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "data taking over",
+      "locator": "arXiv:0911.4789, introduction",
+      "note": "",
+      "quote": "continued until November 2005, which was one month before the shutdown of the KEK-PS",
+      "sources": [
+        "src:plots-e391a-2009"
+      ],
+      "start": "2005-11",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {},
+  "name": "E391a detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "2005-11",
+      "locator": "arXiv:0911.4789, introduction",
+      "note": "No source read gives the position of the beam hall; the marker is the campus.",
+      "quote": "The E391a experiment, which was carried out at the KEK 12-GeV proton synchrotron (KEK-PS)",
+      "role": "main",
+      "site_id": "site:kek-tsukuba-campus",
+      "sources": [
+        "src:plots-e391a-2009"
+      ],
+      "start": "2004-02",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-e391a-2009"
+  ],
+  "specs": {},
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A wall of nearly 500 crystals that caught the two photons of a neutral pion, inside counters that rejected everything else.",
+    "technical": "496 undoped CsI crystals of 7 x 7 x 30 cm3 stacked to an outer diameter of 1.9 m, with a hole for the neutral-kaon beam."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:0911.4789, section on the CsI calorimeter",
+    "note": "",
+    "quote": "the calorimeter was made of 496 undoped CsI crystals each with a dimension of 7 × 7 × 30 cm3",
+    "sources": [
+      "src:plots-e391a-2009"
+    ],
+    "value": "Caesium iodide crystal calorimeter surrounded by photon vetoes",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "scintillating_crystal",
+  "technology_classes": [
+    "scintillating_crystal"
+  ],
+  "type": "detector"
+}

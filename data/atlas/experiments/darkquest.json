@@ -66,7 +66,7 @@
   },
   "name": "DarkQuest",
   "notes": [
-    "Derived lists (detector_ids, site_ids, result_ids, document_ids) are not stored in this record; they are derived from the other records.",
+    "Derived lists (detector_ids, site_ids, result_ids, document_ids) are not stored in this page; they are derived from the other records.",
     "collaboration_ids is empty: no source consulted (checked 2026-10-25) names a distinct 'DarkQuest Collaboration' separate from the SeaQuest/SpinQuest proponents, so no DarkQuest collaboration record exists.",
     "The cited source's own title ('DarkQuest: A dark sector upgrade to SpinQuest at the 120 GeV Fermilab Main Injector', arXiv:2203.08322) and abstract say DarkQuest upgrades SpinQuest (Fermilab E-1039, the spin-physics successor to SeaQuest that reuses the same spectrometer); the abstract does not mention SeaQuest at all. The lineage therefore carries no `upgrade_of experiment:seaquest` row, because the source does not say that. No SpinQuest experiment record exists, so the SpinQuest relationship is recorded only in prose (this note, `unique_capabilities` and `summary`), not as a lineage row.",
     "No separate detector record exists: DarkQuest is described as reusing the SeaQuest/SpinQuest apparatus at site:fermilab-nm4-hall (see experiment:seaquest and detector:seaquest), and no source consulted (checked 2026-10-25) describes DarkQuest-specific hardware changes in enough detail to justify one.",
@@ -95,6 +95,17 @@
   "summary": {
     "plain": "DarkQuest is a proposed Fermilab experiment that would reuse the SeaQuest particle detector to search for hidden, dark-sector particles instead of ordinary quarks, at low cost since it builds on equipment already installed.",
     "technical": "Proposed dark-sector upgrade (Snowmass 2021 contribution, arXiv:2203.08322) to the SeaQuest/SpinQuest spectrometer at the 120 GeV Fermilab Main Injector, targeting visible decays of dark photons, axion-like particles and dark scalars in the MeV-GeV mass range; no source consulted (checked 2026-10-25) reports a formal approval."
+  },
+  "team": {
+    "confidence": "verified",
+    "locator": "arXiv:2203.08322, abstract page",
+    "note": "",
+    "quote": "by Aram Apyan and 38 other authors",
+    "sources": [
+      "src:darkquest-proposal-arxiv-2022"
+    ],
+    "value": "The authors of its proposal, a team of 39 physicists planning an upgrade of the SpinQuest experiment at Fermilab.",
+    "verified_at": "2026-12-22"
   },
   "topic_ids": [
     "topic:dark-photons-dark-sectors",

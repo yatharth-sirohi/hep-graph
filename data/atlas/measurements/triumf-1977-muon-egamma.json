@@ -1,0 +1,54 @@
+{
+  "date": "1977-10-31",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.39.1113, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1977,10,31]]",
+  "experiment_id": null,
+  "experiment_name": "TRIUMF muon decay search",
+  "label": "Search at TRIUMF (1977)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.39.1113",
+    "journal": "Physical Review Letters 39 1113-1116 (1977)",
+    "title": "New Limit on the Decay     μ    +     →     e    +     γ"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "3.6",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-09
+        },
+        "note": "The abstract prints the power of ten as 10/sup -9/.",
+        "rule": "scale"
+      },
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "abstract as printed on OSTI.GOV",
+      "panel": "main",
+      "quote": "< 3.6 x 10/sup -9/ at 90% confidence level",
+      "series": "early",
+      "side": "upper",
+      "unit": "",
+      "value": 3.6e-09,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "TRIUMF 1977",
+  "slug": "triumf-1977-muon-egamma",
+  "sources": [
+    "src:plots-triumf-1977"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

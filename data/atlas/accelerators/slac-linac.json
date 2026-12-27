@@ -75,7 +75,15 @@
   "is_collider": false,
   "kind": "linac",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "The laboratory's page of its facilities, which describes the linear accelerator.",
+      "sources": [
+        "src:site-slac"
+      ],
+      "value": "https://www6.slac.stanford.edu/facilities-and-centers/scientific-facilities",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "SLAC linear accelerator",
   "notes": [
@@ -92,7 +100,8 @@
     "src:slac-grad-handbook",
     "src:slac-linac-turns-50-2016",
     "src:colliders2-cerncourier-slac-at-50",
-    "src:colliders2-slac-milestones"
+    "src:colliders2-slac-milestones",
+    "src:site-slac"
   ],
   "specs": {
     "beam_energy": {
@@ -129,7 +138,7 @@
   },
   "status": "active",
   "summary": {
-    "plain": "SLAC's two-mile-long linear accelerator, which fires electrons (and, in its early years, positrons) down a straight underground tunnel. It has fed three generations of SLAC's experiments: the original fixed-target program, the SLC and PEP-II colliders, and today the LCLS X-ray laser.",
+    "plain": "A two-mile-long straight accelerator at SLAC that fires electrons down an underground tunnel and has fed generations of experiments, including today's X-ray laser.",
     "technical": "The 3.2 km SLAC linear accelerator (operating since 1966), capable of up to 50 GeV for electrons; the accelerator of the Stanford Linear Collider (1989-1998), injector for the PEP-II B-factory (1999-2008), and also feeds the LCLS free-electron laser, which has no accelerator record in the Atlas."
   },
   "type": "accelerator"

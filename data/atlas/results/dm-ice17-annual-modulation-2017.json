@@ -41,7 +41,7 @@
   "key_value_text": {
     "confidence": "verified",
     "locator": "arXiv:1602.05939, abstract",
-    "note": "The result is a null: the abstract gives no modulation amplitude, and the WIMP limit it reports is the 90% C.L. exclusion curve of Fig. 5 (PDF page 5), so `key_value` stays empty. The 'total exposure of 60.8 kg yr' of the abstract, which the record used as its key value until 2026-10-29, is in `summary.technical`.",
+    "note": "The result is a null: the abstract gives no modulation amplitude, and the WIMP limit it reports is the 90% C.L. exclusion curve of Fig. 5 (PDF page 5), so no headline number is recorded. The 'total exposure of 60.8 kg yr' of the abstract, which the record used as its key value until 2026-10-29, is in `summary.technical`.",
     "quote": "DM-Ice17 data are consistent with no modulation in the energy range of 4-20 keV",
     "sources": [
       "src:dm-ice17-annual-modulation-2017"
@@ -95,7 +95,7 @@
     "src:dm-ice17-annual-modulation-2017"
   ],
   "summary": {
-    "plain": "The first search for a yearly dark matter modulation with sodium iodide in the Southern Hemisphere: 3.6 years of DM-Ice17 data show no modulation between 4 and 20 keV, giving the strongest limits so far from any Southern Hemisphere detector.",
+    "plain": "DM-Ice17 made the first Southern Hemisphere search for a yearly dark matter signal with sodium iodide and found none. Over 3.6 years it set the strongest limits so far from a southern detector.",
     "technical": "Primary physics run 16 June 2011 - 28 January 2015, exposure 60.8 kg yr: data consistent with no modulation in 4-20 keV; limits on WIMP dark matter, the strongest from a Southern Hemisphere direct detection experiment (Phys. Rev. D 95, 032006)."
   },
   "title": "First search for a dark matter annual modulation signal with NaI(Tl) in the Southern Hemisphere by DM-Ice17",

@@ -68,6 +68,36 @@
       "value": 2,
       "verified_at": "2026-10-26"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "20 m",
+      "locator": "arXiv:1602.01733, section 2.1",
+      "note": "Proposed design: each of the two planned detectors.",
+      "quote": "The outmost layer of the detector is a low radioactive stainless steel tank with 20 m in both diameter and height",
+      "sources": [
+        "src:jinping-cpc-2017-physics-prospects"
+      ],
+      "unit": "m",
+      "value": 20,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "20 m",
+      "locator": "arXiv:1602.01733, section 2.1",
+      "note": "Proposed design: each of the two planned detectors.",
+      "quote": "The outmost layer of the detector is a low radioactive stainless steel tank with 20 m in both diameter and height",
+      "sources": [
+        "src:jinping-cpc-2017-physics-prospects"
+      ],
+      "unit": "m",
+      "value": 20,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",
@@ -87,7 +117,7 @@
   "status": "proposed",
   "subsystems": [],
   "summary": {
-    "plain": "A planned tank holding several thousand tonnes of liquid scintillator, to be built in a new tunnel of the Jinping underground laboratory, so deep that almost no cosmic rays reach it.",
+    "plain": "A planned tank of several thousand tonnes of liquid that flashes when particles hit, to sit in a tunnel so deep that almost no cosmic rays reach it.",
     "technical": "Proposed detector in a CJPL-II tunnel with 4 kt of liquid scintillator or water-based (slow) liquid scintillator; the 2017 design paper discusses cylindrical and spherical vessels and plans two detectors in the CJPL experimental hall."
   },
   "technology": {

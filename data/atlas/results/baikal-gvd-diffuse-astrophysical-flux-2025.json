@@ -1,0 +1,107 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2507.01893, abstract",
+    "quote": "The diffuse astrophysical neutrino flux is detected with a statistical significance of 5.1 $σ$.",
+    "sources": [
+      "src:geo-arrays-baikal-gvd-cascades-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:baikal-gvd"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2507.01893, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 2 Jul 2025 (v1)",
+    "sources": [
+      "src:geo-arrays-baikal-gvd-cascades-2025"
+    ],
+    "value": "2025-07-02",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:baikal-gvd"
+  ],
+  "experiment_ids": [
+    "experiment:baikal-gvd"
+  ],
+  "facility_ids": [
+    "facility:baikal-deep-underwater-neutrino-telescope"
+  ],
+  "hepdata": null,
+  "id": "result:baikal-gvd-diffuse-astrophysical-flux-2025",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2507.01893, abstract",
+    "note": "",
+    "quote": "detected with a statistical significance of 5.1 $σ$",
+    "sources": [
+      "src:geo-arrays-baikal-gvd-cascades-2025"
+    ],
+    "value": "Diffuse astrophysical neutrino flux detected at 5.1σ",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:geo-arrays-baikal-gvd-cascades-2025"
+      ],
+      "value": "https://arxiv.org/abs/2507.01893",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Measurement of the diffuse astrophysical neutrino flux over six seasons using cascade events from the Baikal-GVD expanding telescope",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:geo-arrays-baikal-gvd-cascades-2025"
+    ],
+    "value": "https://arxiv.org/abs/2507.01893",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2507.01893",
+    "url": "https://arxiv.org/abs/2507.01893"
+  },
+  "publication_source_id": "src:geo-arrays-baikal-gvd-cascades-2025",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "locator": "arXiv:2507.01893, abstract",
+    "note": "",
+    "quote": "detected with a statistical significance of 5.1 $σ$",
+    "sources": [
+      "src:geo-arrays-baikal-gvd-cascades-2025"
+    ],
+    "value": "5.1σ",
+    "verified_at": "2026-12-22"
+  },
+  "sources": [
+    "src:geo-arrays-baikal-gvd-cascades-2025"
+  ],
+  "summary": {
+    "plain": "A telescope of light sensors in Lake Baikal, still being built, used six seasons of data to detect the overall flux of high-energy neutrinos from space. Its strength and energy spread broadly agree with what IceCube found at the South Pole.",
+    "technical": "Cascade events, April 2018 to March 2024, with the detector growing from 15% to 55% of its baseline cubic kilometre. Single power-law fit: spectral index 2.64 (+0.09/-0.11), per-flavour normalisation 4.42 (+2.31/-1.29)×10^-18 GeV^-1 cm^-2 s^-1 sr^-1 at 100 TeV. Significance 5.1 sigma."
+  },
+  "title": "Measurement of the diffuse astrophysical neutrino flux over six seasons using cascade events from the Baikal-GVD expanding telescope",
+  "topic_ids": [
+    "topic:high-energy-astrophysical-neutrinos"
+  ],
+  "type": "result",
+  "why_it_matters": "It is a measurement of the astrophysical neutrino flux by a water telescope that is broadly consistent with IceCube."
+}

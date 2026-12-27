@@ -1,36 +1,28 @@
 // Native learning links shared by panels and views; one tour player.
-function visitParams(search) {
-  const context = new URLSearchParams(search);
-  const params = new URLSearchParams();
-  for (const key of ['data', 'embed', 'theme']) if (context.has(key)) params.set(key, context.get(key));
-  return params;
-}
+import { ATLAS_ROOT, VISIT_PARAMS, isPlainClick, routeHref, routeOf, routePath, visitParams } from './address.js';
 
 // Preserve an authored Atlas destination while carrying only visit settings.
 export function visitHref(href, search = '') {
-  const target = new URL(href, 'https://atlas.invalid/atlas');
+  const target = new URL(href, `https://atlas.invalid${ATLAS_ROOT}`);
   const context = visitParams(search);
-  for (const key of ['data','embed','theme']) {
+  for (const key of VISIT_PARAMS) {
     target.searchParams.delete(key);
     if (context.has(key)) target.searchParams.set(key,context.get(key));
   }
-  return `${target.search || '?'}${target.hash}`;
+  return `${routePath(routeOf(target))}${target.search}`;
 }
 
 export function tourStepHref(slug, step, search = '') {
-  const params=visitParams(search);params.set('step',String(step));
-  return `?${params}#/tour/${slug}`;
+  return routeHref({ type: 'tour', slug }, { step }, search);
 }
 
 export function resultEvidenceHref(slug, search = '') {
-  const params = visitParams(search);
-  // An explicit empty query prevents native/copied links inheriting lab inputs.
-  return `?${params}#/result/${slug}`;
+  // Only the visit's settings: a copied link must not inherit a lab's inputs.
+  return routeHref({ type: 'result', slug }, null, search);
 }
 
 export function mapStepHref(slug, year, proton, search = '') {
-  const params=visitParams(search);params.set('y',String(year));params.set('proton',String(proton));
-  return `?${params}#/map/${slug}`;
+  return routeHref({ type: 'map', slug }, { y: year, proton }, search);
 }
 
 function nativeLearningLink(href, text, patch, navigate, marker) {
@@ -47,7 +39,7 @@ function nativeLearningLink(href, text, patch, navigate, marker) {
     if (!blank || blank.hidden) event.stopPropagation();
   });
   link.addEventListener('click', event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!isPlainClick(event)) return;
     event.preventDefault();
     navigate(patch);
   });
@@ -74,9 +66,11 @@ export function createMapStepLink(slug, year, proton, text, navigate) {
 export function syncTourLinkThemes(event) {
   const theme = event.detail?.theme;
   if (!['projector', 'standard'].includes(theme)) return;
-  for (const link of document.querySelectorAll('a[data-tour-step-link], a[data-map-step-link], a[data-result-evidence-link], a[data-start-link]')) {
-    const url = new URL(link.href);
+  for (const link of document.querySelectorAll('a[href^="/atlas"]')) {
+    // By the attribute: a link drawn in SVG has no string in `.href`.
+    const url = new URL(link.getAttribute('href'), window.location.origin);
+    if (!link.hasAttribute('data-start-link') && !routeOf(url)) continue; // the About page, a file
     url.searchParams.set('theme', theme);
-    link.setAttribute('href', `${url.search}${url.hash}`);
+    link.setAttribute('href', `${url.pathname}${url.search}`);
   }
 }

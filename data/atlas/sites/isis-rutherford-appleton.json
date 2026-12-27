@@ -8,9 +8,9 @@
     "confidence": "approximate",
     "kind": "campus",
     "lat": 51.570862,
-    "locator": "About | ISIS Neutron and Muon Source (address); coordinate value from the OSM/Nominatim geocoder result cited in this record's `sources`",
+    "locator": "About | ISIS Neutron and Muon Source (address); coordinate value from the OSM/Nominatim geocoder result listed among this page's sources",
     "lon": -1.315498,
-    "note": "Campus-grade point for the ISIS facility at Rutherford Appleton Laboratory (geocoder, cross-checked against an independent secondary coordinate to 0.4 km). No fetched source gives the KARMEN bunker position; shown as an approximate location until a surveyed point is sourced.",
+    "note": "Campus-grade point for the ISIS facility at Rutherford Appleton Laboratory (geocoder, cross-checked against an independent secondary coordinate to 0.4 km). No source consulted gives the KARMEN bunker position; shown as an approximate location until a surveyed point is sourced.",
     "precision_m": 1500,
     "sources": [
       "src:karmen-isis-stfc-about"
@@ -41,7 +41,7 @@
   },
   "name": "Rutherford Appleton Laboratory (ISIS)",
   "notes": [
-    "Coordinate is campus-precision (the whole RAL/Harwell campus), not a surveyed point for the KARMEN detector hall; no fetched source gives a hall-specific coordinate."
+    "Coordinate is campus-precision (the whole RAL/Harwell campus), not a surveyed point for the KARMEN detector hall; no source consulted gives a hall-specific coordinate."
   ],
   "place": {
     "city": "Didcot",
@@ -55,7 +55,7 @@
     "src:karmen-isis-osm-nominatim"
   ],
   "summary": {
-    "plain": "The Rutherford Appleton Laboratory campus near Didcot, Oxfordshire, England, home to the ISIS particle accelerator. The KARMEN neutrino detector sat here, about 18 metres from where ISIS's proton beam struck its target.",
+    "plain": "A laboratory campus in Oxfordshire, England, where a neutrino detector sat about 18 metres from where a proton accelerator's beam struck its target.",
     "technical": "STFC Rutherford Appleton Laboratory campus, Harwell Science and Innovation Campus, Didcot, Oxfordshire (postcode OX11 0QX); site of the ISIS pulsed spallation source and, 1990-2001, of the KARMEN liquid-scintillator neutrino detector at a mean distance of 17.7 m from the ISIS target."
   },
   "type": "site"

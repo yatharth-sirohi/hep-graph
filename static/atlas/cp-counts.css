@@ -1,0 +1,70 @@
+/* "CP violation or mass ordering?" (js/views/cp-counts.js). Tokens from atlas.css. */
+.cp-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.cp-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1400px; }
+.cp-stage { display: flex; flex-direction: column; gap: var(--space-3); }
+.cp-plots { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.cp-page .cp-live { font-size: var(--text-sm); font-weight: 600; }
+.cp-page p { margin: 0; max-width: 80ch; }
+.cp-page h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.cp-small { font-size: var(--text-sm); color: var(--muted); }
+.cp-warn { font-size: var(--text-sm); color: var(--amber); }
+.cp-verdict { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
+.cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.cp-controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: stretch; }
+.cp-controls fieldset { display: flex; flex-direction: column; gap: var(--space-1); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-2); margin: 0; min-width: 0; flex: 1 1 380px; }
+.cp-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-2); }
+.cp-control .cp-label { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--muted); }
+.cp-control input { min-height: 44px; min-width: 0; width: 100%; }
+.cp-control output { min-width: 4.5em; text-align: right; }
+.cp-inline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.cp-page select, .cp-page input[type="number"] { min-height: 44px; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+#cp-density { width: 6em; }
+.cp-btn { min-height: 44px; min-width: 44px; }
+.cp-num { font-variant-numeric: tabular-nums; }
+.cp-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-3); }
+.cp-panel { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2); min-width: 0; }
+.cp-panel > .cp-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.cp-svg text { fill: currentColor; font-family: var(--font-ui); }
+.cp-svg .cp-head { font-size: 17px; font-weight: 700; }
+.cp-svg .cp-stamp { font-size: 12px; font-weight: 700; fill: var(--amber); }
+.cp-svg .cp-tick { font-size: 12px; }
+.cp-axis { stroke: currentColor; stroke-width: 1; }
+.cp-grid { stroke: var(--line); stroke-width: 1; }
+.cp-ellipse { fill: none; stroke-width: 2.2; }
+.cp-no { stroke: var(--teal); }
+.cp-io { stroke: var(--amber); stroke-dasharray: 6 4; }
+.cp-mark { fill: currentColor; }
+.cp-mark-no { fill: var(--teal); }
+.cp-mark-io { fill: var(--amber); }
+.cp-you { fill: none; stroke: currentColor; stroke-width: 2.5; }
+.cp-you-dot { fill: currentColor; }
+.cp-spread { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 3; }
+.cp-data { fill: none; stroke: currentColor; stroke-width: 2; }
+.cp-data-dot { fill: currentColor; }
+.cp-paper { fill: none; stroke: currentColor; stroke-width: 2; }
+.cp-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.cp-legend li { display: flex; align-items: center; gap: var(--space-1); }
+.cp-swatch { width: 24px; height: 16px; flex: none; }
+.cp-words dl { margin: var(--space-2) 0 0; }
+.cp-words dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-2); border-bottom: 1px solid var(--line); padding: 2px 0; }
+.cp-words dt { color: var(--muted); font-size: var(--text-sm); }
+.cp-words dd { margin: 0 0 0 auto; font-weight: 700; text-align: right; }
+.cp-scroll { overflow-x: auto; }
+.cp-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); }
+.cp-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.cp-table th, .cp-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.cp-table tr[data-row="you"] { font-weight: 700; }
+.cp-left ul { margin: 0; padding-left: 1.2em; max-width: 80ch; }
+.cp-facts { overflow-wrap: anywhere; }
+@media (min-width: 1150px) {
+  .cp-stage { display: grid; grid-template-columns: 290px minmax(0, 1fr); align-items: start; }
+  .cp-controls { flex-direction: column; flex-wrap: nowrap; }
+  .cp-controls fieldset { flex: none; }
+}
+@media (max-width: 600px) {
+  .cp-controls fieldset { flex-basis: 100%; }
+  .cp-panels { grid-template-columns: minmax(0, 1fr); }
+  .cp-actions .cp-btn { flex: 1 1 100%; }
+  .cp-table th, .cp-table td { padding: 6px 3px; font-size: var(--text-xs); }
+  .cp-table thead th { overflow-wrap: anywhere; }
+}

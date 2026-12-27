@@ -48,7 +48,7 @@
       "end": "1971-05-21",
       "label": "commissioning after completion of construction",
       "locator": "Fermilab History and Archives, page 'Accelerator History', section 'Booster'",
-      "note": "Start is the completion of construction (21 December 1970); the end is the day the Booster reached its design energy of 8 GeV (21 May 1971), after which it is recorded as operating. No source fetched gives a groundbreaking date for the ring, so no construction interval is written.",
+      "note": "Start is the completion of construction (21 December 1970); the end is the day the Booster reached its design energy of 8 GeV (21 May 1971), after which it is recorded as operating. No source consulted gives a groundbreaking date for the ring, so no construction interval is written.",
       "quote": "The lab completed construction of the Booster on December 21, 1970.",
       "sources": [
         "src:rv-fnal-history-accelerator-history"
@@ -154,7 +154,15 @@
   "is_collider": false,
   "kind": "booster",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "The Department of Energy's page on the accelerator complex; Fermilab's own page refused automated reading (HTTP 403).",
+      "sources": [
+        "src:site-doe"
+      ],
+      "value": "https://science.osti.gov/hep/Facilities/User-Facilities/Fermilab-Accelerator-Complex",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Fermilab Booster",
   "notes": [],
@@ -165,7 +173,8 @@
   "site_id": "site:fermilab-main-campus",
   "sources": [
     "src:fermilab-numi-beam-paper-2016",
-    "src:fermilab-miniboone-flux-paper-2009"
+    "src:fermilab-miniboone-flux-paper-2009",
+    "src:site-doe"
   ],
   "specs": {
     "beam_energy": {
@@ -219,7 +228,7 @@
   },
   "status": "active",
   "summary": {
-    "plain": "A rapid-cycling ring 474 metres around that takes protons to 8 billion electronvolts. It feeds the Booster neutrino beam and the rest of the Fermilab chain.",
+    "plain": "A rapid-cycling ring 474 metres around that takes protons to 8 billion electronvolts and feeds a neutrino beam and the rest of Fermilab's accelerators.",
     "technical": "474 m circumference rapid-cycling synchrotron running at 15 Hz, accelerating protons from 400 MeV to 8 GeV kinetic energy (8.89 GeV/c) for the BNB and for injection into the Recycler and Main Injector."
   },
   "type": "accelerator"

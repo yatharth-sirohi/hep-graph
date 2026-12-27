@@ -1,0 +1,337 @@
+{
+  "audience": "First-year physics students; no particle physics needed.",
+  "estimated_minutes": 7,
+  "id": "tour:what-stops-a-particle",
+  "name": "What stops a particle?",
+  "notes": [
+    "The order of the layers and what stops where follow section 1 of the CMS particle-flow paper, the source \"Fire a particle\" uses."
+  ],
+  "order": 8,
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:cms-particle-flow-arxiv-2017"
+  ],
+  "steps": [
+    {
+      "claims": [
+        {
+          "covers": "CMS is 21.6 m long",
+          "field": "specs.length",
+          "ref": "detector:cms"
+        },
+        {
+          "covers": "14.6 m across",
+          "field": "specs.diameter",
+          "ref": "detector:cms"
+        },
+        {
+          "confidence": "verified",
+          "covers": "cylindrical detection layers, nested around the beam axis",
+          "locator": "arXiv:1706.04965, section 1, Introduction",
+          "quote": "Modern general-purpose detectors at high-energy colliders are based on the concept of cylindrical detection layers, nested around the beam axis.",
+          "sources": [
+            "src:cms-particle-flow-arxiv-2017"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Detectors like it are built from",
+          "locator": "arXiv:1706.04965, section 1, Introduction",
+          "quote": "Modern general-purpose detectors at high-energy colliders are based on the concept of cylindrical detection layers, nested around the beam axis.",
+          "sources": [
+            "src:cms-particle-flow-arxiv-2017"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "layers",
+      "select": "detector:cms",
+      "text": "CMS is 21.6 m long and 14.6 m across. Detectors like it are built from cylindrical detection layers, nested around the beam axis.",
+      "title": "Layers around a collision"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Particles first enter the tracker, where signals in its layers trace the paths of charged particles",
+          "locator": "arXiv:1706.04965, section 1, Introduction",
+          "quote": "particles first enter a tracker, in which charged-particle trajectories (tracks) and origins (vertices) are reconstructed from signals (hits) in the sensitive layers.",
+          "sources": [
+            "src:cms-particle-flow-arxiv-2017"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "covers": "an all-silicon pixel and strip tracker",
+          "field": "specs.tracker",
+          "ref": "detector:cms"
+        }
+      ],
+      "id": "tracker",
+      "select": "detector:cms",
+      "text": "Particles first enter the tracker, where signals in its layers trace the paths of charged particles. CMS uses an all-silicon pixel and strip tracker.",
+      "title": "First, the tracker"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "A magnetic field bends those paths, so that charge and momentum can be measured",
+          "locator": "arXiv:1706.04965, section 1, Introduction",
+          "quote": "The tracker is immersed in a magnetic field that bends the trajectories and allows the electric charges and momenta of charged particles to be measured.",
+          "sources": [
+            "src:cms-particle-flow-arxiv-2017"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "covers": "The central field of the CMS solenoid is 3.8 T",
+          "field": "specs.solenoid_field",
+          "ref": "detector:cms"
+        }
+      ],
+      "id": "magnet",
+      "question": {
+        "answer": "The charged pion. The field bends the trajectories of charged particles, and the neutron is a neutral hadron.",
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "A charged pion and a neutron",
+            "in": "prompt",
+            "locator": "arXiv:1706.04965, Figure 1, key",
+            "quote": "Charged Hadron (e.g. Pion) Neutral Hadron (e.g. Neutron)",
+            "sources": [
+              "src:cms-particle-flow-arxiv-2017"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "The charged pion",
+            "in": "answer",
+            "locator": "arXiv:1706.04965, Figure 1, key",
+            "quote": "Charged Hadron (e.g. Pion)",
+            "sources": [
+              "src:cms-particle-flow-arxiv-2017"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "The field bends the trajectories of charged particles",
+            "in": "answer",
+            "locator": "arXiv:1706.04965, section 1, Introduction",
+            "quote": "The tracker is immersed in a magnetic field that bends the trajectories and allows the electric charges and momenta of charged particles to be measured.",
+            "sources": [
+              "src:cms-particle-flow-arxiv-2017"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "the neutron is a neutral hadron",
+            "in": "answer",
+            "locator": "arXiv:1706.04965, Figure 1, key",
+            "quote": "Neutral Hadron (e.g. Neutron)",
+            "sources": [
+              "src:cms-particle-flow-arxiv-2017"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "A charged pion and a neutron cross the tracker. Whose path does the magnetic field bend?"
+      },
+      "select": "detector:cms",
+      "text": "A magnetic field bends those paths, so that charge and momentum can be measured. The central field of the CMS solenoid is 3.8 T.",
+      "title": "A magnet bends the paths"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "electrons and photons are absorbed in the electromagnetic calorimeter",
+          "locator": "arXiv:1706.04965, section 1, Introduction",
+          "quote": "Electrons and photons are then absorbed in an electromagnetic calorimeter (ECAL).",
+          "sources": [
+            "src:cms-particle-flow-arxiv-2017"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "covers": "In CMS it is made of lead-tungstate scintillating crystals",
+          "field": "specs.calorimeters",
+          "ref": "detector:cms"
+        }
+      ],
+      "id": "em",
+      "select": "detector:cms",
+      "text": "Next, electrons and photons are absorbed in the electromagnetic calorimeter. In CMS it is made of lead-tungstate scintillating crystals.",
+      "title": "Electrons and photons stop"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Hadrons, such as pions and neutrons",
+          "locator": "arXiv:1706.04965, Figure 1, key",
+          "quote": "Charged Hadron (e.g. Pion) Neutral Hadron (e.g. Neutron)",
+          "sources": [
+            "src:cms-particle-flow-arxiv-2017"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "can start a shower there too, and it is fully absorbed in the hadron calorimeter",
+          "locator": "arXiv:1706.04965, section 1, Introduction",
+          "quote": "Charged and neutral hadrons may initiate a hadronic shower in the ECAL as well, which is subsequently fully absorbed in the hadron calorimeter (HCAL).",
+          "sources": [
+            "src:cms-particle-flow-arxiv-2017"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "covers": "CMS builds this one from brass and scintillator",
+          "field": "specs.calorimeters",
+          "ref": "detector:cms"
+        }
+      ],
+      "id": "hadrons",
+      "select": "detector:cms",
+      "text": "Hadrons, such as pions and neutrons, can start a shower there too, and it is fully absorbed in the hadron calorimeter. CMS builds this one from brass and scintillator.",
+      "title": "Hadrons stop next"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Muons cross the calorimeters with little or no interaction",
+          "locator": "arXiv:1706.04965, section 1, Introduction",
+          "quote": "Muons and neutrinos traverse the calorimeters with little or no interactions.",
+          "sources": [
+            "src:cms-particle-flow-arxiv-2017"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "leave hits in muon detectors outside them",
+          "locator": "arXiv:1706.04965, section 1, Introduction",
+          "quote": "While neutrinos escape undetected, muons produce hits in additional tracking layers called muon detectors, located outside the calorimeters.",
+          "sources": [
+            "src:cms-particle-flow-arxiv-2017"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "covers": "four muon stations sit in the iron yoke",
+          "field": "specs.muon_system",
+          "ref": "detector:cms"
+        }
+      ],
+      "id": "muons",
+      "question": {
+        "answer": "The muon. Muons and neutrinos cross them with little or no interaction, while electrons and photons are absorbed in the electromagnetic calorimeter.",
+        "choices": [
+          {
+            "id": "muon",
+            "label": "A muon"
+          },
+          {
+            "id": "electron",
+            "label": "An electron"
+          },
+          {
+            "id": "photon",
+            "label": "A photon"
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "gets through the calorimeters with little or no interaction",
+            "in": "prompt",
+            "locator": "arXiv:1706.04965, section 1, Introduction",
+            "quote": "Muons and neutrinos traverse the calorimeters with little or no interactions.",
+            "sources": [
+              "src:cms-particle-flow-arxiv-2017"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "The muon",
+            "in": "answer",
+            "locator": "arXiv:1706.04965, section 1, Introduction",
+            "quote": "Muons and neutrinos traverse the calorimeters with little or no interactions.",
+            "sources": [
+              "src:cms-particle-flow-arxiv-2017"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "Muons and neutrinos cross them with little or no interaction",
+            "in": "answer",
+            "locator": "arXiv:1706.04965, section 1, Introduction",
+            "quote": "Muons and neutrinos traverse the calorimeters with little or no interactions.",
+            "sources": [
+              "src:cms-particle-flow-arxiv-2017"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "electrons and photons are absorbed in the electromagnetic calorimeter",
+            "in": "answer",
+            "locator": "arXiv:1706.04965, section 1, Introduction",
+            "quote": "Electrons and photons are then absorbed in an electromagnetic calorimeter (ECAL).",
+            "sources": [
+              "src:cms-particle-flow-arxiv-2017"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "correct_choice": "muon",
+        "prompt": "Which of these gets through the calorimeters with little or no interaction?"
+      },
+      "select": "detector:cms",
+      "text": "Muons cross the calorimeters with little or no interaction and leave hits in muon detectors outside them. In CMS, four muon stations sit in the iron yoke.",
+      "title": "Muons go on"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Neutrinos escape undetected, so no layer here stops them",
+          "locator": "arXiv:1706.04965, section 1, Introduction",
+          "quote": "While neutrinos escape undetected, muons produce hits in additional tracking layers called muon detectors, located outside the calorimeters.",
+          "sources": [
+            "src:cms-particle-flow-arxiv-2017"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "an electron, which is absorbed in the electromagnetic calorimeter",
+          "locator": "arXiv:1706.04965, section 1, Introduction",
+          "quote": "Electrons and photons are then absorbed in an electromagnetic calorimeter (ECAL).",
+          "sources": [
+            "src:cms-particle-flow-arxiv-2017"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "fire",
+      "text": "Neutrinos escape undetected, so no layer here stops them. Compare one with an electron, which is absorbed in the electromagnetic calorimeter: fire both into CMS.",
+      "title": "Fire one yourself",
+      "view": {
+        "arg": "cms",
+        "name": "fire"
+      }
+    }
+  ],
+  "summary": "Out through the layers of the CMS detector, and what each one does to a particle.",
+  "type": "tour"
+}

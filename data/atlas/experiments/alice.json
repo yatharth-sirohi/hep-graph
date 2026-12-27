@@ -36,7 +36,7 @@
       "confidence": "verified",
       "end": null,
       "facility_id": "facility:cern",
-      "locator": "2008 JINST 3 S08002, Introduction; INSPIRE experiment record 1110642, field date_approved",
+      "locator": "2008 JINST 3 S08002, Introduction; INSPIRE experiment record 1110642, approval date field",
       "note": "CERN hosts ALICE at LHC Point 2 on French territory of the Meyrin/St. Genis-Pouilly site complex.",
       "quote": "The experiment was approved in 1997",
       "role": "host",
@@ -83,7 +83,7 @@
       "confidence": "verified",
       "end": "1997-02-06",
       "label": "Letter of Intent",
-      "note": "INSPIRE experiment record 1110642 gives the same date in date_proposed (1993-03-01). End = the approval date recorded in the same INSPIRE record (date_approved).",
+      "note": "INSPIRE experiment record 1110642 gives the same date in proposal date (1993-03-01). End = the approval date recorded in the same INSPIRE record (approval date).",
       "quote": "On 1 March 1993, ALICE collaboration submitted a letter of intent to the CERN LHC Committee, proposing the construction of a heavy-ion experiment dedicated to the study of the physics of strongly interacting matter produced in nucleus-nucleus collisions.",
       "sources": [
         "src:colliders-lhc-alice-30-years",
@@ -113,8 +113,8 @@
       "confidence": "verified",
       "end": "1997-02-06",
       "label": "approval",
-      "locator": "INSPIRE experiment record 1110642, field date_approved",
-      "note": "INSPIRE's experiment record gives date_approved = 1997-02-06. CERN Courier's account (an extract dated April 1997) reports the same approval in less precise terms ('has received the green light'); the ~2-month gap between the INSPIRE date and the Courier's April 1997 publication date is most likely just publication lag and is not treated as a conflict.",
+      "locator": "INSPIRE experiment record 1110642, approval date field",
+      "note": "INSPIRE's experiment record gives approval date 1997-02-06. CERN Courier's account (an extract dated April 1997) reports the same approval in less precise terms ('has received the green light'); the ~2-month gap between the INSPIRE date and the Courier's April 1997 publication date is most likely just publication lag and is not treated as a conflict.",
       "quote": "ALICE has received the green light to proceed towards final design and construction.",
       "sources": [
         "src:colliders-lhc-alice-inspire-experiment-record",
@@ -147,8 +147,8 @@
       "confidence": "verified",
       "end": "2009-11-23",
       "label": "commissioning and first collisions",
-      "locator": "INSPIRE experiment record 1110642, field date_started",
-      "note": "date_started in the INSPIRE experiment record (2009-11-23) matches the well-documented date of the LHC's first collisions, which every LHC detector recorded the same day.",
+      "locator": "INSPIRE experiment record 1110642, start date field",
+      "note": "Start date in the INSPIRE experiment record (2009-11-23) matches the well-documented date of the LHC's first collisions, which every LHC detector recorded the same day.",
       "quote": "date_started: 2009-11-23",
       "sources": [
         "src:colliders-lhc-alice-detector-jinst-2008",
@@ -432,7 +432,7 @@
   ],
   "status": "upgrade",
   "summary": {
-    "plain": "ALICE is CERN's dedicated heavy-ion experiment at the Large Hadron Collider. By colliding lead nuclei instead of protons, it recreates the quark-gluon plasma, an extremely hot and dense state of matter thought to have filled the universe microseconds after the Big Bang, and studies how ordinary matter freezes out of it.",
+    "plain": "ALICE, at CERN's Large Hadron Collider, smashes lead nuclei together to recreate the extremely hot, dense matter thought to have filled the newborn universe. That state is called the quark-gluon plasma; the experiment studies how ordinary matter freezes out of it.",
     "technical": "General-purpose heavy-ion experiment at CERN LHC Point 2, optimised for the physics of strongly interacting matter and the quark-gluon plasma in Pb-Pb, p-Pb and pp collisions. Central barrel (ITS, TPC, TRD, TOF, HMPID, PHOS, EMCal) inside the L3 solenoid (0.5 T, reused from LEP) plus a forward muon spectrometer; approved 1997, first LHC collisions recorded November 2009, ALICE 2 upgrade (new ITS2 pixel tracker, GEM-based continuous-readout TPC) completed 2021 for LHC Run 3."
   },
   "topic_ids": [

@@ -8,6 +8,14 @@
       content="How HEP Atlas researches, sources and covers particle- and astro-physics facilities: coverage tiers, evidence and confidence, timeline semantics, and what the data does and does not claim."
     />
     <title>About · HEP Atlas</title>
+    <link rel="canonical" href="https://hep-graph.vercel.app/atlas/about.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HEP Atlas" />
+    <meta property="og:title" content="About HEP Atlas" />
+    <meta property="og:description" content="How the Atlas is researched and sourced, what it covers, and what it does not claim." />
+    <meta property="og:url" content="https://hep-graph.vercel.app/atlas/about.html" />
+    <meta property="og:image" content="https://hep-graph.vercel.app/atlas/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/atlas/atlas.css" />
     <link rel="stylesheet" href="/atlas/classroom.css" />
@@ -21,8 +29,20 @@
     </header>
 
     <main id="about-main" class="about-main">
+      <div class="about-intro">
+        <p class="about-lede">
+          HEP Atlas is a map of experimental particle and astroparticle physics: facilities,
+          accelerators, detectors, collaborations, people and results, drawn from sources an
+          agent fetched and read, not from memory. This page explains what it covers, how it
+          decided what to include, what its confidence words mean, and where the coverage is
+          thin — with the numbers below read live from the data, not typed by hand.
+        </p>
+        <p id="about-data-version" class="about-data-version">Loading data version…</p>
+      </div>
+
       <nav class="about-toc" aria-label="On this page">
-        <h2>On this page</h2>
+        <details id="about-toc-fold" open>
+          <summary>On this page</summary>
         <ol>
           <li><a href="#what-it-is">What this is</a></li>
           <li><a href="#method">Research method and sources</a></li>
@@ -36,19 +56,12 @@
           <li><a href="#classroom">Classroom modes and embedding</a></li>
           <li><a href="#coverage">Coverage</a></li>
           <li><a href="#report-error">Report an error</a></li>
+          <li><a href="#developers">For developers</a></li>
         </ol>
+        </details>
       </nav>
 
       <article class="about-article">
-        <p class="about-lede">
-          HEP Atlas is a map of experimental particle and astroparticle physics: facilities,
-          accelerators, detectors, collaborations, people and results, drawn from sources an
-          agent fetched and read, not from memory. This page explains what it covers, how it
-          decided what to include, what its confidence words mean, and where the coverage is
-          thin — with the numbers below read live from the data, not typed by hand.
-        </p>
-        <p id="about-data-version" class="about-data-version">Loading data version…</p>
-
         <section id="what-it-is" aria-labelledby="what-it-is-h">
           <h2 id="what-it-is-h">What this is, and is not</h2>
           <p>
@@ -56,17 +69,16 @@
             programmes a particle physicist would recognise as their own field — see
             <a href="#method">the scope boundary</a> below — but it does not claim to hold
             every experiment in the field's history, and most of what it does hold is
-            researched to a "mandatory bar," not exhaustively.
+            researched to a basic standard, not exhaustively.
           </p>
           <p>
-            Every record carries a coverage <strong>tier</strong>, which states how deeply the
-            atlas intends to cover it — a plan, not an achievement — and a
-            <strong>researched</strong> state (<code>none</code>/<code>partial</code>/<code>full</code>),
-            which is the achievement:
+            Every experiment carries a coverage <strong>tier</strong>, which states how deeply the
+            atlas intends to cover it (a plan, not an achievement), and says how far the research
+            has got (none, part or all of it):
           </p>
           <div class="about-table-wrap">
             <table class="about-table">
-              <caption>Coverage tiers (docs/HEP_ATLAS_RESEARCH_METHOD.md §11)</caption>
+              <caption>Coverage tiers</caption>
               <thead><tr><th scope="col">Tier</th><th scope="col">Meaning</th><th scope="col">A tier-complete record contains</th></tr></thead>
               <tbody>
                 <tr><th scope="row">A — Flagship</th><td>A programme a newcomer would expect to find and explore in depth</td><td>Full history from proposal to shutdown/upgrade, every detector with technology and key specs, sited coordinates, a dated institution roster and leadership, major results with a verbatim quote, design reports and detector papers, an INSPIRE experiment id.</td></tr>
@@ -80,7 +92,7 @@
             Tier is not a claim of importance — a historically decisive but sparsely documented
             programme can sit at tier C, and a well-documented small experiment can sit at tier
             B. It answers "how much of this do we intend to hold?", not "how good was it?" The
-            live entity and tier counts are in the <a href="#coverage">Coverage</a> section below.
+            live counts are in the <a href="#coverage">Coverage</a> section below.
           </p>
         </section>
 
@@ -217,20 +229,33 @@
         <section id="rosters" aria-labelledby="rosters-h">
           <h2 id="rosters-h">Collaboration rosters</h2>
           <p>
-            Institution membership is deliberately partial. Only a handful of collaborations
-            currently have a full, dated, geographic roster of member institutions built into
-            the atlas — the rest carry only whatever summary numbers (institution count,
-            country count, member count) the collaboration's own page states, if it states
-            them at all. The <a href="#coverage">Coverage</a> section below reads the live
-            count of which collaborations have a built roster and which experiments still lack
-            one.
+            Few collaborations publish a list of their member institutions, and fewer a dated
+            one. Most rosters here are therefore a snapshot: the affiliations printed on one
+            of the collaboration's papers, with the date of that paper. An institution on it
+            was on that paper; it may have joined later than others or left since, and an
+            institution that is missing may simply not have signed that paper. Numbers a
+            collaboration states about itself (institutions, countries, members) are shown
+            apart, with their own source.
+          </p>
+          <p>
+            For most papers the affiliations are read from the paper's record in
+            <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, and
+            institutions are placed with the
+            <a href="https://ror.org" target="_blank" rel="noopener">Research Organization Registry</a>;
+            both are public-domain data. A printed line that names no institution, or one that
+            could not be identified, is not guessed at: the roster says what was left out. Such
+            a record sometimes lacks a line or cuts it short; where the paper's arXiv copy prints
+            the institution, the row is taken from there and says so. A roster can still miss an
+            institution, above all for older papers. The
+            <a href="#coverage">Coverage</a> section below counts the experiments whose
+            collaboration still has no roster.
           </p>
           <p>Where a roster exists, each row's evidence class controls both what "member" means and its exact wording in the interface:</p>
           <ul>
             <li><strong>On the collaboration's own member list</strong> — the collaboration's own roster page states it.</li>
             <li><strong>On the official institution list</strong> — the official institution list states it, as of a given date.</li>
             <li><strong>INSPIRE author profile lists this collaboration</strong> — an individual's own INSPIRE record names the affiliation.</li>
-            <li><strong>Listed with this affiliation on a paper (year); current membership not confirmed</strong> — seen on a recent publication, not independently reconfirmed.</li>
+            <li><strong>Listed with this affiliation on a paper (year); current membership not confirmed</strong> — on a paper no more than three years older than the roster's date, not independently reconfirmed.</li>
             <li><strong>Listed on a paper in (year); may no longer be a member</strong> — the same, but old enough that membership may have lapsed.</li>
             <li><strong>The institution's own page states participation</strong> — the institution, not the collaboration, is the source.</li>
             <li><strong>Self-reported</strong> — a personal page or CV.</li>
@@ -264,9 +289,7 @@
           <p>
             Some facilities also carry a to-scale local map — accelerator rings on their true
             paths, beamlines as lines, detector halls and experimental areas as footprints — in
-            addition to the single point shown on the globe. The full contract for this layer,
-            including what the validator enforces and how a campus is researched, is
-            <code>docs/HEP_ATLAS_GEOMETRY.md</code> in the project repository.
+            addition to the single point shown on the globe.
           </p>
           <p>Every drawn shape carries a representation class stating how it was obtained:</p>
           <ul>
@@ -287,12 +310,26 @@
             Database License (ODbL) 1.0, as OpenStreetMap's own licence requires.
           </p>
           <p>
-            Images exported with <em>Export image</em> and the printable facility sheets carry
+            Images made with <em class="ui-name">Save image</em> and the printable facility sheets carry
             the same credits in their footer: the data version and the date they were made,
             the attribution above for any basemap tile or OpenStreetMap-derived shape, and the
             map's own geometry credits. An image uses only the tiles the page had already
             loaded, and only if the tile server lets them be drawn into an image; if it does
             not, or the tiles had not all arrived, the image is made without them and says so.
+          </p>
+        </section>
+
+        <section id="finding" aria-labelledby="finding-h">
+          <h2 id="finding-h">Finding your way</h2>
+          <p>
+            The header holds the search box and four actions. <em>Start</em> opens the front
+            door: four picture tiles (walk into a detector, ride a beam, go underground, see the
+            big results), with the questions, the tours and help under <em>Questions and help</em>.
+            <em>Browse</em> lists the globe, topics, results, documents and tours, and under
+            <em>See and do</em> the walk-in detectors, the things to do and the physics plots.
+            <em>Map key</em> explains the symbols. <em>Menu</em> holds the filters, Projector
+            mode, Save image, the share link and help. On a phone, Browse, Map key and Menu are
+            one <em>Menu</em> button.
           </p>
         </section>
 
@@ -308,24 +345,24 @@
               quarter larger and thicker outlines and beam arcs, for a lecture hall. Body text is
               at least 7:1 against its background (WCAG AAA); the contrast of every colour is
               measured from the stylesheet's own declarations by an automated test. The globe's
-              Earth image stays dark. Switch it on with the <em>Projector</em> button in the header
-              (on a phone: <em>Views &amp; filters</em>, under <em>Display</em>), or open a link
+              Earth image stays dark. Switch it on at any screen size with
+              <em class="ui-name">Menu</em>, then <em class="ui-name">Projector</em>, or open a link
               ending in <code>?theme=projector</code>. The choice is remembered in this
               browser only (local storage); a link's own <code>?theme=</code> wins over it and is
               not remembered.
             </li>
             <li>
-              <strong>Embed mode.</strong> <code>?embed=1</code> removes the search box, the view
-              switcher, the filters, the footer and the Start-here card, leaves a small
-              <em>Open in HEP Atlas</em> link to the same view at full size, and keeps the timeline
+              <strong>Embed mode.</strong> <code>?embed=1</code> removes the search box, the header
+              buttons, the filters and the <em class="ui-name">Start</em> card, keeps the
+              <em class="ui-name">Partial coverage</em> link in the footer, leaves a small
+              <em class="ui-name">Open in HEP Atlas</em> link to the same view at full size, and keeps the timeline
               only where the address names a year or range, or on a local map. To put a view on a
               course page or in a learning-management system, open it, add <code>embed=1</code> to
               its address and use that address as the source of an
               <code>&lt;iframe&gt;</code>, for example
-              <code>&lt;iframe src="https://&hellip;/atlas?embed=1#/experiment/t2k" width="100%" height="640" title="T2K on the HEP Atlas"&gt;&lt;/iframe&gt;</code>.
-              The footer is where this page says that coverage is partial: an embedded view
-              leaves it out, so a page that embeds the atlas should say so itself or link to the
-              <a href="#coverage">coverage report</a>.
+              <code>&lt;iframe src="https://&hellip;/atlas/experiment/t2k?embed=1" width="100%" height="640" title="T2K on the HEP Atlas"&gt;&lt;/iframe&gt;</code>.
+              That <em class="ui-name">Partial coverage</em> link opens the
+              <a href="#coverage">coverage report</a> in a new tab.
             </li>
             <li>
               <strong>A server change for embedding.</strong> Until this release every page of
@@ -340,20 +377,21 @@
               reveals.
             </li>
             <li>
-              <strong>Glossary.</strong> The first time a record's text uses a term the panels
-              rely on (m.w.e., off-axis angle, baseline, CL, &sigma;, luminosity, TPC, CEvNS and
-              about twenty more), it is a button with a dotted underline that opens a short
+              <strong>Glossary.</strong> The first time a record, a plot, the shaft ride or a model's part
+              panel uses a term of the trade (m.w.e., off-axis angle, baseline, CL, &sigma;, luminosity, TPC, CEvNS and
+              about sixty more), it is a button with a dotted underline that opens a short
               definition, a link to its source and the source's own words. Each definition is
               held to the same rule as every other claim in the atlas: it rests on a verbatim
-              quote, with a locator, from the Particle Data Group's reviews, a laboratory's pages or
-              CERN Courier, and the quote is checked against the source by the same script that
+              quote, with a locator, from the Particle Data Group's reviews, a laboratory's or an
+              experiment's own pages or papers, the U.S. Department of Energy or CERN Courier, and the quote is checked against the source by the same script that
               checks the rest. The terms live in <code>data/atlas/glossary/</code> in the project
               repository and reach the browser as <code>glossary.json</code>.
             </li>
             <li>
               <strong>Plain or technical.</strong> Every record carries two summaries, one written for
-              a newcomer and one for a specialist. A <em>Summary: Plain | Technical</em> toggle at
-              the top of a record switches between them; plain is the default, and the choice is
+              a newcomer and one for a specialist. <em class="ui-name">Reading level</em>:
+              <em class="ui-name">Plain</em> or <em class="ui-name">Technical</em>, under the key
+              numbers of a record, switches between them; plain is the default, and the choice is
               remembered in this browser. A record with only one of the two shows it and says so.
             </li>
           </ul>
@@ -361,28 +399,22 @@
 
         <section id="coverage" aria-labelledby="coverage-h">
           <h2 id="coverage-h">Coverage</h2>
+          <p id="coverage-summary">The Atlas is not a complete list of experiments or places.</p>
           <p>
-            Every number in this section is read from the same generated bundles the atlas
-            itself loads (<code>manifest.json</code>, <code>coverage.json</code>,
-            <code>atlas.json</code>, <code>results.json</code>, <code>documents.json</code>),
-            at the moment this page is opened — never typed by hand, so it cannot drift out of
-            date the way prose can. A fuller breakdown, generated the same way, lives in the
-            project repository: <code>docs/HEP_ATLAS_COVERAGE.md</code>
-            (per-category and per-experiment detail) and
-            <code>docs/HEP_ATLAS_VALIDATION.md</code>
-            (what was checked, by whom, and what it found).
+            The table below says what is still missing. Every number here is counted from the
+            Atlas's own records when the page opens, never typed by hand.
           </p>
           <p id="coverage-status" class="about-status" role="status" aria-live="polite">Loading live coverage numbers…</p>
           <button type="button" id="coverage-retry" class="text-btn hidden">Retry</button>
 
-          <h3>Entities in the atlas</h3>
+          <h3>What is still missing</h3>
+          <div id="coverage-gaps" class="about-table-wrap" aria-live="polite"></div>
+
+          <h3>What the Atlas holds</h3>
           <div id="coverage-entities" class="about-table-wrap" aria-live="polite"></div>
 
           <h3>Coverage by tier</h3>
           <div id="coverage-tiers" class="about-table-wrap" aria-live="polite"></div>
-
-          <h3>What is still missing</h3>
-          <div id="coverage-gaps" class="about-table-wrap" aria-live="polite"></div>
         </section>
 
         <section id="report-error" aria-labelledby="report-error-h">
@@ -402,6 +434,20 @@
             self-hosted under the SIL Open Font License 1.1; the licence texts sit beside the font
             files in <code>static/atlas/vendor/fonts/</code> in the project repository.
           </p>
+        </section>
+
+        <section id="developers" aria-label="For developers">
+          <details class="about-developers">
+            <summary>For developers</summary>
+            <ul>
+              <li>The counts above come from <code>manifest.json</code>, <code>coverage.json</code>,
+                <code>atlas.json</code>, <code>results.json</code> and <code>documents.json</code>.</li>
+              <li>A fuller breakdown: <code>docs/HEP_ATLAS_COVERAGE.md</code>. What was checked:
+                <code>docs/HEP_ATLAS_VALIDATION.md</code>.</li>
+              <li>The research method and coverage tiers: <code>docs/HEP_ATLAS_RESEARCH_METHOD.md</code>.</li>
+              <li>The local-map geometry contract: <code>docs/HEP_ATLAS_GEOMETRY.md</code>.</li>
+            </ul>
+          </details>
         </section>
       </article>
     </main>

@@ -1,0 +1,54 @@
+{
+  "date": "2011-03-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1103.2465, submission history",
+  "date_quote": "Submitted on 12 Mar 2011 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, 37 pb⁻¹ (2011)",
+  "paper": {
+    "arxiv": "1103.2465",
+    "doi": "10.1016/j.physletb.2011.04.031",
+    "journal": null,
+    "title": "Search for the rare decays Bs -->mumu and Bd -->mumu"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "5.6 x 10^{-8}",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000000000.0
+        },
+        "note": "Printed as a plain fraction; stored in units of 10^-9.",
+        "rule": "scale"
+      },
+      "key": "bsmumu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1103.2465, abstract",
+      "panel": "main",
+      "quote": "BR(Bs-->mumu) < 5.6 x 10^{-8} and BR(Bd-->mumu) <1.5 x 10^{-8} at 95% confidence level",
+      "series": "lhcb",
+      "side": "upper",
+      "unit": "10^-9",
+      "value": 56.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2011, first",
+  "slug": "lhcb-2011-bsmumu",
+  "sources": [
+    "src:plots-lhcb-2011"
+  ],
+  "superseded_by": "lhcb-2011-bsmumu-update",
+  "type": "measurement"
+}

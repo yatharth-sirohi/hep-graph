@@ -1,4 +1,4 @@
-"""Guided tours (A28): the six launch tours are valid, and the validator can fail.
+"""Guided tours (A28): the committed tours are valid, and the validator can fail.
 
 Like `test_atlas_geometry_data.py`, this runs against the committed tree: a
 fixture would only prove the code works, not that the tours are true to the
@@ -20,8 +20,13 @@ from hepgraph.atlas.load import DATA_DIR, ROOT, load_atlas
 LAUNCH = {
     'neutrino-oscillation-story', 'w-and-z-at-cern', 'higgs-hunt',
     'going-underground-dark-matter', 'neutrino-beams-through-the-earth',
-    'how-a-collider-complex-works',
+    'how-a-collider-complex-works', 'cms-from-the-inside-out',
 }
+WALK_IN = {'higgs-mass', 'what-stops-a-particle',  # they visit a plot and an activity
+           'is-matter-stable', 'neutrino-twin',
+           'muon-wobble', 'weighing-the-w',
+           'axion-hunt', 'neutrino-mass',
+           'why-go-underground', 'from-a-person-to-the-planet'}
 BUILD_DATE = '2026-10-26'
 
 
@@ -40,8 +45,8 @@ def _tour(atlas, slug='neutrino-oscillation-story'):
 
 # -- the committed data ------------------------------------------------------
 
-def test_the_six_launch_tours_exist_and_validate_clean(atlas) -> None:
-    assert {tid.split(':', 1)[1] for tid in atlas.by_type('tour')} == LAUNCH
+def test_the_committed_tours_exist_and_validate_clean(atlas) -> None:
+    assert {tid.split(':', 1)[1] for tid in atlas.by_type('tour')} == LAUNCH | WALK_IN
     findings = [f for f in v.validate_atlas(atlas, build_date=BUILD_DATE) if f.rule.startswith('tour-')]
     assert findings == [], '\n'.join(f'{f.level} {f.rule} {f.path}{f.pointer}: {f.message}' for f in findings)
 
@@ -58,6 +63,18 @@ def test_every_tour_has_steps_questions_and_a_view_where_promised(atlas) -> None
         for slug in ('kek-neutrino', 'cngs', 'numi', 'j-parc-neutrino', 'lbnf')]
 
 
+def test_the_two_walk_in_tours_open_the_pages_they_talk_about(atlas) -> None:
+    def views(slug):
+        return [(s['view']['name'], s['view']['arg']) for s in atlas.get(f'tour:{slug}')['steps'] if s.get('view')]
+
+    assert views('why-go-underground') == [
+        ('shaft', 'snolab-underground-lab'), ('shaft', 'snolab-underground-lab'), ('underground', ''),
+        ('plot', 'wimp-si'), ('plot', 'proton-decay/e-pi0'), ('shaft', 'lngs-hall-a')]
+    assert views('from-a-person-to-the-planet') == [
+        ('powers', ''), ('detector-scale', ''), ('room', 'cms,atlas'), ('ride', 'lhc'),
+        ('ride', 'j-parc-neutrino'), ('beam-section', 'lbnf'), ('powers', '')]
+
+
 def test_gargamelle_is_in_the_atlas_to_the_mandatory_bar(atlas) -> None:
     experiment = atlas.get('experiment:gargamelle')
     assert experiment['status'] == 'completed' and experiment['intervals'] and experiment['topic_ids']
@@ -65,10 +82,13 @@ def test_gargamelle_is_in_the_atlas_to_the_mandatory_bar(atlas) -> None:
     assert any(row['entity_id'] == 'experiment:gargamelle' for row in atlas.coverage)
 
 
-def test_route_types_match_state_js() -> None:
-    source = (ROOT / 'static' / 'atlas' / 'js' / 'state.js').read_text(encoding='utf-8')
-    block = re.search(r'const TYPE_PREFIX = \{(.*?)\n\};', source, re.S).group(1)
-    names = set(re.findall(r'\b([a-z]+):\s*\'[a-z]+\'', block))
+def test_route_types_match_the_browser_and_the_server() -> None:
+    from hepgraph.atlas import pages
+    source = (ROOT / 'static' / 'atlas' / 'js' / 'address.js').read_text(encoding='utf-8')
+    block = re.search(r'ROUTE_TYPES = new Set\(\[(.*?)\]\);', source, re.S).group(1)
+    names = set(re.findall(r"^\s*'([a-z]+)'|, '([a-z]+)'", re.sub(r'//.*', '', block), re.M))
+    names = {a or b for a, b in names}
+    assert names == pages.ROUTE_TYPES
     # `view` and `tour` routes are not entities a step can select: a step reaches a
     # view through its own `view` field, and a tour is what the player plays.
     assert names - {'view', 'tour'} == set(T.ROUTABLE_TYPES)
@@ -159,11 +179,16 @@ def test_the_bundle_resolves_every_reference_and_links_every_step(atlas) -> None
     assert errors == []
     assert [tid.split(':', 1)[1] for tid in bundle['order']] == [
         'neutrino-oscillation-story', 'w-and-z-at-cern', 'higgs-hunt',
-        'going-underground-dark-matter', 'neutrino-beams-through-the-earth', 'how-a-collider-complex-works']
+        'going-underground-dark-matter', 'neutrino-beams-through-the-earth', 'how-a-collider-complex-works',
+        'higgs-mass', 'what-stops-a-particle', 'cms-from-the-inside-out',
+        'is-matter-stable', 'neutrino-twin',
+        'muon-wobble', 'weighing-the-w',
+        'axion-hunt', 'neutrino-mass',
+        'why-go-underground', 'from-a-person-to-the-planet']
     for tour in bundle['tours'].values():
         assert tour['sources'] and tour['estimated_minutes']
         for step in tour['steps']:
-            assert step['href'].startswith(('?y=', '#/'))
+            assert step['href'].startswith(('?y=', '?ml=', '?mc=', '#/'))
             for claim in step['claims']:
                 assert claim['sources'], (tour['id'], step['id'])
                 assert 'ref' not in claim or claim['value']
@@ -182,3 +207,47 @@ def test_number_matching_reads_a_rounded_figure() -> None:
     assert not T.number_matches('1480', [1478.0])   # one: exact only
     assert not T.number_matches('295', [395.0])
     assert [t for t, _s, _e in T.number_tokens('T2K at DEAP-3600 in Run 3: 2.5 km')] == ['2.5']
+    # An abstract's TeX writes the power of ten with no space before the 10.
+    for quote in (r'$9.0\times10^{29}$ years', r'$5.2\cdot10^{-4}$', '1.7x10^-9'):
+        assert T.number_matches('10', T._numbers_in(quote)), quote
+    assert not T.number_matches('10', T._numbers_in(r'at 90\% CL'))
+
+
+# -- the walk-in pages a step may open ------------------------------------------
+
+WALK_ARGS = {  # view name: (an arg the page shows, args it cannot show)
+    'plot': ('higgs-mass/main', ['no-such-plot', 'higgs-mass/no-such-panel', 'higgs-mass/', '']),
+    'shaft': ('snolab-underground-lab', ['cern-meyrin', 'no-such-site', '']),
+    'fire': ('cms', ['super-kamiokande', 'no-such-detector', '']),
+    'ride': ('lhc', ['no-such-beam', '']),
+    'powers': ('', ['cms']),
+    'room': ('cms,atlas', ['cms', 'cms,cms', 'cms,no-such-model', '']),
+    'detector-scale': ('', ['cms']),
+}
+
+
+def _view_issues(atlas, name, arg):
+    tour = _tour(atlas)
+    tour['steps'][0]['view'] = {'name': name, 'arg': arg}
+    return [i for i in T.validate_tour(atlas, tour, BUILD_DATE) if i.rule.startswith('tour-view')]
+
+
+def test_every_walk_in_view_is_covered() -> None:
+    assert set(WALK_ARGS) == set(T.WALK_VIEW_NAMES) <= set(T.VIEW_NAMES)
+
+
+@pytest.mark.parametrize('name', sorted(WALK_ARGS))
+def test_a_walk_in_view_takes_a_real_arg_and_refuses_a_wrong_one(atlas, name) -> None:
+    good, bad = WALK_ARGS[name]
+    assert _view_issues(atlas, name, good) == []
+    suffix = f'/{good}' if good else ''
+    assert T.step_href({'view': {'name': name, 'arg': good}}) == f'#/view/{name}{suffix}'
+    for arg in bad:
+        assert [i.rule for i in _view_issues(atlas, name, arg)] == ['tour-view-arg'], (name, arg)
+
+
+def test_a_ride_may_follow_a_beamline_and_an_unpublished_plot_is_refused(atlas) -> None:
+    assert _view_issues(atlas, 'ride', 'numi') == []
+    draft = copy.deepcopy(atlas)
+    draft.plots['higgs-mass']['status'] = 'draft'
+    assert [i.rule for i in _view_issues(draft, 'plot', 'higgs-mass')] == ['tour-view-arg']

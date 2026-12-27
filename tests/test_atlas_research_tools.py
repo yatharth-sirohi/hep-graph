@@ -25,6 +25,8 @@ from pathlib import Path
 
 import pytest
 
+from atlas_records import whole_atlas
+
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static" / "atlas"
 JS = STATIC / "js"
@@ -125,6 +127,7 @@ out.units = {
     { display: '17.5 kt', value: 17.5, unit: 'kt' }, { display: 'at least 10 kt', value: 10, unit: 'kt' }, { display: '~295 km', value: 295, unit: 'km' },
     { display: '260 kt total, 188 kt fiducial', value: 260, unit: 'kt' }, { display: '700 m granite overburden', value: 700, unit: 'm' },
     { display: '1285 km', value: 1000, unit: 'km' }, { display: '400 GeV/c', value: 400, unit: 'GeV' }, { display: '1,285 km', value: 1285, unit: 'km' },
+    { display: '505 cm (neutron shield)', value: 505, unit: 'cm' }, { display: '16 m (height/width)', value: 16, unit: 'm' },
   ].map((q) => units.parseSimpleDisplay(q)),
   text: [units.composeText('at least', 10000, 't'), units.composeText('~', 0.295, 'km'), units.composeText('', 17500, 't')],
   number: [units.formatNumber(17500), units.formatNumber(0.1 + 0.2), units.formatNumber(1285.0000001)],
@@ -137,7 +140,7 @@ out.route = {
     const r = route.resolveArg(input.atlas, 'dune,nope,hyper-kamiokande,juno,lz,xenonnt');
     return { shown: r.experiments.map((e) => e.id), unknown: r.unknown, extra: r.extra.map((e) => e.id) };
   })(),
-  hash: route.compareHash(['dune', 'juno']),
+  href: route.compareHref(['dune', 'juno']),
   entry: route.compareSearchEntries(),
 };
 
@@ -186,7 +189,7 @@ out.compare = {
   rangeLabel: rows.buildComparison({ atlas: input.atlas, results, timelineState: { range: [2015, 2020] } }, route.resolveArg(input.atlas, 'dune,juno').experiments).rows[0].label,
 };
 function lineLabel(l) { return `${l.label || ''}${l.text}`; }
-const csvText = rows.comparisonCsv(three, { dataVersion: 'abc123', accessed: '2026-10-26', link: 'http://x/atlas/#/view/compare/dune' });
+const csvText = rows.comparisonCsv(three, { dataVersion: 'abc123', accessed: '2026-10-26', link: 'http://x/atlas/view/compare/dune' });
 out.compareCsv = csvText;
 let threw = false;
 try {
@@ -198,7 +201,7 @@ out.csvNeedsSources = threw;
 // ---- the list exports
 const sourcesById = input.sources;
 const resultSample = ['result:atlas-higgs-observation-2012', 'result:juno-oscillation-parameters-2026'].map((id) => results.get(id));
-const rowsR = lists.resultRows(resultSample, { atlas: input.atlas, provenance: input.provenance, sourcesById, base: 'http://h/atlas/' });
+const rowsR = lists.resultRows(resultSample, { atlas: input.atlas, provenance: input.provenance, sourcesById, base: 'http://h' });
 const files2 = lists.listFiles('results', rowsR, { dataVersion: 'v1', accessed: '2026-10-26', filter: 'Year: 2012; sorted by date', shown: 2, total: 109, link: 'http://h/atlas/?m=results' });
 out.lists = { rows: rowsR, csv: files2.csv, json: JSON.parse(files2.json), header: files2.header };
 
@@ -217,7 +220,7 @@ def built():
 @pytest.fixture(scope="module")
 def out(built) -> dict:
     payload = {
-        "atlas": json.loads(built.files["atlas.json"]),
+        "atlas": whole_atlas(built.files),
         "results": json.loads(built.files["results.json"]),
         "provenance": json.loads(built.files["provenance.json"]),
         "sources": json.loads(built.files["sources.json"]),
@@ -389,10 +392,13 @@ def test_units_convert_by_powers_of_ten_and_only_within_a_dimension(out: dict) -
 
 def test_only_a_one_figure_one_unit_wording_is_converted(out: dict) -> None:
     simple = out["units"]["simple"]
-    assert simple[0] == {"prefix": "", "number": 17.5, "unit": "kt"}
+    assert simple[0] == {"prefix": "", "number": 17.5, "unit": "kt", "suffix": ""}
     assert simple[1]["prefix"] == "at least" and simple[2]["prefix"] == "~"
     assert simple[3:7] == [None, None, None, None]  # more than one figure; trailing words; wrong value; unit GeV/c
     assert simple[7]["number"] == 1285
+    # A shield's size converts and keeps saying whose size it is; any other bracket stays as written.
+    assert simple[8] == {"prefix": "", "number": 505, "unit": "cm", "suffix": " (neutron shield)"}
+    assert simple[9] is None
     assert out["units"]["text"] == ["at least 10,000 t", "~0.295 km", "17,500 t"]
 
 
@@ -409,7 +415,7 @@ def test_the_route_names_two_to_four_experiments_and_reports_what_it_drops(out: 
         "unknown": ["nope"],
         "extra": ["experiment:xenonnt"],
     }
-    assert out["route"]["hash"] == "#/view/compare/dune,juno"
+    assert out["route"]["href"] == "/atlas/view/compare/dune,juno"
     assert out["route"]["entry"][0]["id"] == "view:compare/" and "compare" in out["route"]["entry"][0]["aliases"]
 
 
@@ -430,8 +436,8 @@ def test_baseline_is_not_applicable_to_experiments_that_have_none_by_kind(out: d
 def test_dune_hyper_k_and_juno_side_by_side(out: dict) -> None:
     c = out["compare"]
     assert c["heads"] == ["DUNE", "Hyper-Kamiokande", "JUNO"]
-    assert c["rowKeys"] == ["status", "dates", "host", "depth", "baseline", "mass", "energy", "technology", "results", "collaboration"]
-    assert c["rowLabels"][0] == "Status in 2026" and c["rowLabels"][-1] == "Collaboration size"
+    assert c["rowKeys"] == ["status", "size", "mass", "depth", "baseline", "energy", "technology", "host", "collaboration", "results", "dates"]
+    assert c["rowLabels"][0] == "Status in 2026" and c["rowLabels"][-1] == "Dates"
     assert c["status"] == [["Construction"], ["Construction"], ["Active"]]
     assert c["year2010"] == [["Not yet proposed in 2010"]] * 3  # the absence is worded, with no marker
     assert c["rangeLabel"] == "Status in 2015–2020"
@@ -446,9 +452,9 @@ def test_dune_hyper_k_and_juno_side_by_side(out: dict) -> None:
     assert c["energy"][0][0].startswith("Energy regime: GeV-scale accelerator neutrinos")
     assert c["depth"][1] == ["Depth: 650 m of rock at the detector centre", "Water-equivalent depth: 1750 m.w.e."]
     assert c["tech"] == [["Liquid-Argon TPC"], ["Water Cherenkov"], ["Liquid Scintillator"]]
-    assert c["results"][1] == []
+    assert [line[:13] for line in c["results"][1]] == ["2026-02-16 · "], "Hyper-Kamiokande's cavern: a milestone, not a measurement"
     assert c["results"][2][0].startswith("2025-11-18 · ")
-    assert c["collab"][0] == ["1,500 members (as of 2026-09)", "228 institutions in 38 countries"]
+    assert c["collab"][0] == ["over 1,500 members (as of 2026-09)", "228 institutions in 38 countries"]
     assert c["sourceCount"] > 10
     assert c["unsourced"] == [], "every value of the record has a source marker here"
 
@@ -476,7 +482,7 @@ def test_the_compare_csv_is_exactly_the_table_with_a_citations_column(out: dict)
     assert all(len(row) == 5 for row in lines)
     by_label = {row[0]: row for row in lines[1:]}
     assert by_label["Baseline"][1:4] == ["Baseline: 1285 km", "Baseline (J-PARC to Hyper-Kamiokande): ~295 km", "Baseline to reactor cores: ~52.5 km"]
-    assert by_label["Energy"][2] == "not recorded" and by_label["Key results, with dates"][2] == "not recorded"
+    assert by_label["Energy"][2] == "not recorded" and "cavern" in by_label["Key results, with dates"][2]
     assert by_label["Baseline"][4].startswith("DUNE: https://") and "Hyper-Kamiokande: https://" in by_label["Baseline"][4]
     # The citations are URLs, each attributed to its experiment.
     for row in lines[1:]:
@@ -494,7 +500,7 @@ def test_the_list_exports_carry_ids_names_dates_identifiers_and_source_urls(out:
     assert first["id"] == "result:atlas-higgs-observation-2012"
     assert first["doi"] == "10.1016/j.physletb.2012.08.020" and first["arxiv"] == "1207.7214"
     assert first["experiments"] == ["ATLAS"] and first["experiment_ids"] == ["experiment:atlas"]
-    assert first["atlas_url"] == "http://h/atlas/#/result/atlas-higgs-observation-2012"
+    assert first["atlas_url"] == "http://h/atlas/result/atlas-higgs-observation-2012"
     assert first["source_urls"] and all(u.startswith("http") for u in first["source_urls"])
     assert len(first["source_urls"]) == len(set(first["source_urls"]))
     text = lists["csv"]

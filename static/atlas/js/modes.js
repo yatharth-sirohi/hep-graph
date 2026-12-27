@@ -1,14 +1,20 @@
 // modes.js — the browsing modes that sit beside the default globe view: a
 // research-topic tree, a filterable results list, the document library and the
 // list of guided tours. Each renders into the #mode-panel container.
+//
+// results.json and documents.json are not fetched with the first screen. A list whose
+// data is not here yet opens on a note, asks for it (ctx.loadResults, ctx.loadDocuments)
+// and is drawn when it arrives; a failure says so with a Retry, as the tours list does.
 
 import { titleCase, fmtDate, buildIndex } from './model.js';
 import * as loader from './loader.js';
 import { tourMeta, tourSlug } from './tour-data.js';
 import { exportBar } from './research/list-export.js';
-import { RESULT_TYPE_HELP, RESULT_BANDS, resultBand } from './result-types.js';
+import { RESULT_TYPE_HELP, RESULT_BANDS, compareLandmarksFirst, resultBand } from './result-types.js';
+import { isPlainClick, routeHref } from './address.js';
+import { readableName } from './tex.js';
 
-let ctx = null; // { container, atlas, results, documents, navigate, getState, setTimelineYear }
+let ctx = null; // { container, atlas, results, documents, loadResults, loadDocuments, navigate, getState, setTimelineYear }
 // Flat id->record index over atlas.json (same groups buildIndex covers:
 // facilities/sites/accelerators/beamlines/experiments/detectors/
 // collaborations/topics), built once per init() and reused to resolve a
@@ -26,7 +32,7 @@ let resultsSync = null;
  * left every document in the library blank.
  */
 function labelOf(record) {
-  return record.name || record.title || record.id;
+  return readableName(record);
 }
 
 /** The year of a record, from its date; there is no `year` field. */
@@ -101,11 +107,12 @@ function topicChildren(topics, parentId) {
 function renderTopicNode(topics, topic, depth = 0) {
   const children = topicChildren(topics, topic.id);
   const li = h('li', { class: depth === 0 ? 'topic-field' : null });
-  const link = h('a', { href: `#/topic/${topic.id.split(':')[1]}`, class: 'topic-link' }, topic.name);
+  const link = h('a', { href: routeHref({ type: 'topic', slug: topic.id.split(':')[1] }), class: 'topic-link' }, topic.name);
   // The globe highlight for the chosen topic is not set here: it follows the
   // route (app.js), so it stays for as long as the topic is open and goes when
   // the reader leaves it, whichever way they arrived (this tree, search, a link).
   link.addEventListener('click', (event) => {
+    if (!isPlainClick(event)) return;
     event.preventDefault();
     goto({ type: 'topic', slug: topic.id.split(':')[1] });
   });
@@ -151,9 +158,9 @@ const expIds = (result) => (result.experiment_ids || []).map(expKey).filter(Bool
 function sortResults(list, sortBy, experimentNames) {
   const arr = list.slice();
   if (sortBy === 'highlights') {
-    // Landmarks first: discoveries and first detections, then observations and
-    // evidence, then everything else; newest first within each band.
-    arr.sort((a, b) => (resultBand(a) - resultBand(b)) || (timeKey(b) - timeKey(a)));
+    // The hand-picked landmarks in their own order, then discoveries and first detections,
+    // observations and evidence, and everything else; newest first within each of those.
+    arr.sort((a, b) => compareLandmarksFirst(a, b) || (timeKey(b) - timeKey(a)));
   } else if (sortBy === 'experiment') {
     arr.sort((a, b) => {
       const an = experimentNames.get(expIds(a)[0]) || '';
@@ -237,20 +244,20 @@ function renderResultsMode() {
   // acronym behind it — "Deep Underground Neutrino Experiment" sorts under D
   // although its id says "dune". A list with no names (the years) keeps its order.
   const byLabel = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
-  function select(id, label, options, nameMap) {
+  function select(id, label, plural, options, nameMap) {
     const sel = h('select', { id, 'aria-label': label });
-    sel.appendChild(h('option', { value: '' }, `All ${label.toLowerCase()}`));
+    sel.appendChild(h('option', { value: '' }, `All ${plural}`));
     const shown = options.map((opt) => ({ opt, text: nameMap ? (nameMap.get(opt) || opt) : String(opt) }));
     if (nameMap) shown.sort((a, b) => byLabel.compare(a.text, b.text));
     for (const { opt, text } of shown) sel.appendChild(h('option', { value: opt }, text));
     return sel;
   }
 
-  const yearSel = select('results-filter-year', 'Year', years);
-  const expSel = select('results-filter-experiment', 'Experiment', experiments, experimentNames);
-  const facSel = select('results-filter-facility', 'Facility', facilities, facilityNames);
-  const topicSel = select('results-filter-topic', 'Topic', topics, topicNames);
-  const typeSel = select('results-filter-type', 'Result type', types, new Map(types.map((t) => [t, titleCase(t)])));
+  const yearSel = select('results-filter-year', 'Year', 'years', years);
+  const expSel = select('results-filter-experiment', 'Experiment', 'experiments', experiments, experimentNames);
+  const facSel = select('results-filter-facility', 'Facility', 'facilities', facilities, facilityNames);
+  const topicSel = select('results-filter-topic', 'Topic', 'topics', topics, topicNames);
+  const typeSel = select('results-filter-type', 'Result type', 'result types', types, new Map(types.map((t) => [t, titleCase(t)])));
 
   const sortSel = h('select', { id: 'results-sort', 'aria-label': 'Sort by' }, [
     h('option', { value: 'highlights' }, 'Landmarks first'),
@@ -288,8 +295,9 @@ function renderResultsMode() {
     const li = h('li', { class: 'result-row' });
     li.appendChild(h('span', { class: 'result-date' }, fmtDate(result.date) || String(yearOf(result) || '')));
     const main = h('div', { class: 'result-main' });
-    const link = h('a', { href: `#/result/${result.id.split(':')[1]}`, class: 'result-title' }, labelOf(result));
+    const link = h('a', { href: routeHref({ type: 'result', slug: result.id.split(':')[1] }), class: 'result-title' }, labelOf(result));
     link.addEventListener('click', (event) => {
+      if (!isPlainClick(event)) return;
       event.preventDefault();
       goto({ type: 'result', slug: result.id.split(':')[1] });
     });
@@ -306,7 +314,7 @@ function renderResultsMode() {
     if (result.month != null) {
       const jump = h('button', {
         type: 'button', class: 'text-btn jump-year-btn', title: `Set the globe to ${yearOf(result)}, to see what was running then`,
-      }, `Show ${yearOf(result)} on globe`);
+      }, `Set the year to ${yearOf(result)}`);
       jump.addEventListener('click', () => ctx.setTimelineYear(yearOf(result)));
       li.appendChild(jump);
     }
@@ -454,7 +462,7 @@ function renderResultsMode() {
   );
   updateControlsSummary();
   // The same results, drawn by year and physics question (js/views/results-story.js).
-  const storyLink = h('a', { href: '#/view/results-story', class: 'results-story-link' }, 'See the results as a story');
+  const storyLink = h('a', { href: routeHref({ type: 'view', slug: 'results-story' }), class: 'results-story-link' }, 'See the results as a story');
   storyLink.addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -470,8 +478,8 @@ function renderResultsMode() {
   ]);
   return h('div', { class: 'mode-body' }, [
     h('h2', {}, 'Results'),
-    h('p', { class: 'mode-lede results-lede' }, 'What the experiments found. Landmarks come first: discoveries and first detections, '
-      + 'then observations and evidence, then measurements, limits and milestones.'),
+    h('p', { class: 'mode-lede results-lede' }, 'What the experiments found. Hand-picked landmarks come first, from the Higgs boson and the top quark on; '
+      + 'then discoveries and first detections, observations and evidence, and measurements, limits and milestones.'),
     h('p', { class: 'mode-hint' }, storyLink),
     typeGuide,
     countEl,
@@ -481,14 +489,18 @@ function renderResultsMode() {
 }
 
 // --------------------------------------------------------- document library
+const DOC_TYPE_ORDER = [
+  'technical_design_report', 'detector_paper', 'conceptual_design_report', 'performance_paper', 'physics_paper',
+  'technical_proposal', 'letter_of_intent', 'review_article', 'beam_design',
+];
 function renderDocsMode() {
   const documents = ctx.documents.list;
   const countEl = h('p', { class: 'mode-count', role: 'status', id: 'docs-count' }, '');
   const filterInput = h('input', {
     type: 'search',
     id: 'docs-text-filter',
-    'aria-label': 'Filter documents by title or owner',
-    placeholder: 'Filter by title or owner…',
+    'aria-label': 'Filter documents by title or experiment',
+    placeholder: 'Filter by title or experiment…',
   });
   const list = h('ul', { class: 'entity-list document-library', id: 'docs-mode-list' });
   // The rows on screen, in the order on screen (see the Results list).
@@ -515,7 +527,7 @@ function renderDocsMode() {
       h('div', { class: 'document-meta' }, metaBits.join(' · ')),
     ]);
     if (owners.length) {
-      li.appendChild(h('div', { class: 'document-owners' }, `Owners: ${owners.join(', ')}`));
+      li.appendChild(h('div', { class: 'document-owners' }, `About: ${owners.join(', ')}`));
     }
     return li;
   }
@@ -539,7 +551,9 @@ function renderDocsMode() {
       if (!buckets.has(key)) buckets.set(key, []);
       buckets.get(key).push(doc);
     }
-    const keys = [...buckets.keys()].sort((a, b) => titleCase(a).localeCompare(titleCase(b)));
+    // The design reports and detector papers first; any kind not listed goes last.
+    const place = (key) => (DOC_TYPE_ORDER.indexOf(key) + 1 || DOC_TYPE_ORDER.length + 1);
+    const keys = [...buckets.keys()].sort((a, b) => place(a) - place(b) || titleCase(a).localeCompare(titleCase(b)));
     for (const key of keys) {
       const group = buckets.get(key).slice().sort((a, b) => timeKey(b) - timeKey(a));
       list.appendChild(groupHeaderRow(titleCase(key), group.length));
@@ -555,8 +569,11 @@ function renderDocsMode() {
 
   return h('div', { class: 'mode-body' }, [
     h('h2', {}, 'Document library'),
+    h('p', { class: 'mode-hint' }, 'Design reports and detector papers, grouped by kind. A title opens the paper.'),
     countEl,
     h('div', { class: 'results-filters' }, [filterInput]),
+    h('div', { class: 'mode-scroll' }, [list]),
+    // The downloads are for after the reading, so they sit under the list.
     exportBar({
       kind: 'documents',
       atlas: ctx.atlas,
@@ -565,11 +582,10 @@ function renderDocsMode() {
         return {
           records: visible,
           total: documents.length,
-          filter: `${needle ? `title or owner contains “${needle}”` : 'none (all documents)'}; grouped by document type, newest first`,
+          filter: `${needle ? `title or experiment contains “${needle}”` : 'none (all documents)'}; grouped by document type, newest first`,
         };
       },
     }),
-    h('div', { class: 'mode-scroll' }, [list]),
   ]);
 }
 
@@ -587,13 +603,13 @@ function renderToursMode() {
 
   function row(tour) {
     const slug = tourSlug(tour.id);
-    const start = h('a', { href: `#/tour/${slug}?step=1`, class: 'primary-btn tour-start' }, 'Start the tour');
+    const start = h('a', { href: routeHref({ type: 'tour', slug }, { step: 1 }), class: 'primary-btn tour-start' }, 'Start the tour');
     start.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       startTour(slug, false);
     });
-    const present = h('a', { href: `#/tour/${slug}?step=1&present=1`, class: 'text-btn tour-start-present' }, 'Present it');
+    const present = h('a', { href: routeHref({ type: 'tour', slug }, { step: 1, present: 1 }), class: 'text-btn tour-start-present' }, 'Present it');
     present.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -641,6 +657,50 @@ const MODE_RENDERERS = {
   topic: renderTopicMode, results: renderResultsMode, docs: renderDocsMode, tours: renderToursMode,
 };
 
+// The lists drawn from a bundle that may not be here yet: where it is kept on `ctx`, what
+// fetches it, and the heading and words to show meanwhile.
+const MODE_DATA = {
+  results: { key: 'results', load: 'loadResults', title: 'Results', noun: 'results' },
+  docs: { key: 'documents', load: 'loadDocuments', title: 'Document library', noun: 'documents' },
+};
+
+/** The list's own heading over a note, until its data arrives and the list replaces it. */
+function renderWaiting(mode) {
+  const { container } = ctx;
+  const data = MODE_DATA[mode];
+  const body = h('div', { class: 'mode-body' }, h('h2', {}, data.title));
+  const note = h('div', {});
+  body.appendChild(note);
+
+  async function fill() {
+    note.replaceChildren(h('p', { class: 'loading-note', role: 'status' }, `Loading the ${data.noun}\u2026`));
+    try {
+      ctx[data.key] = await ctx[data.load]();
+    } catch (error) {
+      if (!body.isConnected) return;
+      const retry = h('button', { type: 'button', class: 'text-btn' }, 'Retry');
+      retry.addEventListener('click', fill);
+      note.replaceChildren(h('p', { class: 'error-note', role: 'alert' }, `The ${data.noun} could not be loaded. Check the connection and try again.`), retry);
+      return;
+    }
+    // Left for another list, or closed, while it travelled: that one is on screen now.
+    if (!body.isConnected || lastMode !== mode) return;
+    // Focus that was on this heading (the Start card puts it there) stays on the list's.
+    const held = body.contains(document.activeElement);
+    body.replaceWith(MODE_RENDERERS[mode]()); // the panel's own × stays
+    if (held) {
+      const heading = container.querySelector('h2');
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  fill();
+  return body;
+}
+
 // §23 "focus returning to the trigger" — same contract as panels.js's
 // openerElement: capture whatever was focused (the Topics/Results/Documents
 // button) only on a real mode change, restore it when the mode panel closes
@@ -667,7 +727,7 @@ export function show(mode, current = null) {
   // timeline or the filters). Rebuilding it anyway threw away the person's
   // scroll position, the selects and the text they had typed, and dropped
   // keyboard focus onto <body>.
-  if (mode === lastMode && container.firstElementChild && !container.classList.contains('hidden')) {
+  if (mode === lastMode && container.querySelector('.mode-body') && !container.classList.contains('hidden')) {
     if (mode === 'results' && resultsSync && current) resultsSync(current.results);
     return;
   }
@@ -677,5 +737,9 @@ export function show(mode, current = null) {
   }
   container.classList.remove('hidden');
   container.innerHTML = '';
-  container.appendChild(MODE_RENDERERS[mode]());
+  const close = h('button', { type: 'button', class: 'close-btn mode-close', 'aria-label': 'Close this list' }, '×');
+  close.addEventListener('click', () => ctx.navigate({ mode: null }));
+  container.appendChild(close);
+  const data = MODE_DATA[mode];
+  container.appendChild(data && !ctx[data.key] ? renderWaiting(mode) : MODE_RENDERERS[mode]());
 }

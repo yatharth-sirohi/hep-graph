@@ -6,7 +6,7 @@
   },
   "formation": {
     "confidence": "uncertain",
-    "locator": "no fetched source states an explicit NEXT collaboration formation date",
+    "locator": "no source consulted states an explicit NEXT collaboration formation date",
     "note": "No source consulted (checked 2026-09-17) states an explicit formation date; left null rather than inferred from the 2012 original-proposal date.",
     "sources": [
       "src:next-arxiv-1210-4020-original-proposal"
@@ -62,7 +62,8 @@
     "institution_count": {
       "confidence": "approximate",
       "locator": "NEXT official site (\"+20 institutions\")",
-      "note": "Rounded figure from the official home page (\"+20 institutions\"); the collaboration page fetched separately lists approximately 22 named institutions, consistent within rounding, so the exact count is approximate.",
+      "note": "Rounded figure from the official home page (\"+20 institutions\"); the collaboration page consulted separately lists approximately 22 named institutions, consistent within rounding, so the exact count is approximate.",
+      "qualifier": "over",
       "quote": "+20 institutions",
       "sources": [
         "src:next-official-site"
@@ -74,6 +75,7 @@
       "confidence": "approximate",
       "locator": "NEXT official site",
       "note": "Rounded figure from the official home page (\"+100 collaborators\"); no exact headcount given.",
+      "qualifier": "over",
       "quote": "+100 collaborators",
       "sources": [
         "src:next-official-site"
@@ -88,8 +90,7 @@
   },
   "name": "NEXT Collaboration",
   "notes": [
-    "No leadership list is recorded in the Atlas for this collaboration. The NEXT official site names Juan José Gómez Cadenas as spokesperson (src:next-official-site).",
-    "No institution-level member list is recorded in the Atlas for this collaboration."
+    "No leadership list is recorded in the Atlas for this collaboration. The NEXT official site names Juan José Gómez Cadenas as spokesperson (src:next-official-site)."
   ],
   "schema": "hep-atlas/0.2",
   "sources": [

@@ -1,0 +1,45 @@
+{
+  "configuration": {
+    "sources": [
+      "src:bes-iii-cas-facility-page"
+    ],
+    "text": "The whole BESIII spectrometer on the BEPCII collider in Beijing, drawn as a box of its total length, width and height."
+  },
+  "detector_id": "detector:bes-iii",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the spectrometer"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "detector",
+      "name": "BESIII spectrometer",
+      "role": "support",
+      "shape": "box",
+      "what": "A drift chamber, timing counters, a crystal calorimeter, a superconducting magnet and muon counters that record electron-positron collisions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Inner subsystems and magnet yoke",
+      "reason": "This outline shows only the overall size."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "bes-iii",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

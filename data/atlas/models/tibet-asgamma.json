@@ -1,0 +1,58 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-cr-tibet-2019",
+      "src:c2-cr-tibet-official-experiment-page"
+    ],
+    "text": "The 2019 array of 597 counters covers 65,700 m². All are drawn 7.5 m apart, the experiment page's lattice spacing, so the drawing is smaller than the real array."
+  },
+  "detector_id": "detector:tibet-asgamma",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The ground in the middle of the array"
+  },
+  "layers": [
+    {
+      "dims": {
+        "area": {
+          "from_spec": "area"
+        },
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "597 counters",
+          "locator": "arXiv:1906.05521, the experiment",
+          "note": "",
+          "quote": "consists of 597 plastic scintillation detectors",
+          "sources": [
+            "src:c2-cr-tibet-2019"
+          ],
+          "unit": "",
+          "value": 597,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "counters",
+      "name": "Scintillation counters",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "what": "Plastic sheets that flash when particles from an air shower cross them, giving the direction and energy of the cosmic ray."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "64 underground water-Cherenkov muon detectors",
+      "reason": "Each is 7.35 m square, 2.4 m underground; their places are given only in a figure."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "tibet-asgamma",
+  "template": "surface-array",
+  "type": "detector_model"
+}

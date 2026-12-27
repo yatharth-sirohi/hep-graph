@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "TU"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 26.63333,
+    "locator": "ROR organization record https://ror.org/005x56091, locations[0]",
+    "lon": 92.8,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-005x56091"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "IN"
+  ],
+  "country": "IN",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/005x56091"
+  },
+  "facility_id": null,
+  "id": "institution:tezpur-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-005x56091"
+      ],
+      "value": "http://www.tezu.ernet.in/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Tezpur University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Tezpur",
+    "country": "IN",
+    "region": "Assam"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-005x56091"
+  ],
+  "summary": {
+    "plain": "A university in Tezpur, India.",
+    "technical": "University (ROR https://ror.org/005x56091); established 1994."
+  },
+  "type": "institution"
+}

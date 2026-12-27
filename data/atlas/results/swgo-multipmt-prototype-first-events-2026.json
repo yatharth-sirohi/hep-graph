@@ -1,0 +1,85 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "JINST 21 C04052 (2026), abstract (Crossref)",
+    "quote": "A first prototype has been deployed in a Water Cherenkov detector unit in Rio de Janeiro, where it has been operating under real environmental conditions and has successfully recorded self-triggered events",
+    "sources": [
+      "src:swgo-multipmt-prototype-first-events-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:swgo"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1088/1748-0221/21/04/C04052, online publication date",
+    "note": "Online publication date; the journal issue is dated April 2026.",
+    "sources": [
+      "src:swgo-multipmt-prototype-first-events-2026"
+    ],
+    "value": "2026-04-17",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:swgo"
+  ],
+  "experiment_ids": [
+    "experiment:swgo"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:swgo-multipmt-prototype-first-events-2026",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:swgo-multipmt-prototype-first-events-2026"
+      ],
+      "value": "https://doi.org/10.1088/1748-0221/21/04/C04052",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "DAQ and electronics development and characterization for the multiPMT prototype for the SWGO experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:swgo-multipmt-prototype-first-events-2026"
+    ],
+    "value": "https://doi.org/10.1088/1748-0221/21/04/C04052",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1088/1748-0221/21/04/C04052",
+    "url": "https://doi.org/10.1088/1748-0221/21/04/C04052"
+  },
+  "publication_source_id": "src:swgo-multipmt-prototype-first-events-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:swgo-multipmt-prototype-first-events-2026"
+  ],
+  "summary": {
+    "plain": "A trial light sensor for the planned observatory, seven small light detectors in one waterproof container, was placed in a test water tank in Rio de Janeiro. It ran under outdoor-like real conditions and recorded signals on its own.",
+    "technical": "A multiPMT module (seven 3-inch photomultipliers with front-end and acquisition electronics), candidate photosensor for the SWGO outer array, deployed in a water Cherenkov detector unit in Rio de Janeiro; self-triggered events validated the acquisition chain. A second prototype was installed in Milan. SWGO is described as a next-generation observatory."
+  },
+  "title": "DAQ and electronics development and characterization for the multiPMT prototype for the SWGO experiment",
+  "topic_ids": [
+    "topic:gamma-rays",
+    "topic:astroparticle-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The authors conclude the deployments demonstrate the feasibility of the multiPMT approach for the outer array."
+}

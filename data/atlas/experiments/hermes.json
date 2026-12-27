@@ -105,15 +105,42 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Beam energy",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "27.5 GeV",
+        "locator": "HERMES section",
+        "note": "",
+        "quote": "which provided electron or positron beams of typically 40 mA and with an energy of 27.5 GeV",
+        "sources": [
+          "src:aidala-spin-structure-rmp-2013"
+        ],
+        "unit": "GeV",
+        "value": 27.5,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "hadron_structure",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "The host laboratory's page on a finished experiment.",
+      "sources": [
+        "src:site-hermes"
+      ],
+      "value": "https://particle-physics.desy.de/research/previous_desy_experiments/hermes/index_eng.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "HERMES",
   "notes": [
-    "Hall: the East hall of HERA (arXiv:hep-ex/9806008; arXiv:1605.03459); Placed at the DESY Hamburg campus site (campus-grade): the East and West halls of the HERA ring have no coordinate in any fetched source (OpenStreetMap names only the North hall and a building \"HERA West 50\", whose position does not fit the ring geometry), so no hall point is asserted.",
+    "Hall: the East hall of HERA (arXiv:hep-ex/9806008; arXiv:1605.03459); Placed at the DESY Hamburg campus site (campus-grade): the East and West halls of the HERA ring have no coordinate in any source consulted (OpenStreetMap names only the North hall and a building \"HERA West 50\", whose position does not fit the ring geometry), so no hall point is asserted.",
     "No collaboration website was reachable (www-hermes.desy.de did not respond); links.website is null.",
     "Collaboration formation date and membership are not recorded.",
     "INSPIRE experiment id not looked up: inspirehep.net is off-limits to coverage streams (STREAM_RULES); external.inspire_experiment left null for the integrator."
@@ -136,11 +163,12 @@
   "sources": [
     "src:hadron2-hermes-spectrometer-arxiv-1998",
     "src:aidala-spin-structure-rmp-2013",
-    "src:hadron2-hera-review-rare-processes-arxiv-2016"
+    "src:hadron2-hera-review-rare-processes-arxiv-2016",
+    "src:site-hermes"
   ],
   "status": "completed",
   "summary": {
-    "plain": "HERMES shot HERA's high-energy positron or electron beam through very thin, spin-polarised gas targets of hydrogen, deuterium and helium to study how the spins of quarks and gluons add up to the spin of the proton and neutron. It took data from 1995 to 2007.",
+    "plain": "HERMES, at DESY, studied how the spins of quarks and gluons add up to the spin of the proton and neutron. It shot HERA's electron or positron beam through very thin gas targets from 1995 to 2007.",
     "technical": "HERMES: forward-angle spectrometer (tracking chambers on either side of a 1.3 T m dipole, RICH, calorimeter) in the HERA East hall measuring inclusive and semi-inclusive deep-inelastic scattering of 27.6 GeV polarised positrons/electrons on internal polarised H, D and 3He gas targets (1995-2005) and unpolarised targets with a recoil detector (2006-2007); quark helicity distributions, g1, transverse-spin asymmetries and GPDs via DVCS."
   },
   "superseded_by": null,

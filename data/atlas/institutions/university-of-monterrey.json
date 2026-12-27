@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "UDEM",
+    "Universidad de Monterrey"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 25.6604,
+    "locator": "ROR organization record https://ror.org/02arnxw97, locations[0]",
+    "lon": -100.40651,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-02arnxw97"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "MX"
+  ],
+  "country": "MX",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02arnxw97"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-monterrey",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-02arnxw97"
+      ],
+      "value": "https://www.udem.edu.mx/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Monterrey",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Garza García",
+    "country": "MX",
+    "region": "Nuevo León"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-02arnxw97"
+  ],
+  "summary": {
+    "plain": "A university in Garza García, Mexico.",
+    "technical": "University (ROR https://ror.org/02arnxw97); established 1969."
+  },
+  "type": "institution"
+}

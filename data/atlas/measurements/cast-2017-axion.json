@@ -1,0 +1,56 @@
+{
+  "date": "2017-05-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1705.02290, submission history",
+  "date_quote": "Submitted on 5 May 2017 (v1)",
+  "experiment_id": "experiment:cast",
+  "experiment_name": null,
+  "label": "CAST solar axion search (2017)",
+  "paper": {
+    "arxiv": "1705.02290",
+    "doi": "10.1038/nphys4109",
+    "journal": "Nature Phys. 13 (2017) 584-590",
+    "title": "New CAST Limit on the Axion-Photon Interaction"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        null,
+        "0.02"
+      ],
+      "as_written_y": "0.66 × 10−10",
+      "confidence": "verified",
+      "definition": "Axions from the Sun; vacuum magnet, light axions",
+      "excluded": "above",
+      "key": "gag",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1705.02290, introduction",
+      "panel": "main",
+      "quote": "limit of gaγ < 0.66 × 10−10 GeV−1 (95% C.L.) on the axion-photon coupling strength, similar to the most restrictive astrophysical bounds. The magnet pipes were evacuated to avoid x-ray refraction, implying this bound applies for ma . 0.02 eV",
+      "series": "solar",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        null,
+        0.02
+      ],
+      "y": 6.6e-11
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAST 2017",
+  "slug": "cast-2017-axion",
+  "sources": [
+    "src:plots-cast-2017"
+  ],
+  "superseded_by": "cast-2024-axion",
+  "type": "measurement"
+}

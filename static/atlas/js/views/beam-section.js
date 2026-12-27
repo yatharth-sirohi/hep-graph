@@ -1,7 +1,7 @@
 // beam-section.js — "Beam through the Earth": the cross-section of the Earth along
 // one long-baseline neutrino beam, from the two sites' recorded coordinates.
 //
-//   #/view/beam-section/<beamline-slug>[~<row-index>]
+//   /atlas/view/beam-section/<beamline-slug>[~<row-index>]
 //
 // A baseline row of atlas.json (source site -> far-detector site) becomes:
 //   * a zoomed section with the vertical stretched ("vertical x 20", stated in the
@@ -16,6 +16,7 @@
 // The arithmetic is beam-geometry.js (shared with the unit check), the row logic is
 // beam-rows.js. This file only draws. Mounted by host.js through registry.js.
 
+import { enlarge, figureScale } from './chart.js';
 import {
   EARTH_RADIUS_KM, EARTH_RADIUS_POLAR_KM, EARTH_RADIUS_EQUATORIAL_KM, LIGHT_SPEED_KM_S,
   agreesWithin, chooseExaggeration, niceLength, surfaceProfile,
@@ -26,6 +27,7 @@ import {
 import { quantityText, titleCase } from '../model.js';
 import * as provenance from '../provenance.js';
 import { createOscillationLab } from './oscillation-lab.js';
+import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -149,9 +151,12 @@ function drawSection(model, status, width, minHeight = 0) {
     const depthPx = end.site.depth ? end.site.depth.km * ky : 0;
     // The depth line of text sits at least 30 px under the chord, clear of the pills on it.
     const depthTextY = Math.max(yChord + depthPx + 4, yChord + 30);
-    const blockTop = depthTextY + 18;
     const lines = wrap(end.site.name, chars);
-    return { ...end, depthPx, depthTextY, blockTop, lines, bottom: blockTop + 20 + 20 + lines.length * 16 };
+    // Narrow, the two depths would meet in the middle: each goes under its own site's name.
+    const depthLine = end.site.depth ? `${depthText(end.site.depth)} below the surface` : 'depth not recorded';
+    const depthLines = compact ? wrap(depthLine, chars) : [];
+    const blockTop = compact ? Math.max(yChord + depthPx + 14, yChord + 24) : depthTextY + 18;
+    return { ...end, depthPx, depthTextY, depthLine, depthLines, blockTop, lines, bottom: blockTop + 20 + 20 + (lines.length + depthLines.length) * 16 };
   });
   // `minHeight`: with the whole-Earth panel beside it, the section is at least as tall as that
   // panel, and the rock simply goes on down to the bottom edge.
@@ -214,10 +219,11 @@ function drawSection(model, status, width, minHeight = 0) {
 
   // The deepest point: a dimension line from the surface down to the chord at mid-chord.
   const dimLabelX = xm + 10;
+  const roomy = !compact && (x1 - xm) * Math.SQRT1_2 > 220; // the curve's half-width beside the words, halfway down
   svg.append(s('g', { class: 'bs-dim' }, [
     s('path', { class: 'bs-dim-line', d: `M${xm} ${f(yApex, 1)} V${f(yChord, 1)} M${xm - 5} ${f(yApex, 1)} h10 M${xm - 5} ${f(yChord, 1)} h10` }),
     s('text', { class: 'bs-t bs-t-strong bs-t-num', x: dimLabelX, y: f(yApex + sagPx / 2 - 2, 1) }, km(g.sagittaKm)),
-    s('text', { class: 'bs-t bs-t-muted', x: dimLabelX, y: f(yApex + sagPx / 2 + 15, 1) }, compact ? 'deepest point' : 'below the surface, mid-chord'),
+    s('text', { class: 'bs-t bs-t-muted', x: dimLabelX, y: f(yApex + sagPx / 2 + 15, 1) }, roomy ? 'below the surface, mid-chord' : 'deepest point'),
   ]));
 
   // The beam: the chord, drawn dashed while it is not running, with a flowing overlay
@@ -249,12 +255,9 @@ function drawSection(model, status, width, minHeight = 0) {
       g2.append(
         s('path', { class: 'bs-depth-line', d: `M${x} ${yChord} V${f(yChord + end.depthPx, 1)}` }),
         s('rect', { class: 'bs-detector', x: x - 7, y: f(yChord + end.depthPx - 2.5, 1), width: 14, height: 5, rx: 1.5 }),
-        s('text', { class: 'bs-t', x: tx, y: f(end.depthTextY - 4, 1), 'text-anchor': anchor },
-          `${depthText(site.depth)} below the surface`),
       );
-    } else {
-      g2.append(s('text', { class: 'bs-t bs-t-muted', x: tx, y: f(end.depthTextY - 4, 1), 'text-anchor': anchor }, 'depth not recorded'));
     }
+    if (!compact) g2.append(s('text', { class: `bs-t${site.depth ? '' : ' bs-t-muted'}`, x: tx, y: f(end.depthTextY - 4, 1), 'text-anchor': anchor }, end.depthLine));
     g2.append(s('circle', { class: 'bs-site', cx: x, cy: yChord, r: 5.5 }));
     // Plain text, not links: an image that holds links is an interactive control inside an
     // image (axe nested-interactive). Each site's record is linked under "Open the records".
@@ -263,6 +266,7 @@ function drawSection(model, status, width, minHeight = 0) {
       s('text', { class: 'bs-t bs-t-role', x, y: end.blockTop + 4, 'text-anchor': anchor }, end.role.toUpperCase()),
       s('text', { class: 'bs-t bs-t-strong bs-t-name', x, y: end.blockTop + 24, 'text-anchor': anchor }, site.short),
       ...end.lines.map((line, i) => s('text', { class: 'bs-t bs-t-muted', x, y: end.blockTop + 42 + i * 16, 'text-anchor': anchor }, line)),
+      ...end.depthLines.map((line, i) => s('text', { class: 'bs-t bs-depth-text', x, y: end.blockTop + 42 + (end.lines.length + i) * 16, 'text-anchor': anchor }, line)),
     );
     g2.append(label);
     svg.append(g2);
@@ -352,10 +356,10 @@ function drawEarth(model, width) {
 function drawOffAxis(width) {
   const id = `bs${++uid}`;
   const W = Math.min(width, 340);
-  const H = 132;
   const O = { x: 22, y: 50 };
   const L = W - 70;
   const theta = rad(20); // drawn size; the real angle is in the text, and this says so
+  const H = Math.ceil(O.y + L * Math.sin(theta)) + 28; // the detector and its words lie below the line's end
   const svg = s('svg', {
     class: 'bs-svg', viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-labelledby': `${id}-t ${id}-d`, focusable: 'false',
   });
@@ -457,8 +461,8 @@ export function mount(ctx) {
   const grid = h('div', { class: 'bs-fig-grid' }, [sectionWrap, h('div', { class: 'bs-fig-side' }, [earthWrap])]);
   const caption = h('figcaption', { class: 'bs-caption' }, [
     h('strong', {}, `Vertical ×${V}. `),
-    `In the left panel, distances along the beam are to scale and everything vertical (the curve of the surface, the depths) is stretched ${V} times, so the chord's depth can be seen. `,
-    'The right panel is the same beam on the whole Earth, unstretched: the chord is a hair below the surface. ',
+    `In the zoomed section, distances along the beam are to scale and everything vertical (the curve of the surface, the depths) is stretched ${V} times, so the chord's depth can be seen. `,
+    'In the whole-Earth picture the same beam is unstretched: the chord is a hair below the surface. ',
     `The beam is the straight chord between the two surface points; the Earth is a sphere of radius ${f(g.R, 1)} km.`,
   ]);
   const figure = h('figure', { class: 'bs-figure' }, [grid, caption]);
@@ -466,17 +470,20 @@ export function mount(ctx) {
   function drawFigures() {
     const wA = Math.floor(sectionWrap.clientWidth || 0);
     const wB = Math.floor(earthWrap.clientWidth || 0);
-    if (wB >= 200) earthWrap.replaceChildren(drawEarth(model, wB));
+    // Projector mode: laid out narrower, then enlarged. Beside a tour's card there is less room, and the
+    // whole figure has to stand above the timeline bar (views.css, presenter mode).
+    const by = document.body.classList.contains('is-presenting') ? Math.min(1.2, figureScale()) : figureScale();
+    if (wB >= 200) earthWrap.replaceChildren(enlarge(drawEarth(model, Math.floor(wB / by)), by));
     // Beside the Earth panel (a wide stage) the section matches its height; stacked (a phone) it does not.
     // (Its own drawn height, not the stretched panel's: that would chase itself.)
     const earthSvg = earthWrap.querySelector('svg');
     const beside = earthWrap.getBoundingClientRect().left >= sectionWrap.getBoundingClientRect().right - 1;
     const earthHeight = earthSvg ? Number(earthSvg.getAttribute('height')) : 0;
-    if (wA >= 240) sectionWrap.replaceChildren(drawSection(model, status, wA, beside ? earthHeight : 0));
+    if (wA >= 240) sectionWrap.replaceChildren(enlarge(drawSection(model, status, Math.floor(wA / by), beside ? earthHeight / by : 0), by));
     if (offAxisWrap) {
       const wC = Math.floor(offAxisWrap.clientWidth || 0);
       const holder = offAxisWrap.querySelector('.bs-offaxis-fig');
-      if (wC >= 200 && holder) holder.replaceChildren(drawOffAxis(wC));
+      if (wC >= 200 && holder) holder.replaceChildren(enlarge(drawOffAxis(Math.floor(wC / by)), by));
     }
   }
 
@@ -549,7 +556,7 @@ export function mount(ctx) {
   // ---- records this beam is made of, and its sister rows
   const recordLinks = [];
   const link = (route, text) => {
-    const a = h('a', { class: 'entity-link', href: `#/${route.type}/${route.slug}` }, text);
+    const a = h('a', { class: 'entity-link', href: routeHref(route) }, text);
     a.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -770,7 +777,7 @@ function fillMethod(el, { model, row, offAxisCards, link }) {
     h('ul', { class: 'bs-method-list' }, [
       h('li', {}, 'The two sites are points on a smooth sphere. Mountains, the altitude of a site, and the shape of the geoid are not modelled.'),
       h('li', {}, depthTerms.length
-        ? 'The chord joins the two surface points. A detector’s depth is drawn below its site, stretched like everything vertical in the left panel, but it is not part of the computed chord.'
+        ? 'The chord joins the two surface points. A detector’s depth is drawn below its site, stretched like everything vertical in the zoomed section, but it is not part of the computed chord.'
         : 'The chord joins the two surface points.'),
       depthNote ? h('li', {}, depthNote) : null,
       depthTerms.length ? h('li', {}, [

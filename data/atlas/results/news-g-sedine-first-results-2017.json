@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1706.04934, abstract",
+    "quote": "We exclude cross-sections above $4.4 \\times 10^{-37}\\;\\mathrm{cm^2}$ at 90 % confidence level (C.L.) for a $0.5\\;\\mathrm{GeV/c^2}$ WIMP",
+    "sources": [
+      "src:news-g-sedine-first-results-2017"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:news-g"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1706.04934, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 15 Jun 2017 (v1)",
+    "sources": [
+      "src:news-g-sedine-first-results-2017"
+    ],
+    "value": "2017-06-15",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:news-g"
+  ],
+  "experiment_ids": [
+    "experiment:news-g"
+  ],
+  "facility_ids": [
+    "facility:modane-underground-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:news-g-sedine-first-results-2017",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "cross_section",
+    "display": "< 4.4 × 10⁻³⁷ cm² (90% CL, at 0.5 GeV/c²)",
+    "locator": "arXiv:1706.04934, abstract",
+    "note": "Upper limit on the spin-independent WIMP-nucleon cross section at 90% C.L. for a 0.5 GeV/c^2 WIMP.",
+    "quote": "We exclude cross-sections above $4.4 \\times 10^{-37}\\;\\mathrm{cm^2}$ at 90 % confidence level (C.L.) for a $0.5\\;\\mathrm{GeV/c^2}$ WIMP",
+    "sources": [
+      "src:news-g-sedine-first-results-2017"
+    ],
+    "unit": "cm^2",
+    "value": 4.4e-37,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:news-g-sedine-first-results-2017"
+      ],
+      "value": "https://arxiv.org/abs/1706.04934",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "First results from the NEWS-G direct dark matter search experiment at the LSM",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:news-g-sedine-first-results-2017"
+    ],
+    "value": "https://arxiv.org/abs/1706.04934",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1706.04934",
+    "doi": "10.1016/j.astropartphys.2017.10.009",
+    "url": "https://arxiv.org/abs/1706.04934"
+  },
+  "publication_source_id": "src:news-g-sedine-first-results-2017",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:news-g-sedine-first-results-2017"
+  ],
+  "summary": {
+    "plain": "NEWS-G filled a 60 cm metal sphere with gas, mostly neon, in a French underground laboratory and looked for very light dark matter particles hitting the atoms. It set new limits on how strongly such particles can interact with ordinary matter.",
+    "technical": "First NEWS-G physics run at LSM with SEDINE, a 60 cm spherical proportional counter filled with Ne + CH4 (0.7%) at 3.1 bar; exposure 9.7 kg day. Spin-independent WIMP-nucleon cross sections above 4.4e-37 cm^2 are excluded at 90% C.L. for a 0.5 GeV/c^2 WIMP."
+  },
+  "title": "First results from the NEWS-G direct dark matter search experiment at the LSM",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper describes the results as competitive and as promising for the next phase, a 140 cm sphere at SNOLAB."
+}

@@ -52,7 +52,7 @@
       "confidence": "approximate",
       "end": null,
       "locator": "KURNS news item, Fig. 1 caption",
-      "note": "TRIUMF campus-grade site; the Meson Hall position is not given in a fetched source.",
+      "note": "TRIUMF campus-grade site; the Meson Hall position is not given in a source consulted.",
       "quote": "FIG. 1: The TRIUMF Meson Hall, where the TUCAN experiment is located.",
       "role": "main",
       "site_id": "site:triumf-vancouver",
@@ -67,13 +67,14 @@
   "sources": [
     "src:precision-2-tucan-arxiv-2507-05278",
     "src:precision-2-tucan-kyoto-news-2025",
-    "src:precision-2-tucan-triumf-news-2025"
+    "src:precision-2-tucan-triumf-news-2025",
+    "src:tucan-msr-performance-arxiv-2604-15565"
   ],
   "specs": {},
   "status": "commissioning",
   "subsystems": [],
   "summary": {
-    "plain": "A spallation target, superfluid-helium converter and cryogenic moderators that turn a proton beam into ultracold neutrons, which then feed a spectrometer that watches for the neutron’s electric dipole moment.",
+    "plain": "A set-up that turns a proton beam into extremely slow neutrons and uses them to look for a tiny lopsidedness of the neutron's charge.",
     "technical": "Spallation target on the TRIUMF 520 MeV cyclotron beam, liquid-deuterium cold moderator (installation planned), superfluid-helium UCN converter and an EDM spectrometer with magnetic shielding and magnetometry."
   },
   "technology": {

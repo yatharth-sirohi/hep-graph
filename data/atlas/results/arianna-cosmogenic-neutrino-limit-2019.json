@@ -1,0 +1,96 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1909.00840, abstract",
+    "quote": "We find a 90% confidence upper limit on the diffuse neutrino flux of $E^2Φ=1.7\\times 10^{-6}\\mathrm{GeV cm^{-2}s^{-1}sr^{-1}}$",
+    "sources": [
+      "src:astro-neutrino-arianna-arxiv-testbed-2019"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:arianna"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1909.00840, submission history",
+    "note": "arXiv v1 submission date. Published as JCAP03(2020)053.",
+    "quote": "Submitted on 2 Sep 2019 (v1)",
+    "sources": [
+      "src:astro-neutrino-arianna-arxiv-testbed-2019"
+    ],
+    "value": "2019-09-02",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:arianna"
+  ],
+  "experiment_ids": [
+    "experiment:arianna"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:arianna-cosmogenic-neutrino-limit-2019",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1909.00840, abstract",
+    "note": "",
+    "quote": "We find a 90% confidence upper limit on the diffuse neutrino flux of $E^2Φ=1.7\\times 10^{-6}\\mathrm{GeV cm^{-2}s^{-1}sr^{-1}}$ for a decade wide logarithmic bin centered at a neutrino energy of $10^{18}\\mathrm{eV}$",
+    "sources": [
+      "src:astro-neutrino-arianna-arxiv-testbed-2019"
+    ],
+    "value": "90% confidence limit E²Φ = 1.7 × 10⁻⁶ GeV cm⁻² s⁻¹ sr⁻¹ at 10¹⁸ eV.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:astro-neutrino-arianna-arxiv-testbed-2019"
+      ],
+      "value": "https://arxiv.org/abs/1909.00840",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "A search for cosmogenic neutrinos with the ARIANNA test bed using 4.5 years of data",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:astro-neutrino-arianna-arxiv-testbed-2019"
+    ],
+    "value": "https://arxiv.org/abs/1909.00840",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1909.00840",
+    "doi": "10.1088/1475-7516/2020/03/053",
+    "url": "https://arxiv.org/abs/1909.00840"
+  },
+  "publication_source_id": "src:astro-neutrino-arianna-arxiv-testbed-2019",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:astro-neutrino-arianna-arxiv-testbed-2019"
+  ],
+  "summary": {
+    "plain": "Seven radio stations on an Antarctic ice shelf searched more than four years of data for pulses from very energetic neutrinos. None were found, giving an upper limit about ten times better than the collaboration's earlier one.",
+    "technical": "Pilot array of seven surface stations on the Ross Ice Shelf, November 2014 to February 2019. A template-matching analysis (79% signal efficiency) found no candidates. 90% confidence limit E^2 Phi = 1.7×10^-6 GeV cm^-2 s^-1 sr^-1 in a decade-wide bin at 10^18 eV."
+  },
+  "title": "A search for cosmogenic neutrinos with the ARIANNA test bed using 4.5 years of data",
+  "topic_ids": [
+    "topic:high-energy-astrophysical-neutrinos"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper argues that ARIANNA is understood well enough to serve as the basis for a large-area radio neutrino telescope."
+}

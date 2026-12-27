@@ -80,7 +80,44 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Altitude of the planned Chilean site",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "5,200 m",
+        "locator": "Sites page, Chile",
+        "note": "",
+        "quote": "at 5200m (17,000ft) it is the highest site on earth for CMB observations",
+        "sources": [
+          "src:c2-cmb-cmbs4-sites"
+        ],
+        "unit": "m",
+        "value": 5200,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Planned observing bands",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "11",
+        "locator": "Experiment overview page",
+        "note": "",
+        "quote": "to cover 11 observing bands in order to be able to remove contamination from galactic foregrounds",
+        "sources": [
+          "src:c2-cmb-cmbs4-experiment"
+        ],
+        "unit": "",
+        "value": 11,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "cmb",
   "lineage": [],
   "links": {
@@ -99,7 +136,8 @@
   "name": "CMB-S4",
   "notes": [
     "2025 status exactly as the DOE/NSF statement on the project page says: \"DOE and NSF have jointly decided that they can no longer support the CMB-S4 Project. DOE and NSF will continue to partner with the CMB science community to explore the potential science that can be achieved with limited upgrades to existing experiments\". The project page adds that the Project \"is proceeding with an orderly shutdown\". The word \"cancelled\" is the Atlas enum, not the agencies' word.",
-    "No INSPIRE experiment id is recorded: INSPIRE was not contacted by this stream."
+    "No INSPIRE experiment id is recorded: INSPIRE was not contacted by this stream.",
+    "Results: none found as of 2026-12-22; it was not built: the project is closing down after the two US agencies withdrew support (cmb-s4.org), and only component papers were seen."
   ],
   "physics_goals": [
     {

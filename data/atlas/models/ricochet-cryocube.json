@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:ricochet-cryocube-hemt-2023"
+    ],
+    "text": "One part, not the whole detector: a single germanium crystal of the prototype CryoCube detectors, as described in 2023."
+  },
+  "detector_id": "detector:ricochet-cryocube",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 mm",
+          "locator": "arXiv:2306.00166, section on the experimental setup",
+          "note": "Diameter of one prototype crystal.",
+          "quote": "Each detector consists of a 38 g Ge cylindrical crystal of 30 mm diameter and 10 mm height",
+          "sources": [
+            "src:ricochet-cryocube-hemt-2023"
+          ],
+          "unit": "mm",
+          "value": 30,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10 mm",
+          "locator": "arXiv:2306.00166, section on the experimental setup",
+          "note": "Height of one prototype crystal.",
+          "quote": "Each detector consists of a 38 g Ge cylindrical crystal of 30 mm diameter and 10 mm height",
+          "sources": [
+            "src:ricochet-cryocube-hemt-2023"
+          ],
+          "unit": "mm",
+          "value": 10,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystal",
+      "name": "One germanium crystal (38 g)",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Gives a little heat and some free charge when a particle strikes it; both signals are read out."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other crystals, electrodes, sensors, cryostat and shielding",
+      "reason": "No outer size of the array is used here; one crystal is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "ricochet-cryocube",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

@@ -1,0 +1,54 @@
+{
+  "configuration": {
+    "sources": [
+      "src:palo-verde-cook-thesis-1996",
+      "src:palo-verde-prd-2000-results"
+    ],
+    "text": "The muon veto around the detector, without its end caps. Width and height are from the 1996 design thesis; the length is that of the veto tanks in the 2000 results paper."
+  },
+  "detector_id": "detector:palo-verde-detector",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the muon veto"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "veto",
+      "name": "Muon veto around the detector",
+      "role": "veto",
+      "shape": "box",
+      "what": "Tanks of liquid scintillator that flag passing muons. The water buffer and the cells that catch reactor antineutrinos are within."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Target cells",
+      "reason": "Inside the outline."
+    },
+    {
+      "name": "Water buffer",
+      "reason": "Inside the outline."
+    },
+    {
+      "name": "End caps of the muon veto",
+      "reason": "The length drawn is that of the side tanks only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "palo-verde-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

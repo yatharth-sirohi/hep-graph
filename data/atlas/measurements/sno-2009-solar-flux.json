@@ -1,0 +1,58 @@
+{
+  "date": "2009-10-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0910.2984, submission history",
+  "date_quote": "Submitted on 16 Oct 2009 (v1)",
+  "experiment_id": "experiment:sno",
+  "experiment_name": null,
+  "label": "SNO, low energy threshold, first two phases (2009)",
+  "paper": {
+    "arxiv": "0910.2984",
+    "doi": "10.1103/PhysRevC.81.055504",
+    "journal": null,
+    "title": "Low Energy Threshold Analysis of the Phase I and Phase II Data Sets of the Sudbury Neutrino Observatory"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "5.140",
+      "confidence": "verified",
+      "key": "nc",
+      "kind": "value",
+      "locator": "arXiv:0910.2984, abstract",
+      "panel": "boron",
+      "quote": "In units of 10^6 cm^{-2} s^{-1}, the total flux of active-flavor neutrinos from 8B decay in the Sun measured using the neutral current (NC) reaction of neutrinos on deuterons, ... is found to be Phi_NC = 5.140 ^{+0.160}_{-0.158} (stat) ^{+0.132}_{-0.117} (syst)",
+      "run": "heavy water and salt",
+      "series": "all",
+      "superseded_by": "sno-2011-solar-flux",
+      "tag": "all types",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.160}_{-0.158}",
+          "minus": 0.158,
+          "plus": 0.16,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+0.132}_{-0.117}",
+          "minus": 0.117,
+          "plus": 0.132,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 5.14,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO 2009",
+  "slug": "sno-2009-solar-flux",
+  "sources": [
+    "src:plots-sno-2009"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

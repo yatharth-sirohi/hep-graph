@@ -63,7 +63,7 @@
       "confidence": "approximate",
       "end": "1997",
       "locator": "CERN Courier, 27 November 1998",
-      "note": "Approximate: no fetched source gives a coordinate or a hall for the SPS West Area, so the existing campus-grade point of the CERN Meyrin site (precision 500 m) is used. The cited sentence places the experiment in the West Area of the SPS.",
+      "note": "Approximate: no source consulted gives a coordinate or a hall for the SPS West Area, so the existing campus-grade point of the CERN Meyrin site (precision 500 m) is used. The cited sentence places the experiment in the West Area of the SPS.",
       "quote": "With the West Area well served with muon neutrinos, specialized detectors (NOMAD using kinematic techniques, and CHORUS using nuclear emulsion to observe the final state tau leptons) began operation in 1993.",
       "role": "main",
       "site_id": "site:cern-meyrin",
@@ -77,7 +77,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:chorus-0710-3361",
-    "src:cern-wa-courier-neutrinos-stop-going-west-1998"
+    "src:cern-wa-courier-neutrinos-stop-going-west-1998",
+    "src:chorus-status-1996"
   ],
   "specs": {
     "target_mass": {
@@ -99,7 +100,7 @@
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "A block of nuclear emulsion, fine-grained enough to show the tiny kink of a decaying tau lepton, backed by electronic trackers, calorimeters and a muon spectrometer that tell where in the emulsion to look.",
+    "plain": "A block of photographic-style emulsion fine enough to show the tiny kink of a decaying tau particle, with electronic detectors to guide the search.",
     "technical": "770 kg emulsion target (four stacks of eight modules of 36 plates) with scintillating-fibre target tracker and diamond tracker, air-core hadron spectrometer, calorimeters and magnetised-iron muon spectrometer; tau decays occur on average 1.7 mm from the neutrino vertex."
   },
   "technology": {

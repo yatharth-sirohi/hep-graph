@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2306.12960, abstract",
+    "quote": "LST-1 has reached the expected performance during its commissioning period",
+    "sources": [
+      "src:ctao-lst1-crab-performance-2023"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:ctao"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2306.12960, submission history",
+    "note": "arXiv v1 submission date. Published as 2023 ApJ 956 80.",
+    "quote": "Submitted on 22 Jun 2023 (v1)",
+    "sources": [
+      "src:ctao-lst1-crab-performance-2023"
+    ],
+    "value": "2023-06-22",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:ctao"
+  ],
+  "experiment_ids": [
+    "experiment:ctao"
+  ],
+  "facility_ids": [
+    "facility:roque-de-los-muchachos-observatory"
+  ],
+  "hepdata": null,
+  "id": "result:ctao-lst1-crab-performance-2023",
+  "key_value": {
+    "approx": true,
+    "confidence": "verified",
+    "dimension": "energy",
+    "display": "about 20 GeV",
+    "locator": "arXiv:2306.12960, abstract",
+    "note": "Energy threshold of LST-1 at trigger level.",
+    "quote": "The energy threshold at trigger level is estimated to be around 20 GeV",
+    "sources": [
+      "src:ctao-lst1-crab-performance-2023"
+    ],
+    "unit": "GeV",
+    "value": 20,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ctao-lst1-crab-performance-2023"
+      ],
+      "value": "https://arxiv.org/abs/2306.12960",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Observations of the Crab Nebula and Pulsar with the Large-Sized Telescope Prototype of the Cherenkov Telescope Array",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:ctao-lst1-crab-performance-2023"
+    ],
+    "value": "https://arxiv.org/abs/2306.12960",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2306.12960",
+    "doi": "10.3847/1538-4357/ace89d",
+    "url": "https://arxiv.org/abs/2306.12960"
+  },
+  "publication_source_id": "src:ctao-lst1-crab-performance-2023",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:ctao-lst1-crab-performance-2023"
+  ],
+  "summary": {
+    "plain": "A prototype of the large telescopes planned for this observatory, on La Palma in the Canary Islands, observed the Crab Nebula, a standard reference source of gamma rays. During commissioning it performed as expected and also picked up the regular pulses of the neutron star inside the nebula.",
+    "technical": "About 36 hours of low-zenith Crab observations (November 2020 to March 2022) with the Large-Sized Telescope prototype LST-1. Trigger-level energy threshold about 20 GeV (about 30 GeV after analysis); angular resolution 0.12 to 0.40 deg; energy resolution 15 to 50%; flux sensitivity about 1.1% of the Crab flux above 250 GeV in 50 h."
+  },
+  "title": "Observations of the Crab Nebula and Pulsar with the Large-Sized Telescope Prototype of the Cherenkov Telescope Array",
+  "topic_ids": [
+    "topic:gamma-rays",
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "result",
+  "why_it_matters": "It shows with real sky data that the prototype of the observatory's lowest-energy telescope class meets its expected performance."
+}

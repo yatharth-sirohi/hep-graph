@@ -1,0 +1,51 @@
+{
+  "configuration": {
+    "sources": [
+      "src:zeplin-ii-single-electrons-2007"
+    ],
+    "text": "ZEPLIN-II as run at Boulby. The liquid-xenon target is a truncated cone, drawn here as a cylinder of its upper diameter."
+  },
+  "detector_id": "detector:zeplin-ii",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the liquid-xenon target"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tpc_diameter"
+        },
+        "length": {
+          "from_spec": "tpc_height"
+        }
+      },
+      "id": "active-volume",
+      "name": "Liquid-xenon target",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Holds the liquid xenon in which a particle makes light and frees electrons. It narrows from 324 mm across at the top to 290 mm at the bottom."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Photomultiplier tubes",
+      "reason": "No positions in space are given; the outline shows the target only."
+    },
+    {
+      "name": "Copper vessel and vacuum jacket",
+      "reason": "No pair of sizes is printed for either."
+    },
+    {
+      "name": "Liquid-scintillator veto and shielding",
+      "reason": "Only thicknesses are printed (30 cm of veto, at least 25 cm of lead), not overall sizes."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "zeplin-ii",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:supernemo-demonstrator-2412-18021"
+    ],
+    "text": "One part of the SuperNEMO Demonstrator, not the whole detector: one of its two gas tracking volumes. The source foils, scintillator walls and shields are not shown."
+  },
+  "detector_id": "detector:supernemo-demonstrator-detector",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the tracking volume"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.1 m",
+          "locator": "arXiv:2412.18021, introduction (two tracking detectors)",
+          "note": "One tracking volume.",
+          "quote": "The dimensions of one tracking volume are 3.1 m tall, 5.0 m wide and 0.44 m deep",
+          "sources": [
+            "src:supernemo-demonstrator-2412-18021"
+          ],
+          "unit": "m",
+          "value": 3.1,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.44 m",
+          "locator": "arXiv:2412.18021, introduction (two tracking detectors)",
+          "note": "Depth of one tracking volume.",
+          "quote": "The dimensions of one tracking volume are 3.1 m tall, 5.0 m wide and 0.44 m deep",
+          "sources": [
+            "src:supernemo-demonstrator-2412-18021"
+          ],
+          "unit": "m",
+          "value": 0.44,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.0 m",
+          "locator": "arXiv:2412.18021, introduction (two tracking detectors)",
+          "note": "One tracking volume.",
+          "quote": "The dimensions of one tracking volume are 3.1 m tall, 5.0 m wide and 0.44 m deep",
+          "sources": [
+            "src:supernemo-demonstrator-2412-18021"
+          ],
+          "unit": "m",
+          "value": 5.0,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tracker",
+      "name": "One of two tracking volumes",
+      "role": "tracker",
+      "shape": "box",
+      "what": "Gas with upright wires that records the paths of electrons leaving the source foils beside it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Second tracking volume and source foils",
+      "reason": "The paper does not give where each plane stands."
+    },
+    {
+      "name": "Calorimeter walls and frame",
+      "reason": "A figure labels two sides of the module but not its depth."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "supernemo-demonstrator-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

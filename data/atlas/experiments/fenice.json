@@ -63,7 +63,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "ADONE energy per beam",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "1.5 GeV",
+        "locator": "ADONE history page",
+        "note": "The energy of the collider FENICE ran at.",
+        "quote": "The 1.5 GeV per beam, 105 m long storage ring",
+        "sources": [
+          "src:colliders2-lnf-adone-page"
+        ],
+        "unit": "GeV",
+        "value": 1.5,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {
@@ -72,7 +91,7 @@
   "name": "FENICE",
   "notes": [
     "The INFN-LNF page calls FENICE 'the last subnuclear physics experiment' at ADONE.",
-    "No publication abstract was fetchable (Elsevier pages return 403), so no result record was written."
+    "No publication abstract was readable (Elsevier pages return 403), so no result record was written."
   ],
   "physics_goals": [
     {

@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "MAO"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 50.45466,
+    "locator": "ROR organization record https://ror.org/02xp2c270, locations[0]",
+    "lon": 30.5238,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-02xp2c270"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "UA"
+  ],
+  "country": "UA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02xp2c270"
+  },
+  "facility_id": null,
+  "id": "institution:main-astronomical-observatory",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-02xp2c270"
+      ],
+      "value": "http://www.mao.kiev.ua/index.php/en/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Main Astronomical Observatory",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Kyiv",
+    "country": "UA",
+    "region": "Kyiv City"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-02xp2c270"
+  ],
+  "summary": {
+    "plain": "A research institute in Kyiv, Ukraine.",
+    "technical": "Research institute (ROR https://ror.org/02xp2c270); established 1944."
+  },
+  "type": "institution"
+}

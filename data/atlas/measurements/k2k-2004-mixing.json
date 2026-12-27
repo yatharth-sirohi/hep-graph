@@ -1,0 +1,66 @@
+{
+  "date": "2004-11-10",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0411038, submission history",
+  "date_quote": "Submitted on 10 Nov 2004 (v1)",
+  "experiment_id": "experiment:k2k",
+  "experiment_name": null,
+  "label": "K2K, spectrum distortion (2004)",
+  "paper": {
+    "arxiv": "hep-ex/0411038",
+    "doi": "10.1103/PhysRevLett.94.081802",
+    "journal": "Phys.Rev.Lett.94:081802,2005",
+    "title": "Evidence for muon neutrino oscillation in an accelerator-based experiment"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": [
+        "1.9",
+        "3.6"
+      ],
+      "confidence": "verified",
+      "definition": "two-flavour νμ↔ντ Δm², not Δm²₃₂; 90% range at sin²2θ = 1",
+      "hi": 3.6,
+      "key": "dm2",
+      "kind": "interval",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "lo": 1.9,
+      "locator": "arXiv:hep-ex/0411038, text on the allowed regions",
+      "panel": "dm2-32",
+      "quote": "The best fit point within the physical region is (sin2 2θ,\n∆m2 )=(1.0, 2.8 × 10−3 eV2 ) ... The 90% C.L. contour crosses\nthe sin2 2θ = 1 axis at ∆m2 = 1.9 and 3.6 × 10−3 eV2",
+      "series": "sk-k2k",
+      "unit": "10^-3 eV^2",
+      "value": 2.8,
+      "value_as_written": "2.8",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0411038, text on the best fit",
+      "panel": "theta23",
+      "quote": "The best fit point within the physical region is (sin2 2θ,\n∆m2 )=(1.0, 2.8 × 10−3 eV2 )",
+      "series": "sk-k2k",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²2θ only, which does not say on which side of 45° the angle lies, so sin²θ₂₃ is not fixed."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "K2K 2004",
+  "slug": "k2k-2004-mixing",
+  "sources": [
+    "src:plots-k2k-2004"
+  ],
+  "superseded_by": "k2k-2006-mixing",
+  "type": "measurement"
+}

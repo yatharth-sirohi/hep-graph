@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "UDA",
+    "Universidad de Atacama"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": -27.36737,
+    "locator": "ROR organization record https://ror.org/022yres73, locations[0]",
+    "lon": -70.33219,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-022yres73"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CL"
+  ],
+  "country": "CL",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/022yres73"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-atacama",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-022yres73"
+      ],
+      "value": "https://uda.cl",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Atacama",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Copiapó",
+    "country": "CL",
+    "region": "Atacama"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-022yres73"
+  ],
+  "summary": {
+    "plain": "A university in Copiapó, Chile.",
+    "technical": "University (ROR https://ror.org/022yres73); established 1981."
+  },
+  "type": "institution"
+}

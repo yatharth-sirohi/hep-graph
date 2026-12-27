@@ -39,7 +39,17 @@
   "hepdata": null,
   "id": "result:a1-proton-form-factors-high-precision-2010",
   "key_value": null,
-  "key_value_text": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "abstract",
+    "note": "",
+    "quote": "The charge and magnetic radii are determined to be r_E=0.879(5)(stat.)(4)(syst.)(2)(model)(4)(group) fm and r_M=0.777(13)(stat.)(9)(syst.)(5)(model)(2)(group) fm.",
+    "sources": [
+      "src:hadron2-a1-proton-form-factors-arxiv-2010"
+    ],
+    "value": "Proton charge radius 0.879 ± 0.005 (stat.) ± 0.004 (syst.) ± 0.002 (model) ± 0.004 (group) fm; magnetic radius 0.777 ± 0.013 ± 0.009 ± 0.005 ± 0.002 fm",
+    "verified_at": "2026-12-22"
+  },
   "links": {
     "website": null
   },
@@ -66,7 +76,7 @@
     "src:hadron2-a1-proton-form-factors-arxiv-2010"
   ],
   "summary": {
-    "plain": "A1 measured about 1400 elastic electron-proton scattering cross sections at Mainz with errors below 0.2%, and extracted the proton's electric and magnetic form factors, which show features at the scale of the pion cloud and give the proton radius.",
+    "plain": "A1 at Mainz mapped how electric charge and magnetism are spread inside the proton, and used this to find its radius. It measured about 1400 electron-proton scatterings with errors below 0.2%.",
     "technical": "About 1400 elastic e-p cross sections measured with the three A1 spectrometers for Q^2 up to 1 (GeV/c)^2 with statistical errors below 0.2%; electric and magnetic form factors extracted by direct fits of form-factor models to the cross sections, showing features at the pion-cloud scale."
   },
   "superseded_by": null,

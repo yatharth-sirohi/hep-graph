@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2109.09508, title",
+    "quote": "Characterization of Muon and Electron Beams in the Paul Scherrer Institute PiM1 Channel for the MUSE Experiment",
+    "sources": [
+      "src:muse-pim1-beam-characterization-2021"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:muse"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2109.09508, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 15 Sep 2021",
+    "sources": [
+      "src:muse-pim1-beam-characterization-2021"
+    ],
+    "value": "2021-09-15",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:muse"
+  ],
+  "experiment_ids": [
+    "experiment:muse"
+  ],
+  "facility_ids": [
+    "facility:psi"
+  ],
+  "hepdata": null,
+  "id": "result:muse-pim1-beam-characterization-2021",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2109.09508, abstract",
+    "note": "",
+    "quote": "We conclude that the PiM1 channel can be used for high precision $\\pi$, $\\mu$, and $e$ scattering.",
+    "sources": [
+      "src:muse-pim1-beam-characterization-2021"
+    ],
+    "value": "The PiM1 channel can be used for high-precision pion, muon and electron scattering.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:muse-pim1-beam-characterization-2021"
+      ],
+      "value": "https://arxiv.org/abs/2109.09508",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Characterization of Muon and Electron Beams in the Paul Scherrer Institute PiM1 Channel for the MUSE Experiment",
+  "notes": "No MUSE cross-section or proton-radius result was found as of 22 December 2026.",
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:muse-pim1-beam-characterization-2021"
+    ],
+    "value": "https://arxiv.org/abs/2109.09508",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2109.09508",
+    "doi": "10.1103/PhysRevC.105.055201",
+    "url": "https://arxiv.org/abs/2109.09508"
+  },
+  "publication_source_id": "src:muse-pim1-beam-characterization-2021",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:muse-pim1-beam-characterization-2021"
+  ],
+  "summary": {
+    "plain": "Before comparing how electrons and muons bounce off protons, the MUSE team measured the properties of the mixed particle beam at the Paul Scherrer Institute and found it suitable for precision scattering.",
+    "technical": "Measurements of the PSI PiM1 secondary beam with MUSE detectors (GEM trackers, beam hodoscope): momentum dispersion at the intermediate focal plane and target, beam spot at the target and timing to determine momenta, compared with simulation. Apart from fluxes, pion, muon and electron beams have very similar properties."
+  },
+  "title": "Characterization of Muon and Electron Beams in the Paul Scherrer Institute PiM1 Channel for the MUSE Experiment",
+  "topic_ids": [
+    "topic:muon-precision-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "MUSE scatters electrons and muons from the same beam to address the proton radius puzzle, so the beam must be well understood."
+}

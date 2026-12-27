@@ -1,0 +1,44 @@
+{
+  "date": "1995-10-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9510006, submission history",
+  "date_quote": "Submitted on 18 Oct 1995",
+  "experiment_id": null,
+  "experiment_name": "E787",
+  "experiment_page_ids": [
+    "experiment:e949"
+  ],
+  "label": "BNL E787, 1989-91 data (1995)",
+  "paper": {
+    "arxiv": "hep-ex/9510006",
+    "doi": "10.1103/PhysRevLett.76.1421",
+    "journal": "Phys.Rev.Lett.76:1421-1424,1996",
+    "title": "Search for the Decay $K^+ \\to \\pi^+ \\nu \\overline{\\nu}$"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "bkpi",
+      "kind": "limit",
+      "locator": "arXiv:hep-ex/9510006, abstract",
+      "panel": "charged",
+      "quote": "is set at $2.4 \\times 10^{-9}$ at the 90\\% C.L.",
+      "series": "bnl",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "A ceiling far above the measured rate, not a measurement: drawing it would squeeze the axis flat."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "E787 1995",
+  "slug": "e787-1995-kaon",
+  "sources": [
+    "src:plots-e787-1995"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

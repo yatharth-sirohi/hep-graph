@@ -33,7 +33,7 @@ const base=process.env.HEP_URL||'http://127.0.0.1:8876';
   await check('accepted tour alias preserves energy and L/E preference',async()=>{
    await page.goto(`${base}/atlas?step=5&e=2.5&le=1#/view/tour/neutrino-beams-through-the-earth`);
    await page.locator('#osc-energy').waitFor();
-   assert.match(page.url(),/#\/tour\/neutrino-beams-through-the-earth$/);
+   assert.match(new URL(page.url()).pathname, /^\/atlas\/tour\/neutrino-beams-through-the-earth$/);
    assert.equal(await page.locator('#osc-energy').inputValue(),'2.5');
    assert.equal(await page.locator('#osc-keep-ratio').isChecked(),true);
   });

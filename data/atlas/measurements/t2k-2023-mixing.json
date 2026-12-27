@@ -1,0 +1,85 @@
+{
+  "date": "2023-03-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2303.03222, submission history",
+  "date_quote": "Submitted on 6 Mar 2023 (v1)",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K, 3.6×10²¹ protons on target (2023)",
+  "paper": {
+    "arxiv": "2303.03222",
+    "doi": "10.1140/epjc/s10052-023-11819-x",
+    "journal": "Eur. Phys. J. C 83, 782 (2023)",
+    "title": "Measurements of neutrino oscillation parameters from the T2K experiment using $3.6\\times10^{21}$ protons on target"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.494",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering, θ13 from reactors",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:2303.03222, abstract",
+      "panel": "dm2-32",
+      "quote": "and $Δm^2_{32}=2.494_{-0.058}^{+0.041}\\times10^{-3}~\\mathrm{eV^2}$ using constant $Δχ^{2}$ intervals",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "_{-0.058}^{+0.041}",
+          "minus": 0.058,
+          "plus": 0.041,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.494,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.561",
+      "confidence": "verified",
+      "definition": "normal ordering, θ13 from reactors",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:2303.03222, abstract",
+      "panel": "theta23",
+      "quote": "Assuming the normal ordering and using the constraint on $\\sin^2θ_{13}$ from reactors, $\\sin^2θ_{23}=0.561^{+0.021}_{-0.032}$ using Feldman--Cousins corrected intervals",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.021}_{-0.032}",
+          "minus": 0.032,
+          "plus": 0.021,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.561,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:2303.03222, abstract",
+      "panel": "theta13",
+      "quote": "When the external constraint on $\\sin^2θ_{13}$ is removed, $\\sin^2θ_{13}=28.0^{+2.8}_{-6.5}\\times10^{-3}$, in agreement with measurements from reactor experiments.",
+      "series": "t2k",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²θ₁₃, not the sin²2θ₁₃ of this axis, so it is listed here and not drawn."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2023",
+  "slug": "t2k-2023-mixing",
+  "sources": [
+    "src:plots-t2k-2023"
+  ],
+  "superseded_by": "t2k-2025-mixing",
+  "type": "measurement"
+}

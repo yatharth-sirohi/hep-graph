@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-mpd-status-arxiv-2022"
+    ],
+    "text": "The first-stage design drawn in the 2022 status paper: the outline of the magnet flux-return yoke."
+  },
+  "detector_id": "detector:mpd",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet yoke"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "return-yoke",
+      "name": "Magnet return yoke",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "The steel yoke around the superconducting coil, through which the magnetic field returns."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Detectors inside the magnet",
+      "reason": "This outline shows only the outermost structure."
+    },
+    {
+      "name": "Control dewar, support feet and platforms",
+      "reason": "They stand outside the yoke and are left out of the outline."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "mpd",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

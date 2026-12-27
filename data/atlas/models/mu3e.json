@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:mu3e-roster-2020-09"
+    ],
+    "text": "One part, not the whole detector: the bore of the Mu3e magnet, which holds the detector, as specified in the design."
+  },
+  "detector_id": "detector:mu3e",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet bore"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.0 m",
+          "locator": "arXiv:2009.11690, Table 4.1 (names and values are printed in two columns)",
+          "note": "Warm bore of the solenoid magnet, which holds the detector; a design specification.",
+          "quote": "warm bore diameter warm bore length field inhomogeneity ... Value 1.0 T 1.0 m 2.7 m",
+          "sources": [
+            "src:mu3e-roster-2020-09"
+          ],
+          "unit": "m",
+          "value": 1.0,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.7 m",
+          "locator": "arXiv:2009.11690, Table 4.1 (names and values are printed in two columns)",
+          "note": "Warm bore of the solenoid magnet, which holds the detector; a design specification.",
+          "quote": "warm bore diameter warm bore length field inhomogeneity ... Value 1.0 T 1.0 m 2.7 m",
+          "sources": [
+            "src:mu3e-roster-2020-09"
+          ],
+          "unit": "m",
+          "value": 2.7,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "magnet-bore",
+      "name": "Magnet bore",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "The open space through the solenoid magnet where the pixel and timing detectors sit in the magnetic field."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnet body and iron shield",
+      "reason": "The design report gives the magnet as 3.2 m long, but its width and height only as upper limits (2.0 m and 3.5 m). Limits are not sizes, so they are not drawn."
+    },
+    {
+      "name": "Pixel tracker and timing detectors",
+      "reason": "No printed size for the whole detector was found, so only the magnet bore is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "mu3e",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

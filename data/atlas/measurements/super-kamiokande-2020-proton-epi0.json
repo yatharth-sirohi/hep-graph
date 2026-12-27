@@ -1,0 +1,68 @@
+{
+  "date": "2020-10-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2010.16098, submission history",
+  "date_quote": "Submitted on 30 Oct 2020 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande (2020)",
+  "paper": {
+    "arxiv": "2010.16098",
+    "doi": "10.1103/PhysRevD.102.112011",
+    "journal": "Phys. Rev. D 102, 112011 (2020)",
+    "title": "Search for proton decay via $p\\to e^+\\pi^0$ and $p\\to \\mu^+\\pi^0$ with an enlarged fiducial volume in Super-Kamiokande I-IV"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "2.4 \\times 10^{34}",
+      "confidence": "verified",
+      "definition": "p → e⁺π⁰; 450 kton-year exposure, enlarged fiducial volume, SK-I to SK-IV",
+      "key": "e-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2010.16098, abstract",
+      "panel": "e-pi0",
+      "quote": "$τ/B(p\\to e^+π^0) > 2.4 \\times 10^{34}$ years and $τ/B(p\\to μ^+π^0) > 1.6 \\times 10^{34}$ years at 90% confidence level.",
+      "series": "sk",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.4e+34,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "1.6 \\times 10^{34}",
+      "confidence": "verified",
+      "definition": "p → μ⁺π⁰; 450 kton-year exposure, enlarged fiducial volume, SK-I to SK-IV",
+      "key": "mu-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2010.16098, abstract",
+      "panel": "mu-pi0",
+      "quote": "$τ/B(p\\to e^+π^0) > 2.4 \\times 10^{34}$ years and $τ/B(p\\to μ^+π^0) > 1.6 \\times 10^{34}$ years at 90% confidence level.",
+      "series": "sk",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.6e+34,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K 2020",
+  "slug": "super-kamiokande-2020-proton-epi0",
+  "sources": [
+    "src:topic-nucleon-decay-superk-2020-p-to-epi0-mupi0"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

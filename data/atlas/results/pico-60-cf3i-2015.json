@@ -41,7 +41,7 @@
   "key_value_text": {
     "confidence": "verified",
     "locator": "arXiv:1510.07754, Section VI (WIMP search results), page 9 (PDF); Figs. 12 and 13, page 10",
-    "note": "The paper states its limits as plotted curves against WIMP mass (Fig. 12, spin-independent WIMP-nucleon; Fig. 13, spin-dependent WIMP-proton) and gives no single number in the abstract or the text, so `key_value` stays empty. The 92.8 live days ('an analyzed exposure of 92.8 livedays', abstract) is a time, not a limit, and is kept in `summary.technical`; the record used it as its key value until 2026-10-29.",
+    "note": "The paper states its limits as plotted curves against WIMP mass (Fig. 12, spin-independent WIMP-nucleon; Fig. 13, spin-dependent WIMP-proton) and gives no single number in the abstract or the text, so no headline number is recorded. The 92.8 live days ('an analyzed exposure of 92.8 livedays', abstract) is a time, not a limit, and is kept in `summary.technical`; the record used it as its key value until 2026-10-29.",
     "quote": "The resulting 90% C.L. limit plots for spin-independent WIMP-nucleon and spin-dependent WIMP-proton cross sections are presented in Figs. 12 and 13.",
     "sources": [
       "src:pico-60-cf3i-2016"

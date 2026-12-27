@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "Háskóli Íslands"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 64.13548,
+    "locator": "ROR organization record https://ror.org/01db6h964, locations[0]",
+    "lon": -21.89541,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-01db6h964"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "IS"
+  ],
+  "country": "IS",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/01db6h964"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-iceland",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-01db6h964"
+      ],
+      "value": "https://www.hi.is",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Iceland",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Reykjavik",
+    "country": "IS",
+    "region": "Capital Region"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-01db6h964"
+  ],
+  "summary": {
+    "plain": "A university in Reykjavik, Iceland.",
+    "technical": "University (ROR https://ror.org/01db6h964); established 1911."
+  },
+  "type": "institution"
+}

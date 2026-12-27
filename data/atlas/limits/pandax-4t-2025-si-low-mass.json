@@ -1,0 +1,45 @@
+{
+  "columns": {
+    "x": {
+      "quantity": "WIMP mass",
+      "unit": "GeV/c^2"
+    },
+    "y": {
+      "quantity": "spin-independent WIMP-nucleon cross section",
+      "unit": "cm^2"
+    }
+  },
+  "confidence_level": {
+    "display": "90% CL",
+    "value": 0.9
+  },
+  "experiment_id": "experiment:pandax-4t",
+  "hepdata": null,
+  "hepdata_note": "No HEPData record for this paper was found (HEPData searched 2026-12-22 by collaboration and title words). Only the one value the abstract publishes is drawn, the spin-independent limit at 3 GeV/c², which is not the minimum of the curve; the limit curve itself is not drawn. Of the three numbers quoted, the first is the spin-independent one.",
+  "label": "PandaX-4T, light dark matter (2025): published value at 3 GeV/c²",
+  "locator": "arXiv:2507.11930v4, abstract",
+  "mass_as_written": "3 GeV/c2",
+  "order": 9,
+  "paper": {
+    "arxiv": "2507.11930",
+    "doi": "10.1103/rtnh-jn8s",
+    "journal": null,
+    "title": "Search for Light Dark Matter with 259-day data in PandaX-4T"
+  },
+  "plot": "wimp-si",
+  "point": {
+    "x": 3.0,
+    "y": 1.1e-43
+  },
+  "quantity": "90% CL upper limit on the spin-independent dark matter-nucleon cross section at the one mass the abstract quotes (not the minimum of the curve)",
+  "quote": "We establish the most stringent constraints on spin-independent dark matter-nucleon interactions within a mass range of 2.5-5.0 GeV/c2 , [...] Their corresponding limits at 3 GeV/c2 are 1.1 × 10−43 , 1.6 × 10−38 , and 5.6 × 10−37 cm2 , respectively.",
+  "result_id": "result:pandax-4t-light-dark-matter-search-2025",
+  "schema": "hep-atlas/0.2",
+  "short_label": "PandaX-4T 2025 (3 GeV)",
+  "slug": "pandax-4t-2025-si-low-mass",
+  "sources": [
+    "src:pandax-4t-light-dark-matter-search-2025"
+  ],
+  "type": "limit_marker",
+  "value_as_written": "1.1 × 10−43"
+}

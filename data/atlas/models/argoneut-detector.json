@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:argoneut-jinst-2012-detector"
+    ],
+    "text": "The cryostat that held the chamber for the 2009 to 2010 run in the Fermilab NuMI beam."
+  },
+  "detector_id": "detector:argoneut-detector",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the cryostat"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "cryostat",
+      "name": "Cryostat",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "A double-walled, vacuum-insulated steel vessel that holds the liquid argon and the wire chamber inside it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Wire chamber",
+      "reason": "The active argon box inside is 40 cm tall, 47 cm wide and 90 cm long; this outline shows the outer vessel."
+    },
+    {
+      "name": "Chimney neck and cryocooler",
+      "reason": "Their place and overall size are not drawn in this outline."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "argoneut-detector",
+  "template": "lar-box",
+  "type": "detector_model"
+}

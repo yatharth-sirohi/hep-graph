@@ -11,7 +11,7 @@
   ],
   "formation": {
     "confidence": "verified",
-    "locator": "lhcb-outreach.web.cern.ch, 'The LHCb collaboration turns 30!'; INSPIRE experiment record 1110643 field date_proposed",
+    "locator": "lhcb-outreach.web.cern.ch, 'The LHCb collaboration turns 30!'; INSPIRE experiment record 1110643 proposal date field",
     "note": "Uses the Letter of Intent submission date as the formation date, matching the pattern used for collaboration:atlas.",
     "quote": "In August 1995 a Letter of Intent was submitted for the LHCb experiment, the world's first dedicated B-physics experiment exploiting the unique potential of high-energy hadron-hadron collisions.",
     "sources": [
@@ -80,6 +80,7 @@
       "confidence": "verified",
       "locator": "home.cern, LHCb experiment page (as of March 2022)",
       "note": "",
+      "qualifier": "about",
       "quote": "about 1565 scientists, engineers and technicians from 20 countries",
       "sources": [
         "src:lep-cern-lhcb-experiment-page"
@@ -93,8 +94,7 @@
   },
   "name": "LHCb Collaboration",
   "notes": [
-    "No institution-level member list is recorded in the Atlas for this collaboration; only the published aggregate counts (from home.cern, dated March 2022 on the page) are given.",
-    "Leadership is left empty: no fetched source names the current spokesperson."
+    "Leadership is left empty: no source consulted names the current spokesperson."
   ],
   "schema": "hep-atlas/0.2",
   "sources": [

@@ -1,0 +1,72 @@
+{
+  "date": "2020-12-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2012.10764, submission history",
+  "date_quote": "Submitted on 19 Dec 2020 (v1)",
+  "experiment_id": "experiment:capp",
+  "experiment_name": null,
+  "label": "CAPP near 10.7 µeV (2020)",
+  "paper": {
+    "arxiv": "2012.10764",
+    "doi": "10.1103/PhysRevLett.126.191802",
+    "journal": "Phys. Rev. Lett. 126, 191802 (2021)",
+    "title": "First Results from Axion Haloscope at CAPP around 10.7 $\\mu$eV"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "10.16",
+        "11.37"
+      ],
+      "as_written_y": "9",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 1.137e-05
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2012.10764, abstract",
+      "note": "The paper gives about 9 times the KSVZ coupling. Drawn at the model line for 11.37 µeV, the heaviest mass of the range, so the bar claims no more than the paper. A narrow window, 10.7126 to 10.7186 µeV, reaches near the KSVZ line and is not drawn.",
+      "panel": "main",
+      "quote": "with near Kim-Shifman-Vainshtein-Zakharov (KSVZ) coupling sensitivity and the range 10.16$-$11.37 $\\mu$eV with about 9 times larger coupling at 90$\\%$ confidence level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        1.016e-05,
+        1.137e-05
+      ],
+      "y": 3.99087e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAPP 2020",
+  "slug": "capp-2020-axion",
+  "sources": [
+    "src:plots-capp-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

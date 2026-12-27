@@ -1,0 +1,41 @@
+{
+  "date": "2001-11-08",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0111030, submission history",
+  "date_quote": "Submitted on 8 Nov 2001",
+  "experiment_id": null,
+  "experiment_name": "MEGA",
+  "label": "MEGA at LAMPF, full paper (2001)",
+  "paper": {
+    "arxiv": "hep-ex/0111030",
+    "doi": "10.1103/PhysRevD.65.112002",
+    "journal": "Phys.Rev.D65:112002,2002",
+    "title": "Search for the lepton-family-number nonconserving decay \\mu -> e + \\gamma"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "br",
+      "kind": "limit",
+      "locator": "arXiv:hep-ex/0111030, abstract",
+      "panel": "main",
+      "quote": "The most stringent upper limit on the branching ratio of \\mu -> e + \\gamma) < 1.2 x 10^{-11} was obtained.",
+      "series": "mega",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The same limit was already published in 1999, and is drawn there."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MEGA 2001",
+  "slug": "mega-2001-muon-egamma",
+  "sources": [
+    "src:plots-mega-2001"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
